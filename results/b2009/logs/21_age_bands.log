@@ -1,0 +1,181 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2009/logs/21_age_bands.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:38:54
+==== 21_age_bands ====  19 Dec 2026 05:38:54
+
+. *==============================================================================
+. * 21_age_bands.do -- age-matched panels
+. *
+. * Cohort and interview year move together, so in the pooled 19-30 sample exposed and
+. * unexposed cohorts differ in age and in period. These panels compare them at the same
+. * ages. Every row is reported:
+. *   b25exp  ages 25-30, exposed cohorts only (W_c > 0): the main design at older ages
+. *   b25all  ages 25-30, exposed cohorts plus unexposed cohorts born 1977-91 at the same ages
+. *   b19all  ages 19-24, the main sample plus unexposed cohorts born up to 1991 at the same ages
+. * All: cohorts born up to 2003 (no cohort whose teen years all fall after 2016); same
+. * model, FE, clusters and AR sets as 10_main; whole-gap benchmark as 15_describe.
+. * Output: $SO/age_bands.csv
+. *==============================================================================
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & cohort_modal <= 2003
+(5,352 observations deleted)
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. 
+. tempname H
+
+. postfile `H' str6 sample str8 panel N n_exp n_unexp c_lo c_hi y_lo y_hi F b se p ar_lo ar_hi gap Ebar bstar power bo
+> und ///
+>     using "$SO/age_bands.dta", replace
+
+. foreach pn in b25exp b25all b19all {
+  2.     if "`pn'" == "b25exp" local s "inrange(age, 25, 30) & W_modal > 0"
+  3.     if "`pn'" == "b25all" local s "inrange(age, 25, 30)"
+  4.     if "`pn'" == "b19all" local s "inrange(age, 19, 24)"
+  5.     foreach smp in pre bar pool {
+  6.         if "`smp'" == "pre"  local cond "source == 1"
+  7.         if "`smp'" == "bar"  local cond "source == 2"
+  8.         if "`smp'" == "pool" local cond "inlist(source, 1, 2)"
+  9.         ivfe ideol D_modal Z_modal if `cond' & `s', fe(`FE') cluster(prov) ar arlo(-1.5) arhi(1.5) arstep(0.001)
+ 10.         local N = r(N)
+ 11.         local F = r(F)
+ 12.         local b = r(b)
+ 13.         local se = r(se)
+ 14.         local p = r(p)
+ 15.         local lo = r(ar_lo)
+ 16.         local up = r(ar_hi)
+ 17.         local ok "`cond' & `s' & !missing(ideol, D_modal, Z_modal, prov)"
+ 18.         quietly count if `ok' & W_modal > 0
+ 19.         local ne = r(N)
+ 20.         quietly count if `ok' & W_modal == 0
+ 21.         local nu = r(N)
+ 22.         quietly summarize cohort_modal if `ok'
+ 23.         local c1 = r(min)
+ 24.         local c2 = r(max)
+ 25.         quietly summarize year if `ok'
+ 26.         local y1 = r(min)
+ 27.         local y2 = r(max)
+ 28.         quietly summarize ideol if `ok' & female == 1
+ 29.         local mf = r(mean)
+ 30.         quietly summarize ideol if `ok' & female == 0
+ 31.         local mm = r(mean)
+ 32.         quietly summarize E_modal if `ok'
+ 33.         local Eb = r(mean)
+ 34.         local bs = (`mf' - `mm') / `Eb'
+ 35.         local pw = normal(abs(`bs') / `se' - invnormal(0.975)) + normal(-abs(`bs') / `se' - invnormal(0.975))
+ 36.         local bd = cond(`bs' < 0 & `lo' < 0, abs(`lo') / abs(`bs'), .)
+ 37.         post `H' ("`smp'") ("`pn'") (`N') (`ne') (`nu') (`c1') (`c2') (`y1') (`y2') (`F') (`b') (`se') (`p') (`lo
+> ') (`up') ///
+>             (`mf' - `mm') (`Eb') (`bs') (`pw') (`bd')
+ 38.         display as result "`pn' `smp': N=`N' (exposed `ne', unexposed `nu'), cohorts `c1'-`c2', years `y1'-`y2'  
+> 2SLS " ///
+>             %7.4f `b' " (" %6.4f `se' ")  p=" %5.3f `p' "  F=" %5.1f `F' "  AR [" %6.3f `lo' ", " %6.3f `up' "]  bou
+> nd=" %5.2f `bd'
+ 39.     }
+ 40. }
+b25exp pre: N=5713 (exposed 5721, unexposed 0), cohorts 1992-2001, years 2019-2026  2SLS -0.0713 (0.1217)  p=0.560  F=
+>  32.9  AR [-0.344,  0.177]  bound= 2.30
+b25exp bar: N=17210 (exposed 17235, unexposed 0), cohorts 1992-2001, years 2017-2026  2SLS -0.0388 (0.0667)  p=0.564  
+> F= 26.9  AR [-0.196,  0.095]  bound= 1.62
+b25exp pool: N=22946 (exposed 22956, unexposed 0), cohorts 1992-2001, years 2017-2026  2SLS -0.0579 (0.0524)  p=0.275 
+>  F= 30.6  AR [-0.183,  0.043]  bound= 1.42
+b25all pre: N=12337 (exposed 5721, unexposed 6642), cohorts 1977-2001, years 2008-2026  2SLS -0.0173 (0.0588)  p=0.770
+>   F= 41.3  AR [-0.143,  0.105]  bound= 0.72
+b25all bar: N=39852 (exposed 17235, unexposed 22660), cohorts 1978-2001, years 2009-2026  2SLS -0.0165 (0.0436)  p=0.7
+> 07  F= 41.9  AR [-0.106,  0.078]  bound= 0.65
+b25all pool: N=52252 (exposed 22956, unexposed 29302), cohorts 1977-2001, years 2008-2026  2SLS -0.0276 (0.0353)  p=0.
+> 437  F= 42.9  AR [-0.101,  0.047]  bound= 0.58
+b19all pre: N=8210 (exposed 5860, unexposed 2407), cohorts 1983-2003, years 2008-2026  2SLS -0.0028 (0.0661)  p=0.966 
+>  F= 46.9  AR [-0.154,  0.124]  bound= 1.21
+b19all bar: N=28315 (exposed 20219, unexposed 8142), cohorts 1984-2003, years 2009-2026  2SLS  0.0475 (0.0377)  p=0.21
+> 4  F= 31.5  AR [-0.029,  0.133]  bound= 0.26
+b19all pool: N=36609 (exposed 26079, unexposed 10549), cohorts 1983-2003, years 2008-2026  2SLS  0.0402 (0.0223)  p=0.
+> 077  F= 36.3  AR [-0.006,  0.088]  bound= 0.05
+
+. postclose `H'
+
+. use "$SO/age_bands.dta", clear
+
+. export delimited using "$SO/age_bands.csv", replace
+file <package>/results/b2009/output/age_bands.csv saved
+
+. list sample panel N n_exp n_unexp c_lo c_hi y_lo y_hi b se p F ar_lo ar_hi bound, noobs sep(3) abbreviate(8)
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    pre | b25exp |  5713 |  5721 |       0 | 1992 | 2001 | 2019 | 2026 | -.0713031 | .1216563 | .5604966 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         32.94407          |         -.344          |          .177          |         2.298953          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    bar | b25exp | 17210 | 17235 |       0 | 1992 | 2001 | 2017 | 2026 | -.0387881 | .0667383 | .5637718 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         26.94731          |         -.196          |          .095          |         1.618748          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |   pool | b25exp | 22946 | 22956 |       0 | 1992 | 2001 | 2017 | 2026 | -.0579439 | .0524355 | .2745345 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         30.55433          |         -.183          |          .043          |         1.423899          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    pre | b25all | 12337 |  5721 |    6642 | 1977 | 2001 | 2008 | 2026 | -.0172833 | .0588366 | .7701892 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         41.31145          |         -.143          |          .105          |         .7166005          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    bar | b25all | 39852 | 17235 |   22660 | 1978 | 2001 | 2009 | 2026 | -.0164876 | .0436222 | .7070897 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         41.91928          |         -.106          |          .078          |         .6498275          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |   pool | b25all | 52252 | 22956 |   29302 | 1977 | 2001 | 2008 | 2026 | -.0276448 |  .035281 | .4370692 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |          42.8976          |         -.101          |          .047          |         .5846937          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    pre | b19all |  8210 |  5860 |    2407 | 1983 | 2003 | 2008 | 2026 | -.0027919 | .0661297 | .9664962 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         46.89365          |         -.154          |          .124          |         1.212792          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |    bar | b19all | 28315 | 20219 |    8142 | 1984 | 2003 | 2009 | 2026 |  .0474933 | .0377002 | .2137224 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         31.45891          |         -.029          |          .133          |         .2641956          |
+  +---------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------+
+  | sample |  panel |     N | n_exp | n_unexp | c_lo | c_hi | y_lo | y_hi |         b |       se |        p |
+  |   pool | b19all | 36609 | 26079 |   10549 | 1983 | 2003 | 2008 | 2026 |  .0401936 | .0222772 | .0773406 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                F          |         ar_lo          |         ar_hi          |            bound          |
+  |         36.26822          |         -.006          |          .088          |         .0529997          |
+  +---------------------------------------------------------------------------------------------------------+
+
+. 
+end of do-file

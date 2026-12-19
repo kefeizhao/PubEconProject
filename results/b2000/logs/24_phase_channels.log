@@ -1,0 +1,812 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/24_phase_channels.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:02:06
+==== 24_phase_channels ====  19 Dec 2026 07:02:06
+
+. *==============================================================================
+. * 24_phase_channels.do -- one test for each phase of the post-2018 change
+. *
+. * Long run only (the 2016-26 barometers are the same in both extracts, so running it
+. * twice would only duplicate the output).
+. *
+. * A. Women's phase (2018-19): did young women's move to the left run through feminist
+. *    self-identification? Pre-election surveys 3117 (Nov 2015) and 3141 (May 2016) against
+. *    3242 (Mar 2019) and 3263 (2019). For each group (young 19-24, and 19-30 for precision;
+. *    older 35-64) the change in mean placement is split exactly into
+. *       composition   (s1 - s0) x (m_f0 - m_n0)   change in the share who define themselves
+. *                                                  as feminist
+. *       feminists     s1 x (m_f1 - m_f0)           feminists moving
+. *       others        (1 - s1) x (m_n1 - m_n0)     non-feminists moving
+. *    (s share feminist; m_f, m_n mean placement of feminists and of the others; 0 before,
+. *    1 after), and each part is compared with the older group (young minus older).
+. *    Women, and the same for men. CIS weights. Bayesian bootstrap over the 50 provinces
+. *    (999 draws of exponential province weights): SEs and 95% percentile intervals.
+. *    Predictions: identity salience -> parts 1 and/or 2 carry the move and
+. *    non-feminists stay put; a general shift to the left -> non-feminists move as well.
+. * B. Men's phase (2024-26):
+. *    B1 barometers Jan 2016 - Feb 2018 against Jan 2024 - Oct 2026: don't know / no answer
+. *       share and distribution of answers, young (19-24) and older (35-64) men (women shown
+. *       for comparison). Newly politicised men -> young men's DK share falls and the new
+. *       answers sit at 6-8. Changes and young-minus-older differences: OLS, barometer clusters.
+. *    B2 Lee-style bound: remove from 2024-26 the extra share of young men who answer, taking
+. *       them from the right of the distribution. Does the trimmed mean still move right
+. *       relative to older men? Bayesian bootstrap over barometers (999 draws).
+. *    B3 pre-election 3411 (Jun 2023) against 3584 (Oct 2026), men: did the placement gap
+. *       between young men whose main political news source is social networks and other
+. *       young men widen, compared with the same gap among older men? CIS weights, province
+. *       clusters. Social-media use is chosen by the respondent: suggestive only.
+. * Output: $SO/phase_women.csv, $SO/phase_men_dk.csv, $SO/phase_men_bound.csv,
+. *         $SO/phase_men_social.csv
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "24_phase_channels runs in the long run only (FID4553); skipped"
+.     exit
+. }
+
+. local R 999
+
+. if "$MN_REPS" != "" local R $MN_REPS      // a smaller number only for test runs
+
+. 
+. * drop this step's Mata functions if an earlier run in the same Stata session defined them
+. foreach fn in ph_dec colpct ph_boot trim_top bound_stats bound_boot {
+  2.     capture mata: mata drop `fn'()
+  3. }
+
+. mata:
+------------------------------------------------- mata (type end to exit) --------------------------------------------
+: // Exact three-part split of the change in a group's mean placement (weighted).
+: // Returns: young parts (total, composition, feminists, others), older parts, young minus
+: // older parts, then levels (s0 s1 mf0 mf1 mn0 mn1 m0 m1) for young and for older.
+: real rowvector ph_dec(real colvector y, real colvector f, real colvector young,
+>                       real colvector older, real colvector post, real colvector w)
+> {
+>     res = J(1, 0, .)
+>     lev = J(1, 0, .)
+>     for (gi = 1; gi <= 2; gi++) {
+>         G = (gi == 1 ? young : older)
+>         for (p = 0; p <= 1; p++) {
+>             ws = w :* G :* (post :== p)
+>             S  = quadsum(ws)
+>             sF = quadsum(ws :* f)
+>             s  = sF / S
+>             mf = quadsum(ws :* f :* y) / sF
+>             mn = quadsum(ws :* (1 :- f) :* y) / (S - sF)
+>             m  = quadsum(ws :* y) / S
+>             if (p == 0) {
+>                 s0 = s; mf0 = mf; mn0 = mn; m0 = m
+>             }
+>             else {
+>                 s1 = s; mf1 = mf; mn1 = mn; m1 = m
+>             }
+>         }
+>         res = res, (m1 - m0, (s1 - s0) * (mf0 - mn0), s1 * (mf1 - mf0), (1 - s1) * (mn1 - mn0))
+>         lev = lev, (s0, s1, mf0, mf1, mn0, mn1, m0, m1)
+>     }
+>     return((res, res[(1..4)] - res[(5..8)], lev))
+> }
+
+: 
+: // Column-wise percentile of a matrix of bootstrap draws (missing draws dropped).
+: real rowvector colpct(real matrix D, real scalar q)
+> {
+>     out = J(1, cols(D), .)
+>     for (j = 1; j <= cols(D); j++) {
+>         x = select(D[., j], D[., j] :< .)
+>         if (rows(x) == 0) continue
+>         x = sort(x, 1)
+>         out[j] = x[max((1, ceil(q * rows(x))))]
+>     }
+>     return(out)
+> }
+
+: 
+: // Point estimate and Bayesian bootstrap over clusters (exponential weights): returns the
+: // matrix (point \ SD of draws \ 2.5th pct \ 97.5th pct) in st_matrix(outname).
+: void ph_boot(string scalar vars, string scalar touse, string scalar clus,
+>              real scalar R, real scalar seed, string scalar outname)
+> {
+>     X = st_data(., tokens(vars), touse)
+>     cl = st_data(., clus, touse)
+>     y = X[., 1]; f = X[., 2]; young = X[., 3]; older = X[., 4]; post = X[., 5]; w = X[., 6]
+>     pt = ph_dec(y, f, young, older, post, w)
+>     G = max(cl)
+>     rseed(seed)
+>     D = J(R, cols(pt), .)
+>     for (r = 1; r <= R; r++) {
+>         v = rexponential(G, 1, 1)
+>         D[r, .] = ph_dec(y, f, young, older, post, w :* v[cl])
+>     }
+>     sd = sqrt(diagonal(variance(D)))'
+>     st_matrix(outname, (pt \ sd \ colpct(D, 0.025) \ colpct(D, 0.975)))
+> }
+
+: 
+: // Weighted mean after removing the top share q of the weight (largest values first).
+: real scalar trim_top(real colvector y, real colvector w, real scalar q)
+> {
+>     if (q <= 0) return(quadsum(w :* y) / quadsum(w))
+>     p = order(-y, 1)
+>     ys = y[p]; ws = w[p]
+>     cut = q * quadsum(ws)
+>     prev = runningsum(ws) - ws
+>     rem = rowmin((ws, rowmax((J(rows(ws), 1, 0), cut :- prev))))
+>     wk = ws - rem
+>     return(quadsum(wk :* ys) / quadsum(wk))
+> }
+
+: 
+: // Lee-style bound for young men. y = left-right (0 for DK, not used), ans = answered,
+: // young = 1 young / 0 older, post = 0/1, w = weights. Returns
+: // (r0y r1y r0o r1o qy qo m0y m1y t1y m0o m1o t1o dy dty do dto did did_t did_tt)
+: real rowvector bound_stats(real colvector y, real colvector ans, real colvector young,
+>                            real colvector post, real colvector w)
+> {
+>     r = J(2, 2, .); m = J(2, 2, .)
+>     for (g = 0; g <= 1; g++) {
+>         for (p = 0; p <= 1; p++) {
+>             sel = (young :== g) :* (post :== p)
+>             r[g + 1, p + 1] = quadsum(w :* sel :* ans) / quadsum(w :* sel)
+>             m[g + 1, p + 1] = quadsum(w :* sel :* ans :* y) / quadsum(w :* sel :* ans)
+>         }
+>     }
+>     // row 2 = young, row 1 = older; column 1 = before, 2 = after
+>     qy = (r[2, 2] > r[2, 1] ? (r[2, 2] - r[2, 1]) / r[2, 2] : 0)
+>     qo = (r[1, 2] > r[1, 1] ? (r[1, 2] - r[1, 1]) / r[1, 2] : 0)
+>     iy = selectindex((young :== 1) :& (post :== 1) :& (ans :== 1))
+>     io = selectindex((young :== 0) :& (post :== 1) :& (ans :== 1))
+>     t1y = trim_top(y[iy], w[iy], qy)
+>     t1o = trim_top(y[io], w[io], qo)
+>     dy = m[2, 2] - m[2, 1]; dty = t1y - m[2, 1]
+>     dol = m[1, 2] - m[1, 1]; dto = t1o - m[1, 1]
+>     return((r[2, 1], r[2, 2], r[1, 1], r[1, 2], qy, qo, m[2, 1], m[2, 2], t1y, m[1, 1], m[1, 2], t1o,
+>             dy, dty, dol, dto, dy - dol, dty - dol, dty - dto))
+> }
+
+: 
+: void bound_boot(string scalar vars, string scalar touse, string scalar clus,
+>                 real scalar R, real scalar seed, string scalar outname)
+> {
+>     X = st_data(., tokens(vars), touse)
+>     cl = st_data(., clus, touse)
+>     y = X[., 1]; ans = X[., 2]; young = X[., 3]; post = X[., 4]; w = X[., 5]
+>     pt = bound_stats(y, ans, young, post, w)
+>     G = max(cl)
+>     rseed(seed)
+>     D = J(R, cols(pt), .)
+>     for (r = 1; r <= R; r++) {
+>         v = rexponential(G, 1, 1)
+>         D[r, .] = bound_stats(y, ans, young, post, w :* v[cl])
+>     }
+>     sd = sqrt(diagonal(variance(D)))'
+>     st_matrix(outname, (pt \ sd \ colpct(D, 0.025) \ colpct(D, 0.975)))
+> }
+
+: end
+----------------------------------------------------------------------------------------------------------------------
+
+. 
+. *==============================================================================
+. * A. Women's phase: feminist self-identification, 2015-16 against 2019
+. *==============================================================================
+. use "$SD/preelection.dta", clear
+
+. keep if inlist(study, 3117, 3141, 3242, 3263) & !missing(ideol, feminist)
+(121,500 observations deleted)
+
+. gen byte post = inlist(study, 3242, 3263)
+
+. egen int pid = group(prov)
+
+. gen byte older = inrange(age, 35, 64)
+
+. tempname PW
+
+. postfile `PW' str6 sex str6 young str12 group str14 part double(b se lo hi) using "$SO/phase_women.dta", replace
+
+. local parts total composition feminists others
+
+. local levs s0 s1 mf0 mf1 mn0 mn1 m0 m1
+
+. foreach g in 1 0 {
+  2.     local sx = cond(`g' == 1, "women", "men")
+  3.     foreach yhi in 24 30 {
+  4.         gen byte young = inrange(age, 19, `yhi')
+  5.         gen byte tu = female == `g' & (young | older)
+  6.         quietly count if tu & young & post == 0
+  7.         local ny0 = r(N)
+  8.         quietly count if tu & young & post == 1
+  9.         local ny1 = r(N)
+ 10.         quietly count if tu & older & post == 0
+ 11.         local no0 = r(N)
+ 12.         quietly count if tu & older & post == 1
+ 13.         local no1 = r(N)
+ 14.         mata: ph_boot("ideol feminist young older post weight", "tu", "pid", `R', 20261203, "__P")
+ 15.         local j 0
+ 16.         foreach grp in young older diff {
+ 17.             foreach pa of local parts {
+ 18.                 local ++j
+ 19.                 post `PW' ("`sx'") ("19-`yhi'") ("`grp'") ("`pa'") (__P[1, `j']) (__P[2, `j']) (__P[3, `j']) (__P
+> [4, `j'])
+ 20.             }
+ 21.         }
+ 22.         foreach grp in young older {
+ 23.             foreach l of local levs {
+ 24.                 local ++j
+ 25.                 post `PW' ("`sx'") ("19-`yhi'") ("`grp'") ("`l'") (__P[1, `j']) (__P[2, `j']) (__P[3, `j']) (__P[
+> 4, `j'])
+ 26.             }
+ 27.         }
+ 28.         post `PW' ("`sx'") ("19-`yhi'") ("young") ("n before") (`ny0') (.) (.) (.)
+ 29.         post `PW' ("`sx'") ("19-`yhi'") ("young") ("n after") (`ny1') (.) (.) (.)
+ 30.         post `PW' ("`sx'") ("19-`yhi'") ("older") ("n before") (`no0') (.) (.) (.)
+ 31.         post `PW' ("`sx'") ("19-`yhi'") ("older") ("n after") (`no1') (.) (.) (.)
+ 32.         drop young tu
+ 33.     }
+ 34. }
+
+. postclose `PW'
+
+. preserve
+
+. use "$SO/phase_women.dta", clear
+
+. export delimited using "$SO/phase_women.csv", replace
+file <package>/results/b2000/output/phase_women.csv saved
+
+. list if inlist(part, "total", "composition", "feminists", "others"), noobs sepby(sex young group) abbreviate(12)
+
+  +----------------------------------------------------------------------------------------+
+  |   sex   young   group          part            b          se           lo           hi |
+  |----------------------------------------------------------------------------------------|
+  | women   19-24   young         total   -.10284313   .10326796   -.32767258    .09503134 |
+  | women   19-24   young   composition   -.25735078   .04054956   -.33821651   -.18192071 |
+  | women   19-24   young     feminists    .04379278   .06259737   -.07186915    .17741839 |
+  | women   19-24   young        others    .11071487   .05775632   -.00313192    .22664976 |
+  |----------------------------------------------------------------------------------------|
+  | women   19-24   older         total   -.09438893   .03488806    -.1557572   -.01416171 |
+  | women   19-24   older   composition   -.09152149   .01587284   -.12642123   -.06167544 |
+  | women   19-24   older     feminists   -.03348429   .02488114   -.08608211    .01276955 |
+  | women   19-24   older        others    .03061685   .02658588   -.01456873    .08978837 |
+  |----------------------------------------------------------------------------------------|
+  | women   19-24    diff         total    -.0084542   .10809642   -.22843257     .2034201 |
+  | women   19-24    diff   composition   -.16582928   .04196738   -.25271798    -.0905976 |
+  | women   19-24    diff     feminists    .07727707   .08186864   -.07584265     .2444398 |
+  | women   19-24    diff        others    .08009802   .05759697   -.03060668    .19069591 |
+  |----------------------------------------------------------------------------------------|
+  | women   19-30   young         total   -.02462422   .07434031   -.17720415    .11087777 |
+  | women   19-30   young   composition   -.20859179   .02439315   -.25090711   -.15591916 |
+  | women   19-30   young     feminists    .01999785     .038115   -.05526805    .09296486 |
+  | women   19-30   young        others    .16396972   .05086456    .06141864    .25785187 |
+  |----------------------------------------------------------------------------------------|
+  | women   19-30   older         total   -.09438893   .03488806    -.1557572   -.01416171 |
+  | women   19-30   older   composition   -.09152149   .01587284   -.12642123   -.06167544 |
+  | women   19-30   older     feminists   -.03348429   .02488114   -.08608211    .01276955 |
+  | women   19-30   older        others    .03061685   .02658588   -.01456873    .08978837 |
+  |----------------------------------------------------------------------------------------|
+  | women   19-30    diff         total    .06976471   .08100222   -.08560483     .2321257 |
+  | women   19-30    diff   composition   -.11707029    .0267728   -.17013658   -.06652268 |
+  | women   19-30    diff     feminists    .05348214   .05540763   -.05975463    .15901621 |
+  | women   19-30    diff        others    .13335287   .05240132    .03188297    .23497996 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-24   young         total    .06859068    .1138649   -.16293676    .28410501 |
+  |   men   19-24   young   composition   -.11330077   .02381937    -.1644771   -.06940464 |
+  |   men   19-24   young     feminists    .01726324   .02900134   -.04453694    .07480359 |
+  |   men   19-24   young        others    .16462822    .0980355   -.02713569    .35259089 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-24   older         total   -.00603216   .05709792   -.11776117    .10481227 |
+  |   men   19-24   older   composition   -.03178883   .00793146   -.04831802   -.01717089 |
+  |   men   19-24   older     feminists   -.00560515   .00865044   -.02234106    .01086782 |
+  |   men   19-24   older        others    .03136182   .05656129   -.08024126    .14124504 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-24    diff         total    .07462284   .08983488   -.09177653    .26123489 |
+  |   men   19-24    diff   composition   -.08151194   .02418176   -.13360419   -.03949527 |
+  |   men   19-24    diff     feminists    .02286839     .028043   -.03600577    .08380234 |
+  |   men   19-24    diff        others     .1332664   .08283794   -.02363021    .31131384 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-30   young         total     .0846739   .08860448     -.097066    .24500359 |
+  |   men   19-30   young   composition   -.11206625    .0209664   -.14973621   -.06903939 |
+  |   men   19-30   young     feminists    .04314354   .02056091   -.00023558    .08023677 |
+  |   men   19-30   young        others    .15359661   .08385333   -.01624717    .30796559 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-30   older         total   -.00603216   .05709792   -.11776117    .10481227 |
+  |   men   19-30   older   composition   -.03178883   .00793146   -.04831802   -.01717089 |
+  |   men   19-30   older     feminists   -.00560515   .00865044   -.02234106    .01086782 |
+  |   men   19-30   older        others    .03136182   .05656129   -.08024126    .14124504 |
+  |----------------------------------------------------------------------------------------|
+  |   men   19-30    diff         total    .09070606    .0516948   -.01165575    .19190228 |
+  |   men   19-30    diff   composition   -.08027742   .02059705   -.11799811   -.03758015 |
+  |   men   19-30    diff     feminists    .04874869   .02170213    .00430795    .08885365 |
+  |   men   19-30    diff        others     .1222348   .04812411    .02580752    .21653498 |
+  +----------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * B1. Men's phase: don't know / no answer and the distribution of answers
+. *==============================================================================
+. use "$SD/barometers.dta", clear
+(FID4553)
+
+. gen int tm = ym(year, month)
+
+. gen byte post = .
+(801,003 missing values generated)
+
+. replace post = 0 if inrange(tm, tm(2016m1), tm(2018m2))
+(59,435 real changes made)
+
+. replace post = 1 if inrange(tm, tm(2024m1), tm(2026m10))
+(121,078 real changes made)
+
+. gen byte young = cond(inrange(age, 19, 24), 1, cond(inrange(age, 35, 64), 0, .))
+(319,559 missing values generated)
+
+. keep if !missing(post, young, ideol_dk)
+(687,200 observations deleted)
+
+. gen byte ans = 1 - ideol_dk
+
+. * shares of all respondents (DK counted in the denominator)
+. gen byte c_dk  = ideol_dk
+
+. gen byte c_l13 = inrange(ideol, 1, 3)
+
+. gen byte c_m45 = inrange(ideol, 4, 5)
+
+. gen byte c_r68 = inrange(ideol, 6, 8)
+
+. gen byte c_r910 = inrange(ideol, 9, 10)
+
+. * among those who answer
+. gen double a_mean = ideol
+(9,296 missing values generated)
+
+. gen byte a_r68 = inrange(ideol, 6, 8) if !missing(ideol)
+(9,296 missing values generated)
+
+. gen byte a_r610 = inrange(ideol, 6, 10) if !missing(ideol)
+(9,296 missing values generated)
+
+. gen byte a_l13 = inrange(ideol, 1, 3) if !missing(ideol)
+(9,296 missing values generated)
+
+. gen byte yp = young * post
+
+. tempname DK
+
+. postfile `DK' str6 sex str10 outcome double(young0 young1 dyoung dyoung_se older0 older1 dolder dolder_se did did_se
+>  did_p N) ///
+>     using "$SO/phase_men_dk.dta", replace
+
+. foreach g in 0 1 {
+  2.     local sx = cond(`g' == 1, "women", "men")
+  3.     foreach v in c_dk c_l13 c_m45 c_r68 c_r910 a_mean a_r68 a_r610 a_l13 {
+  4.         foreach yy in 0 1 {
+  5.             foreach p in 0 1 {
+  6.                 quietly summarize `v' if female == `g' & young == `yy' & post == `p'
+  7.                 local m`yy'`p' = r(mean)
+  8.             }
+  9.         }
+ 10.         quietly regress `v' post if female == `g' & young == 1, vce(cluster study)
+ 11.         local dy = _b[post]
+ 12.         local dys = _se[post]
+ 13.         quietly regress `v' post if female == `g' & young == 0, vce(cluster study)
+ 14.         local do = _b[post]
+ 15.         local dos = _se[post]
+ 16.         quietly regress `v' post young yp if female == `g', vce(cluster study)
+ 17.         post `DK' ("`sx'") ("`v'") (`m10') (`m11') (`dy') (`dys') (`m00') (`m01') (`do') (`dos') ///
+>             (_b[yp]) (_se[yp]) (2 * ttail(e(df_r), abs(_b[yp] / _se[yp]))) (e(N))
+ 18.     }
+ 19. }
+
+. postclose `DK'
+
+. preserve
+
+. use "$SO/phase_men_dk.dta", clear
+
+. export delimited using "$SO/phase_men_dk.csv", replace
+file <package>/results/b2000/output/phase_men_dk.csv saved
+
+. list, noobs sepby(sex) abbreviate(10)
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |    c_dk | .19933078 | .02383475 | -.17549604 | .01060715 | .15405338 | .03145084 | -.12260254 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00528947      |      -.0528935      |     .01008976      |      2.814e-06      |      58395      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |   c_l13 | .28154876 | .25635593 | -.02519282 | .01213531 | .27509084 | .29632162 |  .02123078 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00644027      |      -.0464236      |     .01246998      |      .00047826      |      58395      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |   c_m45 | .32313576 | .27489407 | -.04824169 | .01286831 | .34889112 | .35528511 |  .00639399 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00584654      |     -.05463568      |     .01253652      |      .00006058      |      58395      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |   c_r68 | .17590822 | .35513771 |  .17922949 | .01240595 | .19677985 | .25625598 |  .05947613 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00426937      |      .11975336      |     .01364725      |      6.608e-12      |      58395      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |  c_r910 | .02007648 | .08977754 |  .06970106 | .00478681 | .02518481 | .06068645 |  .03550163 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00168996      |      .03419943      |     .00490115      |      4.896e-09      |      58395      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |  a_mean |      4.44 |  5.299783 |  .85978296 | .06447583 | 4.5117381 | 4.7976846 |  .28594646 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .02430815      |       .5738365      |     .06868663      |      3.052e-11      |      54279      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |   a_r68 | .21970149 | .36380901 |  .14410751 | .01362981 | .23261497 | .26457716 |  .03196218 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00444315      |      .11214533      |     .01522434      |      1.161e-09      |      54279      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |  a_r610 | .24477612 | .45577862 |   .2110025 | .01472818 | .26238614 | .32723422 |  .06484809 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00413114      |      .14615442      |     .01587054      |      1.383e-12      |      54279      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  |   men |   a_l13 | .35164179 |  .2626153 | -.08902649 | .01305056 |   .325187 | .30594381 | -.01924319 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00679498      |      -.0697833      |     .01379393      |      5.394e-06      |      54279      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |    c_dk |  .2351717 | .01669034 | -.21848136 | .01075037 | .20329943 | .04061252 | -.16268691 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00675333      |     -.05579444      |     .01025701      |      1.388e-06      |      55408      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |   c_l13 |  .2773153 | .44424716 |  .16693186 | .01546327 | .25105433 | .35465756 |  .10360323 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00686286      |      .06332863      |     .01457218      |      .00006313      |      55408      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |   c_m45 | .32882414 |  .2553267 | -.07349744 |  .0142845 | .35307616 |  .3327158 | -.02036036 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00487902      |     -.05313708      |     .01406843      |      .00040326      |      55408      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |   c_r68 | .14516129 | .22940341 |  .08424212 | .01193347 | .17309601 | .20578359 |  .03268759 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00483178      |      .05155453      |     .01257674      |      .00014303      |      55408      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |  c_r910 | .01352758 | .05433239 |  .04080481 | .00464235 | .01947408 | .06623053 |  .04675646 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00204908      |     -.00595165      |     .00545832      |      .28047836      |      55408      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |  a_mean | 4.3176871 | 4.3257494 |  .00806229 | .06366528 |  4.502491 | 4.5446701 |  .04217902 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .02837747      |     -.03411673      |     .06744005      |      .61503702      |      50228      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |   a_r68 | .18979592 | .23329722 |   .0435013 | .01346112 | .21726608 | .21449477 | -.00277131 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00518884      |      .04627261      |     .01424247      |       .0020138      |      50228      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |  a_r610 | .20748299 | .28855182 |  .08106883 | .01287819 | .24170948 | .28352895 |  .04181947 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00538555      |      .03924936      |     .01415642      |      .00765876      |      50228      |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  |   sex | outcome |    young0 |    young1 |     dyoung | dyoung_se |    older0 |    older1 |     dolder |
+  | women |   a_l13 | .36258503 | .45178765 |  .08920261 | .01688907 | .31511755 | .36967082 |  .05455327 |
+  |-------------------------------------------------------------------------------------------------------|
+  |     dolder_se      |            did      |        did_se      |          did_p      |          N      |
+  |     .00683877      |      .03464934      |     .01646986      |      .04015737      |      50228      |
+  +-------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * B2. Lee-style bound: trim the extra answerers from the right of young men's 2024-26 answers
+. *==============================================================================
+. egen int bid = group(study)
+
+. gen double y0 = cond(missing(ideol), 0, ideol)
+
+. gen double w1 = 1
+
+. gen byte tu = female == 0
+
+. mata: bound_boot("y0 ans young post w1", "tu", "bid", `R', 20261203, "__B")
+
+. tempname BD
+
+. postfile `BD' str48 item double(b se lo hi) using "$SO/phase_men_bound.dta", replace
+
+. local names `" "young men: answer rate before" "young men: answer rate after" "older men: answer rate before" "older
+>  men: answer rate after" "young men: share trimmed (q)" "older men: share trimmed (q)" "young men: mean before" "you
+> ng men: mean after" "young men: trimmed mean after" "older men: mean before" "older men: mean after" "older men: tri
+> mmed mean after" "young men: change" "young men: change, trimmed" "older men: change" "older men: change, trimmed" "
+> young minus older: change" "young (trimmed) minus older" "young (trimmed) minus older (trimmed)" "'
+
+. local j 0
+
+. foreach nm of local names {
+  2.     local ++j
+  3.     post `BD' ("`nm'") (__B[1, `j']) (__B[2, `j']) (__B[3, `j']) (__B[4, `j'])
+  4. }
+
+. postclose `BD'
+
+. preserve
+
+. use "$SO/phase_men_bound.dta", clear
+
+. export delimited using "$SO/phase_men_bound.csv", replace
+file <package>/results/b2000/output/phase_men_bound.csv saved
+
+. list, noobs abbreviate(40)
+
+  +------------------------------------------------------------------------------------------+
+  |                                  item            b          se           lo           hi |
+  |------------------------------------------------------------------------------------------|
+  |         young men: answer rate before    .80066922   .01000961    .77931021    .81966143 |
+  |          young men: answer rate after    .97616525   .00263463    .97033152    .98051349 |
+  |         older men: answer rate before    .84594662   .00492119    .83681244    .85631411 |
+  |          older men: answer rate after    .96854916    .0013414    .96589421    .97113581 |
+  |          young men: share trimmed (q)    .17978107   .01032025    .16025365    .20171063 |
+  |------------------------------------------------------------------------------------------|
+  |          older men: share trimmed (q)     .1265837   .00522309    .11560327    .13604634 |
+  |                young men: mean before         4.44   .04683819    4.3506639    4.5328144 |
+  |                 young men: mean after     5.299783   .04067498     5.216902    5.3772562 |
+  |         young men: trimmed mean after    4.5233664   .05746325    4.4108338    4.6371424 |
+  |                older men: mean before    4.5117381   .01351354    4.4848011    4.5396404 |
+  |------------------------------------------------------------------------------------------|
+  |                 older men: mean after    4.7976846   .01909566    4.7618514    4.8358543 |
+  |         older men: trimmed mean after     4.211435   .02914918    4.1588319    4.2708175 |
+  |                     young men: change    .85978296   .06113937    .73916399    .98049933 |
+  |            young men: change, trimmed    .08336643   .07226728   -.05523079    .22625617 |
+  |                     older men: change    .28594646   .02335494    .24266736    .33657894 |
+  |------------------------------------------------------------------------------------------|
+  |            older men: change, trimmed   -.30030315   .03246124   -.35754087   -.23147463 |
+  |             young minus older: change     .5738365   .06445177    .44969185    .69910221 |
+  |           young (trimmed) minus older   -.20258003   .07546468   -.33882157   -.05190921 |
+  | young (trimmed) minus older (trimmed)    .38366958   .07360787    .24431291    .53475164 |
+  +------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * B3. Pre-election 2023 against 2026: young men whose main political news source is
+. *     social networks against other young men, compared with older men
+. *==============================================================================
+. use "$SD/preelection.dta", clear
+
+. keep if inlist(study, 3411, 3584) & female == 0 & !missing(ideol, medio_social)
+(139,043 observations deleted)
+
+. gen byte young = inrange(age, 19, 24)
+
+. keep if young | inrange(age, 35, 64)
+(13,091 observations deleted)
+
+. gen byte y26 = study == 3584
+
+. tempname SC
+
+. postfile `SC' str60 item double(b se p N) using "$SO/phase_men_social.dta", replace
+
+. foreach yy in 1 0 {
+  2.     local gl = cond(`yy' == 1, "young men 19-24", "older men 35-64")
+  3.     foreach t in 0 1 {
+  4.         local yr = cond(`t' == 1, "2026", "2023")
+  5.         quietly summarize medio_social [aw = weight] if young == `yy' & y26 == `t'
+  6.         post `SC' ("`gl': share with social networks as main source, `yr'") (r(mean)) (.) (.) (r(N))
+  7.     }
+  8. }
+
+. regress ideol i.young##i.medio_social##i.y26 [pw = weight], vce(cluster prov)
+(sum of wgt is 21,765.96257)
+
+Linear regression                               Number of obs     =     24,195
+                                                F(7, 49)          =       9.01
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0073
+                                                Root MSE          =     2.6117
+
+                                            (Std. err. adjusted for 50 clusters in prov)
+----------------------------------------------------------------------------------------
+                       |               Robust
+                 ideol | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-----------------------+----------------------------------------------------------------
+               1.young |    .282699   .0973306     2.90   0.006     .0871058    .4782922
+        1.medio_social |   .0181809   .0959154     0.19   0.850    -.1745683      .21093
+                       |
+    young#medio_social |
+                  1 1  |   .0113522   .1370148     0.08   0.934    -.2639894    .2866938
+                       |
+                 1.y26 |  -.0775458   .0556238    -1.39   0.170     -.189326    .0342343
+                       |
+             young#y26 |
+                  1 1  |   .2963826   .1743837     1.70   0.096    -.0540545    .6468197
+                       |
+      medio_social#y26 |
+                  1 1  |   .4159463   .1114969     3.73   0.000      .191885    .6400077
+                       |
+young#medio_social#y26 |
+                1 1 1  |  -.1234917   .2878892    -0.43   0.670    -.7020267    .4550433
+                       |
+                 _cons |   4.800347   .1140176    42.10   0.000      4.57122    5.029474
+----------------------------------------------------------------------------------------
+
+. local NN = e(N)
+
+. lincom 1.medio_social + 1.young#1.medio_social
+
+ ( 1)  1.medio_social + 1.young#1.medio_social = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .0295331   .1653966     0.18   0.859    -.3028438      .36191
+------------------------------------------------------------------------------
+
+. post `SC' ("young men: social minus other, 2023") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.medio_social + 1.young#1.medio_social + 1.medio_social#1.y26 + 1.young#1.medio_social#1.y26
+
+ ( 1)  1.medio_social + 1.young#1.medio_social + 1.medio_social#1.y26 + 1.young#1.medio_social#1.y26 = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .3219877   .1653144     1.95   0.057    -.0102239    .6541994
+------------------------------------------------------------------------------
+
+. post `SC' ("young men: social minus other, 2026") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.medio_social
+
+ ( 1)  1.medio_social = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .0181809   .0959154     0.19   0.850    -.1745683      .21093
+------------------------------------------------------------------------------
+
+. post `SC' ("older men: social minus other, 2023") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.medio_social + 1.medio_social#1.y26
+
+ ( 1)  1.medio_social + 1.medio_social#1.y26 = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .4341272   .1190475     3.65   0.001     .1948924    .6733621
+------------------------------------------------------------------------------
+
+. post `SC' ("older men: social minus other, 2026") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.medio_social#1.y26 + 1.young#1.medio_social#1.y26
+
+ ( 1)  1.medio_social#1.y26 + 1.young#1.medio_social#1.y26 = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .2924547   .2423385     1.21   0.233    -.1945429    .7794522
+------------------------------------------------------------------------------
+
+. post `SC' ("young men: change in the gradient, 2023 to 2026") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.medio_social#1.y26
+
+ ( 1)  1.medio_social#1.y26 = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |   .4159463   .1114969     3.73   0.000      .191885    .6400077
+------------------------------------------------------------------------------
+
+. post `SC' ("older men: change in the gradient, 2023 to 2026") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. lincom 1.young#1.medio_social#1.y26
+
+ ( 1)  1.young#1.medio_social#1.y26 = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |  -.1234917   .2878892    -0.43   0.670    -.7020267    .4550433
+------------------------------------------------------------------------------
+
+. post `SC' ("young minus older: change in the gradient (the test)") (r(estimate)) (r(se)) (r(p)) (`NN')
+
+. postclose `SC'
+
+. use "$SO/phase_men_social.dta", clear
+
+. export delimited using "$SO/phase_men_social.csv", replace
+file <package>/results/b2000/output/phase_men_social.csv saved
+
+. list, noobs abbreviate(60)
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                                                         item            b          se           p       N |
+  |-----------------------------------------------------------------------------------------------------------|
+  | young men 19-24: share with social networks as main source,     .44400519           .           .     839 |
+  | young men 19-24: share with social networks as main source,     .52858368           .           .    1331 |
+  | older men 35-64: share with social networks as main source,     .12889906           .           .    8592 |
+  | older men 35-64: share with social networks as main source,     .17848849           .           .   13433 |
+  |                          young men: social minus other, 2023    .02953308   .16539658   .85902006   24195 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                          young men: social minus other, 2026    .32198775   .16531437   .05718846   24195 |
+  |                          older men: social minus other, 2023    .01818088   .09591536    .8504438   24195 |
+  |                          older men: social minus other, 2026    .43412722   .11904747   .00064255   24195 |
+  |              young men: change in the gradient, 2023 to 2026    .29245466   .24233855   .23330227   24195 |
+  |              older men: change in the gradient, 2023 to 2026    .41594635   .11149687   .00049666   24195 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |         young minus older: change in the gradient (the test)   -.12349168   .28788919   .66983562   24195 |
+  +-----------------------------------------------------------------------------------------------------------+
+
+. 
+end of do-file

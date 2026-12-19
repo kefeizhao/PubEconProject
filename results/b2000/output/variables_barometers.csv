@@ -1,0 +1,27 @@
+name,label,fid_code,nonmissing,first,last
+study,Número de estudio,--,808717,200001,202610
+yyyymm,Año y Mes del estudio,--,808717,200001,202610
+year,Año del estudio,--,808717,200001,202610
+month,Mes del estudio,--,808717,200001,202610
+resp_id,Nº único de entrevistado,--,808717,200001,202610
+ccaa,Autonomous community (FID A.1; not in FID4553),A.1,0,,
+tamuni,Municipality size (FID A.2; not in FID4553),A.2,0,,
+sex_raw,Sexo de la persona entrevistada,A.3,807465,200001,202610
+age_raw,Edad de la persona entrevistada,A.4,803441,200001,202610
+prov_raw,Provincia,A.5,807465,200001,202610
+nat_raw,Nacionalidad de la persona entrevistada,A.9.1,584381,200804,202610
+nat_acq_raw,FID A.9.3 (not in FID4553),A.9.3,0,,
+birth_country_raw,FID A.9.6 (not in FID4553),A.9.6,0,,
+ideol_raw,Escala de autoubicación ideológica (1-10),C.3.1,804986,200001,202610
+turnout_ge2008,Participación electoral en las Elecciones Generales de 2008,C.3.2.1,96603,200804,201110
+turnout_ge2011,Participación electoral en las Elecciones Generales de 2011,C.3.2.2,111505,201112,201512
+turnout_ge2015,Participación electoral en las Elecciones Generales de 2015,C.3.2.3,14899,201601,201606
+turnout_ge2016,Participación electoral en las Elecciones Generales de 2016,C.3.2.4,74966,201607,201902
+turnout_ge2019apr,Participación electoral en las Elecciones Generales de abril de 2019,C.3.2.5,14817,201905,201909
+turnout_ge2019nov_v1,Participación electoral en las Elecciones Generales de noviembre de 2019 (I),C.3.2.6.1,78506,202001,202204
+turnout_ge2019nov_v2,Participación electoral en las Elecciones Generales de noviembre de 2019 (II),C.3.2.6.2,50754,202205,202307
+turnout_ge2023,Participación electoral en las Elecciones Generales de 2023,C.3.2.7,138859,202310,202610
+edu_fid5,Nivel de estudios alcanzado por la persona entrevistada (desde noviembre de 1992,E.2.1(grou,808717,200001,202610
+edu_fid_detail,Nivel de estudios alcanzado por la persona entrevistada (desde noviembre de 1992,E.2.1,807390,200001,202610
+weight_h1_int,Ponderación nacional,H.1,246573,202101,202610
+muni_raw,Municipio (FID4553 only),A.6,807465,200001,202610

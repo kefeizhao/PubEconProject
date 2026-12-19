@@ -1,0 +1,287 @@
+FILENAME DATUS "da2915" lrecl=2000;
+PROC FORMAT;
+value f1f 1='Mucho' 2='Bastante' 3='Poco' 4='Nada' 9='N.C.';
+value f2f 1='Habitualmente' 2='De_vez_en_cuando' 3='Rara_vez' 4='Nunca_o_casi_nunca'
+ 9='N.C.';
+value f3f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f4f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f5f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f6f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f7f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f8f;
+value f9f;
+value f10f 1='Sí;_con_toda_seguridad' 2='Probablemente_sí' 3='Probablemente_no' 4
+='No;_con_toda_seguridad' 8='Aún_no_lo_tiene_decidido' 9='N.C.';
+value f11f 0='No_procede' 1='Sí;_lo_tiene_decidido' 2='No;_no_lo_ha_decidido_aún' 9
+='N.C.';
+value f12f;
+value f13f 1='PSOE' 2='PP/PAR/UPN' 3='IU/ICV' 4='CiU' 5='PNV' 6='UPyD' 7='ERC' 8
+='BNG' 9='CC' 10='Na_Bai' 11='UPN' 12='ICV' 13='Equo' 14='CHA' 15
+='PAR_(Partido_Aragonés)' 16='FAC_(Foro_de_Ciudadanos)' 17
+='PSM_EN_(Partit_Socialista_de_Mallorca)' 18='Nueva_Canarias' 19
+='PRC_(Partido_Regionalista_de_Cantabria)' 20='UPL_(Unión_del_Pueblo_Leonés)' 21
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 22
+='SI_(Solidaritat_per_la_Independència)' 23='Amaiur_(Bildu_EA_Aralar)' 25
+='PR_(Partido_Riojano)' 26='Compromís_(Bloc_Iniciativa_Verds)' 27
+='PA_(Partido_Andalucista)' 30='Otro_partido' 77='Voto_nulo' 96='En_blanco' 97
+='No_votaría' 98='No_sabe_todavía' 99='N.C.';
+value f14f 1='PSOE' 2='PP/PAR/UPN' 3='IU/ICV' 4='CiU' 5='PNV' 6='UPyD' 7='ERC' 8
+='BNG' 9='CC' 10='Na_Bai' 11='UPN' 12='ICV' 13='Equo' 14='CHA' 15
+='PAR_(Partido_Aragonés)' 16='FAC_(Foro_de_Ciudadanos)' 17
+='PSM_EN_(Partit_Socialista_de_Mallorca)' 18='Nueva_Canarias' 19
+='PRC_(Partido_Regionalista_de_Cantabria)' 20='UPL_(Unión_del_Pueblo_Leonés)' 21
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 22
+='SI_(Solidaritat_per_la_Independència)' 23='Amaiur_(Bildu_EA_Aralar)' 25
+='PR_(Partido_Riojano)' 26='Compromís_(Bloc_Iniciativa_Verds)' 27
+='PA_(Partido_Andalucista)' 30='Otro_partido' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f15f 0='No_procede' 1='PSOE' 2='PP/PAR/UPN' 3='IU/ICV' 4='CiU' 5='PNV' 6
+='UPyD' 7='ERC' 8='BNG' 9='CC' 10='Na_Bai' 11='UPN' 12='ICV' 13='Equo' 14='CHA' 15
+='PAR_(Partido_Aragonés)' 16='FAC_(Foro_de_Ciudadanos)' 17
+='PSM_EN_(Partit_Socialista_de_Mallorca)' 18='Nueva_Canarias' 19
+='PRC_(Partido_Regionalista_de_Cantabria)' 20='UPL_(Unión_del_Pueblo_Leonés)' 21
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 22
+='SI_(Solidaritat_per_la_Independència)' 23='Amaiur_(Bildu_EA_Aralar)' 25
+='PR_(Partido_Riojano)' 26='Compromís_(Bloc_Iniciativa_Verds)' 27
+='PA_(Partido_Andalucista)' 30='Otro_partido' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f16f 1='PSOE' 2='PP/PAR/UPN' 3='IU/ICV' 4='CiU' 5='PNV' 6='UPyD' 7='ERC' 8
+='BNG' 9='CC/Nueva_Canarias' 10='Na_Bai' 11='Equo' 12='CHA' 13
+='FAC_(Foro_de_Ciudadanos)' 14='PSM_EN_(Partit_Socialista_de_Mallorca)' 15
+='PRC_(Partido_Regionalista_de_Cantabria)' 16='UPL_(Unión_del_Pueblo_Leonés)' 17
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 18
+='SI_(Solidaritat_per_la_Independència)' 19='Amaiur_(Bildu_EA_Aralar)' 20
+='PR_(Partido_Riojano)' 21='Compromís_(Bloc_Iniciativa_Verds)' 22
+='PA_(Partido_Andalucista)' 30='Otro_partido' 96='En_blanco' 97='Ninguno' 98='N.S.'
+ 99='N.C.';
+value f17f 1='PSOE' 2='PP' 3='Otras_respuestas' 8='N.S.' 9='N.C.';
+value f18f 0='No_procede' 1='Alcanzará_la_mayoría_absoluta' 2
+='Ganará_sin_mayoría_absoluta' 8='N.S.' 9='N.C.';
+value f19f 0='No_procede' 1='Alcanzará_la_mayoría_absoluta' 2
+='Ganará_sin_mayoría_absoluta' 8='N.S.' 9='N.C.';
+value f20f 1='PSOE' 2='PP/PAR/UPN' 3='IU/ICV' 4='CiU' 5='PNV' 6='UPyD' 7='ERC' 8
+='BNG' 9='CC' 10='Na_Bai' 11='UPN' 12='ICV' 13='Equo' 14='CHA' 15
+='PAR_(Partido_Aragonés)' 16='FAC_(Foro_de_Ciudadanos)' 17
+='PSM_EN_(Partit_Socialista_de_Mallorca)' 18='Nueva_Canarias' 19
+='PRC_(Partido_Regionalista_de_Cantabria)' 20='UPL_(Unión_del_Pueblo_Leonés)' 21
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 22
+='SI_(Solidaritat_per_la_Independència)' 23='Amaiur_(Bildu_EA_Aralar)' 25
+='PR_(Partido_Riojano)' 26='Compromís_(Bloc_Iniciativa_Verds)' 27
+='PA_(Partido_Andalucista)' 30='Otro_partido' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f21f 1='Con_mayoría_absoluta' 2='Sin_mayoría_absoluta' 8='N.S.' 9='N.C.';
+value f22f 1='Sí' 2='No' 3='Le_es_indiferente' 8='N.S.' 9='N.C.';
+value f23f;
+value f24f 1='Mucha_confianza' 2='Bastante_confianza' 3='Poca_confianza' 4
+='Ninguna_confianza' 8='N.S.' 9='N.C';
+value f25f 1='Mucha_confianza' 2='Bastante_confianza' 3='Poca_confianza' 4
+='Ninguna_confianza' 8='N.S.' 9='N.C';
+value f26f 1='Mucha_confianza' 2='Bastante_confianza' 3='Poca_confianza' 4
+='Ninguna_confianza' 8='N.S.' 9='N.C';
+value f27f 1='Alfredo_Pérez_Rubalcaba' 2='Mariano_Rajoy' 3='Le_es_indiferente' 4
+='Ninguno_de_los_dos' 8='N.S.' 9='N.C.';
+value f28f 0-1='Con_toda_seguridad_no_iré_a_votar_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8
+='(7-8)' 9-10='Con_toda_seguridad_iré_a_votar_(9-10)' 98='N.S.' 99='N.C.';
+value f29f;
+value f30f 1='Fue_a_votar_y_votó' 2='No_tenía_edad_para_votar' 3
+='Fue_a_votar_pero_no_pudo_hacerlo' 4='No_fue_a_votar_porque_no_pudo' 5
+='Prefirió_no_votar' 8='No_recuerda' 9='N.C.';
+value f31f 0='No_procede' 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='PNV' 6
+='UPyD' 7='ERC' 8='BNG' 9='CC' 10='NaBai' 11='Otros_partidos' 12='En_blanco' 77
+='Voto_nulo' 98='No_recuerda' 99='N.C.';
+value f32f 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='Otros' 6
+='No_tenía_edad_para_votar' 7='En_blanco' 8='No_votó' 9='No_recuerda' 99='N.C.';
+value f33f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f34f;
+value f35f 1='Conservador/a' 2='Demócrata_cristiano/a' 3='Liberal' 4='Progresista' 5
+='Socialdemócrata' 6='Socialista' 7='Comunista' 8='Nacionalista' 9='Feminista' 10
+='Ecologista' 11='Otra_respuesta' 97='Apolítico/a' 98='N.S.' 99='N.C.';
+value f36f 1='Conservador/a' 2='Demócrata_cristiano/a' 3='Liberal' 4='Progresista' 5
+='Socialdemócrata' 6='Socialista' 7='Comunista' 8='Nacionalista' 9='Feminista' 10
+='Ecologista' 11='Otra_respuesta' 97='Apolítico/a' 98='N.S.' 99='N.C.';
+value f37f 1='Un_Estado_con_un_único_Gobierno_Central_sin_autonomías' 2
+='Un_Estado_con_Comunidades_Autónomas_como_en_la_actualidad' 3
+='Un_Estado_en_el_que_las_Comunidades_Autónomas_tenga_mayor_autonomía_que_en_la_actu
+alidad' 4
+='Un_Estado_en_que_se_reconociese_a_las_Comunidades_Autónomas_la_posibilidad_de_conv
+ertirse_en_estados_independientes' 8='N.S.' 9='N.C.';
+value f38f 1='Fue_a_votar_y_votó' 2='No_tenía_edad_para_votar' 3
+='Fue_a_votar_pero_no_pudo_hacerlo' 4='No_fue_a_votar_porque_no_pudo' 5
+='Prefirió_no_votar' 8='No_recuerda' 9='N.C.';
+value f39f 0='No_procede' 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='PNV' 6
+='UPyD' 7='ERC' 8='BNG' 9='CC' 10='Na_Bai' 11='UPN' 12='ICV' 13='Equo' 14='CHA' 15
+='PAR_(Partido_Aragonés)' 16='FAC_(Foro_de_Ciudadanos)' 17
+='PSM_EN_(Partit_Socialista_de_Mallorca)' 18='Nueva_Canarias' 19
+='PRC_(Partido_Regionalista_de_Cantabria)' 20='UPL_(Unión_del_Pueblo_Leonés)' 21
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 22
+='SI_(Solidaritat_per_la_Independència)' 23='Bildu_EA' 24='Aralar' 25
+='PR_(Partido_Riojano)' 26='Compromís_(Bloc_Iniciativa_Verds)' 27
+='PA_(Partido_Andalucista)' 30='Otro_partido' 77='Voto_nulo' 96='En_blanco' 98
+='No_recuerda' 99='N.C.';
+value f40f 1='PSOE' 2='PP/PAR/UPN' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='PNV' 6='UPyD'
+ 7='ERC' 8='BNG' 9='CC/Nueva_Canarias' 10='Na_Bai' 11='Equo' 12='CHA' 13
+='FAC_(Foro_de_Ciudadanos)' 14='PSM_EN_(Partit_Socialista_de_Mallorca)' 15
+='PRC_(Partido_Regionalista_de_Cantabria)' 16='UPL_(Unión_del_Pueblo_Leonés)' 17
+='Ciutadans_PC_(Ciutadans_Partido_de_la_ciudadanía)' 18
+='SI_(Solidaritat_per_la_Independència)' 19='Amaiur_(Bildu_EA_Aralar)' 20
+='PR_(Partido_Riojano)' 21='Compromís_(Bloc_Iniciativa_Verds)' 22
+='PA_(Partido_Andalucista)' 30='Otro_partido' 95='No_tenía_edad_para_votar' 96
+='En_blanco' 97='No_votó' 98='No_recuerda' 99='N.C.';
+value f41f 1='Hombre' 2='Mujer';
+value f42f 18-24='De_18_a_24_años' 25-34='De_25_a_34_años' 35-44='De_35_a_44_años'
+ 45-54='De_45_a_54_años' 55-64='De_55_a_64_años' 65-98='65_y_más_años' 99='N.C.';
+value f43f 1='No;_es_analfabeto' 2='No;_pero_sabe_leer_y_escribir' 3
+='Sí;_ha_ido_a_la_escuela' 9='N.C.';
+value f44f 0='No_procede' 2='Primarios' 3='Secundarios' 4='Formación_Profesional' 5
+='Universitarios_de_grado_medio_o_asimilados' 6='Universitarios_de_grado_superior' 7
+='Otros_estudios_no_reglados' 9='N.C.';
+value f45f 1='Sin_estudios' 2='Primaria' 3='Secundaria' 4='F.P.' 5
+='Medios_universitarios' 6='Superiores' 7='Otros_no_reglados' 9='N.C.';
+value f46f 1='Trabaja' 2='Jubilado/pensionista_(ha_trabajado)' 3
+='Pensionista_(no_ha_trabajado)' 4='Parado_y_ha_trabajado_antes' 5
+='Parado_y_busca_su_primer_empleo' 6='Estudiante' 7
+='Trabajo_doméstico_no_remunerado' 8='Otra_situación' 9='N.C.';
+value f47f 0='No_procede' 1='A_jornada_completa' 2='A_tiempo_parcial' 9='N.C.';
+value f48f 1='Desde_que_nació' 2='La_ha_adquirido_con_posterioridad' 8='N.S.' 9
+='N.C.';
+value f49f 0='No_procede' 1-1990='Antes_de_1991' 1991-1995='1991-1995' 1996-2000
+='1996-2000' 2001-2006='2001-2006' 2007='2007' 2008='2008' 2009='2009' 2010='2010'
+ 2011='2011' 9998='No_recuerda' 9999='N.C.';
+value f50f 1='En_España' 2='En_otro_país' 9='N.C.';
+value f51f 0='No_procede' 1='Andalucía' 2='Aragón' 3='Asturias_(Principado_de)' 4
+='Baleares_(Islas)' 5='Canarias' 6='Cantabria' 7='Castilla-La_Mancha' 8
+='Castilla_y_León' 9='Cataluña' 10='Comunidad_Valenciana' 11='Extremadura' 12
+='Galicia' 13='Madrid_(Comunidad_de)' 14='Murcia_(Región_de)' 15
+='Navarra_(Comunidad_Foral_de)' 16='País_Vasco' 17='Rioja_(La)' 18
+='Ceuta_(Ciudad_autónoma)' 19='Melilla_(Ciudad_autónoma)' 99='N.C.';
+value f52f 0='No_procede' 1='Alemania' 2='Argentina' 3='Bolivia' 4='Brasil' 5
+='Bulgaria' 6='Colombia' 7='Cuba' 8='Dominicana_(República)' 9='Ecuador' 10
+='Francia' 11='Italia' 12='Marruecos' 13='Perú' 14='Portugal' 15='Reino_Unido' 16
+='Rumanía' 17='Uruguay' 18='Venezuela' 19='Otro_país' 99='N.C.';
+DATA DATOS; INFILE DATUS PAD;
+LABEL CCAA='Comunidad autónoma' PROV='Provincia' MUN='Municipio' TAMUNI='
+Tamaño de hábitat' AREA='Área metropolitana' TIPO='Tipo para Panel' P0='
+Lugar de empadronamiento del entrevistado' P0A='Nacionalidad del entrevistado' P1='
+Grado de interés por la política' P2='
+Frecuencia con la que se habla de política con diferentes personas del entorno socia
+l próximo' P3='Valoración de la situación política general de España' P4='
+Valoración de la situación económica general de España' P5='
+Valoración de la gestión del gobierno central del PSOE (4 años)' P6='
+Valoración de una posible gestión del gobierno central si gobernase el PP' P7='
+Valoración de la labor de oposición del PP al gobierno central del PSOE (4 años)'
+ P801='El empleo' P802='La educación' P803='La sanidad' P804='La economía' P805='
+La Unión Europea' P806='La política social' P807='El terrorismo' P808='
+La seguridad ciudadana' P809='La vivienda' P810='La inmigración' P811='
+El Estado de las autonomías' P812='El medio ambiente' P813='La política exterior'
+ P814='La igualdad entre hombres y mujeres' P815='Las infraestructuras' P901='
+El empleo' P902='La educación' P903='La sanidad' P904='La economía' P905='
+La Unión Europea' P906='La política social' P908='La seguridad ciudadana' P909='
+La vivienda' P910='La inmigración' P911='El Estado de las autonomías' P912='
+El medio ambiente' P913='La política exterior' P914='
+La igualdad entre hombres y mujeres' P915='Las infraestructuras' P10='
+Intención de ir a votar en las elecciones generales de 2011' P10A='
+Decisión de votar a un partido en las elecciones generales de 2011' P10B01='
+Partidos políticos entre los que duda a la hora de decidir el voto en las elecciones
+ generales de 2011' P10B02='
+Partidos políticos entre los que duda a la hora de decidir el voto en las elecciones
+ generales de 2011' P11='Intención de voto en las elecciones generales de 2011' P12
+='
+Partido político por el que se siente más simpatía en las elecciones generales de 20
+11 (sin filtro)' P13='
+Partido político que cree ganador en las elecciones generales de 2011' P13A='
+Creencia sobre el resultado del PSOE si ganara en las elecciones generales de 2011'
+ P13B='
+Creencia sobre el resultado del PP si ganara en las elecciones generales de 2011'
+ P14='
+Partido político que gustaría que fuera ganador en las elecciones generales de 2011'
+ P15='Preferencia por el resultado de las elecciones generales de 2011' P16='
+Preferencia por el gobierno de un partido distinto al actual' P1701='Yolanda Barcina
+' P1702='Uxue Barkos' P1703='Rosa Díez' P1704='Josep Antoni Durán i Lleida' P1705='
+Oriol Junqueras' P1706='Cayo Lara' P1707='Alfredo Pérez Rubalcaba' P1708='
+Mariano Rajoy' P1709='Paulino Rivero' P1710='José Luis Rodríguez Zapatero' P1711='
+Íñigo Urkullu' P1712='Guillerme Vázquez' P18='
+Grado de confianza en el presidente del gobierno: J. L. Rodríguez Zapatero' P19='
+Grado de confianza en el presidente del PP: Mariano Rajoy' P20='
+Grado de confianza en el candidato del PSOE: Alfredo Pérez Rubalcaba' P21='
+Preferencia personal para el próximo presidente del gobierno' P22='
+Escala de probabilidad de votar (0-10) en las elecciones generales de 2011' P2301='
+PSOE' P2302='PP' P2303='IU' P2304='UPyD' P2305='CiU (sólo en Cataluña)' P2306='
+ERC (sólo en Cataluña)' P2307='ICV (sólo en Cataluña)' P2308='
+PNV (sólo en el País Vasco)' P2309='CC (sólo en Canarias)' P2310='
+BNG (sólo en Galicia)' P2311='Na Bai (sólo en Navarra)' P2312='UPN (sólo en Navarra)
+' P24='Participación electoral en las elecciones generales de 2008' P24A='
+Recuerdo de voto en las elecciones generales de 2008' P25='
+Escala de autoubicación ideológica (1-10)' P2601='PSOE' P2602='PP' P2603='IU' P2604
+='UPyD' P2605='CiU (sólo en Cataluña)' P2606='ERC (sólo en Cataluña)' P2607='
+ICV (sólo en Cataluña)' P2608='PNV (sólo en el País Vasco)' P2609='
+CC (sólo en Canarias)' P2610='BNG (sólo en Galicia)' P2611='Na Bai (sólo en Navarra)
+' P2612='UPN (sólo en Navarra)' P27='Autodefinición de su ideología política' P27A='
+Autodefinición de su ideología política (2ª opción)' P28='
+Preferencia entre diferentes alternativas de organización territorial del Estado en 
+España' P29='Participación electoral en las elecciones autonómicas' P29A='
+Recuerdo de voto en las elecciones autonómicas' P30='Sexo del entrevistado' P31='
+Edad del entrevistado' P32='Escolarización del entrevistado' P32A='
+Nivel de estudios alcanzado por el entrevistado' P33='
+Situación laboral del entrevistado' P33A='
+Jornada laboral a tiempo completo o parcial' P34='
+Momento de la adquisición de la nacionalidad española' P34A='
+Año desde que posee la nacionalidad española' P35='Lugar de nacimiento (país)' P35A
+='Lugar de nacimiento del entrevistado (comunidad autónoma)' P35B='
+Lugar de nacimiento para los nacidos fuera de España (país)' P36='Número de teléfono
+' P907='El terrorismo' PESO='Ponderación' P12A='
+Partido político por el que se siente más simpatía en las elecciones generales de 20
+11' VOTOSIM='Voto+simpatía en las elecciones generales de 2011 [recodificada]'
+ RECUERDO='Recuerdo de voto en las elecciones generales de 2008 [recodificada]'
+ RVAUTO='Recuerdo de voto en las elecciones autonómicas [recodificada]' ESTUDIOS='
+Estudios del entrevistado [recodificada]' P10BMR='
+Partidos políticos entre los que duda a la hora de decidir el voto en las elecciones
+ generales de 2011' P9MV='
+Sujeto más capacitado para afrontar diversos temas (partido político)' P8MV='
+Valoración retrospectiva de la política del gobierno central del PSOE en distintas m
+aterias (4 años)' P23MV='Escala de probabilidad (0-10) de votar a partidos políticos
+' P26MV='Escala de ubicación ideológica (1-10) de partidos políticos' P17MV='
+Conocimiento y escala de valoración (0-10) de líderes políticos nacionales y autonóm
+icos';
+input P1 32-32  P2 33-33  P3 34-34  P4 35-35  P5 36-36  P6 37-37  P7 38-38 
+ P801 39-39  P802 40-40  P803 41-41  P804 42-42  P805 43-43  P806 44-44  P807 45-45 
+ P808 46-46  P809 47-47  P810 48-48  P811 49-49  P812 50-50  P813 51-51  P814 52-52 
+ P815 53-53  P901 54-54  P902 55-55  P903 56-56  P904 57-57  P905 58-58  P906 59-59 
+ P907 214-214  P908 60-60  P909 61-61  P910 62-62  P911 63-63  P912 64-64 
+ P913 65-65  P914 66-66  P915 67-67  P10 68-68  P10A 69-69  P10B01 70-71 
+ P10B02 72-73  P11 74-75  P12 76-77  P12A 221-222  VOTOSIM 223-224  P13 78-78 
+ P13A 79-79  P13B 80-80  P14 81-82  P15 83-83  P16 84-84  P1701 85-86  P1702 87-88 
+ P1703 89-90  P1704 91-92  P1705 93-94  P1706 95-96  P1707 97-98  P1708 99-100 
+ P1709 101-102  P1710 103-104  P1711 105-106  P1712 107-108  P18 109-109 
+ P19 110-110  P20 111-111  P21 112-112  P22 113-114  P2301 115-116  P2302 117-118 
+ P2303 119-120  P2304 121-122  P2305 123-124  P2306 125-126  P2307 127-128 
+ P2308 129-130  P2309 131-132  P2310 133-134  P2311 135-136  P2312 137-138 
+ P24 139-139  P24A 140-141  RECUERDO 225-226  P25 142-143  P2601 144-145 
+ P2602 146-147  P2603 148-149  P2604 150-151  P2605 152-153  P2606 154-155 
+ P2607 156-157  P2608 158-159  P2609 160-161  P2610 162-163  P2611 164-165 
+ P2612 166-167  P27 168-169  P27A 170-171  P28 172-172  P29 173-173  P29A 174-175 
+ RVAUTO 227-228  P30 176-176  P31 177-178  P32 179-179  P32A 180-180 
+ ESTUDIOS 229-229  P33 181-181  P33A 182-182  P34 183-183  P34A 184-187 
+ P35 188-188  P35A 189-190  P35B 191-192 PESO 215-220;
+format P1 f1f.  P2 f2f.  P3 f3f.  P4 f4f.  P5 f5f.  P6 f6f.  P7 f7f.  P801 f8f. 
+ P802 f8f.  P803 f8f.  P804 f8f.  P805 f8f.  P806 f8f.  P807 f8f.  P808 f8f. 
+ P809 f8f.  P810 f8f.  P811 f8f.  P812 f8f.  P813 f8f.  P814 f8f.  P815 f8f. 
+ P901 f9f.  P902 f9f.  P903 f9f.  P904 f9f.  P905 f9f.  P906 f9f.  P907 f9f. 
+ P908 f9f.  P909 f9f.  P910 f9f.  P911 f9f.  P912 f9f.  P913 f9f.  P914 f9f. 
+ P915 f9f.  P10 f10f.  P10A f11f.  P10B01 f12f.  P10B02 f12f.  P11 f13f.  P12 f14f. 
+ P12A f15f.  VOTOSIM f16f.  P13 f17f.  P13A f18f.  P13B f19f.  P14 f20f.  P15 f21f. 
+ P16 f22f.  P1701 f23f.  P1702 f23f.  P1703 f23f.  P1704 f23f.  P1705 f23f. 
+ P1706 f23f.  P1707 f23f.  P1708 f23f.  P1709 f23f.  P1710 f23f.  P1711 f23f. 
+ P1712 f23f.  P18 f24f.  P19 f25f.  P20 f26f.  P21 f27f.  P22 f28f.  P2301 f29f. 
+ P2302 f29f.  P2303 f29f.  P2304 f29f.  P2305 f29f.  P2306 f29f.  P2307 f29f. 
+ P2308 f29f.  P2309 f29f.  P2310 f29f.  P2311 f29f.  P2312 f29f.  P24 f30f. 
+ P24A f31f.  RECUERDO f32f.  P25 f33f.  P2601 f34f.  P2602 f34f.  P2603 f34f. 
+ P2604 f34f.  P2605 f34f.  P2606 f34f.  P2607 f34f.  P2608 f34f.  P2609 f34f. 
+ P2610 f34f.  P2611 f34f.  P2612 f34f.  P27 f35f.  P27A f36f.  P28 f37f.  P29 f38f. 
+ P29A f39f.  RVAUTO f40f.  P30 f41f.  P31 f42f.  P32 f43f.  P32A f44f. 
+ ESTUDIOS f45f.  P33 f46f.  P33A f47f.  P34 f48f.  P34A f49f.  P35 f50f. 
+ P35A f51f.  P35B f52f. ;
+PROC FREQ;
+ weight PESO;
+RUN;

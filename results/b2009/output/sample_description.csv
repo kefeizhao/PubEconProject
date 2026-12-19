@@ -1,0 +1,56 @@
+file,item,value
+barometers,CIS barometers in the extract,184
+barometers,distinct months,184
+barometers,first month (yyyymm),200901
+barometers,last month (yyyymm),202610
+barometers,barometers without left-right answers (studies 2997),1
+barometers,barometers with left-right answers,183
+barometers,"telephone (CATI) barometers, Apr 2020 on",66
+barometers,respondents,557589
+barometers,respondents with a left-right answer (1-10),478783
+barometers,respondents answering don't know / no answer,76339
+barometers,aged 19-24 with a left-right answer,30483
+barometers,"aged 19-30, exposed as teens (W > 0), with a left-right answer",37454
+barometers,"respondents without a province (Ceuta, Melilla, missing)",0
+youth,CIS youth surveys in the extract,25
+youth,first year,2002
+youth,last year,2009
+youth,respondents,36581
+youth,respondents with a left-right answer,24388
+youth,aged 15-29 with a left-right answer,24388
+youth,"in cohorts with teen years in 2010-16 (W > 0), with an answer",428
+analysis,pre-election: ages 19-24 with W > 0 and an answer,5860
+analysis,"pre-election: ages 19-30, exposed as teens (W > 0), with an answer",11581
+analysis,pre-election: surveys,8
+analysis,barometers: ages 19-24 with W > 0 and an answer,20219
+analysis,"barometers: ages 19-30, exposed as teens (W > 0), with an answer",37454
+analysis,barometers: surveys,184
+benchmark,"pre main: gap, women minus men",-.5041534327906279
+benchmark,pre main: mean exposure E,4.223752218430034
+benchmark,pre main: beta* = gap / mean E,-.1193615076639182
+benchmark,"pre b25: gap, women minus men",-.6804225791361302
+benchmark,pre b25: mean exposure E,4.547266386995281
+benchmark,pre b25: beta* = gap / mean E,-.1496333227985212
+benchmark,"pre ext: gap, women minus men",-.5907900679652691
+benchmark,pre ext: mean exposure E,4.383567826612556
+benchmark,pre ext: beta* = gap / mean E,-.1347737941634196
+benchmark,"bar main: gap, women minus men",-.5237758195966657
+benchmark,bar main: mean exposure E,5.113930906573025
+benchmark,bar main: beta* = gap / mean E,-.102421371967198
+benchmark,"bar b25: gap, women minus men",-.5082083332701703
+benchmark,bar b25: mean exposure E,4.19725047867711
+benchmark,bar b25: beta* = gap / mean E,-.1210812497019114
+benchmark,"bar ext: gap, women minus men",-.5166114282196528
+benchmark,bar ext: mean exposure E,4.692107144764244
+benchmark,bar ext: beta* = gap / mean E,-.1101022232188626
+benchmark,"pool main: gap, women minus men",-.5199923509895727
+benchmark,pool main: mean exposure E,4.913906093025039
+benchmark,pool main: beta* = gap / mean E,-.1058205714854151
+benchmark,"pool b25: gap, women minus men",-.5506427464830388
+benchmark,pool b25: mean exposure E,4.284480005227391
+benchmark,pool b25: beta* = gap / mean E,-.1285203212084577
+benchmark,"pool ext: gap, women minus men",-.5342993748628428
+benchmark,pool ext: mean exposure E,4.61923687162231
+benchmark,pool ext: beta* = gap / mean E,-.1156683213509233
+derived,"placebo, all surveys to 2012: coefficient / benchmark reduced form (pooled 19-30)",.5794742304740137
+derived,"youth placebo SE (15-29) / reduced-form SE, pooled 19-24",11.22661260845217

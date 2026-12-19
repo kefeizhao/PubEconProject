@@ -1,0 +1,239 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/07_exposure_alt.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:42:21
+==== 07_exposure_alt ====  19 Dec 2026 05:42:21
+
+. *==============================================================================
+. * 07_exposure_alt.do -- alternative measures of teen exposure, built in Stata from
+. * the raw CNMC records (data/derived/cnmc/cnmc_records.csv, a flat copy of the raw
+. * JSON made by code/build/cnmc.do without changing any value)
+. *
+. * Province x year series (population implied by the CNMC penetration rates, as in
+. * the main measure):
+. *   H_fast  fast lines per 100: FTTH lines + HFC lines from 2010 (the main series; audit only)
+. *   H_inst  installed fast accesses per 100: FTTH/FTTN + HFC DOCSIS 3.0 (availability)
+. *   H_any   all fixed-broadband lines per 100 (FTTH, HFC, xDSL, other)
+. *   S_3g    UMTS (3G) base stations per 100,000 people
+. *   S_4g    LTE (4G) base stations per 100,000 people (from 2013)
+. * Province x cohort exposure (sum over ages 13-18 of the series, divided by 6):
+. *   E_inst, E_any      only teen years in the 2010-16 window (as the main measure)
+. *   E_fastall          fast lines, all teen years 2007-2025
+. *   E_3g, E_4g         all teen years 2007-2025 (series start: UMTS 2007, LTE 2013)
+. * Years outside the CNMC data (before 2007, after 2025) count as zero.
+. * Output: $SD/exposure_alt.dta (prov x cohort 1975-2007)
+. *==============================================================================
+. import delimited using "$DER/cnmc/cnmc_records.csv", varnames(1) encoding("utf-8") ///
+>     stringcols(3/12) clear
+(15 vars, 33,128 obs)
+
+. rename (anno provincia) (year province)
+
+. drop if inlist(province, "Ceuta", "Melilla")
+(1,030 observations deleted)
+
+. gen double v = cond(missing(lineas_o_accesos), 0, lineas_o_accesos)
+
+. gen double st = cond(missing(estaciones_base), 0, estaciones_base)
+
+. gen byte bbf = servicio == "Banda ancha fija"
+
+. gen double ftth  = v  * (bbf & tecnologia_de_acceso_baf == "Líneas banda ancha FTTH")
+
+. gen double hfc   = v  * (bbf & tecnologia_de_acceso_baf == "Líneas banda ancha HFC")
+
+. gen double anybb = v  * bbf
+
+. gen double inst  = v  * (servicio == "Accesos instalados")
+
+. gen double umts  = st * (servicio == "Estaciones Base" & tipo_de_estaciones_base == "Estaciones base UMTS")
+
+. gen double lte   = st * (servicio == "Estaciones Base" & tipo_de_estaciones_base == "Estaciones base LTE")
+
+. * population implied by the published penetration rates (as in code/build/cnmc.do)
+. gen byte _r = !missing(tasa_de_penetracion) & tasa_de_penetracion != 0 & ///
+>     inlist(servicio, "Banda ancha fija", "Telefonía móvil", "Telefonía fija")
+
+. gen double popl = v * _r
+
+. gen double popr = cond(_r, tasa_de_penetracion / 100, 0)
+
+. collapse (sum) ftth hfc anybb inst umts lte popl popr, by(province year)
+
+. gen double pop = popl / popr
+
+. quietly count if missing(pop) | pop <= 0
+
+. assert r(N) == 0
+
+. gen double H_fast = (ftth + hfc * (year >= 2010)) / pop * 100
+
+. gen double H_inst = inst / pop * 100
+
+. gen double H_any  = anybb / pop * 100
+
+. gen double S_3g   = umts / pop * 1e5
+
+. gen double S_4g   = lte / pop * 1e5
+
+. merge m:1 province using "$SD/province.dta", keepusing(prov) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               950  
+    -----------------------------------------
+
+. keep prov year H_fast H_inst H_any S_3g S_4g pop
+
+. isid prov year
+
+. save "$SD/exposure_series.dta", replace
+file <package>/data/derived/b2000/exposure_series.dta saved
+
+. display "province-years: " _N
+province-years: 950
+
+. 
+. * national means by year (information)
+. preserve
+
+. collapse (mean) H_fast H_inst H_any S_3g S_4g, by(year)
+
+. list, noobs sep(0) abbreviate(8)
+
+  +------------------------------------------------------------------+
+  | year      H_fast      H_inst       H_any        S_3g        S_4g |
+  |------------------------------------------------------------------|
+  | 2007           0   1.2640713   15.821314   46.229077           0 |
+  | 2008   .00242338   1.5333339   17.943565   55.453903           0 |
+  | 2009   .01870759    1.948527   19.196445   65.016795           0 |
+  | 2010   4.3723373   12.701231   20.889072   72.634375           0 |
+  | 2011   4.5967988    21.91701   21.791058   103.39278           0 |
+  | 2012   4.6844617   24.302975   22.435613   110.71017           0 |
+  | 2013   4.8796809   28.043127   24.142894   113.67131   5.9898235 |
+  | 2014   6.2465969   41.600399   25.693249    121.2295   25.064895 |
+  | 2015   9.1780168   59.266795   27.078145   141.08921    47.14335 |
+  | 2016   12.798127   77.013752   28.246762   162.34373   74.524991 |
+  | 2017   16.146292   90.187632    29.22661   172.45559   106.54712 |
+  | 2018     19.5841   110.53476   29.933246   175.68696   131.09684 |
+  | 2019   23.332611   128.85496   31.387253    178.5465   152.01648 |
+  | 2020   26.471936    139.5449    32.86121   182.28697   164.07716 |
+  | 2021   28.973403   155.92182   33.673762   182.68697   175.54086 |
+  | 2022   30.902792   166.80216   34.325846   173.30609   187.33378 |
+  | 2023   33.271057      185.64   36.190417   164.72952   195.00191 |
+  | 2024   36.013492    185.7267   37.947202   133.36904   194.02184 |
+  | 2025   37.518011    188.6331   39.432592   125.52308   193.16153 |
+  +------------------------------------------------------------------+
+
+. restore
+
+. 
+. *------------------------------------------------------------------ province x cohort
+. tempfile series
+
+. save `series'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. clear
+
+. set obs 50
+Number of observations (_N) was 0, now 50.
+
+. gen int prov = _n
+
+. expand 33
+(1,600 observations created)
+
+. bysort prov: gen int cohort = 1974 + _n
+
+. foreach v in fastwin inst any fastall 3g 4g {
+  2.     gen double E_`v' = 0
+  3. }
+
+. forvalues a = 13/18 {
+  2.     gen int year = cohort + `a'
+  3.     quietly merge m:1 prov year using `series', keep(master match) keepusing(H_fast H_inst H_any S_3g S_4g) nogen
+> erate
+  4.     foreach s in H_fast H_inst H_any S_3g S_4g {
+  5.         quietly replace `s' = 0 if missing(`s')
+  6.     }
+  7.     gen byte _win = inrange(year, 2010, 2016)
+  8.     quietly replace E_fastwin = E_fastwin + H_fast / 6 * _win
+  9.     quietly replace E_inst    = E_inst    + H_inst / 6 * _win
+ 10.     quietly replace E_any     = E_any     + H_any  / 6 * _win
+ 11.     quietly replace E_fastall = E_fastall + H_fast / 6
+ 12.     quietly replace E_3g      = E_3g      + S_3g   / 6
+ 13.     quietly replace E_4g      = E_4g      + S_4g   / 6
+ 14.     drop year H_fast H_inst H_any S_3g S_4g _win
+ 15. }
+
+. * audit: the main measure re-built here vs the stored E_pc (stored to 3 decimals)
+. merge 1:1 prov cohort using "$SD/exposure_pc.dta", keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           250
+        from master                       250  
+        from using                          0  
+
+    Matched                             1,400  
+    -----------------------------------------
+
+. replace E = 0 if missing(E)
+(250 real changes made)
+
+. gen double _d = abs(E_fastwin - E)
+
+. summarize _d
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+          _d |      1,650    .0000964      .00016          0   .0007051
+
+. assert r(max) < 0.001
+
+. drop _d E E_fastwin
+
+. label variable E_inst    "Installed fast accesses per 100, teen average, 2010-16 window"
+
+. label variable E_any     "All fixed-broadband lines per 100, teen average, 2010-16 window"
+
+. label variable E_fastall "Fast lines per 100, teen average, all teen years 2007-2025"
+
+. label variable E_3g      "UMTS (3G) base stations per 100,000, teen average, all teen years"
+
+. label variable E_4g      "LTE (4G) base stations per 100,000, teen average, all teen years"
+
+. compress
+  variable prov was int now byte
+  (1,650 bytes saved)
+
+. save "$SD/exposure_alt.dta", replace
+file <package>/data/derived/b2000/exposure_alt.dta saved
+
+. summarize E_inst E_any E_fastall E_3g E_4g if inrange(cohort, 1985, 2003)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      E_inst |        950    13.93923    16.86651          0   77.71756
+       E_any |        950    8.961936    8.998852          0   34.09065
+   E_fastall |        950    5.189876    7.044529          0   33.68331
+        E_3g |        950    75.42589    72.69461          0   419.4684
+        E_4g |        950    25.72988    44.37005          0   299.6325
+
+. correlate E_inst E_any E_fastall E_3g E_4g if inrange(cohort, 1985, 2003)
+(obs=950)
+
+             |   E_inst    E_any E_fast~l     E_3g     E_4g
+-------------+---------------------------------------------
+      E_inst |   1.0000
+       E_any |   0.8474   1.0000
+   E_fastall |   0.6476   0.4111   1.0000
+        E_3g |   0.5393   0.5837   0.6261   1.0000
+        E_4g |   0.3738   0.2071   0.7959   0.7994   1.0000
+
+
+. 
+end of do-file

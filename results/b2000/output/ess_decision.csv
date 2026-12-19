@@ -1,0 +1,14 @@
+item,value
+"heavy-user threshold, minutes a day",210
+g8 (round 8 gradient),-.0374927621806208
+g8 wild p,.7751775177517751
+theta (rounds 10-11 minus round 8),.0572545830552806
+theta 95% low,-.2808950551380921
+theta 95% high,.3954042212486533
+theta wild p,.7352735273527353
+wild p of theta = -0.2,.1424142414241424
+Q2 supported (1 = yes),0
+Q2 rejected (1 = yes),0
+panel delta (per daily hour at 18-29),.0170170740793224
+panel delta se,.070830732475575
+panel delta wild p,.8098809880988099

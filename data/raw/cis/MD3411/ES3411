@@ -1,0 +1,1303 @@
+DATA LIST FILE= 'DA3411'/ESTUDIO 1-4 REGISTRO 5-10 CUES 11-15 CCAA 16-17 PROV 18-19 MUN 20-22 CAPITAL 23 TAMUNI 24 ENTREV 25-28
+TIPO_TEL 29 SEXO 30 EDAD 31-32 P0A 33 ECOPER 34 ECOESP 35 MEDIO_1 36-37 MEDIO_2 38-39 LEEPRENSA 40
+VETELE 41 OYERADIO 42 PRENSA 43-45 P3AR 46-48 TELEVISION 49-50 P3BR 51-53 RADIO 54-55 P3CR 56-58
+GESTIONGOB 59 GESTIONOPO 60 PROBVOTO 61-62 VOTOCORREO 63 PROBPARTIDOS_1 64-65 PROBPARTIDOS_2 66-67
+PROBPARTIDOS_3 68-69 PROBPARTIDOS_4 70-71 PROBPARTIDOS_5 72-73 PROBPARTIDOS_6 74-75 PROBPARTIDOS_7 76-77
+PROBPARTIDOS_8 78-79 PROBPARTIDOS_9 80-81 PROBPARTIDOS_10 82-83 PROBPARTIDOS_11 84-85 PROBPARTIDOS_12 86-87
+PROBPARTIDOS_13 88-89 PROBPARTIDOS_14 90-91 PROBPARTIDOS_15 92-93 PROBPARTIDOS_16 94-95 PROBPARTIDOS_17 96-97
+PROBPARTIDOS_18 98-99 PROBPARTIDOS_19 100-101 PROBPARTIDOS_20 102-103 PROBPARTIDOS_21 104-105
+PROBPARTIDOS_22 106-107 PROBPARTIDOS_23 108-109 PARTIDOGANA 110-113 P8R 114-117 PARTIDOGUSTAR 118-121
+P9R 122 FIDEVOTO 122 MVOTO 123 DUDAPARTM 124 PARTIDO_1 125-128 PARTIDO_2 129-132 PARTIDO_1R 133-136
+PARTIDO_2R 137-140 P12ACOM 141-148 INTENCIONG 149-152 INTENCIONGR 153-156 INTENCIONGALTER 157-160
+INTENCIONGALTERR 161-164 SIMPATIA 165-168 SIMPATIAR 169-172 VOTOSIMG 173-176 ESCIDEOL 177-178
+LIDERESCONOCE_1 179 LIDERESCONOCE_2 180 LIDERESCONOCE_3 181 LIDERESCONOCE_4 182 LIDERESCONOCE_5 183
+LIDERESVALORA_1 184-185 LIDERESVALORA_2 186-187 LIDERESVALORA_3 188-189 LIDERESVALORA_4 190-191
+LIDERESVALORA_5 192-193 PREFPTE 194-195 PREFPTER 196-197 PARTICIPACIONG 198 RECUVOTOG 199-202
+RECUVOTOGR 203-206 RECUERDO 207-210 CERCANIA 211-214 CERCANIAR 215-218 ESCUELA 219 NIVELESTENTREV 220-221
+ESTUDIOS 222 RELIGION 223 FRECUENCIARELI 224 ECIVIL 225 SITLAB 226 RELALAB 227 CNO11 228-229
+CNO11R 230-231 INGRESHOG 232 CLASESOCIAL 233-234 CLASESUB 235 LUGARNACIMIENTO 236 PROVNACIMIENTO 237-238
+PAISNACIMIENTO 239-241 PARTIDOCAPAZ_1 242 PARTIDOCAPAZ_2 243 PARTIDOCAPAZ_3 244 PARTIDOCAPAZ_4 245
+PARTIDOCAPAZ_5 246 PARTIDOCAPAZ_6 247 PARTIDOCAPAZ_7 248 PARTIDOCAPAZ_8 249 PARTIDOCAPAZ_9 250
+PARTIDOCAPAZ_10 251 PARTIDOCAPAZ_11 252 PARTIDOCAPAZ_12 253 PARTIDOCAPAZ_13 254 PARTIDOCAPAZ_14 255
+PARTIDOCAPAZ_15 256 SINCERIDAD 257 PESO 258-264(5) PESOCCAA 265-271(5) PESOPROV 272-278(5) FECHAINI 279-288(A)
+FECHAFIN 289-298(A) HORAINI 299-306(A) HORAFIN 307-314(A) DURACION 315-319 NUM_MUESTRA 320-321
+IA_I501 322-324 IA_I502 325-327 IA_I503 328-330 IA_I504 331-333 IA_I505 334-336 IA_I506 337-339
+IA_I507 340-342 IA_I508 343-345 IA_I509 346-348 IA_I510 349-351 IA_I511 352-354 IA_I512 355-357
+IA_I513 358-360 IA_I514 361-363 IA_I515 364-366 IA_I516 367-369 IA_I517 370-372 IA_I518 373-375
+IA_I519 376-378 IA_I520 379-381 IA_I521 382-384 IA_I522 385-387 IA_I523 388-390 IA_I524 391-393
+IA_I525 394-396 IA_I526 397-399 IA_I528 400-402 IA_I529 403-405 IA_I530 406-408 IA_I531 409-411
+IA_I532 412-414 IA_I533 415-417 IA_I534 418-420 IA_I535 421-423 IA_I536 424-426 IA_I537 427-429
+IA_I538 430-432 IA_I539 433-435 IA_I540 436-438 IA_I541 439-441 IA_I542 442-444 IA_I543 445-447
+IA_OBS0 448-449 IA_OBS1 450-451 IA_OBS2 452-453 IA_E1_DIA 454-455 IA_E1_MES 456-457 IA_E1_ANYO 458-459
+IA_E2 460 IA_E3 461-463 IA_E4 464 IA_VALIDA 465 IA_APLAZADA 466 IA_MODIFICADA 467 IA_SUPERVISADA 468
+IA_C2 469 IA_C2A 470 IA_C2B_1 471 IA_C2B_2 472 IA_C2B_3 473 IA_C2B_4 474 IA_C2B_5 475 IA_C2B_6 476
+IA_C2B_7 477 IA_C2B_8 478 IA_C2B_9 479 IA_C2B_10 480 IA_C2B_11 481 IA_C2B_12 482 IA_C2B_13 483
+IA_C2B_14 484 IA_C2B_15 485 IA_C2B_16 486 IA_C2B_17 487 IA_C2B_18 488 IA_C2B_19 489 IA_C2B_20 490
+IA_C2B_21 491 IA_C2B_22 492 IA_C2B_23 493 IA_C2B_24 494 IA_C2B_25 495 IA_C3 496 IA_C4 497-500
+.
+
+VARIABLE LABELS
+ESTUDIO 'Código del estudio'
+/REGISTRO 'Número de registro'
+/CUES 'Cuestionario'
+/CCAA 'Comunidad autónoma'
+/PROV 'Provincia'
+/MUN 'Municipio'
+/CAPITAL 'Capital'
+/TAMUNI 'Tamaño de municipio'
+/ENTREV 'Entrevistador/a'
+/TIPO_TEL 'Tipo de teléfono'
+/SEXO 'Sexo de la persona entrevistada'
+/EDAD 'Edad de la persona entrevistada'
+/P0A 'Nacionalidad de la persona entrevistada'
+/ECOPER 'Valoración de la situación económica personal actual'
+/ECOESP 'Valoración de la situación económica general de España'
+/MEDIO_1 'Primer lugar'
+/MEDIO_2 'Segundo lugar'
+/LEEPRENSA 'Lee prensa impresa o digital'
+/VETELE 'Ve televisión'
+/OYERADIO 'Escucha radio'
+/PRENSA 'Periódico en formato impreso o digital preferido para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023'
+/P3AR 'Periódico en formato impreso o digital preferido para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023 [recodificada]'
+/TELEVISION 'Cadena de televisión preferida para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023'
+/P3BR 'Cadena de televisión preferida para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023 [recodificada]'
+/RADIO 'Emisora de radio preferida para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023'
+/P3CR 'Emisora de radio preferida para seguir la información política y electoral durante la campaña electoral de las elecciones generales de 2023 [recodificada]'
+/GESTIONGOB 'Valoración retrospectiva ( 4 años) de la gestión del Gobierno central'
+/GESTIONOPO 'Valoración retrospectiva (4 años) de la gestión de la oposición del PP en el Gobierno central'
+/PROBVOTO 'Escala de probabilidad de ir a votar (0-10) en las elecciones generales de 2023'
+/VOTOCORREO 'Solicitud del voto por correo en las elecciones generales de 2023'
+/PROBPARTIDOS_1 'PSOE'
+/PROBPARTIDOS_2 'PP'
+/PROBPARTIDOS_3 'VOX'
+/PROBPARTIDOS_4 'Podemos'
+/PROBPARTIDOS_5 'IU'
+/PROBPARTIDOS_6 'Movimiento Sumar'
+/PROBPARTIDOS_7 'Más País'
+/PROBPARTIDOS_8 'En Comú Podem'
+/PROBPARTIDOS_9 'ERC'
+/PROBPARTIDOS_10 'JxCat'
+/PROBPARTIDOS_11 'CUP'
+/PROBPARTIDOS_12 'PdeCat'
+/PROBPARTIDOS_13 'EAJ-PNV'
+/PROBPARTIDOS_14 'EH Bildu'
+/PROBPARTIDOS_15 'BNG'
+/PROBPARTIDOS_16 'En Común - Unidas Podemos'
+/PROBPARTIDOS_17 'CCa'
+/PROBPARTIDOS_18 'NC'
+/PROBPARTIDOS_19 'Compromís'
+/PROBPARTIDOS_20 'UPN'
+/PROBPARTIDOS_21 'FAC'
+/PROBPARTIDOS_22 'PRC'
+/PROBPARTIDOS_23 'Teruel Existe'
+/PARTIDOGANA 'Partido político que se cree va a ganar las elecciones generales de 2023'
+/P8R 'Partido político que se cree va a ganar las elecciones generales de 2023 [recodificada]'
+/PARTIDOGUSTAR 'Partido político que le gustaría que fuera ganador en las elecciones generales de 2023'
+/P9R 'Partido político que le gustaría que fuera ganador en las elecciones generales de 2023 [recodificada]'
+/FIDEVOTO 'Fidelidad de voto en elecciones generales'
+/MVOTO 'Momento de la decisión del voto por un partido en las elecciones generales de 2023'
+/DUDAPARTM 'Decisión respecto al voto en las elecciones generales de 2023'
+/PARTIDO_1 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2023 (2)'
+/PARTIDO_2 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2023 (2)'
+/PARTIDO_1R 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2023 (2) [recodificada]'
+/PARTIDO_2R 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2023 (2) [recodificada]'
+/P12ACOM 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2023 (2) [recodificada]'
+/INTENCIONG 'Intención de voto en las elecciones generales de 2023'
+/INTENCIONGR 'Intención de voto en las elecciones generales de 2023 [recodificada]'
+/INTENCIONGALTER 'Intención de voto alternativo en las elecciones generales de 2023'
+/INTENCIONGALTERR 'Intención de voto alternativo en las elecciones generales de 2023 [recodificada]'
+/SIMPATIA 'Partido político por el que se siente más simpatía en las elecciones generales de 2023 (con filtro)'
+/SIMPATIAR 'Partido político por el que se siente más simpatía en las elecciones generales de julio 2023 (con filtro) [recodificada]'
+/VOTOSIMG 'Voto+simpatía en elecciones generales de 2023 [recodificada]'
+/ESCIDEOL 'Escala de autoubicación ideológica (1-10)'
+/LIDERESCONOCE_1 'Pedro Sánchez'
+/LIDERESCONOCE_2 'Alberto Núñez Feijóo'
+/LIDERESCONOCE_3 'Santiago Abascal'
+/LIDERESCONOCE_4 'Yolanda Díaz'
+/LIDERESCONOCE_5 'Ione Belarra'
+/LIDERESVALORA_1 'Pedro Sánchez'
+/LIDERESVALORA_2 'Alberto Núñez Feijóo'
+/LIDERESVALORA_3 'Santiago Abascal'
+/LIDERESVALORA_4 'Yolanda Díaz'
+/LIDERESVALORA_5 'Ione Belarra'
+/PREFPTE 'Preferencia personal como presidente del Gobierno central'
+/PREFPTER 'Preferencia personal como presidente del Gobierno central [recodificada]'
+/PARTICIPACIONG 'Participación electoral en las elecciones generales de noviembre de 2019'
+/RECUVOTOG 'Recuerdo de voto en las elecciones generales de noviembre de 2019 de los votantes'
+/RECUVOTOGR 'Recuerdo de voto en las elecciones generales de noviembre de 2019 de los votantes [recodificada]'
+/RECUERDO 'Recuerdo de voto en las elecciones generales de noviembre de 2019'
+/CERCANIA 'Partido político que considera más cercano a sus ideas'
+/CERCANIAR 'Partido político que considera más cercano a sus ideas [recodificada]'
+/ESCUELA 'Escolarización de la persona entrevistada'
+/NIVELESTENTREV 'Nivel de estudios alcanzado por la persona entrevistada'
+/ESTUDIOS 'Estudios de la persona entrevistada'
+/RELIGION 'Religiosidad de la persona entrevistada'
+/FRECUENCIARELI 'Frecuencia de asistencia a oficios religiosos'
+/ECIVIL 'Estado civil de la persona entrevistada'
+/SITLAB 'Situación laboral de la persona entrevistada'
+/RELALAB 'Situación profesional de la persona entrevistada'
+/CNO11 'Ocupación de la persona entrevistada'
+/CNO11R 'Población activa e inactiva'
+/INGRESHOG 'Nivel de ingresos netos del hogar'
+/CLASESOCIAL 'Clase social subjetiva de la persona entrevistada'
+/CLASESUB 'Identificación subjetiva de clase'
+/LUGARNACIMIENTO 'Lugar de nacimiento de la persona entrevistada'
+/PROVNACIMIENTO 'Lugar de nacimiento de la persona entrevistada (provincia)'
+/PAISNACIMIENTO 'Lugar de nacimiento de la persona entrevistada si ha nacido fuera de España (país)'
+/PARTIDOCAPAZ_1 'El empleo'
+/PARTIDOCAPAZ_2 'La educación'
+/PARTIDOCAPAZ_3 'La sanidad'
+/PARTIDOCAPAZ_4 'La economía'
+/PARTIDOCAPAZ_5 'La Unión Europea'
+/PARTIDOCAPAZ_6 'La política social'
+/PARTIDOCAPAZ_7 'La seguridad ciudadana'
+/PARTIDOCAPAZ_8 'La vivienda'
+/PARTIDOCAPAZ_9 'La inmigración'
+/PARTIDOCAPAZ_10 'El Estado de las autonomías'
+/PARTIDOCAPAZ_11 'El medio ambiente'
+/PARTIDOCAPAZ_12 'La política exterior'
+/PARTIDOCAPAZ_13 'La igualdad entre hombres y mujeres'
+/PARTIDOCAPAZ_14 'Las infraestructuras'
+/PARTIDOCAPAZ_15 'Los retos demográficos: despoblación, envejecimiento, caída de la natalidad'
+/SINCERIDAD 'Grado de sinceridad de la persona entrevistada según el/la entrevistador/a'
+/PESO 'Ponderación'
+/PESOCCAA 'Ponderación autonómica'
+/PESOPROV 'Ponderación provincial'
+/FECHAINI 'Fecha de inicio de la entrevista'
+/FECHAFIN 'Fecha de fin de la entrevista'
+/HORAINI 'Hora de inicio de la entrevista'
+/HORAFIN 'Hora de fin de la entrevista'
+/DURACION 'Duración de la entrevista'
+/NUM_MUESTRA 'Ficheros de teléfonos de contacto'
+/IA_I501 'Dificultad de acceso al edificio, casa, urbanización, etc'
+/IA_I502 'Viviendas en las que no hay nadie'
+/IA_I503 'Viviendas en las que se niegan a recibir ninguna explicación'
+/IA_I504 'Negativas de hombres a realizar la entrevista'
+/IA_I505 'Negativas de mujeres a realizar la entrevista'
+/IA_I506 'Contactos fallidos por no cumplir cuotas'
+/IA_I507 'Contactos fallidos por no ser una vivienda (oficinas, consultas medicas, etc.)'
+/IA_I508 'Viviendas de población extranjera'
+/IA_I509 '01.  No quiere colaborar'
+/IA_I510 '02.  Falta de tiempo. Está muy ocupado/a'
+/IA_I511 '03.  Falta de interés por hacer una encuesta'
+/IA_I512 '04.  Desconfianza hacia las encuestas.'
+/IA_I513 '05.  Desconfianza hacia el CIS'
+/IA_I514 '06.  Rehúsa porque su pareja/familia/hogar no quiere.'
+/IA_I515 '07.  Lo considera una pérdida de tiempo'
+/IA_I516 '08.  No sabe lo suficiente/nada del tema, demasiado difícil'
+/IA_I517 '09.  El tema no le interesa.'
+/IA_I518 '10.  Resulta demasiada larga.'
+/IA_I519 '11.  No le gusta el ordenador.'
+/IA_I520 '96. Otras'
+/IA_I521 '99. No contesta'
+/IA_I522 '00. Error al iniciar'
+/IA_I523 'Teléfono apagado/fuera de cobertura'
+/IA_I524 'Negativas a realizar la entrevista'
+/IA_I525 'Interrupción llamada'
+/IA_I526 'Dificutad con el idioma'
+/IA_I528 'Contacto fallido por no ser una vivienda/persona'
+/IA_I529 'Contacto fallido por no ser elegible'
+/IA_I530 'Incapacidad para responder/ininteligible'
+/IA_I531 'Otras'
+/IA_I532 'No le gusta dar información por teléfono'
+/IA_I533 'No tiene la garantía de la privaciad de sus datos'
+/IA_I534 'Difitultad con el idioma'
+/IA_I535 'Incapacidad para responder/ininteligile'
+/IA_I536 'No elegible'
+/IA_I537 'Rechazo por falta de tiempo o de interés en la encuesta'
+/IA_I538 'Rechazo por desconfianza hacia las encuestas'
+/IA_I539 'Rechazo por desconfianza hacia el CIS'
+/IA_I540 'Rechazo por desconfiar de la llamada o por mantener la privacidad'
+/IA_I541 'Rechaza ser encuestado/a en el idioma del cuestionario'
+/IA_I542 'Rechazo por otras razones o sin dar explicaciones'
+/IA_I543 'Otras incidencias'
+/IA_OBS0 'Mostrar tarjeta'
+/IA_OBS1 'Pregunta incómoda'
+/IA_OBS2 'Pregunta explicada'
+/IA_E1_DIA 'Día de realización'
+/IA_E1_MES 'Mes de realización'
+/IA_E1_ANYO 'Año de realización'
+/IA_E2 'Día de la semana que se realiza la entrevista'
+/IA_E3 'Duración de la entrevista en minutos'
+/IA_E4 'Hora de realización'
+/IA_VALIDA 'Entrevista válida'
+/IA_APLAZADA 'Entrevista con aplazamientos'
+/IA_MODIFICADA 'Entrevista modificada'
+/IA_SUPERVISADA 'Entrevista supervisada'
+/IA_C2 'Valoración de la supervisión'
+/IA_C2A 'Resultado supervisión'
+/IA_C2B_1 'Motivos entrevista incorrecta: Dirección inexistente (no existe número en la calle, piso, etc...)'
+/IA_C2B_2 'Motivos entrevista incorrecta: Dirección ilocalizable (faltan datos: número, piso, letra, etc...)'
+/IA_C2B_3 'Motivos entrevista incorrecta: No coinciden datos personales y no ha sido realizada en la dirección que se hace constar'
+/IA_C2B_4 'Motivos entrevista incorrecta: Negativa que ofrece dudas. Coinciden datos personales pero niegan haber realizado la entrevista'
+/IA_C2B_5 'Motivos entrevista incorrecta: Realizada a una persona, recogiendo los datos de otra'
+/IA_C2B_6 'Motivos entrevista incorrecta: Realizada cambiando género del entrevistado'
+/IA_C2B_7 'Motivos entrevista incorrecta: Cambio de edad por otra de un tramo contiguo'
+/IA_C2B_8 'Motivos entrevista incorrecta: Cambio de edad por otra de un tramo no contiguo'
+/IA_C2B_9 'Motivos entrevista incorrecta: Realizada fuera de la vivienda pero vive en la sección electoral'
+/IA_C2B_10 'Motivos entrevista incorrecta: Realizada fuera de la vivienda, y no vive en la sección electoral'
+/IA_C2B_11 'Motivos entrevista incorrecta: Realizada en dirección que no corresponde a la sección electoral'
+/IA_C2B_12 'Motivos entrevista incorrecta: Realizada, pero no respeta las normas de ruta'
+/IA_C2B_13 'Motivos entrevista incorrecta: Se detecta que no ha hecho todas las preguntas'
+/IA_C2B_14 'Motivos entrevista incorrecta: Negativa que ofrece dudas: no coincide la dirección ni datos personales. Posibilidad de error en el teléfono'
+/IA_C2B_15 'Motivos entrevista incorrecta: No hay grabación'
+/IA_C2B_16 'Motivos entrevista incorrecta: Realizada en otro idioma'
+/IA_C2B_17 'Motivos entrevista incorrecta: Realizada en un establecimiento o negocio, no es un domicilio'
+/IA_C2B_18 'Motivos entrevista incorrecta: Valores de cuota anotados incorrectamente, distintos de sexo y edad (provincia/municipio/situación laboral)'
+/IA_C2B_19 'Motivos entrevista incorrecta: No se lee el protocolo de inicio o fin de la encuesta'
+/IA_C2B_20 'Motivos entrevista incorrecta: Entrevista interrumpida y autocompletada'
+/IA_C2B_21 'Motivos entrevista incorrecta: No se leen  literalmente las preguntas y/o las opciones de respuesta'
+/IA_C2B_22 'Motivos entrevista incorrecta: Induce las respuestas'
+/IA_C2B_23 'Motivos entrevista incorrecta: No se recogen fielmente las respuestas espontáneas'
+/IA_C2B_24 'Motivos entrevista incorrecta: Lee las categorías de respuesta cuando ésta es espontánea'
+/IA_C2B_25 'Motivos entrevista incorrecta: Codificación incorrecta por parte del entrevistador (Ej. estudios, problemas, preguntas precodificadas…)'
+/IA_C3 'Resultado final'
+/IA_C4 'Supervisor'
+.
+
+VALUE LABELS
+ESTUDIO
+/REGISTRO
+/CUES
+/CCAA
+1 'Andalucía' 2 'Aragón' 3 'Asturias (Principado de)' 4 'Balears (Illes)' 5 'Canarias' 6 'Cantabria'
+7 'Castilla-La Mancha' 8 'Castilla y León' 9 'Cataluña' 10 'Comunitat Valenciana' 11 'Extremadura'
+12 'Galicia' 13 'Madrid (Comunidad de)' 14 'Murcia (Región de)' 15 'Navarra (Comunidad Foral de)'
+16 'País Vasco' 17 'Rioja (La)' 18 'Ceuta (Ciudad Autónoma de)' 19 'Melilla (Ciudad Autónoma de)'
+/PROV
+1 'Araba/Álava' 2 'Albacete' 3 'Alicante/Alacant' 4 'Almería' 33 'Asturias' 5 'Ávila' 6 'Badajoz'
+7 'Balears (Illes)' 8 'Barcelona' 9 'Burgos' 10 'Cáceres' 11 'Cádiz' 39 'Cantabria' 12 'Castellón/Castelló'
+13 'Ciudad Real' 14 'Córdoba' 15 'Coruña (A)' 16 'Cuenca' 17 'Girona' 18 'Granada' 19 'Guadalajara'
+20 'Gipuzkoa' 21 'Huelva' 22 'Huesca' 23 'Jaén' 24 'León' 25 'Lleida' 27 'Lugo' 28 'Madrid'
+29 'Málaga' 30 'Murcia' 31 'Navarra' 32 'Ourense' 34 'Palencia' 35 'Palmas (Las)' 36 'Pontevedra'
+26 'Rioja (La)' 37 'Salamanca' 38 'Santa Cruz de Tenerife' 40 'Segovia' 41 'Sevilla' 42 'Soria'
+43 'Tarragona' 44 'Teruel' 45 'Toledo' 46 'Valencia/València' 47 'Valladolid' 48 'Bizkaia' 49 'Zamora'
+50 'Zaragoza' 51 'Ceuta' 52 'Melilla'
+/MUN
+0 'Mun.<=100.000 hab. no capitales de CA o provincia' 1 'Ceuta / Melilla' 3 'Albacete' 4 'Algeciras'
+5 'Alcalá de Henares' 6 'Alcobendas' 7 'Alcorcón' 12 'Cádiz' 13 'Almería / Barakaldo' 14 'Alicante/Alacant'
+15 'Badalona / Badajoz' 16 'Cartagena / Palmas de Gran Canaria (Las)' 19 'Ávila / Barcelona'
+20 'Bilbao / Jerez de la Frontera' 21 'Córdoba' 23 'La Laguna' 24 'Gijón' 26 'Telde' 28 'Lugo'
+30 'Coruña (A) / Murcia' 34 'Ciudad Real' 37 'Cáceres' 38 'Pontevedra / Santa Cruz de Tenerife / Dos Hermanas'
+40 'Castellón de la Plana/Castelló de la Plana / Palma de Mallorca' 41 'Huelva' 44 'Oviedo'
+50 'Jaén' 54 'Ourense' 57 'Vigo' 58 'Fuenlabrada' 59 'Burgos / Vitoria-Gasteiz' 65 'Elche/Elx / Getafe'
+67 'Málaga' 69 'Donostia/San Sebastián / Marbella' 74 'Leganés' 75 'Santander' 78 'Cuenca / Santiago de Compostela'
+79 'Girona / Madrid / Roquetas de Mar' 83 'Mérida' 87 'Granada' 89 'León / Logroño' 91 'Sevilla'
+92 'Móstoles' 101 'Hospitalet de Llobregat' 106 'Parla' 120 'Lleida / Palencia' 121 'Mataró'
+123 'Reus' 125 'Huesca' 130 'Guadalajara' 148 'Tarragona / Torrejón de Ardoz' 168 'Toledo' 173 'Soria'
+186 'Valladolid' 187 'Sabadell' 194 'Segovia' 201 'Pamplona/Iruña' 216 'Teruel' 245 'Santa Coloma de Gramenet'
+250 'València' 274 'Salamanca' 275 'Zamora' 279 'Terrassa' 297 'Zaragoza'
+/CAPITAL
+1 'Capital de CC.AA.' 2 'Capital de provincia' 3 'Otros municipios'
+/TAMUNI
+1 'Menos o igual a 2.000 habitantes' 2 '2.001 a 10.000 habitantes' 3 '10.001 a 50.000 habitantes'
+4 '50.001 a 100.000 habitantes' 5 '100.001 a 400.000 habitantes' 6 '400.001 a 1.000.000 habitantes'
+7 'Más de 1.000.000 habitantes'
+/ENTREV
+0 'Anonimizado'
+/TIPO_TEL
+1 'Fijo' 2 'Móvil'
+/SEXO
+1 'Hombre' 2 'Mujer'
+/EDAD
+99 'N.C.'
+/P0A
+1 'La nacionalidad española' 2 'La nacionalidad española y otra' 3 'Otra nacionalidad'
+/ECOPER
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/ECOESP
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/MEDIO_1
+1 'Prensa, en formato impreso o digital' 2 'Televisión' 3 'Radio' 4 'Redes sociales' 5 'Contactos personales, reuniones, mítines, etc.'
+6 '(NO LEER) Otros medios' 7 '(NO LEER) Ningún medio más' 10 '(NO LEER) No se informó, no le interesa la política'
+8 'N.S.' 9 'N.C.' 0 'No procede'
+/MEDIO_2
+1 'Prensa, en formato impreso o digital' 2 'Televisión' 3 'Radio' 4 'Redes sociales' 5 'Contactos personales, reuniones, mítines, etc.'
+6 '(NO LEER) Otros medios' 7 '(NO LEER) Ningún medio más' 10 '(NO LEER) No se informó, no le interesa la política'
+8 'N.S.' 9 'N.C.' 0 'No procede'
+/LEEPRENSA
+1 'Menciona' 2 'No menciona'
+/VETELE
+1 'Menciona' 2 'No menciona'
+/OYERADIO
+1 'Menciona' 2 'No menciona'
+/PRENSA
+1 'El País' 2 'El Mundo' 3 'ABC' 4 'La Razón' 5 'La Gaceta' 6 'Ideal (Granada, Jaén, Almería)'
+7 'Diario Sur (Málaga)' 8 'Diario de Cádiz' 9 'Diario de Sevilla' 10 'Córdoba' 11 'El Correo de Andalucía'
+12 'La Voz de Cádiz' 13 'La Voz de Almería' 14 'Diario de Jerez' 15 'La Opinión de Málaga' 16 'Diario de Jaén'
+17 'Huelva Información' 18 'Granada Hoy' 19 'El Día de Córdoba' 20 'Heraldo de Aragón' 21 'El Periódico de Aragón'
+22 'Diario del Alto Aragón' 23 'La Nueva España' 24 'El Comercio' 25 'La Voz de Asturias' 26 'Diario de Mallorca'
+27 'Última Hora' 28 'Diario Baleares' 29 'El Día de Canarias' 30 'Canarias 7' 31 'La Provincia'
+32 'El Diario Montañés' 33 'El Alerta (Cantabria)' 34 'El Norte de Castilla' 35 'Diario de León'
+36 'La Gaceta Regional de Salamanca' 37 'Diario de Burgos' 38 'La Opinión-El Correo de Zamora'
+39 'El Adelanto de Salamanca' 40 'Diario Palentino' 41 'Diario de Ávila' 42 'El Adelantado de Segovia'
+43 'Heraldo de Soria' 44 'La Tribuna de Ciudad Real, Toledo y Talavera' 45 'El Día (De Castilla-La Mancha)'
+46 'La Tribuna de Albacete' 47 'El Día de Cuenca' 48 'La Región (Ourense)' 49 'Ara' 50 'El Punt-Avui'
+51 'La Vanguardia' 52 'El Periódico de Cataluña' 53 'Diari de Tarragona' 54 'Diari de Girona'
+55 'Diari de Terrassa' 56 'Diari de Sabadell' 57 'Hoy-Diario de Extremadura' 58 'Periódico de Extremadura'
+59 'Levante' 60 'Las Provincias' 61 'Información de Alicante' 62 'Mediterráneo' 63 'La Voz de Galicia'
+64 'Faro de Vigo' 65 'El Correo Gallego' 66 'Faro de Ourense' 67 'Diario de Pontevedra' 68 'El Progreso (Lugo)'
+69 'Diario de Navarra' 70 'La Verdad' 71 'La Opinión de Murcia' 72 'Berria' 73 'El Correo' 74 'El Diario Vasco'
+75 'Elimparcial.es' 76 'Gara' 77 'Deia' 78 'Diario de Noticias (Álava, Navarra)' 79 'La Rioja'
+80 'El Pueblo de Ceuta' 81 'El Faro-Ceuta y Melilla' 82 'El Diario Avisos' 83 'Elnacional.cat'
+84 'Publico.es' 85 'Eldiario.es' 86 'Okdiario.es' 88 'Infolibre' 89 'Expansión' 90 'Cinco Días'
+91 '20 Minutos' 92 'El Confidencial.com' 93 'Elespañol.com' 100 'El Independiente' 101 'Segre.com'
+102 'VilaWeb.cat' 103 'Marca' 104 'As' 105 'Libertad Digital' 110 'Noticias en páginas web de otros medios'
+111 'Noticias en Internet, Google, RR. SS., etc.' 994 'Otros locales' 995 'Cualquiera' 996 'Otros'
+998 'N.R.' 999 'N.C.' 0 'N.P.'
+/P3AR
+1 'El País' 2 'El Mundo' 3 'ABC' 4 'La Razón' 5 'La Gaceta' 6 'Ideal (Granada, Jaén, Almería)'
+7 'Diario Sur (Málaga)' 8 'Diario de Cádiz' 9 'Diario de Sevilla' 10 'Córdoba' 11 'El Correo de Andalucía'
+12 'La Voz de Cádiz' 13 'La Voz de Almería' 14 'Diario de Jerez' 15 'La Opinión de Málaga' 16 'Diario de Jaén'
+17 'Huelva Información' 18 'Granada Hoy' 19 'El Día de Córdoba' 20 'Heraldo de Aragón' 21 'El Periódico de Aragón'
+22 'Diario del Alto Aragón' 23 'La Nueva España' 24 'El Comercio' 25 'La Voz de Asturias' 26 'Diario de Mallorca'
+27 'Última Hora' 28 'Diario Baleares' 29 'El Día de Canarias' 30 'Canarias 7' 31 'La Provincia'
+32 'El Diario Montañés' 33 'El Alerta (Cantabria)' 34 'El Norte de Castilla' 35 'Diario de León'
+36 'La Gaceta Regional de Salamanca' 37 'Diario de Burgos' 38 'La Opinión-El Correo de Zamora'
+39 'El Adelanto de Salamanca' 40 'Diario Palentino' 41 'Diario de Ávila' 42 'El Adelantado de Segovia'
+43 'Heraldo de Soria' 44 'La Tribuna de Ciudad Real, Toledo y Talavera' 45 'El Día (De Castilla-La Mancha)'
+46 'La Tribuna de Albacete' 47 'El Día de Cuenca' 48 'La Región (Ourense)' 49 'Ara' 50 'El Punt-Avui'
+51 'La Vanguardia' 52 'El Periódico de Cataluña' 53 'Diari de Tarragona' 54 'Diari de Girona'
+55 'Diari de Terrassa' 56 'Diari de Sabadell' 57 'Hoy-Diario de Extremadura' 58 'Periódico de Extremadura'
+59 'Levante' 60 'Las Provincias' 61 'Información de Alicante' 62 'Mediterráneo' 63 'La Voz de Galicia'
+64 'Faro de Vigo' 65 'El Correo Gallego' 66 'Faro de Ourense' 67 'Diario de Pontevedra' 68 'El Progreso (Lugo)'
+69 'Diario de Navarra' 70 'La Verdad' 71 'La Opinión de Murcia' 72 'Berria' 73 'El Correo' 74 'El Diario Vasco'
+75 'Elimparcial.es' 76 'Gara' 77 'Deia' 78 'Diario de Noticias (Álava, Navarra)' 79 'La Rioja'
+80 'El Pueblo de Ceuta' 81 'El Faro-Ceuta y Melilla' 82 'El Diario Avisos' 83 'Elnacional.cat'
+84 'Publico.es' 85 'Eldiario.es' 86 'Okdiario.es' 88 'Infolibre' 89 'Expansión' 90 'Cinco Días'
+91 '20 Minutos' 92 'El Confidencial.com' 93 'Elespañol.com' 100 'El Independiente' 101 'Segre.com'
+102 'VilaWeb.cat' 103 'Marca' 104 'As' 105 'Libertad Digital' 110 'Noticias en páginas web de otros medios'
+111 'Noticias en Internet, Google, RR. SS., etc.' 994 'Otros locales' 995 'Cualquiera' 996 'Otros'
+998 'N.R.' 999 'N.C.' 0 'N.P.'
+/TELEVISION
+1 'TVE1' 2 'La 2' 3 'Antena 3' 4 'Cuatro' 5 'Telecinco' 6 'La Sexta' 7 'Canal 24 horas' 8 'TVE (sin especificar canal)'
+9 'Canal Sur' 10 'TV3' 11 '8TV' 12 '3/24' 13 'Barcelona TV (BTV)' 14 'Telemadrid' 15 '13TV'
+16 'CANAL 33' 17 'TVG (Galicia)' 18 'ETB 1' 19 'ETB 2' 20 'ETB (sin especificar canal)' 21 'Televisión de Castilla-La Mancha (TVCM)'
+22 'TVC (Canarias)' 23 'Aragón TV' 24 'IB3 (Baleares)' 25 '7 Televisión Región Murcia' 26 'Canal Extremadura'
+27 'TPA (Asturias)' 28 'TVCYL (Castilla-León)' 29 'Intereconomía TV' 30 'Nafar Telebista (NTB)'
+31 'Á Punt' 60 'Otras televisiones autonómicas' 61 'Televisiones insulares' 62 'Televisiones locales'
+94 'Otras cadenas de televisión' 95 'Cualquiera sin especificar' 96 'Otras' 98 'N.R.' 99 'N.C.'
+0 'N.P.'
+/P3BR
+1 'TVE1' 2 'La 2' 3 'Antena 3' 4 'Cuatro' 5 'Telecinco' 6 'La Sexta' 7 'Canal 24 horas' 8 'TVE (sin especificar canal)'
+9 'Canal Sur' 10 'TV3' 11 '8TV' 12 '3/24' 13 'Barcelona TV (BTV)' 14 'Telemadrid' 15 '13TV'
+16 'CANAL 33' 17 'TVG (Galicia)' 18 'ETB 1' 19 'ETB 2' 20 'ETB (sin especificar canal)' 21 'Televisión de Castilla-La Mancha (TVCM)'
+22 'TVC (Canarias)' 23 'Aragón TV' 24 'IB3 (Baleares)' 25 '7 Televisión Región Murcia' 26 'Canal Extremadura'
+27 'TPA (Asturias)' 28 'TVCYL (Castilla-León)' 29 'Intereconomía TV' 30 'Nafar Telebista (NTB)'
+31 'Á Punt' 60 'Otras televisiones autonómicas' 61 'Televisiones insulares' 62 'Televisiones locales'
+94 'Otras cadenas de televisión' 95 'Cualquiera sin especificar' 96 'Otras' 98 'N.R.' 99 'N.C.'
+0 'N.P.'
+/RADIO
+1 'Cadena SER' 2 'Cadena COPE' 3 'Onda Cero' 4 'RNE' 5 'RNE-Radio 1' 6 'RNE-Ràdio 4' 7 'RNE-Radio 5-Todo noticias'
+8 'Es Radio' 9 'RAC1' 10 'Catalunya Radio' 11 'Catalunya Informació' 12 'Canal Sur Radio' 13 'Radio Euskadi, Euskadi Irratia'
+14 'Gaztea' 15 'Onda Vasca' 16 'Radio 7' 17 'À Punt Radio (Radio de Valencia)' 18 'CMM Radio (Castilla-La Mancha)'
+19 'Radio Voz' 20 'RPA (Radio Principado de Asturias)' 21 'Radio Galega' 22 'IB3' 23 'Onda Regional de Murcia'
+24 'Aragón Radio' 25 'Radio Teletaxi' 26 'Radio Intereconomía' 80 'Euskadi' 92 'Radios autonómicas o locales'
+94 'Otras radios musicales' 95 'Cualquiera' 96 'Otras' 98 'N.R.' 99 'N.C.' 0 'N.P.'
+/P3CR
+1 'Cadena SER' 2 'Cadena COPE' 3 'Onda Cero' 4 'RNE' 5 'RNE- Radio 1' 6 'RNE-Ràdio 4' 7 'RNE-Radio 5-Todo noticias'
+8 'Es Radio' 9 'RAC1' 10 'Catalunya Radio' 11 'Catalunya Informació' 12 'Canal Sur Radio' 13 'Radio Euskadi, Euskadi Irratia'
+14 'Gaztea' 15 'Onda Vasca' 16 'Radio 7' 17 'À Punt Radio (Radio de Valencia)' 18 'CMM Radio (Castilla-La Mancha)'
+19 'Radio Voz' 20 'RPA (Radio Principado de Asturias)' 21 'Radio Galega' 22 'IB3' 23 'Onda Regional de Murcia'
+24 'Aragón Radio' 25 'Radio Teletaxi' 26 'Radio Intereconomía' 80 'Euskadi' 92 'Radios autonómicas o locales'
+94 'Otras radios musicales' 95 'Cualquiera' 96 'Otras' 98 'N.R.' 99 'N.C.' 0 'N.P.'
+/GESTIONGOB
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/GESTIONOPO
+1 'Muy buena' 2 'Buena' 3 '(NO LEER) Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/PROBVOTO
+0 '0 Con toda seguridad no iría a votar' 10 '10 Con toda seguridad, iría a votar' 98 'N.S.'
+99 'N.C.'
+/VOTOCORREO
+1 'Ha solicitado el voto por correo' 2 'Piensa solicitar el voto por correo' 3 'Va a votar en persona'
+4 '(NO LEER) Aún no lo ha decidido' 8 'N.S.' 9 'N.C.'
+/PROBPARTIDOS_1
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_2
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_3
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_4
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_5
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_6
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_7
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_8
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_9
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_10
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_11
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_12
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_13
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_14
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_15
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_16
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_17
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_18
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_19
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_20
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_21
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_22
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PROBPARTIDOS_23
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/PARTIDOGANA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Teruel Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)'
+402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias'
+503 'CCa' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/P8R
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem'
+904 'CUP' 905 'PDeCAT-E-CiU' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8888 'Otros partidos locales' 8889 'Otros partidos autonómicos' 8993 'Otros partidos de izquierda'
+8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Ninguno'
+9998 'N.S.' 9999 'N.C.'
+/PARTIDOGUSTAR
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Teruel Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)'
+402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias'
+503 'CCa' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/P9R
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem'
+904 'CUP' 905 'PDeCAT-E-CiU' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8888 'Otros partidos locales' 8889 'Otros partidos autonómicos' 8993 'Otros partidos de izquierda'
+8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Ninguno'
+9998 'N.S.' 9999 'N.C.'
+/FIDEVOTO
+1 'Votan siempre por el mismo partido' 2 'Según lo que más le convenza en ese momento votan por un partido u otro o no votan'
+3 '(NO LEER) Votan en blanco o nulo' 4 '(NO LEER) No suelen votar' 5 '(NO LEER) Es la primera vez que votan'
+8 'N.S.' 9 'N.C.'
+/MVOTO
+1 'Lo decide mucho antes del inicio de la campaña electoral' 2 'Lo decide durante la campaña electoral'
+3 'Habitualmente lo decide durante la jornada de reflexión, la víspera de las elecciones' 4 'Lo decide el mismo día de las elecciones'
+5 '(NO LEER) Decide si votar o no el día de las elecciones' 6 '(NO LEER) Voy a abstenerme' 7 '(NO LEER) Aún no ha votado en ningunas elecciones'
+9 'N.C.'
+/DUDAPARTM
+1 'Duda entre varios partidos o coaliciones' 2 'Tiene decidido votar por un partido o coalición'
+3 'Tiene decidido votar en blanco o nulo' 4 'Tiene decidido abstenerse' 5 'Aún no lo tiene decidido'
+9 'N.C.'
+/PARTIDO_1
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Abstención' 9998 'No sabe todavía' 9999 'N.C.' 0 'N.P.'
+/PARTIDO_2
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Abstención' 9998 'No sabe todavía' 9999 'N.C.' 0 'N.P.'
+/PARTIDO_1R
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Abstención' 9998 'No sabe todavía'
+9999 'N.C.' 0 'N.P.'
+/PARTIDO_2R
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Abstención' 9998 'No sabe todavía'
+9999 'N.C.' 0 'N.P.'
+/P12ACOM
+10002 'PSOE/PP' 10003 'PSOE/VOX' 10021 'PSOE/Sumar' 10202 'PSOE/Existe' 10502 'PSOE/NC' 10503 'PSOE/CCa'
+10901 'PSOE/ERC' 10902 'PSOE/Junts' 10904 'PSOE/CUP' 11201 'PSOE/En Común-UP' 11501 'PSOE/UPN'
+11601 'PSOE/EAJ-PNV' 11602 'PSOE/EH Bildu' 10004 'PSOE/UP' 10006 'PSOE/PACMA' 10007 'PSOE/Más País'
+10008 'PSOE/Podemos' 10009 'PSOE/IU' 10101 'PSOE/Adelante' 10102 'PSOE/Jaén Merece Más' 10501 'PSOE/CCa'
+10801 'PSOE/UPL' 10802 'PSOE/Soria Ya' 10803 'PSOE/Por Ávila' 10808 'PSOE/España Vaciada' 10903 'PSOE/En Comú Podem'
+10905 'PSOE/PDeCAT-E-CiU' 11001 'PSOE/Compromís' 11202 'PSOE/En Común-UP' 11301 'PSOE/Más Madrid'
+11502 'PSOE/Geroa Bai' 18993 'PSOE/Otros partidos de izquierda' 18995 'PSOE/Otros' 18996 'PSOE/En blanco'
+19977 'PSOE/Voto nulo' 19997 'PSOE/Abstención' 20003 'PP/VOX' 20006 'PP/PACMA' 20021 'PP/Sumar'
+20202 'PP/Existe' 20502 'PP/NC' 20503 'PP/CCa' 20901 'PP/ERC' 20902 'PP/Junts' 20905 'PP/PDeCAT-E-CiU'
+21201 'PP/En Común-UP' 21501 'PP/UPN' 21601 'PP/EAJ-PNV' 21602 'PP/EH Bildu' 20005 'PP/Cs' 20007 'PP/Más País'
+20008 'PP/Podemos' 20009 'PP/IU' 20013 'PP/E Blanco' 20025 'PP/M+J' 20102 'PP/Jaén Merece Más'
+20201 'PP/PAR' 20301 'PP/FAC' 20501 'PP/CCa' 20601 'PP/PRC' 20801 'PP/UPL' 20802 'PP/Soria Ya'
+20812 'PP/PCAS-TC' 21001 'PP/Compromís' 28995 'PP/Otros' 28996 'PP/En blanco' 29977 'PP/Voto nulo'
+29997 'PP/Abstención' 30006 'VOX/PACMA' 30021 'VOX/Sumar' 30007 'VOX/ Más País' 30008 'VOX/Podemos'
+30009 'VOX/IU' 30012 'VOX/FE-JONS' 30202 'VOX/Existe' 30503 'VOX/CCa' 30902 'VOX/Junts' 31201 'VOX/En Común-UP'
+30015 'VOX/Partido Libertario' 30106 'VOX/Por Huelva' 30301 'VOX/FAC' 30501 'VOX/CCa' 30804 'VOX/Vía Burgalesa'
+30808 'VOX/España Vaciada' 31601 'VOX/EAJ-PNV' 38995 'VOX/Otros' 38996 'VOX/En blanco' 39977 'VOX/Voto nulo'
+39997 'VOX/Abstención' 60901 'PACMA/ERC' 61602 'PACMA/EH Bildu' 68995 'PACMA/Otros' 68996 'PACMA/En blanco'
+69977 'PACMA/Voto nulo' 69997 'PACMA/Abstención' 138995 'E Blanco/Otros' 210006 'Sumar/PACMA'
+210015 'Sumar/Partido Libertario' 210019 'Sumar/PCPE' 210025 'Sumar/M+J' 210101 'Sumar/Adelante'
+210203 'Sumar/CHA' 210202 'Sumar/Existe' 210501 'Sumar/CCa' 210502 'Sumar/NC' 210601 'Sumar/PRC'
+210801 'Sumar/UPL' 210802 'Sumar/Soria Ya' 210808 'Sumar/España Vaciada' 210901 'Sumar/ERC'
+210902 'Sumar/Junts' 210903 'Sumar/En Comú Podem' 210904 'Sumar/CUP' 211001 'Sumar/Compromís'
+211201 'Sumar/BNG' 211202 'Sumar/En Común-UP' 211501 'Sumar/UPN' 211502 'Sumar/Geroa Bai' 211601 'Sumar/EAJ-PNV'
+211602 'Sumar/EH Bildu' 218993 'Sumar/Otros partidos de izquierda' 218995 'Sumar/Otros' 218996 'Sumar/En blanco'
+219977 'Sumar/Voto nulo' 219997 'Sumar/Abstención' 40021 'UP/Sumar' 40901 'UP/ERC' 40902 'UP/Junts'
+41001 'UP/Compromís' 41201 'UP/BNG' 70008 'Más País/Podemos' 70009 'Más País/IU' 70021 'Más País/Sumar'
+70901 'Más País/ERC' 80009 'Podemos/IU' 80021 'Podemos/Sumar' 80901 'Podemos/ERC' 80902 'Podemos/Junts'
+80903 'Podemos/En Comú Podem' 80904 'Podemos/CUP' 81001 'Podemos/Compromís' 81201 'Podemos/BNG'
+81602 'Podemos/EH Bildu' 88993 'Podemos/Otros partidos de izquierda' 88995 'Podemos/Otros' 90021 'IU/Sumar'
+90902 'IU/Junts' 90903 'IU/En Comú Podem' 91001 'IU/Compromís' 91601 'IU/EAJ-PNV' 91602 'IU/EH Bildu'
+2010202 'PAR/Existe' 5020503 'NC/CCa' 5028995 'NC/Otros' 5028996 'NC/En blanco' 5029977 'NC/Voto nulo'
+5029997 'NC/Abstención' 8010808 'UPL/España Vaciada' 8018993 'UPL/Otros partidos de izquierda'
+9010902 'ERC/Junts' 9010904 'ERC/CUP' 9018995 'ERC/Otros' 9020904 'Junts/CUP' 9028995 'Junts/Otros'
+9028996 'Junts/En blanco' 9010903 'ERC/En Comú Podem' 9010905 'ERC/PDeCAT-E-CiU' 9020903 'Junts/En Comú Podem'
+9020905 'Junts/PDeCAT-E-CiU' 9030904 'En Comú Podem/CUP' 10018995 'Compromís/Otros' 10018996 'Compromís/En blanco'
+12018995 'BNG/Otros' 12018996 'BNG/En blanco' 15011602 'UPN/EH Bildu' 15021602 'Geroa Bai/EH Bildu'
+15028995 'Geroa Bai/Otros' 16011602 'EAJ-PNV/EH Bildu' 16028993 'EH Bildu/Otros partidos de izquierda'
+16028995 'EH Bildu/Otros' 89959997 'Otros/Abstención' 99999994 'Otras respuestas' 99999998 'N.S.'
+99999999 'N.C.' 0 'N.P.'
+/INTENCIONG
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8888 'Otros partidos locales' 8889 'Otros partidos autonómicos' 8993 'Otros partidos de izquierda'
+8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'No votaría'
+9998 'No sabe todavía' 9999 'N.C.'
+/INTENCIONGR
+1 'PSOE' 2 'PP' 3 'VOX' 21 'Sumar' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País'
+8 'Podemos' 9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS'
+13 'Escaños en Blanco' 14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista' 25 'Por un Mundo más Justo (M+J)'
+26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más' 103 'Por Andalucía' 104 'Levanta Jaén'
+105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí' 201 'PAR' 202 'Existe' 203 'CHA'
+204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)'
+501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera' 813 'Coalición por el Bierzo'
+814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem' 904 'CUP' 905 'PDeCAT-E-CiU'
+906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República' 910 'Poble Lliure (Front República)'
+911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians' 1004 'Compromís-Podemos-EUPV'
+1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos' 1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)'
+1205 'Compromiso por Galicia' 1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega'
+1209 'Anova-Irmandade Nacionalista' 1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai'
+1601 'EAJ-PNV' 1602 'EH Bildu' 1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas'
+1802 'MDyC' 1901 'Coalición por Melilla' 8888 'Otros partidos locales' 8889 'Otros partidos autonómicos'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'No votaría' 9998 'No sabe todavía' 9999 'N.C.'
+/INTENCIONGALTER
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+9993 '(NO LEER) No votaría a ningún otro partido (cita el mismo partido)' 8993 'Otros partidos de izquierda'
+8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'No votaría'
+9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/INTENCIONGALTERR
+1 'PSOE' 2 'PP' 3 'VOX' 21 'Sumar' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País'
+8 'Podemos' 9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS'
+13 'Escaños en Blanco' 14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista' 25 'Por un Mundo más Justo (M+J)'
+26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más' 103 'Por Andalucía' 104 'Levanta Jaén'
+105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí' 201 'PAR' 202 'Existe' 203 'CHA'
+204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)'
+501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera' 813 'Coalición por el Bierzo'
+814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem' 904 'CUP' 905 'PDeCAT-E-CiU'
+906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República' 910 'Poble Lliure (Front República)'
+911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians' 1004 'Compromís-Podemos-EUPV'
+1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos' 1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)'
+1205 'Compromiso por Galicia' 1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega'
+1209 'Anova-Irmandade Nacionalista' 1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai'
+1601 'EAJ-PNV' 1602 'EH Bildu' 1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas'
+1802 'MDyC' 1901 'Coalición por Melilla' 9993 '(NO LEER) No votaría a ningún otro partido (cita el mismo partido)'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'No votaría' 9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/SIMPATIA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8888 'Otros partidos locales' 8889 'Otros partidos autonómicos' 8993 'Otros partidos de izquierda'
+8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Ninguno'
+9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/SIMPATIAR
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS' 13 'Escaños en Blanco'
+14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 21 'Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista'
+25 'Por un Mundo más Justo (M+J)' 26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más'
+103 'Por Andalucía' 104 'Levanta Jaén' 105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí'
+201 'PAR' 202 'Existe' 203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem'
+904 'CUP' 905 'PDeCAT-E-CiU' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.' 0 'N.P.'
+/VOTOSIMG
+1 'PSOE' 2 'PP' 3 'VOX' 21 'Sumar' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País'
+8 'Podemos' 9 'IU' 10 'Los Verdes-Grupo Verde' 11 'Verdes Equo' 12 'Falange Española de las JONS'
+13 'Escaños en Blanco' 14 'España 2000' 15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España'
+18 'UPyD' 19 'PCPE' 20 'IGRE' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista' 25 'Por un Mundo más Justo (M+J)'
+26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más' 103 'Por Andalucía' 104 'Levanta Jaén'
+105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí' 201 'PAR' 202 'Existe' 203 'CHA'
+204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)'
+501 'CC-PNC' 502 'Nueva Canarias' 503 'CCa' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera' 813 'Coalición por el Bierzo'
+814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem' 904 'CUP' 905 'PDeCAT-E-CiU'
+906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República' 910 'Poble Lliure (Front República)'
+911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians' 1004 'Compromís-Podemos-EUPV'
+1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos' 1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)'
+1205 'Compromiso por Galicia' 1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega'
+1209 'Anova-Irmandade Nacionalista' 1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai'
+1601 'EAJ-PNV' 1602 'EH Bildu' 1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas'
+1802 'MDyC' 1901 'Coalición por Melilla' 8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha'
+8995 'Otros partidos' 8996 'En blanco' 9977 'Nulo' 9997 'No votaría' 9998 'No sabe todavía'
+9999 'N.C.'
+/ESCIDEOL
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/LIDERESCONOCE_1
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_2
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_3
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_4
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESCONOCE_5
+1 'Conoce' 7 'No conoce' 9 'N.C.'
+/LIDERESVALORA_1
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/LIDERESVALORA_2
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/LIDERESVALORA_3
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/LIDERESVALORA_4
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/LIDERESVALORA_5
+1 '1 Muy mal' 10 '10 Muy bien' 98 'N.S.' 99 'N.C.' 0 'N.P.'
+/PREFPTE
+1 'Pedro Sánchez' 2 'Alberto Núñez Feijóo' 3 'Santiago Abascal' 4 'Yolanda Díaz' 10 'Ione Belarra'
+9 'Irene Montero' 7 'Íñigo Errejón' 8 'Isabel Díaz Ayuso' 5 'Alberto Garzón' 6 'Inés Arrimadas'
+96 '(NO LEER) Otro/a' 97 '(NO LEER) Ninguno/a de ellos/as' 98 'N.S.' 99 'N.C.'
+/PREFPTER
+1 'Pedro Sánchez' 2 'Alberto Núñez Feijóo' 3 'Santiago Abascal' 4 'Yolanda Díaz' 10 'Ione Belarra'
+9 'Irene Montero' 7 'Íñigo Errejón' 8 'Isabel Díaz Ayuso' 96 '(NO LEER) Otro/a' 97 '(NO LEER) Ninguno/a de ellos/as'
+98 'N.S.' 99 'N.C.'
+/PARTICIPACIONG
+1 'Votó' 2 'No votó' 3 'No tenía edad para votar' 4 'No tenía derecho a voto' 8 'No recuerda'
+9 'N.C.'
+/RECUVOTOG
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 202 'Teruel Existe'
+501 'CC-PNC-NC' 601 'PRC' 901 'ERC' 902 'JxCat' 903 'En Comú Podem' 904 'CUP' 1001 'Més Compromís'
+1201 'BNG' 1202 'En Común-Unidas Podemos' 1501 'Na+' 1601 'EAJ-PNV' 1602 'EH Bildu' 8995 'Otro partido'
+8996 'En blanco' 9977 'Voto nulo' 9998 'No recuerda' 9999 'N.C.' 0 'N.P.'
+/RECUVOTOGR
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 903 'En Comú Podem' 1202 'En Común-Unidas Podemos'
+5 'Ciudadanos' 7 'Más País' 401 'MÉS-PSM Entesa' 901 'ERC' 902 'JxCat' 904 'CUP' 1601 'EAJ-PNV'
+1602 'EH Bildu' 1501 'Na+' 501 'CCa-NC' 1001 'Més Compromís' 1201 'BNG' 601 'PRC' 202 'Teruel Existe'
+6 'PACMA' 8995 'Otros partidos' 8996 'En blanco' 9977 'Voto nulo' 9998 'No recuerda' 9999 'N.C.'
+0 'N.P.'
+/RECUERDO
+1 'PSOE' 2 'PP' 3 'VOX' 4 'UP' 903 'En Comú Podem' 1202 'En Común-UP' 5 'C''s' 7 'Más País'
+901 'ERC' 902 'JxCat' 904 'CUP' 1601 'EAJ-PNV' 1602 'EH Bildu' 1501 'Na+' 501 'CCa-NC' 1001 'Més Compromís'
+1201 'BNG' 601 'PRC' 202 'Teruel Existe' 6 'PACMA' 8995 'Otros partidos' 8996 'En blanco' 9977 'Nulo'
+9995 'No tenía edad' 9997 'No votó' 9996 'No tenía derecho a voto' 9998 'No recuerda' 9999 'N.C.'
+/CERCANIA
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes' 11 'EQUO' 12 'Falange Española de las JONS' 13 'Escaños en Blanco' 14 'España 2000'
+15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España' 18 'UPyD' 19 'PCPE'
+20 'IGRE' 21 'Movimiento Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista' 25 'Por un Mundo más Justo (M+J)'
+26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más' 103 'Por Andalucía' 104 'Levanta Jaén'
+105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí' 201 'PAR' 202 'Teruel Existe'
+203 'CHA' 204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)'
+403 'MXME (Més per Menorca)' 501 'CC-PNC' 502 'Nueva Canarias' 503 'CC' 504 'PNC (Partido Nacionalista Canario)'
+505 'ASG (Agrupación Socialista Gomera)' 506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya'
+803 'Por Ávila' 804 'Vía Burgalesa' 805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide'
+808 'España Vaciada' 809 'PREPAL' 810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera-Recortes Cero'
+813 'Coalición por el Bierzo' 814 'Valladolid Toma la palabra' 901 'ERC' 902 'JxCat' 903 'En Comú Podem'
+904 'CUP' 905 'PdeCat' 906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República'
+910 'Poble Lliure (Front República)' 911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians'
+1004 'Compromís-Podemos-EUPV' 1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos'
+1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)' 1205 'Compromiso por Galicia'
+1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega' 1209 'Anova-Irmandade Nacionalista'
+1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai' 1601 'EAJ-PNV' 1602 'EH Bildu'
+1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas' 1802 'MDyC' 1901 'Coalición por Melilla'
+8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha' 8995 'Otro partido' 8996 'En blanco'
+9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/CERCANIAR
+1 'PSOE' 2 'PP' 3 'VOX' 4 'Unidas Podemos' 5 'Ciudadanos' 6 'PACMA' 7 'Más País' 8 'Podemos'
+9 'IU' 10 'Los Verdes' 11 'EQUO' 12 'Falange Española de las JONS' 13 'Escaños en Blanco' 14 'España 2000'
+15 'Partido Libertario' 16 'Recortes Cero' 17 'Partido Feminista de España' 18 'UPyD' 19 'PCPE'
+20 'IGRE' 21 'Sumar' 22 'ACTUA' 23 'Democracia Nacional' 24 'Partido Humanista' 25 'Por un Mundo más Justo (M+J)'
+26 'Caminando Juntos' 101 'Adelante' 102 'Jaén Merece Más' 103 'Por Andalucía' 104 'Levanta Jaén'
+105 'Juntos por Granada' 106 'Por Huelva' 107 'Andalucía Por Sí' 201 'PAR' 202 'Existe' 203 'CHA'
+204 'Zaragoza en Común' 301 'FAC' 401 'MÉS (PSM-Entesa)' 402 'PI (Proposta per les Illes)' 403 'MXME (Més per Menorca)'
+501 'CC-PNC' 502 'Nueva Canarias' 503 'CC' 504 'PNC (Partido Nacionalista Canario)' 505 'ASG (Agrupación Socialista Gomera)'
+506 'Drago Verdes Canarias' 601 'PRC' 801 'UPL' 802 'Soria Ya' 803 'Por Ávila' 804 'Vía Burgalesa'
+805 'Puede Palencia' 806 'Centrados (Segovia)' 807 'Zamora Decide' 808 'España Vaciada' 809 'PREPAL'
+810 'Por Zamora' 811 'Unión Regionalista' 812 'Partido Castellano-Tierra Comunera' 813 'Coalición por el Bierzo'
+814 'Valladolid Toma la palabra' 901 'ERC' 902 'Junts' 903 'En Comú Podem' 904 'CUP' 905 'PDeCAT-E-CiU'
+906 'Directe 68' 907 'CDC' 908 'Barcelona pel Canvi' 909 'Crida Nacional per la República' 910 'Poble Lliure (Front República)'
+911 'PNC' 912 'Valents' 1001 'Compromís' 1002 'Bloc' 1003 'Soms Valencians' 1004 'Compromís-Podemos-EUPV'
+1101 'Extremadura Unida' 1201 'BNG' 1202 'En Común-Unidas Podemos' 1203 'En Marea' 1204 'PAYJ (Partido Anticorrupción y Justicia)'
+1205 'Compromiso por Galicia' 1206 'Compostela Aberta' 1207 'Converxencia Galega' 1208 'Terra Galega'
+1209 'Anova-Irmandade Nacionalista' 1210 'Marea de Vigo' 1301 'Más Madrid' 1501 'UPN' 1502 'Geroa Bai'
+1601 'EAJ-PNV' 1602 'EH Bildu' 1603 'PP+Ciudadanos' 1701 'Partido Riojano' 1801 'Coalición Caballas'
+1802 'MDyC' 1901 'Coalición por Melilla' 8993 'Otros partidos de izquierda' 8994 'Otros partidos de derecha'
+8995 'Otro partido' 8996 'En blanco' 9977 'Voto nulo' 9997 'Ninguno' 9998 'N.S.' 9999 'N.C.'
+/ESCUELA
+1 'No, es analfabeto/a' 2 'No, pero sabe leer y escribir' 3 'Sí, ha ido a la escuela' 9 'N.C.'
+/NIVELESTENTREV
+1 'Menos de 5 años de escolarización' 2 'Educación primaria (Educación primaria de LOGSE, 5º Curso de EGB, Enseñanza primaria antigua)'
+3 'F.P. Básica (FPB), cualificación profesional grado inicial (FP grado inicial). PCPI (Programas de Cualificación Profesio'+'nal Inicial, que no precisan de titulación académica de la primera etapa de secundaria para su realización). Programas d'+'e garantía social'
+4 'Educación secundaria (ESO, EGB. Graduado Escolar. Certificado de Escolaridad, Bachillerato Elemental)'
+5 'FP de grado medio (Ciclo/módulo formativo de FP (grado medio), de Artes Plásticas y Diseño, Música y danza, Enseñanzas d'+'eportivas, FP I, Bachiller laboral elemental. Oficialía Industrial; Bachillerato Comercial)'
+6 'Bachillerato (Bachillerato LOGSE, BUP, Bachillerato superior (6º), Bachillerato universitario (7º), Incluidos COU y PREU'+')'
+7 'FP de grado superior (Ciclo/módulo formativo de FP (grado superior) de Artes Plásticas, Diseño, Música y danza, Deporte,'+' FP II, Bach. Laboral Sup., Maestría industrial, Perito Mercantil; Secretariado de 2º grado; Grado Medio conservatorio)'
+8 'Universitarios Medios (Diplomatura, Arquitectura o Ingeniería técnica, Aparejador/a; Peritos/a)'
+9 'Universitarios Superiores (Licenciatura, Grado, Máster Oficial, Doctorado, Ingenierías, Arquitectos Superiores, postgrad'+'os)'
+10 'Otros estudios no reglados' 98 'N.S./No recuerda' 99 'N.C.' 0 'No procede'
+/ESTUDIOS
+1 'Sin estudios' 2 'Primaria' 3 'Secundaria 1ª etapa' 4 'Secundaria 2ª etapa' 5 'F.P.' 6 'Superiores'
+7 'Otros' 9 'N.C.'
+/RELIGION
+1 'Católico/a practicante' 2 'Católico/a no practicante' 3 'Creyente de otra religión' 4 'Agnóstico/a (no niegan la existencia de Dios pero tampoco la descartan) '
+5 'Indiferente, no creyente' 6 'Ateo/a (niegan la existencia de Dios) ' 9 'N.C.'
+/FRECUENCIARELI
+1 'Nunca' 2 'Casi nunca' 3 'Varias veces al año' 4 'Dos o tres veces al mes' 5 'Todos los domingos y festivos'
+6 'Varias veces a la semana' 9 'N.C.' 0 'N.P.'
+/ECIVIL
+1 'Casado/a' 2 'Soltero/a' 3 'Viudo/a' 4 'Separado/a' 5 'Divorciado/a' 9 'N.C.'
+/SITLAB
+1 'Trabaja' 2 'Jubilado/a o pensionista (anteriormente ha trabajado) ' 3 'Pensionista (anteriormente no ha trabajado) '
+4 'En paro y ha trabajado antes ' 5 'En paro y busca su primer empleo ' 6 'Estudiante ' 7 'Trabajo doméstico no remunerado '
+8 'Otra situación' 9 'N.C.'
+/RELALAB
+1 'Asalariado/a por cuenta ajena' 2 'Empresario/a o profesional con asalariados/as' 3 'Profesional o trabajador/a autónomo/a (sin asalariados/as)'
+4 'Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un/a familiar)'
+5 'Miembro de una cooperativa' 6 'Otra situación' 9 'N.C.' 0 'N.P.'
+/CNO11
+1 'Directores/as y gerentes' 2 'Profesionales, científicos e intelectuales' 3 'Técnicos/as y profesionales de nivel medio'
+4 'Personal de apoyo administrativo' 5 'Trabajadores/as de los servicios y vendedores/as de comercios y mercados'
+6 'Agricultores/as y trabajadores/as cualificados/as agropecuarios, forestales y pesqueros/as'
+7 'Oficiales/as, operarios/as, artesanos/as y trabajadores/as de artes mecánicas y de otros oficios'
+8 'Operadores/as de instalaciones y máquinas y ensambladores/as' 9 'Ocupaciones elementales'
+10 'Ocupaciones militares y cuerpos policiales' 11 'Otra/o' 99 'N.C.' 0 'N.P.'
+/CNO11R
+1 'Directores/as y gerentes' 2 'Profesionales, científicos/as e intelectuales' 3 'Técnicos/as y profesionales de nivel medio'
+4 'Personal de apoyo administrativo' 5 'Trabajadores/as de los servicios y vendedores/as de comercios y mercados'
+6 'Agricultores/as y trabajadores/as agropecuarios/as, forestales y pesqueros/as' 7 'Oficiales/as, operarios/as y artesanos/as'
+8 'Operadores/as de instalaciones y máquinas y ensambladores/as' 9 'Ocupaciones elementales'
+10 'Ocupaciones militares y cuerpos policiales' 11 'Otra/o ocupación' 12 'Jubilado o pensionista (anteriormente ha trabajado)'
+13 'Estudiante' 14 'Trabajo doméstico no remunerado' 15 'Otra situación inactiva' 16 'Parados/as'
+99 'N.C.'
+/INGRESHOG
+1 'Más de 5.000 â?¬' 2 'De 3.901 a 5.000 â?¬' 3 'De 2.701 a 3.900 â?¬' 4 'De 1.801 a 2.700 â?¬'
+5 'De 1.100 a 1.800 â?¬' 6 'Menos de 1.100 â?¬' 8 'N.S.' 9 'N.C.'
+/CLASESOCIAL
+1 'Clase alta ' 2 'Clase media-alta ' 3 'Clase media-media ' 4 'Clase media-baja ' 5 'Clase trabajadora/obrera '
+12 'Clase baja ' 6 'Clase pobre ' 7 'Infraclase' 8 'Proletariado' 9 'A los/as de abajo ' 10 'Excluidos/as'
+11 'A la gente común ' 96 'Otras' 97 'No cree en las clases ' 98 'No sabe, duda ' 99 'N.C.'
+/CLASESUB
+1 'Clase alta y media alta' 2 'Clase media-media' 3 'Clase media-baja' 4 'Clase trabajadora/obrera/proletariado'
+5 'Clase baja/pobre' 6 'Otras' 8 'N.S.' 9 'N.C.'
+/LUGARNACIMIENTO
+1 'En España' 2 'En otro país' 8 'N.S./N.R.' 9 'N.C.'
+/PROVNACIMIENTO
+1 'Araba/Álava' 2 'Albacete' 3 'Alicante/Alacant' 4 'Almería' 5 'Ávila' 6 'Badajoz' 7 'Illes Balears'
+8 'Barcelona' 9 'Burgos' 10 'Cáceres' 11 'Cádiz' 12 'Castellón/Castelló' 13 'Ciudad Real' 14 'Córdoba'
+15 'Coruña (A)' 16 'Cuenca' 17 'Girona' 18 'Granada' 19 'Guadalajara' 20 'Gipuzkoa' 21 'Huelva'
+22 'Huesca' 23 'Jaén' 24 'León' 25 'Lleida' 26 'Rioja (La)' 27 'Lugo' 28 'Madrid' 29 'Málaga'
+30 'Murcia' 31 'Navarra' 32 'Ourense' 33 'Asturias' 34 'Palencia' 35 'Palmas (Las)' 36 'Pontevedra'
+37 'Salamanca' 38 'Santa Cruz de Tenerife' 39 'Cantabria' 40 'Segovia' 41 'Sevilla' 42 'Soria'
+43 'Tarragona' 44 'Teruel' 45 'Toledo' 46 'Valencia/València' 47 'Valladolid' 48 'Bizkaia' 49 'Zamora'
+50 'Zaragoza' 51 'Ceuta' 52 'Melilla' 98 'N.S./N.R.' 99 'N.C.' 0 'N.P.'
+/PAISNACIMIENTO
+101 'Albania' 102 'Austria' 103 'Bélgica' 104 'Bulgaria' 106 'Chipre' 107 'Dinamarca' 109 'Finlandia'
+110 'Francia' 111 'Grecia' 112 'Hungría' 113 'Irlanda' 114 'Islandia' 115 'Italia' 116 'Liechtenstein'
+117 'Luxemburgo' 118 'Malta' 119 'Mónaco' 120 'Noruega' 121 'Países Bajos (Holanda)' 122 'Polonia'
+123 'Portugal' 124 'Andorra' 125 'Reino Unido (Inglaterra, Escocia, Gales e Irlanda del Norte)'
+126 'Alemania' 128 'Rumanía' 129 'San Marino' 130 'Santa Sede' 131 'Suecia' 132 'Suiza' 135 'Ucrania'
+136 'Letonia' 137 'Moldavia' 138 'Bielorrusia' 139 'Georgia' 141 'Estonia' 142 'Lituania' 143 'República Checa'
+144 'República Eslovaca' 145 'Bosnia-Herzegovina' 146 'Croacia' 147 'Eslovenia' 148 'Armenia'
+154 'Rusia' 156 'Macedonia' 157 'Serbia' 158 'Montenegro' 199 'Otros territorios de Europa'
+201 'Burkina Faso' 202 'Angola' 203 'Argelia' 204 'Benín' 205 'Botsuana' 206 'Burundi' 207 'Cabo Verde'
+208 'Camerún' 209 'Comoras' 210 'Congo' 211 'Costa de Marfil' 212 'Yibuti' 213 'Egipto' 214 'Etiopía'
+215 'Gabón' 216 'Gambia' 217 'Ghana' 218 'Guinea' 219 'Guinea Bissau' 220 'Guinea Ecuatorial'
+221 'Kenia' 222 'Lesoto' 223 'Liberia' 224 'Libia' 225 'Madagascar' 226 'Malaui' 227 'Mali'
+228 'Marruecos' 229 'Mauricio' 230 'Mauritania' 231 'Mozambique' 232 'Namibia' 233 'Níger' 234 'Nigeria'
+235 'Rep. Centroafricana' 236 'Sudáfrica' 237 'Ruanda' 238 'Santo Tomé y Príncipe' 239 'Senegal'
+240 'Seychelles' 241 'Sierra Leona' 242 'Somalia' 243 'Sudán' 244 'Suazilandia' 245 'Tanzania'
+246 'Chad' 247 'Togo' 248 'Túnez' 249 'Uganda' 250 'Rep. Democrática del Congo' 251 'Zambia'
+252 'Zimbabue' 253 'Eritrea' 299 'Otros territorios de África' 301 'Canadá' 302 'Estados Unidos de América'
+303 'México' 310 'Antigua y Barbuda' 311 'Bahamas' 312 'Barbados' 313 'Belice' 314 'Costa Rica'
+315 'Cuba' 316 'Dominica' 317 'El Salvador' 318 'Granada' 319 'Guatemala' 320 'Haití' 321 'Honduras'
+322 'Jamaica' 323 'Nicaragua' 324 'Panamá' 325 'San Vicente y las Granadinas' 326 'República Dominicana'
+327 'Trinidad y Tobago' 328 'Santa Lucía' 329 'San Cristóbal y Nieves' 340 'Argentina' 341 'Bolivia'
+342 'Brasil' 343 'Colombia' 344 'Chile' 345 'Ecuador' 346 'Guyana' 347 'Paraguay' 348 'Perú'
+349 'Surinam' 350 'Uruguay' 351 'Venezuela' 399 'Otros territorios de América' 401 'Afganistán'
+402 'Arabia Saudita' 403 'Bahrein' 404 'Bangladés' 405 'Myanmar' 407 'China' 408 'Emiratos Árabes Unidos'
+409 'Filipinas' 410 'India' 411 'Indonesia' 412 'Irak' 413 'Irán' 414 'Israel' 415 'Japón' 416 'Jordania'
+417 'Camboya' 418 'Kuwait' 419 'Laos' 420 'Líbano' 421 'Malasia' 422 'Maldivas' 423 'Mongolia'
+424 'Nepal' 425 'Omán' 426 'Pakistán' 427 'Qatar' 430 'Corea' 431 'Corea del Norte (Rep. Popular'
+432 'Singapur' 433 'Siria' 434 'Sri Lanka' 435 'Tailandia' 436 'Turquía' 437 'Vietnam' 439 'Brunei'
+440 'Islas Marshall' 441 'Yemen' 442 'Azerbaiyán' 443 'Kazajistán' 444 'Kirguistán' 445 'Tayikistán'
+446 'Turkmenistán' 447 'Uzbekistán' 499 'Otros territorios de Asia' 501 'Australia' 502 'Fiyi'
+504 'Nueva Zelanda' 505 'Papúa Nueva Guinea' 506 'Islas Salomón' 507 'Samoa' 508 'Tonga' 509 'Vanuatu'
+511 'Micronesia' 512 'Tuvalu' 513 'Islas Cook' 515 'Nauru' 516 'Palaos' 517 'Timor Oriental'
+555 'Apátridas' 599 'Otros territorios de Oceanía' 998 'N.S./N.R.' 999 'N.C.' 0 'N.P.'
+/PARTIDOCAPAZ_1
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_2
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_3
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_4
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_5
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_6
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_7
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_8
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_9
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_10
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_11
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_12
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_13
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_14
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/PARTIDOCAPAZ_15
+1 'PSOE' 2 'PP' 3 '(NO LEER) Los dos' 4 '(NO LEER) Otro' 7 '(NO LEER) Ninguno' 8 'N.S.' 9 'N.C.'
+/SINCERIDAD
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.'
+/PESO
+/PESOCCAA
+/PESOPROV
+/FECHAINI
+'01/01/2023' '01/01/2023-31/12/2023'
+/FECHAFIN
+'01/01/2023' '01/01/2023-31/12/2023'
+/HORAINI
+'00:00:00' '23:59:59'
+/HORAFIN
+'00:00:00' '23:59:59'
+/DURACION
+/NUM_MUESTRA
+1 'E3411_FIJOS_DIALER_MUESTRA1' 2 'E3411_MOVILES_MUESTRA2' 3 'E3411_FIJOS_DIALER_MUESTRA3' 4 'E3411_MOVILES_MUESTRA4'
+5 'E3411_FIJOS_DIALER_R1_MUESTRA5' 6 'E3411_MOVILES_MUESTRA6' 7 'E3411_MOVILES_MUESTRA7' 8 'E3411_FIJOS_DIALER_R1B_MUESTRA8'
+9 'E3411_FIJOS_CNMC_MUESTRA9' 10 'E3411_MOVILES_CNMC_MUESTRA10' 11 'E3411_FIJOS_CNMC_MUESTRA11'
+12 'E3411_FIJOS_CNMC_MUESTRA12' 13 'E3411_MOVILES_CNMC_MUESTRA13' 14 'E3411_FIJOS_CNMC_MUESTRA14'
+15 'E3411_MOVILES_CNMC_MUESTRA15' 16 'E3411_FIJOS_CNMC_MUESTRA16' 17 'E3411_FIJOS_DIALER_MUESTRA17'
+18 'E3411_FIJOS_CNMC_TERUEL_MUESTRA18' 19 'E3411_FIJOS_DIALER_TERUEL_MUESTRA19' 20 'E3411_FIJOS_CNMC_SORIATERUEL_MUESTRA20'
+21 'E3411_MOVILES_CNMC_SORIATERUEL_MUESTRA21' 22 'E3411_FIJOS_VARIASCCAA_MUESTRA22' 23 'E3411_FIJOS_CNMC_VARIASCCAA_MUESTRA23'
+24 'E3411_MOVILES_CNMC_VARIASCCAA_MUESTRA24' 25 'E3411_MOVILES_CNMC_MUESTRA25' 26 'E3411_FIJOS_CNMC_MUESTRA26'
+27 'E3411_FIJOS_MUESTRA27' 28 'E3411_MOVILES_CNMC_MUESTRA28' 29 'E3411_FIJOS_CNMC_MUESTRA29'
+30 'E3411_MOVILES_CNMC_MUESTRA30/E3411_MOVILES_CNMC_REMUESTRA30' 31 'E3411_MOVILES_MUESTRA31'
+/IA_I501
+0 'No procede'
+/IA_I502
+0 'No procede'
+/IA_I503
+0 'No procede'
+/IA_I504
+0 'No procede'
+/IA_I505
+0 'No procede'
+/IA_I506
+0 'No procede'
+/IA_I507
+0 'No procede'
+/IA_I508
+0 'No procede'
+/IA_I509
+0 'No procede'
+/IA_I510
+0 'No procede'
+/IA_I511
+0 'No' 1 'Sí'
+/IA_I512
+0 'No' 1 'Sí'
+/IA_I513
+0 'No' 1 'Sí'
+/IA_I514
+0 'No' 1 'Sí'
+/IA_I515
+0 'No' 1 'Sí'
+/IA_I516
+0 'No' 1 'Sí'
+/IA_I517
+0 'No' 1 'Sí'
+/IA_I518
+0 'No' 1 'Sí'
+/IA_I519
+0 'No' 1 'Sí'
+/IA_I520
+0 'No' 1 'Sí'
+/IA_I521
+0 'No' 1 'Sí'
+/IA_I522
+0 'No' 1 'Sí'
+/IA_I523
+0 'No procede'
+/IA_I524
+0 'No procede'
+/IA_I525
+0 'No procede'
+/IA_I526
+0 'No procede'
+/IA_I528
+0 'No procede'
+/IA_I529
+0 'No procede'
+/IA_I530
+0 'No procede'
+/IA_I531
+0 'No procede'
+/IA_I532
+0 'No' 1 'Sí'
+/IA_I533
+0 'No' 1 'Sí'
+/IA_I534
+0 'No'
+/IA_I535
+0 'No'
+/IA_I536
+0 'No'
+/IA_I537
+0 'No'
+/IA_I538
+0 'No'
+/IA_I539
+0 'No'
+/IA_I540
+0 'No'
+/IA_I541
+0 'No'
+/IA_I542
+0 'No'
+/IA_I543
+0 'No'
+/IA_E1_DIA
+99 'N.C.'
+/IA_E1_MES
+1 'Enero  ' 2 'Febrero  ' 3 'Marzo  ' 4 'Abril  ' 5 'Mayo  ' 6 'Junio  ' 7 'Julio  ' 8 'Agosto  '
+9 'Septiembre  ' 10 'Octubre  ' 11 'Noviembre    ' 12 'Diciembre  ' 99 'N.C.'
+/IA_E1_ANYO
+23 '2023'
+/IA_E2
+1 'Lunes' 2 'Martes' 3 'Miércoles' 4 'Jueves' 5 'Viernes' 6 'Sábado' 7 'Domingo' 9 'N.C.'
+/IA_E3
+/IA_E4
+1 'Mañana (9-12)' 2 'Mediodía (12-16)' 3 'Tarde (16-20)' 4 'Noche (20-22)' 5 'Otra (22-9)'
+/IA_VALIDA
+0 'No' 1 'Sí'
+/IA_APLAZADA
+0 'No' 1 'Sí'
+/IA_MODIFICADA
+0 'No' 1 'Sí'
+/IA_SUPERVISADA
+0 'No' 1 'Sí'
+/IA_C2
+1 'Entrevista no supervisada' 2 'Supervisión telefónica' 3 'Supervisión personal' 4 'Supervisión telefónica y personal'
+5 'Supervisión directa' 6 'Supervisión de audio (monitorización)'
+/IA_C2A
+1 'Entrevista correcta' 2 'Entrevista incorrecta' 3 'No se ha establecido contacto'
+/IA_C2B_1
+1 'Dirección inexistente (no existe número en la calle, piso, etc...)' 0 'No' -99 'N.P.'
+/IA_C2B_2
+1 'Dirección ilocalizable (faltan datos: número, piso, letra, etc...)' 0 'No' -99 'N.P.'
+/IA_C2B_3
+1 'No coinciden datos personales y no ha sido realizada en la dirección que se hace constar'
+0 'No' -99 'N.P.'
+/IA_C2B_4
+1 'Negativa que ofrece dudas. Coinciden datos personales pero niegan haber realizado la entrevista'
+0 'No' -99 'N.P.'
+/IA_C2B_5
+1 'Realizada a una persona, recogiendo los datos de otra' 0 'No' -99 'N.P.'
+/IA_C2B_6
+1 'Realizada cambiando género del entrevistado' 0 'No' -99 'N.P.'
+/IA_C2B_7
+1 'Cambio de edad por otra de un tramo contiguo' 0 'No' -99 'N.P.'
+/IA_C2B_8
+1 'Cambio de edad por otra de un tramo no contiguo' 0 'No' -99 'N.P.'
+/IA_C2B_9
+1 'Realizada fuera de la vivienda pero vive en la sección electoral' 0 'No' -99 'N.P.'
+/IA_C2B_10
+1 'Realizada fuera de la vivienda, y no vive en la sección electoral' 0 'No' -99 'N.P.'
+/IA_C2B_11
+1 'Realizada en dirección que no corresponde a la sección electoral' 0 'No' -99 'N.P.'
+/IA_C2B_12
+1 'Realizada, pero no respeta las normas de ruta' 0 'No' -99 'N.P.'
+/IA_C2B_13
+1 'Se detecta que no ha hecho todas las preguntas' 0 'No' -99 'N.P.'
+/IA_C2B_14
+1 'Negativa que ofrece dudas: no coincide la dirección ni datos personales. Posibilidad de error en el teléfono'
+0 'No' -99 'N.P.'
+/IA_C2B_15
+1 'No hay grabación' 0 'No' -99 'N.P.'
+/IA_C2B_16
+1 'Realizada en otro idioma' 0 'No' -99 'N.P.'
+/IA_C2B_17
+1 'Realizada en un establecimiento o negocio, no es un domicilio' 0 'No' -99 'N.P.'
+/IA_C2B_18
+1 'Valores de cuota anotados incorrectamente, distintos de sexo y edad (provincia/municipio/situación laboral)'
+0 'No' -99 'N.P.'
+/IA_C2B_19
+1 'No se lee el protocolo de inicio o fin de la encuesta' 0 'No' -99 'N.P.'
+/IA_C2B_20
+1 'Entrevista interrumpida y autocompletada' 0 'No' -99 'N.P.'
+/IA_C2B_21
+1 'No se leen  literalmente las preguntas y/o las opciones de respuesta' 0 'No' -99 'N.P.'
+/IA_C2B_22
+1 'Induce las respuestas' 0 'No' -99 'N.P.'
+/IA_C2B_23
+1 'No se recogen fielmente las respuestas espontáneas' 0 'No' -99 'N.P.'
+/IA_C2B_24
+1 'Lee las categorías de respuesta cuando ésta es espontánea' 0 'No' -99 'N.P.'
+/IA_C2B_25
+1 'Codificación incorrecta por parte del entrevistador (Ej. estudios, problemas, preguntas precodificadas…)'
+0 'No' -99 'N.P.'
+/IA_C3
+1 'Entrevista válida' 2 'Entrevista anulada'
+/IA_C4
+0 'Anonimizado'
+.
+EXECUTE.
+
+MISSING VALUES
+ MEDIO_1 (0) MEDIO_2 (0) PRENSA (0) P3AR (0) TELEVISION (0) P3BR (0) RADIO (0) P3CR (0) PARTIDO_1 (0)
+ PARTIDO_2 (0) PARTIDO_1R (0) PARTIDO_2R (0) P12ACOM (0) INTENCIONGALTER (0) INTENCIONGALTERR (0)
+ SIMPATIA (0) SIMPATIAR (0) LIDERESVALORA_1 (0) LIDERESVALORA_2 (0) LIDERESVALORA_3 (0) LIDERESVALORA_4 (0)
+ LIDERESVALORA_5 (0) RECUVOTOG (0) RECUVOTOGR (0) NIVELESTENTREV (0) FRECUENCIARELI (0) RELALAB (0)
+ CNO11 (0) PROVNACIMIENTO (0) PAISNACIMIENTO (0).
+EXECUTE.
+WEIGHT BY PESO.
+* WEIGHT BY PESOCCAA.
+* WEIGHT BY PESOPROV.
+FREQUENCIES VARIABLES ALL.

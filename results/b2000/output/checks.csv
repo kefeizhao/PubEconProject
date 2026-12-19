@@ -1,0 +1,34 @@
+sample,name,b,se,p,N,F
+pre,"event study: cohorts 1978-90 jointly zero, cluster-robust Wald",,,.47773415,20276,.98667687
+pre,"event study: cohorts 1978-90 jointly zero, wild cluster bootstrap",,,.88488489,20276,
+pre,event study: mean coefficient of cohorts 1978-90,.02133351,.16859481,.89982456,20276,
+pre,event study: linear trend across cohorts 1978-90 (per cohort),-.017812658,.013193582,.18318748,20276,
+pool,"event study: cohorts 1978-90 jointly zero, cluster-robust Wald",,,.0057483446,113362,2.7190006
+pool,"event study: cohorts 1978-90 jointly zero, wild cluster bootstrap",,,.24924925,113362,
+pool,event study: mean coefficient of cohorts 1978-90,-.00056646968,.059816696,.99248254,113362,
+pool,event study: linear trend across cohorts 1978-90 (per cohort),-.0070871939,.0049988758,.16258971,113362,
+poolx,"event study: cohorts 1970-90 jointly zero, cluster-robust Wald",,,.0019838354,131008,2.7249048
+poolx,"event study: cohorts 1970-90 jointly zero, wild cluster bootstrap",,,.68368369,131008,
+poolx,event study: mean coefficient of cohorts 1970-90,-.0064899395,.066677302,.92285854,131008,
+poolx,event study: linear trend across cohorts 1970-90 (per cohort),-.0001151679,.0047482052,.9807477,131008,
+pre,"placebo 2002-08: pre-election 2008/11, ages 19-24",.052280329,.041782383,.21678333,2133,
+pre,"  same, wild cluster bootstrap p",,,.22222222,2133,
+pre,"placebo 2002-08: pre-election 2008/11, ages 19-30",.0073851156,.030020807,.80670989,5371,
+pre,"  same, wild cluster bootstrap p",,,.7957958,5371,
+bar,"placebo 2002-08: barometers 2009-12, ages 19-24, W = 0",-.029709321,.012076608,.017465025,24908,
+bar,"  same, wild cluster bootstrap p",,,.022022022,24908,
+pool,"placebo 2002-08: all surveys to 2012, ages 19-30, W = 0",-.019611498,.0097824223,.050529204,63435,
+pool,"  same, wild cluster bootstrap p",,,.061061062,63435,
+youth,"anticipation placebo, youth surveys 2002-09, ages 15-29",-.19596614,.17895149,.27883536,24315,
+youth,"  same, wild cluster bootstrap p",,,.2892893,24315,
+youth,"anticipation placebo, youth surveys 2002-09, ages 15-19",-.17706755,.19562405,.36981931,5719,
+youth,"  same, wild cluster bootstrap p",,,.38138139,5719,
+pool,"by sex (exposure x C_p x W, no sex interaction): men",-.013403176,.046268698,.77328235,14012,45.25629
+pool,"by sex (exposure x C_p x W, no sex interaction): women",.095243886,.036751766,.012554727,11962,44.523396
+pool,outcome: ideol_dk,-.003197209,.0065924074,.62984926,29765,42.045227
+pool,outcome: right_ideol,.0013887085,.0099304216,.88935661,26051,45.305614
+pool,outcome: left_ideol,-.0090073422,.0084390882,.29105073,26051,45.305614
+pool,+ region x cohort x sex FE,.060672384,.079109117,.44679353,26051,129.90787
+pool,face-to-face interviews only,.020776886,.047004305,.66041887,11823,40.975243
+pool,excluding 2026,.058556125,.047266416,.22130184,24242,44.298492
+pool,probability-weighted exposure,.034689184,.044020347,.43447718,26051,43.995548

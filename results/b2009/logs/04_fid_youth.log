@@ -1,0 +1,317 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2009/logs/04_fid_youth.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:31:14
+==== 04_fid_youth ====  19 Dec 2026 05:31:14
+
+. *==============================================================================
+. * 04_fid_youth.do -- FID extract FID4543: CIS youth surveys ("Sondeos sobre la juventud")
+. *   25 surveys, Mar 2002 - Nov 2009, ages 15-29, 36,587 interviews. All before the
+. *   2010-16 fast-broadband rollout, so they measure the later-exposed cohorts
+. *   before exposure (an anticipation placebo) and extend the gap series back.
+. *
+. *   pos  FID name   FID code   content                                              new name
+. *    1   ESTUDIO    --         CIS study number                                      study
+. *    2   ANOMES     --         year and month (yyyymm)                               yyyymm
+. *    3   ANO        --         year                                                  year
+. *    4   MES        --         month                                                 month
+. *    5   NUMENTR    --         unique respondent number                              resp_id
+. *    6   A_1        A.1        autonomous community (1-17)                           ccaa
+. *    7   A_2        A.2        municipality size 1-7                                 tamuni
+. *    8   A_3        A.3        sex (1 man, 2 woman)                                  sex_raw
+. *    9   A_4        A.4        age (15-34; 99 NA)                                    age_raw
+. *   10   A_5        A.5        province, INE code (1-50)                             prov_raw
+. *   11   A_8_1      A.8.1      nationality, version I (1 Spanish; 2-86 foreign), Jan 2006 - Feb 2008   nat_v1_raw
+. *   12   A_8_2      A.8.2      nationality, version II (1 Spanish, 2 Spanish+other, 3 other), Sep 2008 - Nov 2009   
+> nat_v2_raw
+. *   13   A_8_3      A.8.3      foreign nationality (version II follow-up)            nat_foreign_raw
+. *   14   C_1_1      C.1.1      left-right 1-10, version I (98 DK, 99 NA), Mar 2002 - Sep 2008     ideol_v1_raw
+. *   15   C_1_2      C.1.2      left-right 1-10, version II (97 none, 98 DK, 99 NA), Oct-Nov 2009  ideol_v2_raw
+. *   16   C_2_3_1    C.2.3.1    education, version I (14 categories), Oct 2002 - Oct 2004          edu_v1_raw
+. *   17   C_2_3_2    C.2.3.2    education, version II (11 categories), Dec 2004 - Nov 2009         edu_v2_raw
+. * Output: $SD/youth.dta and $SO/variables_youth.dta
+. *==============================================================================
+. 
+. use "$RAW/cis/FID4543.dta", clear
+(FID4543)
+
+. quietly ds
+
+. local orig `r(varlist)'
+
+. local expect "ESTUDIO . . MES NUMENTR A_1 A_2 A_3 A_4 A_5 A_8_1 A_8_2 A_8_3 C_1_1 C_1_2 C_2_3_1 C_2_3_2"
+
+. assert `: word count `orig'' == 17
+
+. forvalues i = 1/17 {
+  2.     local e : word `i' of `expect'
+  3.     local o : word `i' of `orig'
+  4.     if "`e'" != "." assert "`o'" == "`e'"
+  5. }
+
+. rename (*) (study yyyymm year month resp_id ccaa tamuni sex_raw age_raw prov_raw nat_v1_raw nat_v2_raw ///
+>             nat_foreign_raw ideol_v1_raw ideol_v2_raw edu_v1_raw edu_v2_raw)
+
+. assert yyyymm == year * 100 + month
+
+. 
+. tempname C
+
+. postfile `C' str24 name str120 label str10 fid_code double nonmissing first last using "$SO/variables_youth.dta", re
+> place
+
+. local codes "study:-- yyyymm:-- year:-- month:-- resp_id:-- ccaa:A.1 tamuni:A.2 sex_raw:A.3 age_raw:A.4 prov_raw:A.5
+>  nat_v1_raw:A.8.1 nat_v2_raw:A.8.2 nat_foreign_raw:A.8.3 ideol_v1_raw:C.1.1 ideol_v2_raw:C.1.2 edu_v1_raw:C.2.3.1 ed
+> u_v2_raw:C.2.3.2"
+
+. foreach pair of local codes {
+  2.     tokenize "`pair'", parse(":")
+  3.     quietly summarize yyyymm if !missing(`1')
+  4.     local lab : variable label `1'
+  5.     local lab = ustrfrom(`"`lab'"', "latin1", 1)          // FID labels are Latin-1: convert to UTF-8
+  6.     post `C' ("`1'") (`"`lab'"') ("`3'") (r(N)) (r(min)) (r(max))
+  7. }
+
+. postclose `C'
+
+. 
+. drop if missing(prov_raw) | inlist(prov_raw, 51, 52)
+(0 observations deleted)
+
+. drop if !inlist(sex_raw, 1, 2)
+(0 observations deleted)
+
+. gen int prov = prov_raw
+
+. gen byte female = sex_raw == 2
+
+. gen int age = age_raw if inrange(age_raw, 15, 34)
+(6 missing values generated)
+
+. drop if missing(age)
+(6 observations deleted)
+
+. gen byte source = 3
+
+. gen str4 mode = "F2F"
+
+. gen int day = 15
+
+. gen long idate = mdy(month, day, year)
+
+. gen int doy = doy(idate)
+
+. gen double pr_older = 1 - doy / 365.25
+
+. gen int cohort_naive = year - age
+
+. gen int cohort_modal = cond(pr_older > 0.5, year - age - 1, year - age)
+
+. * left-right: version I until Sep 2008, version II (adds 97 "none") in Oct-Nov 2009
+. gen double ideol = ideol_v1_raw if inrange(ideol_v1_raw, 1, 10)
+(14,176 missing values generated)
+
+. replace ideol = ideol_v2_raw if missing(ideol) & inrange(ideol_v2_raw, 1, 10)
+(1,983 real changes made)
+
+. gen byte ideol_dk = inlist(ideol_v1_raw, 98, 99) | inlist(ideol_v2_raw, 97, 98, 99) if !missing(ideol_v1_raw) | !mis
+> sing(ideol_v2_raw)
+(1,466 missing values generated)
+
+. * university education: version I codes 7-13 (technical/short-cycle degrees to postgraduate); version II codes 7-11
+. gen byte univ = .
+(36,581 missing values generated)
+
+. replace univ = inrange(edu_v1_raw, 7, 13) if inrange(edu_v1_raw, 1, 14)
+(10,011 real changes made)
+
+. replace univ = inrange(edu_v2_raw, 7, 11) if inrange(edu_v2_raw, 1, 11)
+(23,024 real changes made)
+
+. * Spanish nationality: version I code 1; version II codes 1-2
+. gen byte spanish = .
+(36,581 missing values generated)
+
+. replace spanish = nat_v1_raw == 1 if inrange(nat_v1_raw, 1, 86)
+(11,650 real changes made)
+
+. replace spanish = inlist(nat_v2_raw, 1, 2) if inlist(nat_v2_raw, 1, 2, 3)
+(4,352 real changes made)
+
+. gen byte urban = tamuni >= 5 if !missing(tamuni)
+
+. gen double weight = 1
+
+. 
+. do "$ST/merge_exposure.do"
+
+. *==============================================================================
+. * merge_exposure.do -- attach teen exposure E_pc, W_c and province attributes
+. * Needs in memory: prov, year, age, pr_older, cohort_modal, cohort_naive
+. * Adds: E_modal E_naive E_prob, W_modal W_naive W_prob, Cz C cablez province region
+. *==============================================================================
+. gen int _c_older   = year - age - 1
+
+. gen int _c_younger = year - age
+
+. foreach c in modal naive older younger {
+  2.     if inlist("`c'", "modal", "naive") local cv cohort_`c'
+  3.     else local cv _c_`c'
+  4.     gen int cohort = `cv'
+  5.     quietly merge m:1 prov cohort using "$SD/exposure_pc.dta", keep(master match) nogenerate keepusing(E)
+  6.     quietly replace E = 0 if missing(E)        // cohorts outside 1980-2007 had no teen years in 2010-16
+  7.     rename E E_`c'
+  8.     drop cohort
+  9.     gen byte W_`c' = 0
+ 10.     forvalues a = 13/18 {
+ 11.         quietly replace W_`c' = W_`c' + inrange(`cv' + `a', 2010, 2016)
+ 12.     }
+ 13. }
+
+. gen double E_prob = pr_older * E_older + (1 - pr_older) * E_younger
+
+. gen double W_prob = pr_older * W_older + (1 - pr_older) * W_younger
+
+. drop E_older E_younger W_older W_younger _c_older _c_younger
+
+. quietly merge m:1 prov using "$SD/province.dta", keep(master match) nogenerate keepusing(province region C Cz cablez
+> )
+
+. label variable E_modal "E_pc at the modal cohort: teen-average fast lines per 100 (2010-16 window)"
+
+. label variable E_naive "E_pc at cohort = year - age"
+
+. label variable E_prob  "E_pc, probability-weighted over the two possible birth years"
+
+. label variable W_modal "W_c: teen years (13-18) inside 2010-16, modal cohort"
+
+. label variable W_naive "W_c at cohort = year - age"
+
+. label variable W_prob  "W_c, probability-weighted"
+
+. label variable Cz      "C_p standardised: rivals' share of fixed broadband, 2007"
+
+. label variable C       "C_p: rivals' share of fixed broadband, 2007"
+
+. label variable cablez  "Cable share of fixed broadband 2007, standardised"
+
+. 
+end of do-file
+
+. 
+. label variable study "CIS study number (youth survey)"
+
+. label variable yyyymm "Survey year and month (yyyymm)"
+
+. label variable prov "Province, INE code (FID A.5)"
+
+. label variable female "Woman (FID A.3 = 2)"
+
+. label variable age "Age in years (FID A.4)"
+
+. label variable source "Data source: 3 FID youth survey"
+
+. label variable ideol "Left-right self-placement 1-10 (FID C.1.1 to Sep 2008, C.1.2 in 2009)"
+
+. label variable ideol_dk "Left-right: none / don't know / no answer"
+
+. label variable univ "University education (FID C.2.3.1 codes 7-13 or C.2.3.2 codes 7-11)"
+
+. label variable spanish "Spanish nationality (FID A.8.1 = 1 or A.8.2 = 1, 2)"
+
+. label variable cohort_modal "Birth cohort, modal given a mid-month interview"
+
+. label variable W_modal "Future teen years in 2010-16 (exposure had not yet happened at interview)"
+
+. label variable year "Survey year"
+
+. label variable month "Survey month"
+
+. label variable resp_id "FID unique respondent number"
+
+. label variable ccaa "Autonomous community (FID A.1)"
+
+. label variable tamuni "Municipality size 1-7 (FID A.2)"
+
+. label variable mode "Interview mode (all face to face)"
+
+. label variable day "Interview day (not in the extract; 15 assumed)"
+
+. label variable pr_older "P(born in year - age - 1), mid-month interview"
+
+. label variable cohort_naive "Birth cohort = year - age"
+
+. label variable urban "Municipality over 100,000 (FID A.2 >= 5)"
+
+. label variable weight "Weight (set to 1)"
+
+. * raw FID variables kept for reference (English labels; the FID wording is in $SO/variables_youth.dta)
+. label variable sex_raw "FID A.3 sex as delivered (1 man, 2 woman)"
+
+. label variable age_raw "FID A.4 age as delivered"
+
+. label variable prov_raw "FID A.5 province as delivered (INE code)"
+
+. label variable nat_v1_raw "FID A.8.1 nationality, version I, as delivered"
+
+. label variable nat_v2_raw "FID A.8.2 nationality, version II, as delivered"
+
+. label variable nat_foreign_raw "FID A.8.3 foreign nationality, as delivered"
+
+. label variable ideol_v1_raw "FID C.1.1 left-right scale, version I (to Sep 2008; 98 don't know, 99 no answer)"
+
+. label variable ideol_v2_raw "FID C.1.2 left-right scale, version II (2009; 97 none, 98 don't know, 99 no answer)"
+note: label truncated to 80 characters
+
+. label variable edu_v1_raw "FID C.2.3.1 education, version I, as delivered"
+
+. label variable edu_v2_raw "FID C.2.3.2 education, version II, as delivered"
+
+. drop sex_raw age_raw prov_raw idate doy
+
+. order study source yyyymm year month prov province region female age cohort_modal ideol ideol_dk
+
+. compress
+  variable study was long now int
+  variable year was long now int
+  variable month was int now byte
+  variable prov was int now byte
+  variable age was int now byte
+  variable ccaa was int now byte
+  variable tamuni was int now byte
+  variable nat_v1_raw was int now byte
+  variable nat_v2_raw was int now byte
+  variable ideol_v1_raw was int now byte
+  variable ideol_v2_raw was int now byte
+  variable edu_v1_raw was int now byte
+  variable edu_v2_raw was int now byte
+  variable day was int now byte
+  variable ideol was double now byte
+  variable weight was double now byte
+  variable mode was str4 now str3
+  (1,134,011 bytes saved)
+
+. save "$SD/youth.dta", replace
+file <package>/data/derived/b2009/youth.dta saved
+
+. display "youth analysis rows: " _N
+youth analysis rows: 36581
+
+. tab year
+
+Survey year |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2002 |      5,921       16.19       16.19
+       2003 |      5,888       16.10       32.28
+       2004 |      2,937        8.03       40.31
+       2005 |      4,355       11.91       52.22
+       2006 |      5,841       15.97       68.18
+       2007 |      4,404       12.04       80.22
+       2008 |      4,319       11.81       92.03
+       2009 |      2,916        7.97      100.00
+------------+-----------------------------------
+      Total |     36,581      100.00
+
+. 
+end of do-file

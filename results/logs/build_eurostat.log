@@ -1,0 +1,133 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  build
+       log:  <package>/results/logs/build_eurostat.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:31:06
+
+. *==============================================================================
+. * eurostat.do -- the Eurostat data in the file the analysis reads
+. *
+. * Input   $RAW/eurostat/isoc_r_iuse_i.json, isoc_r_broad_h.json, isoc_r_iacc_h.json:
+. *           Eurostat regional ICT tables for Spain and its NUTS-2 regions (JSON-stat 2.0)
+. * Output  $DER/eurostat/eurostat_regional_ict_ES.csv: one row per value: table, indicator
+. *           (households for the two household tables), unit, geo, year, value, flag
+. * Rules   A value's position in the table gives its category in each dimension, the last
+. *         dimension changing fastest. Rows are sorted by table, indicator, geo and year.
+. *==============================================================================
+. version 19
+
+. capture mkdir "$DER/eurostat"
+
+. 
+. tempfile ALL
+
+. local first 1
+
+. foreach t in isoc_r_iuse_i isoc_r_broad_h isoc_r_iacc_h {
+  2.     json_load using "$RAW/eurostat/`t'.json"
+  3. 
+.     * the dimensions, in order, and their sizes
+.     quietly count if ustrregexm(path, "^id/[0-9]+$")
+  4.     local J = r(N)
+  5.     local ids
+  6.     local sizes
+  7.     forvalues j = 0/`=`J' - 1' {
+  8.         quietly levelsof value if path == "id/`j'", local(x) clean
+  9.         assert `: word count `x'' == 1
+ 10.         local ids `ids' `x'
+ 11.         quietly levelsof value if path == "size/`j'", local(x) clean
+ 12.         assert `: word count `x'' == 1
+ 13.         local sizes `sizes' `x'
+ 14.     }
+ 15. 
+.     * the position of each category in its dimension
+.     tempfile C F
+ 16.     preserve
+ 17.     quietly keep if ustrregexm(path, "^dimension/[^/]+/category/index/[^/]+$")
+ 18.     gen dim  = ustrregexs(1) if ustrregexm(path, "^dimension/([^/]+)/category/index/([^/]+)$")
+ 19.     gen code = ustrregexs(2) if ustrregexm(path, "^dimension/([^/]+)/category/index/([^/]+)$")
+ 20.     assert type == "n"
+ 21.     gen long pos = real(value)
+ 22.     keep dim code pos
+ 23.     isid dim pos
+ 24.     quietly save `C'
+ 25.     restore
+ 26. 
+.     * the flags of the values that have one
+.     preserve
+ 27.     quietly keep if ustrregexm(path, "^status/[^/]+$")
+ 28.     gen fk = substr(path, 8, .)
+ 29.     rename value flag
+ 30.     keep fk flag
+ 31.     isid fk
+ 32.     quietly save `F'
+ 33.     restore
+ 34. 
+.     * the values
+.     quietly keep if ustrregexm(path, "^value/[^/]+$")
+ 35.     gen fk = substr(path, 7, .)
+ 36.     isid fk
+ 37.     quietly merge 1:1 fk using `F', keep(master match) nogenerate
+ 38.     quietly replace flag = "" if missing(flag)
+ 39.     assert ustrregexm(fk, "^[0-9]+$")
+ 40.     gen double n = real(fk)
+ 41.     local J : word count `ids'
+ 42.     forvalues j = `J'(-1)1 {
+ 43.         local k : word `j' of `ids'
+ 44.         local z : word `j' of `sizes'
+ 45.         gen long pos_`k' = mod(n, `z')
+ 46.         quietly replace n = floor(n / `z')
+ 47.     }
+ 48.     foreach k of local ids {
+ 49.         gen dim = "`k'"
+ 50.         rename pos_`k' pos
+ 51.         quietly merge m:1 dim pos using `C', keep(master match)
+ 52.         assert _merge == 3
+ 53.         drop _merge dim pos
+ 54.         rename code c_`k'
+ 55.     }
+ 56.     gen table = "`t'"
+ 57.     local has : list posof "indic_is" in ids
+ 58.     if `has' gen indicator = c_indic_is
+ 59.     else     gen indicator = "households"
+ 60.     local has : list posof "unit" in ids
+ 61.     if `has' gen unit = c_unit
+ 62.     else     gen unit = ""
+ 63.     gen geo = c_geo
+ 64.     gen int year = real(c_time)
+ 65.     assert !missing(year) & year == floor(year)
+ 66. 
+.     * the value as Python wrote the number it read (28.50 -> 28.5)
+.     assert inlist(type, "n", "z")
+ 67.     gen vtext = cond(type == "n", value, "")
+ 68.     assert ustrregexm(vtext, "^-?[0-9]{1,15}$") | ustrregexm(vtext, "^-?[0-9]{1,10}\.[0-9]{1,5}$") if type == "n"
+ 69.     assert real(vtext) == 0 | abs(real(vtext)) >= 0.0001 if type == "n"
+ 70.     quietly replace vtext = ustrregexrf(vtext, "0+$", "") if strpos(vtext, ".")
+ 71.     quietly replace vtext = vtext + "0" if substr(vtext, -1, 1) == "."
+ 72.     keep table indicator unit geo year vtext flag
+ 73.     if !`first' quietly append using `ALL'
+ 74.     quietly save `ALL', replace
+ 75.     local first 0
+ 76. }
+
+. 
+. isid table indicator geo year
+
+. sort table indicator geo year
+
+. foreach v in table indicator unit geo flag {
+  2.     csvfield `v', gen(q_`v')
+  3. }
+
+. gen strL line = q_table + "," + q_indicator + "," + q_unit + "," + q_geo + "," ///
+>     + strtrim(string(year, "%4.0f")) + "," + vtext + "," + q_flag
+
+. lines_write line using "$DER/eurostat/eurostat_regional_ict_ES.csv", ///
+>     header(table,indicator,unit,geo,year,value,flag)
+
+. display as text "eurostat.do: " _N " rows written to $DER/eurostat/eurostat_regional_ict_ES.csv"
+eurostat.do: 2339 rows written to <package>/data/derived/eurostat/eurostat_reg
+> ional_ict_ES.csv
+
+. 
+end of do-file

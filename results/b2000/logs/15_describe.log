@@ -1,0 +1,892 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/15_describe.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:48:08
+==== 15_describe ====  19 Dec 2026 05:48:08
+
+. *==============================================================================
+. * 15_describe.do -- sample counts and a machine-readable variable dictionary
+. * Output: $SO/sample_description.csv  (sample counts)
+. *         $SO/variable_dictionary.csv (every variable of the four data files:
+. *                                      type, label, non-missing count, min, max)
+. *         last section (descriptions of the instrument and of the estimation sample):
+. *         $SO/instrument_summary.csv   C_p and the 2007 cable share across the 50 provinces
+. *         $SO/rollout_by_C.csv         fast lines per 100 people by year and third of C_p
+. *         $SO/exposure_by_cohort_C.csv W_c and mean E_pc by birth year and third of C_p
+. *         $SO/panel_structure.csv      the pooled estimation samples of Table 1, totals
+. *         $SO/panel_by_cohort.csv      the same at ages 19-24, by birth year
+. *==============================================================================
+. tempname D V
+
+. postfile `D' str12 file str90 item double value using "$SO/sample_description.dta", replace
+
+. postfile `V' str12 file str32 name str10 type str160 label double nonmiss double min double max ///
+>     using "$SO/variable_dictionary.dta", replace
+
+. 
+. *------------------------------------------------------------------ dictionary
+. foreach f in preelection barometers youth analysis {
+  2.     use "$SD/`f'.dta", clear
+  3.     foreach v of varlist _all {
+  4.         local t : type `v'
+  5.         local l : variable label `v'
+  6.         quietly count if !missing(`v')
+  7.         local nm = r(N)
+  8.         local mn = .
+  9.         local mx = .
+ 10.         capture confirm numeric variable `v'
+ 11.         if _rc == 0 {
+ 12.             quietly summarize `v'
+ 13.             local mn = r(min)
+ 14.             local mx = r(max)
+ 15.         }
+ 16.         post `V' ("`f'") ("`v'") ("`t'") (`"`l'"') (`nm') (`mn') (`mx')
+ 17.     }
+ 18. }
+(FID4553)
+(FID4543)
+
+. 
+. *------------------------------------------------------------------ barometers (FID4542)
+. use "$SD/barometers.dta", clear
+(FID4553)
+
+. quietly levelsof study
+
+. post `D' ("barometers") ("CIS barometers in the extract") (r(r))
+
+. quietly levelsof yyyymm
+
+. post `D' ("barometers") ("distinct months") (r(r))
+
+. quietly summarize yyyymm
+
+. post `D' ("barometers") ("first month (yyyymm)") (r(min))
+
+. post `D' ("barometers") ("last month (yyyymm)") (r(max))
+
+. bysort study: egen long n_ideol = count(ideol)
+
+. quietly levelsof study if n_ideol == 0, local(noq)
+
+. quietly levelsof study if n_ideol == 0
+
+. post `D' ("barometers") ("barometers without left-right answers (studies `noq')") (r(r))
+
+. quietly levelsof study if n_ideol > 0
+
+. post `D' ("barometers") ("barometers with left-right answers") (r(r))
+
+. quietly levelsof study if mode == "CATI"
+
+. post `D' ("barometers") ("telephone (CATI) barometers, Apr 2020 on") (r(r))
+
+. quietly count
+
+. post `D' ("barometers") ("respondents") (r(N))
+
+. quietly count if !missing(ideol)
+
+. post `D' ("barometers") ("respondents with a left-right answer (1-10)") (r(N))
+
+. quietly count if ideol_dk == 1
+
+. post `D' ("barometers") ("respondents answering don't know / no answer") (r(N))
+
+. quietly count if inrange(age, 19, 24) & !missing(ideol)
+
+. post `D' ("barometers") ("aged 19-24 with a left-right answer") (r(N))
+
+. quietly count if inrange(age, 19, 30) & W_modal > 0 & !missing(ideol)
+
+. post `D' ("barometers") ("aged 19-30, exposed as teens (W > 0), with a left-right answer") (r(N))
+
+. quietly count if missing(prov)
+
+. post `D' ("barometers") ("respondents without a province (Ceuta, Melilla, missing)") (r(N))
+
+. 
+. *------------------------------------------------------------------ youth surveys (FID4543)
+. use "$SD/youth.dta", clear
+(FID4543)
+
+. quietly levelsof study
+
+. post `D' ("youth") ("CIS youth surveys in the extract") (r(r))
+
+. quietly summarize year
+
+. post `D' ("youth") ("first year") (r(min))
+
+. post `D' ("youth") ("last year") (r(max))
+
+. quietly count
+
+. post `D' ("youth") ("respondents") (r(N))
+
+. quietly count if !missing(ideol)
+
+. post `D' ("youth") ("respondents with a left-right answer") (r(N))
+
+. quietly count if inrange(age, 15, 29) & !missing(ideol)
+
+. post `D' ("youth") ("aged 15-29 with a left-right answer") (r(N))
+
+. quietly count if W_modal > 0 & !missing(ideol)
+
+. post `D' ("youth") ("in cohorts with teen years in 2010-16 (W > 0), with an answer") (r(N))
+
+. 
+. *------------------------------------------------------------------ estimation samples (before singleton drops)
+. use "$SD/analysis.dta", clear
+
+. foreach s in 1 2 {
+  2.     local lab = cond(`s' == 1, "pre-election", "barometers")
+  3.     quietly count if source == `s' & inrange(age, 19, 24) & W_modal > 0 & !missing(ideol, prov)
+  4.     post `D' ("analysis") ("`lab': ages 19-24 with W > 0 and an answer") (r(N))
+  5.     quietly count if source == `s' & inrange(age, 19, 30) & W_modal > 0 & !missing(ideol, prov)
+  6.     post `D' ("analysis") ("`lab': ages 19-30, exposed as teens (W > 0), with an answer") (r(N))
+  7.     quietly levelsof study if source == `s'
+  8.     post `D' ("analysis") ("`lab': surveys") (r(r))
+  9. }
+
+. 
+. *------------------------------------------------------------------ whole-gap benchmark
+. * beta* = (women - men gap in the sample) / (mean exposure): the 2SLS coefficient if teen
+. * exposure, acting linearly and persistently, had produced the whole in-sample gap
+. foreach smp in pre bar pool {
+  2.     if "`smp'" == "pre"  local c "source == 1"
+  3.     if "`smp'" == "bar"  local c "source == 2"
+  4.     if "`smp'" == "pool" local c "inlist(source, 1, 2)"
+  5.     foreach spec in main b25 ext {
+  6.         if "`spec'" == "main" local a "inrange(age, 19, 24) & W_modal > 0"
+  7.         if "`spec'" == "b25"  local a "inrange(age, 25, 30) & W_modal > 0"
+  8.         if "`spec'" == "ext"  local a "inrange(age, 19, 30) & W_modal > 0"
+  9.         local ok "`c' & `a' & !missing(ideol, D_modal, Z_modal, prov)"
+ 10.         quietly summarize ideol if `ok' & female == 1
+ 11.         local mf = r(mean)
+ 12.         quietly summarize ideol if `ok' & female == 0
+ 13.         local mm = r(mean)
+ 14.         quietly summarize E_modal if `ok'
+ 15.         local Eb = r(mean)
+ 16.         post `D' ("benchmark") ("`smp' `spec': gap, women minus men") (`mf' - `mm')
+ 17.         post `D' ("benchmark") ("`smp' `spec': mean exposure E") (`Eb')
+ 18.         post `D' ("benchmark") ("`smp' `spec': beta* = gap / mean E") ((`mf' - `mm') / `Eb')
+ 19.         local g_`smp'_`spec' = `mf' - `mm'
+ 20.         local e_`smp'_`spec' = `Eb'
+ 21.     }
+ 22. }
+
+. 
+. *------------------------------------------------------------------ what the estimates rule out (Table 4)
+. * mde80: minimum detectable effect, 5% two-sided test, 80% power; power: power of that test
+. * against beta*; bound: |lower end of the AR set| / |beta*| (beta* < 0), the largest share of the
+. * in-sample gap compatible with the data under a linear persistent effect (times 1/eps_E);
+. * rf_star: reduced form implied by beta* (beta* x first stage)
+. use "$SO/main_results.dta", clear
+
+. gen double gap = .
+(9 missing values generated)
+
+. gen double Ebar = .
+(9 missing values generated)
+
+. foreach smp in pre bar pool {
+  2.     foreach spec in main b25 ext {
+  3.         replace gap = `g_`smp'_`spec'' if sample == "`smp'" & spec == "`spec'"
+  4.         replace Ebar = `e_`smp'_`spec'' if sample == "`smp'" & spec == "`spec'"
+  5.     }
+  6. }
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+(1 real change made)
+
+. gen double bstar = gap / Ebar
+
+. gen double mde80 = (invnormal(0.975) + invnormal(0.80)) * se
+
+. gen double power = normal(abs(bstar) / se - invnormal(0.975)) + normal(-abs(bstar) / se - invnormal(0.975))
+
+. gen double bound = abs(ar_lo) / abs(bstar)
+
+. gen double rf_star = bstar * fs_b
+
+. keep sample spec N b se ar_lo ar_hi fs_b rf_b rf_se gap Ebar bstar mde80 power bound rf_star
+
+. save "$SO/bounds.dta", replace
+file <package>/results/b2000/output/bounds.dta saved
+
+. export delimited using "$SO/bounds.csv", replace
+file <package>/results/b2000/output/bounds.csv saved
+
+. list sample spec gap Ebar bstar mde80 power bound, noobs
+
+  +-----------------------------------------------------------------------------------------+
+  | sample   spec          gap        Ebar        bstar       mde80       power       bound |
+  |-----------------------------------------------------------------------------------------|
+  |    pre   main   -.50415343   4.2237522   -.11936151   .27282335    .2321181   2.2871695 |
+  |    pre    b25   -.68042258   4.5472664   -.14963332   .34083057   .23340768   2.2989532 |
+  |    pre    ext   -.59079007   4.3835678   -.13477379   .20516225   .45248586   1.5507466 |
+  |    bar   main   -.52377582   5.1139309   -.10242137   .17489527   .37490355    .5467609 |
+  |    bar    b25   -.50820833   4.1972505   -.12108125   .18697314   .44216106   1.6187477 |
+  |-----------------------------------------------------------------------------------------|
+  |    bar    ext   -.51661143   4.6921071   -.11010222   .11083271    .7947915   .59944293 |
+  |   pool   main   -.51999235   4.9139061   -.10582057   .12382428   .66796354   .37799833 |
+  |   pool    b25   -.55064275     4.28448   -.12852032   .14690264   .68831008   1.4238993 |
+  |   pool    ext   -.53429937   4.6192369   -.11566832   .09231006   .93949382   .63976031 |
+  +-----------------------------------------------------------------------------------------+
+
+. quietly summarize rf_star if sample == "pool" & spec == "ext"
+
+. local rfstar = r(mean)
+
+. quietly summarize rf_se if sample == "pool" & spec == "main"
+
+. local rfse = r(mean)
+
+. use "$SO/checks.dta", clear
+
+. quietly summarize b if sample == "pool" & strpos(name, "placebo 2002-08: all surveys to 2012") == 1
+
+. post `D' ("derived") ("placebo, all surveys to 2012: coefficient / benchmark reduced form (pooled 19-30)") (r(mean) 
+> / `rfstar')
+
+. quietly summarize se if sample == "youth" & strpos(name, "anticipation placebo") == 1 & strpos(name, "ages 15-29") >
+>  0
+
+. post `D' ("derived") ("youth placebo SE (15-29) / reduced-form SE, pooled 19-24") (r(mean) / `rfse')
+
+. 
+. postclose `D'
+
+. postclose `V'
+
+. use "$SO/sample_description.dta", clear
+
+. export delimited using "$SO/sample_description.csv", replace
+file <package>/results/b2000/output/sample_description.csv saved
+
+. list, noobs abbreviate(20) separator(0)
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |       file                                                                                item        value |
+  |-------------------------------------------------------------------------------------------------------------|
+  | barometers                                                       CIS barometers in the extract          282 |
+  | barometers                                                                     distinct months          282 |
+  | barometers                                                                first month (yyyymm)       200001 |
+  | barometers                                                                 last month (yyyymm)       202610 |
+  | barometers                                barometers without left-right answers (studies 2997)            1 |
+  | barometers                                                  barometers with left-right answers          281 |
+  | barometers                                            telephone (CATI) barometers, Apr 2020 on           66 |
+  | barometers                                                                         respondents       801003 |
+  | barometers                                         respondents with a left-right answer (1-10)       663744 |
+  | barometers                                        respondents answering don't know / no answer       134788 |
+  | barometers                                                 aged 19-24 with a left-right answer        49382 |
+  | barometers                      aged 19-30, exposed as teens (W > 0), with a left-right answer        37454 |
+  | barometers                            respondents without a province (Ceuta, Melilla, missing)            0 |
+  |      youth                                                    CIS youth surveys in the extract           25 |
+  |      youth                                                                          first year         2002 |
+  |      youth                                                                           last year         2009 |
+  |      youth                                                                         respondents        36581 |
+  |      youth                                                respondents with a left-right answer        24388 |
+  |      youth                                                 aged 15-29 with a left-right answer        24388 |
+  |      youth                       in cohorts with teen years in 2010-16 (W > 0), with an answer          428 |
+  |   analysis                                   pre-election: ages 19-24 with W > 0 and an answer         5860 |
+  |   analysis                  pre-election: ages 19-30, exposed as teens (W > 0), with an answer        11581 |
+  |   analysis                                                               pre-election: surveys            8 |
+  |   analysis                                     barometers: ages 19-24 with W > 0 and an answer        20219 |
+  |   analysis                    barometers: ages 19-30, exposed as teens (W > 0), with an answer        37454 |
+  |   analysis                                                                 barometers: surveys          282 |
+  |  benchmark                                                      pre main: gap, women minus men   -.50415343 |
+  |  benchmark                                                           pre main: mean exposure E    4.2237522 |
+  |  benchmark                                                      pre main: beta* = gap / mean E   -.11936151 |
+  |  benchmark                                                       pre b25: gap, women minus men   -.68042258 |
+  |  benchmark                                                            pre b25: mean exposure E    4.5472664 |
+  |  benchmark                                                       pre b25: beta* = gap / mean E   -.14963332 |
+  |  benchmark                                                       pre ext: gap, women minus men   -.59079007 |
+  |  benchmark                                                            pre ext: mean exposure E    4.3835678 |
+  |  benchmark                                                       pre ext: beta* = gap / mean E   -.13477379 |
+  |  benchmark                                                      bar main: gap, women minus men   -.52377582 |
+  |  benchmark                                                           bar main: mean exposure E    5.1139309 |
+  |  benchmark                                                      bar main: beta* = gap / mean E   -.10242137 |
+  |  benchmark                                                       bar b25: gap, women minus men   -.50820833 |
+  |  benchmark                                                            bar b25: mean exposure E    4.1972505 |
+  |  benchmark                                                       bar b25: beta* = gap / mean E   -.12108125 |
+  |  benchmark                                                       bar ext: gap, women minus men   -.51661143 |
+  |  benchmark                                                            bar ext: mean exposure E    4.6921071 |
+  |  benchmark                                                       bar ext: beta* = gap / mean E   -.11010222 |
+  |  benchmark                                                     pool main: gap, women minus men   -.51999235 |
+  |  benchmark                                                          pool main: mean exposure E    4.9139061 |
+  |  benchmark                                                     pool main: beta* = gap / mean E   -.10582057 |
+  |  benchmark                                                      pool b25: gap, women minus men   -.55064275 |
+  |  benchmark                                                           pool b25: mean exposure E      4.28448 |
+  |  benchmark                                                      pool b25: beta* = gap / mean E   -.12852032 |
+  |  benchmark                                                      pool ext: gap, women minus men   -.53429937 |
+  |  benchmark                                                           pool ext: mean exposure E    4.6192369 |
+  |  benchmark                                                      pool ext: beta* = gap / mean E   -.11566832 |
+  |    derived   placebo, all surveys to 2012: coefficient / benchmark reduced form (pooled 19-30)     .4748725 |
+  |    derived                            youth placebo SE (15-29) / reduced-form SE, pooled 19-24    11.226613 |
+  +-------------------------------------------------------------------------------------------------------------+
+
+. use "$SO/variable_dictionary.dta", clear
+
+. export delimited using "$SO/variable_dictionary.csv", replace
+file <package>/results/b2000/output/variable_dictionary.csv saved
+
+. display "dictionary rows: " _N
+dictionary rows: 217
+
+. 
+. * FID coverage tables written by 03/04 (original FID wording, FID code, first and last month)
+. foreach f in barometers youth {
+  2.     use "$SO/variables_`f'.dta", clear
+  3.     export delimited using "$SO/variables_`f'.csv", replace
+  4. }
+file <package>/results/b2000/output/variables_barometers.csv saved
+file <package>/results/b2000/output/variables_youth.csv saved
+
+. 
+. *------------------------------------------------------------------ the instrument and the estimation panel
+. * Descriptions of the instrument and of the estimation sample. Telecom data and sample
+. * counts only: no outcome enters and nothing here is a test.
+. 
+. *---- 1. thirds of the provinces by C_p, and C_p and the cable share across provinces
+. use prov province C cable using "$SD/province.dta", clear
+
+. assert _N == 50
+
+. xtile C3 = C, nquantiles(3)
+
+. label variable C3 "Third of the 50 provinces by C_p (1 = lowest)"
+
+. tempname S
+
+. postfile `S' str60 item double value str40 province using "$SO/instrument_summary.dta", replace
+
+. quietly summarize C
+
+. post `S' ("C_p: mean") (r(mean)) ("")
+
+. post `S' ("C_p: standard deviation") (r(sd)) ("")
+
+. sort C prov
+
+. post `S' ("C_p: minimum") (C[1]) (province[1])
+
+. post `S' ("C_p: maximum") (C[_N]) (province[_N])
+
+. quietly summarize cable
+
+. post `S' ("cable share 2007: mean") (r(mean)) ("")
+
+. gsort -cable prov
+
+. post `S' ("cable share 2007: maximum") (cable[1]) (province[1])
+
+. quietly count if cable == 0
+
+. post `S' ("provinces with no cable lines in 2007") (r(N)) ("")
+
+. quietly correlate C cable
+
+. post `S' ("correlation of C_p and the 2007 cable share") (r(rho)) ("")
+
+. forvalues k = 1/3 {
+  2.     quietly summarize C if C3 == `k'
+  3.     post `S' ("third `k' of C_p: provinces") (r(N)) ("")
+  4.     post `S' ("third `k' of C_p: lowest C_p") (r(min)) ("")
+  5.     post `S' ("third `k' of C_p: highest C_p") (r(max)) ("")
+  6.     post `S' ("third `k' of C_p: mean C_p") (r(mean)) ("")
+  7.     quietly summarize cable if C3 == `k'
+  8.     post `S' ("third `k' of C_p: mean cable share 2007") (r(mean)) ("")
+  9.     quietly count if C3 == `k' & cable == 0
+ 10.     post `S' ("third `k' of C_p: provinces with no cable lines in 2007") (r(N)) ("")
+ 11. }
+
+. postclose `S'
+
+. keep prov C3
+
+. tempfile c3
+
+. save `c3'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. 
+. *---- 2. fiber and cable lines in the 50 provinces, by year (raw CNMC records, as step 07)
+. import delimited using "$DER/cnmc/cnmc_records.csv", varnames(1) encoding("utf-8") ///
+>     stringcols(3/12) clear
+(15 vars, 33,128 obs)
+
+. rename (anno provincia) (year province)
+
+. drop if inlist(province, "Ceuta", "Melilla")
+(1,030 observations deleted)
+
+. keep if servicio == "Banda ancha fija"
+(18,708 observations deleted)
+
+. gen double v = cond(missing(lineas_o_accesos), 0, lineas_o_accesos)
+
+. gen double ftth  = v * (strpos(tecnologia_de_acceso_baf, "banda ancha FTTH") > 0)
+
+. gen double hfc   = v * (strpos(tecnologia_de_acceso_baf, "banda ancha HFC") > 0)
+
+. gen double allbb = v
+
+. collapse (sum) ftth hfc allbb, by(province year)
+
+. assert _N == 50 * 19
+
+. merge m:1 province using "$SD/province.dta", keepusing(prov cable) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               950  
+    -----------------------------------------
+
+. * check: the 2007 cable share recomputed here is the one behind C_p (stored to 4 decimals)
+. assert abs(hfc / allbb - cable) < 0.0000501 if year == 2007
+
+. collapse (sum) ftth hfc, by(year)
+
+. gen double hfc_fast = hfc * (year >= 2010)
+
+. gen double cable_share_fast = hfc_fast / (ftth + hfc_fast) if ftth + hfc_fast > 0
+(1 missing value generated)
+
+. label variable ftth             "Fiber-to-the-home lines, 50 provinces"
+
+. label variable hfc              "Cable (HFC) lines, 50 provinces"
+
+. label variable hfc_fast         "Cable lines counted as fast (from 2010)"
+
+. label variable cable_share_fast "Cable share of fast lines"
+
+. keep year ftth hfc hfc_fast cable_share_fast
+
+. tempfile nat
+
+. save `nat'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. 
+. *---- 3. fast lines per 100 people by year: slope on C_p and means by third
+. import delimited using "$DER/cnmc/province_year_highspeed.csv", varnames(1) encoding("utf-8") asdouble clear
+(4 vars, 950 obs)
+
+. merge m:1 province using "$SD/province.dta", keepusing(prov Cz) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               950  
+    -----------------------------------------
+
+. merge m:1 prov using `c3', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               950  
+    -----------------------------------------
+
+. assert _N == 50 * 19
+
+. tempname R
+
+. postfile `R' int year double(b se lo hi m_low m_mid m_high) using "$SO/rollout_by_C.dta", replace
+
+. forvalues y = 2007/2025 {
+  2.     quietly regress highspeed_lines_per100 Cz if year == `y', vce(robust)
+  3.     local b  = _b[Cz]
+  4.     local se = _se[Cz]
+  5.     local tq = invttail(e(df_r), 0.025)
+  6.     forvalues k = 1/3 {
+  7.         quietly summarize highspeed_lines_per100 if year == `y' & C3 == `k', meanonly
+  8.         local m`k' = r(mean)
+  9.     }
+ 10.     post `R' (`y') (`b') (`se') (`b' - `tq' * `se') (`b' + `tq' * `se') (`m1') (`m2') (`m3')
+ 11. }
+
+. postclose `R'
+
+. use "$SO/rollout_by_C.dta", clear
+
+. merge 1:1 year using `nat', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                19  
+    -----------------------------------------
+
+. gen double gap_high_low = m_high - m_low
+
+. label variable b            "Slope of fast lines per 100 on C_p (1 SD), 50 provinces"
+
+. label variable se           "Robust standard error of the slope"
+
+. label variable lo           "95% interval, t(48), lower end"
+
+. label variable hi           "95% interval, t(48), upper end"
+
+. label variable m_low        "Mean fast lines per 100, lowest third of C_p"
+
+. label variable m_mid        "Mean fast lines per 100, middle third of C_p"
+
+. label variable m_high       "Mean fast lines per 100, highest third of C_p"
+
+. label variable gap_high_low "Highest-third mean minus lowest-third mean"
+
+. save "$SO/rollout_by_C.dta", replace
+file <package>/results/b2000/output/rollout_by_C.dta saved
+
+. export delimited using "$SO/rollout_by_C.csv", replace
+file <package>/results/b2000/output/rollout_by_C.csv saved
+
+. list year b se m_low m_mid m_high gap_high_low cable_share_fast, noobs abbreviate(16) separator(0)
+
+  +-----------------------------------------------------------------------------------------------------+
+  | year            b          se       m_low       m_mid      m_high   gap_high_low   cable_share_fast |
+  |-----------------------------------------------------------------------------------------------------|
+  | 2007            0           0           0           0           0              0                  . |
+  | 2008   -.00083397     .000474   .00252941   .00335294    .0014375     -.00109191                  0 |
+  | 2009    .01117523   .01298803   .00988235   .01158824       .0355      .02561765                  0 |
+  | 2010    2.2514509   .26858304   2.0688235   3.9327059   7.2869375       5.218114          .97161382 |
+  | 2011     2.342958   .30012375   2.1915882   4.1102941   7.6691875      5.4775993          .92376485 |
+  | 2012    2.3097314   .29567134   2.2609412   4.3190588    7.647625      5.3866838          .86511686 |
+  | 2013    2.3258398   .33091909   2.4115294   4.5276471   7.8761875      5.4646581          .77384965 |
+  | 2014    2.3407188   .38482373   3.5888235   6.1661176       9.156      5.5671765          .58962256 |
+  | 2015    2.4491876   .43604655   6.2135294   9.4581765   12.030437      5.8169081          .44728677 |
+  | 2016    2.5146168   .56250905   9.8445882      12.931   15.795125      5.9505368          .35187833 |
+  | 2017    2.1317982   .61755861   13.607706   16.391765   18.582563      4.9748566          .28660623 |
+  | 2018    1.8940909   .75174646   17.375294   19.717294   21.789375      4.4140809          .21836282 |
+  | 2019    1.3494392   .78863357   21.845824   23.084353   25.175937       3.330114          .18091384 |
+  | 2020    1.1157226   .75979301   25.307059   26.056471   28.151312      2.8442537          .15627138 |
+  | 2021     .9378155   .76997403   28.153471   28.163471   30.705188      2.5517169          .12886516 |
+  | 2022    .70589259   .78250739   30.382176   29.788118   32.640375      2.2581985          .10888126 |
+  | 2023    .60175383   .76711186   32.910765   31.914235   35.095562      2.1847978          .08925056 |
+  | 2024    .45474744   .56351401      35.601   35.428882   37.072938      1.4719375          .07134968 |
+  | 2025    .54692533   .57810689   36.847941   37.152765   38.617937      1.7699963          .05545882 |
+  +-----------------------------------------------------------------------------------------------------+
+
+. 
+. *---- 4. teen exposure E_pc by birth year and third of C_p
+. use "$SD/exposure_pc.dta", clear
+
+. merge m:1 prov using `c3', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             1,400  
+    -----------------------------------------
+
+. collapse (mean) E, by(cohort C3)
+
+. reshape wide E, i(cohort) j(C3)
+(j = 1 2 3)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               84   ->   28          
+Number of variables                   3   ->   4           
+j variable (3 values)                C3   ->   (dropped)
+xij variables:
+                                      E   ->   E1 E2 E3
+-----------------------------------------------------------------------------
+
+. rename (E1 E2 E3) (E_low E_mid E_high)
+
+. gen byte W = 0
+
+. forvalues a = 13/18 {
+  2.     quietly replace W = W + inrange(cohort + `a', 2010, 2016)
+  3. }
+
+. gen double E_gap = E_high - E_low
+
+. label variable W      "W_c: teen years (13-18) in 2010-16"
+
+. label variable E_low  "Mean E_pc, lowest third of C_p"
+
+. label variable E_mid  "Mean E_pc, middle third of C_p"
+
+. label variable E_high "Mean E_pc, highest third of C_p"
+
+. label variable E_gap  "Highest-third mean minus lowest-third mean"
+
+. order cohort W E_low E_mid E_high E_gap
+
+. save "$SO/exposure_by_cohort_C.dta", replace
+file <package>/results/b2000/output/exposure_by_cohort_C.dta saved
+
+. export delimited using "$SO/exposure_by_cohort_C.csv", replace
+file <package>/results/b2000/output/exposure_by_cohort_C.csv saved
+
+. list, noobs abbreviate(10) separator(0)
+
+  +------------------------------------------------------------+
+  | cohort   W       E_low       E_mid      E_high       E_gap |
+  |------------------------------------------------------------|
+  |   1980   0           0           0           0           0 |
+  |   1981   0           0           0           0           0 |
+  |   1982   0           0           0           0           0 |
+  |   1983   0           0           0           0           0 |
+  |   1984   0           0           0           0           0 |
+  |   1985   0           0           0           0           0 |
+  |   1986   0           0           0           0           0 |
+  |   1987   0           0           0           0           0 |
+  |   1988   0           0           0           0           0 |
+  |   1989   0           0           0           0           0 |
+  |   1990   0           0           0           0           0 |
+  |   1991   0           0           0           0           0 |
+  |   1992   1   .34494118   .65547059      1.2145   .86955882 |
+  |   1993   2   .71011765   1.3405882     2.49275   1.7826324 |
+  |   1994   3   1.0868824   2.0603529   3.7673125   2.6804301 |
+  |   1995   4   1.4887647       2.815        5.08   3.5912353 |
+  |   1996   5   2.0869412   3.8426471   6.6060625   4.5191213 |
+  |   1997   6   3.1225882   5.4188824   8.6111875   5.4885993 |
+  |   1998   6   4.4185294   6.9187647   10.029125   5.6105956 |
+  |   1999   5   4.0533529   6.2335882    8.750875   4.6975221 |
+  |   2000   4   3.6763529   5.5138235    7.476375   3.8000221 |
+  |   2001   3   3.2744706   4.7591765   6.1635625   2.8890919 |
+  |   2002   2   2.6762941   3.7315882   4.6375625   1.9612684 |
+  |   2003   1   1.6407059   2.1551765      2.6325   .99179412 |
+  |   2004   0           0           0           0           0 |
+  |   2005   0           0           0           0           0 |
+  |   2006   0           0           0           0           0 |
+  |   2007   0           0           0           0           0 |
+  +------------------------------------------------------------+
+
+. 
+. *---- 5. the pooled estimation samples of Table 1 (exactly as ivfe in 10_main)
+. use "$SO/main_results.dta", clear
+
+. foreach sp in main b25 ext {
+  2.     quietly summarize N if sample == "pool" & spec == "`sp'", meanonly
+  3.     local N_`sp' = r(mean)
+  4. }
+
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 19, 30) & cohort_modal <= 2003
+(818,515 observations deleted)
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. tempname P
+
+. postfile `P' str6 spec str60 item double value using "$SO/panel_structure.dta", replace
+
+. foreach sp in main b25 ext {
+  2.     if "`sp'" == "main" local s2 "inrange(age, 19, 24) & W_modal > 0"
+  3.     if "`sp'" == "b25"  local s2 "inrange(age, 25, 30) & W_modal > 0"
+  4.     if "`sp'" == "ext"  local s2 "inrange(age, 19, 30) & W_modal > 0"
+  5.     capture drop touse
+  6.     gen byte touse = `s2' & !missing(ideol, D_modal, Z_modal, prov)
+  7.     foreach f of local FE {
+  8.         quietly replace touse = 0 if missing(`f')
+  9.     }
+ 10.     drop_singletons touse, fe(`FE')
+ 11.     quietly count if touse
+ 12.     assert r(N) == `N_`sp''
+ 13.     post `P' ("`sp'") ("respondents") (`N_`sp'')
+ 14.     forvalues s = 1/2 {
+ 15.         quietly count if touse & source == `s'
+ 16.         post `P' ("`sp'") ("respondents, source `s'") (r(N))
+ 17.         tempvar ts
+ 18.         egen byte `ts' = tag(study) if touse & source == `s'
+ 19.         quietly count if `ts' == 1
+ 20.         post `P' ("`sp'") ("surveys, source `s'") (r(N))
+ 21.         drop `ts'
+ 22.     }
+ 23.     quietly count if touse & female
+ 24.     post `P' ("`sp'") ("women") (r(N))
+ 25.     quietly summarize cohort_modal if touse
+ 26.     post `P' ("`sp'") ("first birth year") (r(min))
+ 27.     post `P' ("`sp'") ("last birth year") (r(max))
+ 28.     quietly summarize year if touse
+ 29.     post `P' ("`sp'") ("first interview year") (r(min))
+ 30.     post `P' ("`sp'") ("last interview year") (r(max))
+ 31.     tempvar tc nw nm nc
+ 32.     egen byte `tc' = tag(fe_pc) if touse
+ 33.     bysort fe_pc: egen long `nc' = total(touse)
+ 34.     bysort fe_pc: egen long `nw' = total(touse & female)
+ 35.     bysort fe_pc: egen long `nm' = total(touse & !female)
+ 36.     quietly count if `tc' == 1
+ 37.     post `P' ("`sp'") ("province x cohort cells") (r(N))
+ 38.     quietly count if `tc' == 1 & `nw' > 0 & `nm' > 0
+ 39.     post `P' ("`sp'") ("province x cohort cells with women and men") (r(N))
+ 40.     quietly summarize `nc' if `tc' == 1, detail
+ 41.     post `P' ("`sp'") ("respondents per cell: mean") (r(mean))
+ 42.     post `P' ("`sp'") ("respondents per cell: median") (r(p50))
+ 43.     post `P' ("`sp'") ("respondents per cell: minimum") (r(min))
+ 44.     post `P' ("`sp'") ("respondents per cell: maximum") (r(max))
+ 45.     tempvar ty
+ 46.     egen byte `ty' = tag(year) if touse
+ 47.     quietly count if `ty' == 1
+ 48.     post `P' ("`sp'") ("interview years") (r(N))
+ 49.     drop `tc' `nw' `nm' `nc' `ty'
+ 50.     if "`sp'" == "main" {
+ 51.         preserve
+ 52.         keep if touse
+ 53.         gen long n_pre = source == 1
+ 54.         gen long n_bar = source == 2
+ 55.         gen long n_women = female == 1
+ 56.         gen long n_men = female == 0
+ 57.         gen long n = 1
+ 58.         collapse (sum) n n_pre n_bar n_women n_men (min) y_first = year (max) y_last = year ///
+>             (mean) W = W_modal E_mean = E_modal, by(cohort_modal)
+ 59.         rename cohort_modal cohort
+ 60.         label variable n       "Respondents"
+ 61.         label variable n_pre   "Respondents, pre-election surveys"
+ 62.         label variable n_bar   "Respondents, barometers"
+ 63.         label variable y_first "First interview year"
+ 64.         label variable y_last  "Last interview year"
+ 65.         label variable W       "W_c"
+ 66.         label variable E_mean  "Mean E_pc over the cohort's respondents"
+ 67.         save "$SO/panel_by_cohort.dta", replace
+ 68.         export delimited using "$SO/panel_by_cohort.csv", replace
+ 69.         list, noobs abbreviate(10) separator(0)
+ 70.         restore
+ 71.     }
+ 72. }
+(132,766 observations deleted)
+file <package>/results/b2000/output/panel_by_cohort.dta saved
+file <package>/results/b2000/output/panel_by_cohort.csv saved
+
+  +------------------------------------------------------------------------------------+
+  | cohort      n   n_pre   n_bar   n_women   n_men   y_first   y_last   W      E_mean |
+  |------------------------------------------------------------------------------------|
+  |   1992   1918     467    1451       899    1019      2011     2017   1   .72882847 |
+  |   1993   1620     292    1328       759     861      2012     2018   2   1.4563136 |
+  |   1994   1841     443    1398       869     972      2013     2019   3   2.2541434 |
+  |   1995   1972     630    1342       906    1066      2014     2020   4   3.2486582 |
+  |   1996   2076     593    1483       971    1105      2015     2021   5   4.4345135 |
+  |   1997   1925     264    1661       928     997      2016     2022   6   6.5946083 |
+  |   1998   2341     545    1796      1099    1242      2017     2023   6   8.6066113 |
+  |   1999   2582     607    1975      1222    1360      2018     2024   5   7.7591359 |
+  |   2000   2574     438    2136      1238    1336      2019     2025   4   7.1908221 |
+  |   2001   2409     226    2183      1030    1379      2020     2026   3   6.2106791 |
+  |   2002   2645     685    1960      1162    1483      2021     2026   2   4.6993342 |
+  |   2003   2148     666    1482       926    1222      2022     2026   1   2.7019837 |
+  +------------------------------------------------------------------------------------+
+
+. postclose `P'
+
+. foreach f in instrument_summary panel_structure {
+  2.     use "$SO/`f'.dta", clear
+  3.     export delimited using "$SO/`f'.csv", replace
+  4.     list, noobs abbreviate(24) separator(0)
+  5. }
+file <package>/results/b2000/output/instrument_summary.csv saved
+
+  +------------------------------------------------------------------------------+
+  |                                                  item       value   province |
+  |------------------------------------------------------------------------------|
+  |                                             C_p: mean     .435534            |
+  |                               C_p: standard deviation   .10982886            |
+  |                                          C_p: minimum       .1945     Teruel |
+  |                                          C_p: maximum       .6371   Albacete |
+  |                                cable share 2007: mean     .225804            |
+  |                             cable share 2007: maximum       .5163   Albacete |
+  |                 provinces with no cable lines in 2007           2            |
+  |           correlation of C_p and the 2007 cable share     .903105            |
+  |                             third 1 of C_p: provinces          17            |
+  |                            third 1 of C_p: lowest C_p       .1945            |
+  |                           third 1 of C_p: highest C_p       .3732            |
+  |                              third 1 of C_p: mean C_p   .31577647            |
+  |                 third 1 of C_p: mean cable share 2007   .10178235            |
+  | third 1 of C_p: provinces with no cable lines in 2007           2            |
+  |                             third 2 of C_p: provinces          17            |
+  |                            third 2 of C_p: lowest C_p       .3787            |
+  |                           third 2 of C_p: highest C_p       .5156            |
+  |                              third 2 of C_p: mean C_p   .43590588            |
+  |                 third 2 of C_p: mean cable share 2007   .20868824            |
+  | third 2 of C_p: provinces with no cable lines in 2007           0            |
+  |                             third 3 of C_p: provinces          16            |
+  |                            third 3 of C_p: lowest C_p       .5186            |
+  |                           third 3 of C_p: highest C_p       .6371            |
+  |                              third 3 of C_p: mean C_p   .56238125            |
+  |                 third 3 of C_p: mean cable share 2007    .3757625            |
+  | third 3 of C_p: provinces with no cable lines in 2007           0            |
+  +------------------------------------------------------------------------------+
+file <package>/results/b2000/output/panel_structure.csv saved
+
+  +---------------------------------------------------------------+
+  | spec                                         item       value |
+  |---------------------------------------------------------------|
+  | main                                  respondents       26051 |
+  | main                        respondents, source 1        5856 |
+  | main                            surveys, source 1           7 |
+  | main                        respondents, source 2       20195 |
+  | main                            surveys, source 2         155 |
+  | main                                        women       12009 |
+  | main                             first birth year        1992 |
+  | main                              last birth year        2003 |
+  | main                         first interview year        2011 |
+  | main                          last interview year        2026 |
+  | main                      province x cohort cells         600 |
+  | main   province x cohort cells with women and men         599 |
+  | main                   respondents per cell: mean   43.418333 |
+  | main                 respondents per cell: median          30 |
+  | main                respondents per cell: minimum           2 |
+  | main                respondents per cell: maximum         395 |
+  | main                              interview years          16 |
+  |  b25                                  respondents       22946 |
+  |  b25                        respondents, source 1        5720 |
+  |  b25                            surveys, source 1           4 |
+  |  b25                        respondents, source 2       17226 |
+  |  b25                            surveys, source 2          90 |
+  |  b25                                        women       10538 |
+  |  b25                             first birth year        1992 |
+  |  b25                              last birth year        2001 |
+  |  b25                         first interview year        2017 |
+  |  b25                          last interview year        2026 |
+  |  b25                      province x cohort cells         499 |
+  |  b25   province x cohort cells with women and men         494 |
+  |  b25                   respondents per cell: mean   45.983968 |
+  |  b25                 respondents per cell: median          28 |
+  |  b25                respondents per cell: minimum           2 |
+  |  b25                respondents per cell: maximum         518 |
+  |  b25                              interview years          10 |
+  |  ext                                  respondents       49010 |
+  |  ext                        respondents, source 1       11577 |
+  |  ext                            surveys, source 1           7 |
+  |  ext                        respondents, source 2       37433 |
+  |  ext                            surveys, source 2         155 |
+  |  ext                                        women       22554 |
+  |  ext                             first birth year        1992 |
+  |  ext                              last birth year        2003 |
+  |  ext                         first interview year        2011 |
+  |  ext                          last interview year        2026 |
+  |  ext                      province x cohort cells         600 |
+  |  ext   province x cohort cells with women and men         600 |
+  |  ext                   respondents per cell: mean   81.683333 |
+  |  ext                 respondents per cell: median          54 |
+  |  ext                respondents per cell: minimum           7 |
+  |  ext                respondents per cell: maximum         757 |
+  |  ext                              interview years          16 |
+  +---------------------------------------------------------------+
+
+. 
+end of do-file

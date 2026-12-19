@@ -1,0 +1,1708 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/12_dose_response.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:45:54
+==== 12_dose_response ====  19 Dec 2026 05:45:54
+
+. *==============================================================================
+. * 12_dose_response.do -- does the marginal effect of exposure decline with exposure?
+. *
+. * Dose response with saturation: G(E) = -K * phi(E) with
+. * phi(E) = u*E / (1 + u*E): the gap responds to exposure at a decreasing rate and
+. * saturates. Four tests, all with the fixed effects of 10_main:
+. *  (a) reduced-form dose response: Female x C_p x 1{W_c in 1-2, 3-4, 5-6}, with the
+. *      unexposed cohorts (W_c = 0) as the base (ages 19-30)
+. *  (b) piecewise-linear 2SLS. Two segments (knot at E = 4, about the median among exposed
+. *      cohorts) in both samples; three segments ([0,2], [2,5], [5,max]) in the 19-30
+. *      sample only. Instruments: Female x C_p x W-bin indicators. In the 19-24 sample all
+. *      cohorts have W >= 1, so the three bins sum to Female x C_p (absorbed by the
+. *      province x sex effects) and only two bin contrasts are available.
+. *  (c) quadratic 2SLS: Female x E and Female x E^2/10, instruments Female x C_p x W,
+. *      Female x C_p x W^2/6, Female x C_p^2 x W^2/6 (one over-identifying restriction);
+. *      marginal effects dG/dE at E = 1, 4, 8, 12
+. *  (d) the theory's functional form: regressor Female x E/(1+u*E) for a grid of u
+. *      (u = 0 is linear), instruments Female x C_p x W and Female x C_p x W^2/6; the
+. *      over-identification test (Hansen J, cluster-robust) asks which curvature the two
+. *      instruments agree on. Coefficient beta on E/(1+uE) implies saturation level
+. *      K = -beta/u. For each u, beta is also tested against the whole-gap benchmark
+. *      beta*(u) = gap * (1 + u*Ebar) / Ebar, the value at which exposure with curvature u
+. *      would produce the whole in-sample gap at the mean exposure (gap and Ebar computed
+. *      before singleton drops).
+. * Implementation: within each sample the fixed effects are partialled out once for all
+. * variables (same singleton drops and k_fe as ivfem/olsfe), then ivdm/olsdm estimate.
+. * Output: $SO/dose_results.csv; $SO/dose_curve.csv (implied G(E) - G(0) with SEs on a grid
+. *         of E for the two splines, the quadratic and the linear model, for the figure)
+. *==============================================================================
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 19, 30) & cohort_modal <= 2003   // no cohorts whose teen years all fall
+>  after 2016
+(818,515 observations deleted)
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. * endogenous regressors
+. gen double D_t1 = female * min(E_modal, 4)
+
+. gen double D_t2 = female * max(E_modal - 4, 0)
+
+. gen double D_s1 = female * min(E_modal, 2)
+
+. gen double D_s2 = female * max(min(E_modal, 5) - 2, 0)
+
+. gen double D_s3 = female * max(E_modal - 5, 0)
+
+. gen double D_q2 = female * E_modal^2 / 10
+
+. local ulist 0 0.1 0.25 0.5 1 2 5
+
+. local j 0
+
+. foreach u of local ulist {
+  2.     local ++j
+  3.     gen double X`j' = female * E_modal / (1 + `u' * E_modal)
+  4. }
+
+. * instruments
+. gen double Zb12 = female * Cz * inrange(W_modal, 1, 2)
+
+. gen double Zb34 = female * Cz * inrange(W_modal, 3, 4)
+
+. gen double Zb56 = female * Cz * inrange(W_modal, 5, 6)
+
+. gen double Zq1  = female * Cz * W_modal
+
+. gen double Zq2  = female * Cz * W_modal^2 / 6
+
+. gen double Zq3  = female * Cz^2 * W_modal^2 / 6
+
+. summarize E_modal if W_modal > 0, detail
+
+      E_pc at the modal cohort: teen-average fast lines
+                  per 100 (2010-16 window)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%          .24              0
+ 5%         .507              0
+10%         .769              0       Obs              53,867
+25%        1.709              0       Sum of wgt.      53,867
+
+50%        3.752                      Mean           4.527104
+                        Largest       Std. dev.      3.400389
+75%        6.439         15.276
+90%        9.744         15.276       Variance       11.56264
+95%       11.724         15.276       Skewness       .8621253
+99%       13.769         15.276       Kurtosis       3.000861
+
+. 
+. * implied exposure-gap curve G(E) - G(0) and its SE from the last estimates, on a grid of E
+. capture program drop dose_curve
+
+. program define dose_curve
+  1.     syntax, handle(string) sample(string) spec(string) model(string)
+  2.     forvalues i = 0/30 {
+  3.         local E = `i' / 2
+  4.         if "`model'" == "spline"    local w "`=min(`E', 2)' `=max(min(`E', 5) - 2, 0)' `=max(`E' - 5, 0)'"
+  5.         if "`model'" == "spline2"   local w "`=min(`E', 4)' `=max(`E' - 4, 0)'"
+  6.         if "`model'" == "quadratic" local w "`E' `=`E'^2 / 10'"
+  7.         if "`model'" == "linear"    local w "`E'"
+  8.         if "`model'" == "spline"    local t "D_s1 D_s2 D_s3"
+  9.         if "`model'" == "spline2"   local t "D_t1 D_t2"
+ 10.         if "`model'" == "quadratic" local t "D_modal D_q2"
+ 11.         if "`model'" == "linear"    local t "X1"
+ 12.         local expr
+ 13.         local k 0
+ 14.         foreach c of local w {
+ 15.             local ++k
+ 16.             if `c' != 0 {
+ 17.                 local term : word `k' of `t'
+ 18.                 local expr = cond("`expr'" == "", "`c'*`term'", "`expr' + `c'*`term'")
+ 19.             }
+ 20.         }
+ 21.         if "`expr'" == "" {
+ 22.             post `handle' ("`sample'") ("`spec'") ("`model'") (`E') (0) (0)
+ 23.         }
+ 24.         else {
+ 25.             quietly lincom `expr'
+ 26.             post `handle' ("`sample'") ("`spec'") ("`model'") (`E') (r(estimate)) (r(se))
+ 27.         }
+ 28.     }
+ 29. end
+
+. 
+. tempname R K
+
+. postfile `K' str6 sample str6 spec str10 model E G se using "$SO/dose_curve.dta", replace
+
+. postfile `R' str6 sample str6 spec str10 test str14 term b se p N str80 note using "$SO/dose_results.dta", replace
+
+. foreach smp in pre pool {
+  2.     if "`smp'" == "pre"  local cond "source == 1"
+  3.     if "`smp'" == "pool" local cond "inlist(source, 1, 2)"
+  4.     foreach spec in ext main {
+  5.         if "`spec'" == "main" local s2 "inrange(age, 19, 24) & W_modal > 0"
+  6.         if "`spec'" == "ext"  local s2 "inrange(age, 19, 30)"
+  7.         tempvar touse
+  8.         quietly gen byte `touse' = (`cond') & (`s2') & !missing(ideol, E_modal, Cz, W_modal, prov)
+  9.         foreach f of local FE {
+ 10.             quietly replace `touse' = 0 if missing(`f')
+ 11.         }
+ 12.         quietly summarize ideol if `touse' & female == 1
+ 13.         local mf = r(mean)
+ 14.         quietly summarize ideol if `touse' & female == 0
+ 15.         local gap = `mf' - r(mean)
+ 16.         quietly summarize E_modal if `touse'
+ 17.         local Eb = r(mean)
+ 18.         drop_singletons `touse', fe(`FE')
+ 19.         count_kfe, fe(`FE') touse(`touse') cluster(prov)
+ 20.         local kfe = r(kfe)
+ 21.         local vars ideol D_t1 D_t2 D_modal D_q2 X1 X2 X3 X4 X5 X6 X7 Zb12 Zb34 Zq1 Zq2 Zq3
+ 22.         if "`spec'" == "ext" local vars `vars' D_s1 D_s2 D_s3 Zb56
+ 23.         quietly count if `touse'
+ 24.         display as text _n "== `smp' `spec': N = " r(N) ", k_fe = `kfe'; partialling out `: word count `vars'' va
+> riables"
+ 25.         demean `vars', fe(`FE') touse(`touse') prefix(dm_)
+ 26. 
+.         * (a) reduced-form dose response by teen years in the window (ages 19-30, base W = 0)
+.         if "`spec'" == "ext" {
+ 27.             olsdm dm_ideol dm_Zb12 dm_Zb34 dm_Zb56, touse(`touse') cluster(prov) kfe(`kfe')
+ 28.             foreach t in Zb12 Zb34 Zb56 {
+ 29.                 post `R' ("`smp'") ("ext") ("rf_bins") ("`t'") (_b[`t']) (_se[`t']) (2 * ttail(e(df_r), abs(_b[`t
+> '] / _se[`t']))) (e(N)) ("")
+ 30.             }
+ 31.             quietly test Zb12 = Zb34 = Zb56
+ 32.             post `R' ("`smp'") ("ext") ("rf_bins") ("equal") (.) (.) (r(p)) (e(N)) ("H0: equal effects of 1-2, 3-
+> 4, 5-6 teen years")
+ 33.             quietly test Zb12 Zb34 Zb56
+ 34.             post `R' ("`smp'") ("ext") ("rf_bins") ("all_zero") (.) (.) (r(p)) (e(N)) ("H0: all three zero")
+ 35.         }
+ 36. 
+.         * (b1) two segments, knot at E = 4
+.         local zb = cond("`spec'" == "main", "dm_Zb12 dm_Zb34", "dm_Zb12 dm_Zb34 dm_Zb56")
+ 37.         ivdm dm_ideol, endog(dm_D_t1 dm_D_t2) instr(`zb') touse(`touse') cluster(prov) kfe(`kfe')
+ 38.         local Fs "`e(firstF)'"
+ 39.         local op = e(overid_p)
+ 40.         foreach t in D_t1 D_t2 {
+ 41.             post `R' ("`smp'") ("`spec'") ("spline2") ("`t'") (_b[`t']) (_se[`t']) (2 * ttail(e(df_r), abs(_b[`t'
+> ] / _se[`t']))) (e(N)) ("first-stage F: `Fs'; overid p = `: display %5.3f `op''")
+ 42.         }
+ 43.         quietly lincom D_t2 - D_t1
+ 44.         post `R' ("`smp'") ("`spec'") ("spline2") ("t2_minus_t1") (r(estimate)) (r(se)) (r(p)) (e(N)) ("H0: same 
+> slope below and above E = 4")
+ 45.         dose_curve, handle(`K') sample(`smp') spec(`spec') model(spline2)
+ 46. 
+.         * (b2) three segments (19-30 only)
+.         if "`spec'" == "ext" {
+ 47.             ivdm dm_ideol, endog(dm_D_s1 dm_D_s2 dm_D_s3) instr(dm_Zb12 dm_Zb34 dm_Zb56) touse(`touse') cluster(p
+> rov) kfe(`kfe')
+ 48.             local Fs "`e(firstF)'"
+ 49.             foreach t in D_s1 D_s2 D_s3 {
+ 50.                 post `R' ("`smp'") ("`spec'") ("spline") ("`t'") (_b[`t']) (_se[`t']) (2 * ttail(e(df_r), abs(_b[
+> `t'] / _se[`t']))) (e(N)) ("first-stage F: `Fs'")
+ 51.             }
+ 52.             quietly test D_s1 = D_s2 = D_s3
+ 53.             post `R' ("`smp'") ("`spec'") ("spline") ("equal") (.) (.) (r(p)) (e(N)) ("H0: same slope on all segm
+> ents (linear)")
+ 54.             quietly lincom D_s2 - D_s1
+ 55.             post `R' ("`smp'") ("`spec'") ("spline") ("s2_minus_s1") (r(estimate)) (r(se)) (r(p)) (e(N)) ("")
+ 56.             quietly lincom D_s3 - D_s2
+ 57.             post `R' ("`smp'") ("`spec'") ("spline") ("s3_minus_s2") (r(estimate)) (r(se)) (r(p)) (e(N)) ("")
+ 58.             dose_curve, handle(`K') sample(`smp') spec(`spec') model(spline)
+ 59.         }
+ 60. 
+.         * (c) quadratic 2SLS
+.         ivdm dm_ideol, endog(dm_D_modal dm_D_q2) instr(dm_Zq1 dm_Zq2 dm_Zq3) touse(`touse') cluster(prov) kfe(`kfe')
+ 61.         local Fs "`e(firstF)'"
+ 62.         local op = e(overid_p)
+ 63.         foreach t in D_modal D_q2 {
+ 64.             post `R' ("`smp'") ("`spec'") ("quadratic") ("`t'") (_b[`t']) (_se[`t']) (2 * ttail(e(df_r), abs(_b[`
+> t'] / _se[`t']))) (e(N)) ("first-stage F: `Fs'; overid p = `: display %5.3f `op''")
+ 65.         }
+ 66.         foreach E0 in 1 4 8 12 {
+ 67.             quietly lincom D_modal + (2 * `E0' / 10) * D_q2
+ 68.             post `R' ("`smp'") ("`spec'") ("quadratic") ("ME_at_E`E0'") (r(estimate)) (r(se)) (r(p)) (e(N)) ("mar
+> ginal effect dG/dE at E = `E0'")
+ 69.         }
+ 70.         dose_curve, handle(`K') sample(`smp') spec(`spec') model(quadratic)
+ 71. 
+.         * (d) the theory's functional form, profiled over u
+.         * in-sample gap and mean exposure behind the whole-gap benchmark (for the figures)
+.         post `R' ("`smp'") ("`spec'") ("bench") ("gap") (`gap') (.) (.) (.) ("women minus men, before singleton drop
+> s")
+ 72.         post `R' ("`smp'") ("`spec'") ("bench") ("Ebar") (`Eb') (.) (.) (.) ("mean exposure E, before singleton d
+> rops")
+ 73.         local j 0
+ 74.         foreach u of local ulist {
+ 75.             local ++j
+ 76.             ivdm dm_ideol, endog(dm_X`j') instr(dm_Zq1 dm_Zq2) touse(`touse') cluster(prov) kfe(`kfe')
+ 77.             post `R' ("`smp'") ("`spec'") ("theory_u") ("u=`u'") (_b[X`j']) (_se[X`j']) (2 * ttail(e(df_r), abs(_
+> b[X`j'] / _se[X`j']))) (e(N)) ("overid p = `: display %5.3f e(overid_p)'; J = `: display %6.3f e(overid_J)'; first-s
+> tage F: `e(firstF)'")
+ 78.             post `R' ("`smp'") ("`spec'") ("theory_J") ("u=`u'") (e(overid_J)) (.) (e(overid_p)) (e(N)) ("Hansen 
+> J (cluster-robust), 1 df")
+ 79.             * implied effect on the gap at the mean exposure: beta * Ebar / (1 + u * Ebar)
+.             local sc = `Eb' / (1 + `u' * `Eb')
+ 80.             post `R' ("`smp'") ("`spec'") ("atmean_u") ("u=`u'") (_b[X`j'] * `sc') (_se[X`j'] * `sc') (2 * ttail(
+> e(df_r), abs(_b[X`j'] / _se[X`j']))) (e(N)) ("effect at mean E = beta*Ebar/(1+u*Ebar)")
+ 81.             if `j' == 1 dose_curve, handle(`K') sample(`smp') spec(`spec') model(linear)
+ 82.             local bb = `gap' * (1 + `u' * `Eb') / `Eb'
+ 83.             quietly test X`j' = `bb'
+ 84.             post `R' ("`smp'") ("`spec'") ("bench_u") ("u=`u'") (`bb') (.) (r(p)) (e(N)) ("H0: beta = gap*(1+u*Eb
+> ar)/Ebar; gap = `: display %6.4f `gap''; Ebar = `: display %6.4f `Eb''")
+ 85.         }
+ 86.         drop dm_*
+ 87.         drop `touse'
+ 88.     }
+ 89. }
+
+== pre ext: N = 20619, k_fe = 68; partialling out 21 variables
+
+== pre main: N = 5838, k_fe = 36; partialling out 17 variables
+
+== pool ext: N = 131253, k_fe = 646; partialling out 21 variables
+
+== pool main: N = 26051, k_fe = 346; partialling out 17 variables
+
+. postclose `R'
+
+. postclose `K'
+
+. use "$SO/dose_curve.dta", clear
+
+. export delimited using "$SO/dose_curve.csv", replace
+file <package>/results/b2000/output/dose_curve.csv saved
+
+. use "$SO/dose_results.dta", clear
+
+. export delimited using "$SO/dose_results.csv", replace
+file <package>/results/b2000/output/dose_results.csv saved
+
+. list, noobs abbreviate(12) separator(0)
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   rf_bins |        Zb12 |  .0477058 | .0743751 | .5242383 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   rf_bins |        Zb34 |  -.013812 |  .068921 | .8419948 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   rf_bins |        Zb56 |   .004516 | .1009549 | .9645019 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   rf_bins |       equal |         . |        . | .8322983 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                               H0: equal effects of 1-2, 3-4, 5-6 teen years        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   rf_bins |    all_zero |         . |        . | .9292156 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                          H0: all three zero        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   spline2 |        D_t1 |   .024271 | .0925367 | .7942011 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 24.90320403785623 19.88578249235943; overid p = 0.542        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   spline2 |        D_t2 | -.0113611 |  .068518 | .8689872 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 24.90320403785623 19.88578249235943; overid p = 0.542        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   spline2 | t2_minus_t1 | -.0356321 | .1382944 | .7977529 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                        H0: same slope below and above E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline |        D_s1 |  .2246316 | .3305476 |  .499972 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline |        D_s2 | -.0997293 | .1984255 | .6174948 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline |        D_s3 |   .041471 | .1313473 | .7535442 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline |       equal |         . |        . | .7840247 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     H0: same slope on all segments (linear)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline | s2_minus_s1 | -.3243609 | .5046943 | .5234227 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |    spline | s3_minus_s2 |  .1412003 | .3145821 | .6555185 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |     D_modal |  -.016721 | .1431601 | .9074967 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 16.76901709009106 16.25661382729329; overid p = 0.213        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |        D_q2 |  .0141546 | .1208311 | .9072249 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 16.76901709009106 16.25661382729329; overid p = 0.213        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |    ME_at_E1 |   -.01389 | .1203834 | .9086141 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 1        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |    ME_at_E4 | -.0053973 | .0590949 | .9276009 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |    ME_at_E8 |  .0059264 | .0719568 | .9346952 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 8        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext | quadratic |   ME_at_E12 |  .0172501 | .1598485 | .9145034 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             marginal effect dG/dE at E = 12        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |     bench |         gap | -.4042995 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     women minus men, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |     bench |        Ebar |   2.46079 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     mean exposure E, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |         u=0 | -.0043258 | .0455573 | .9247393 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.754; J =  0.098; first-stage F: 22.03426374579572        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |         u=0 |  .0980758 |        . |  .754151 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |         u=0 | -.0106449 | .1121069 | .9247393 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |         u=0 | -.1642966 |        . | .0009676 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |       u=0.1 | -.0033562 | .0987158 | .9730161 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.759; J =  0.094; first-stage F: 24.13522732273086        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |       u=0.1 |  .0942517 |        . |   .75884 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |       u=0.1 |  -.006628 | .1949465 | .9730161 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |       u=0.1 | -.2047266 |        . | .0467699 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |      u=0.25 |  .0045396 | .1862586 | .9806544 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.771; J =  0.085; first-stage F: 25.78836689338853        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |      u=0.25 |  .0848633 |        . | .7708119 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |      u=0.25 |  .0069162 | .2837691 | .9806544 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |      u=0.25 | -.2653715 |        . | .1536739 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |       u=0.5 |  .0302653 |  .352994 | .9320233 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.787; J =  0.073; first-stage F: 25.11742102109139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |       u=0.5 |  .0732883 |        . | .7866078 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |       u=0.5 |  .0333917 | .3894575 | .9320233 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |       u=0.5 | -.3664464 |        . | .2665532 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |         u=1 |  .1157992 | .7598657 | .8795018 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.806; J =  0.060; first-stage F: 20.74636551530288        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |         u=1 |   .060012 |        . |  .806477 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |         u=1 |  .0823389 | .5403015 | .8795018 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |         u=1 | -.5685962 |        . | .3721644 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |         u=2 |  .3840255 | 1.829342 | .8345963 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.827; J =  0.048; first-stage F: 14.31980910440288        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |         u=2 |  .0475313 |        . |  .827416 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |         u=2 |  .1595868 | .7602072 | .8345963 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |         u=2 | -.9728957 |        . | .4617773 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_u |         u=5 |  1.707542 | 6.569202 | .7960058 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.853; J =  0.034; first-stage F: 7.146821376948524        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  theory_J |         u=5 |  .0342203 |        . | .8532391 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |  atmean_u |         u=5 |  .3158387 | 1.215085 | .7960058 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre |  ext |   bench_u |         u=5 | -2.185794 |        . | .5561308 |  20619 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   spline2 |        D_t1 | -.4082683 | .4246873 | .3411021 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |         first-stage F: 32.1522558943246 31.55405966007468; overid p =     .        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   spline2 |        D_t2 | -.0753854 | .1096653 | .4950635 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |         first-stage F: 32.1522558943246 31.55405966007468; overid p =     .        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   spline2 | t2_minus_t1 |  .3328829 | .4385022 | .4514076 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                        H0: same slope below and above E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |     D_modal | -.1989381 | .4045764 | .6251134 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 23.76738520847859 16.02731472633642; overid p = 0.799        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |        D_q2 |  .0972594 | .2700816 | .7203116 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 23.76738520847859 16.02731472633642; overid p = 0.799        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |    ME_at_E1 | -.1794862 | .3522546 | .6126642 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 1        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |    ME_at_E4 | -.1211306 |  .200749 | .5490303 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |    ME_at_E8 | -.0433231 | .1014231 | .6711401 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 8        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main | quadratic |   ME_at_E12 |  .0344844 | .2713698 | .8994007 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             marginal effect dG/dE at E = 12        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |     bench |         gap | -.5041534 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     women minus men, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |     bench |        Ebar |  4.223752 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     mean exposure E, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |         u=0 | -.0565326 | .0972725 | .5637845 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.766; J =  0.089; first-stage F: 32.41634335935859        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |         u=0 |  .0888262 |        . | .7656748 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |         u=0 | -.2387799 | .4108551 | .5637845 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |         u=0 | -.1193615 |        . | .5213541 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |       u=0.1 | -.1868707 | .2738326 | .4981827 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.902; J =  0.015; first-stage F: 39.92762186857841        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |       u=0.1 |  .0152952 |        . | .9015735 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |       u=0.1 | -.5549138 | .8131477 | .4981827 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |       u=0.1 | -.1697769 |        . | .9504787 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |      u=0.25 | -.4948704 | .7271335 | .4993426 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.943; J =  0.005; first-stage F: 32.19139946867259        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |      u=0.25 |  .0051708 |        . | .9426752 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |      u=0.25 |  -1.01667 | 1.493835 | .4993426 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |      u=0.25 | -.2453999 |        . | .7330002 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |       u=0.5 | -1.089976 | 2.137664 | .6124168 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.714; J =  0.134; first-stage F: 22.63311738881361        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |       u=0.5 |  .1342996 |        . |  .714015 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |       u=0.5 | -1.479425 | 2.901453 | .6124168 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |       u=0.5 | -.3714382 |        . | .7382063 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |         u=1 | -.4869913 | 5.833075 | .9338037 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.474; J =  0.514; first-stage F: 14.81689332902156        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |         u=1 |  .5136856 |        . | .4735477 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |         u=1 |  -.393765 | 4.716431 | .9338037 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |         u=1 |  -.623515 |        . | .9814222 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |         u=2 |  2.943006 | 9.689203 | .7626114 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.564; J =  0.332; first-stage F: 11.52535437743228        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |         u=2 |   .332139 |        . | .5644023 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |         u=2 |  1.315747 |  4.33181 | .7626114 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |         u=2 | -1.127668 |        . |  .676231 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_u |         u=5 |  10.59528 | 20.36455 | .6052108 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.711; J =  0.137; first-stage F: 9.525603256510072        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  theory_J |         u=5 |  .1374623 |        . | .7108169 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |  atmean_u |         u=5 |  2.023253 | 3.888772 | .6052108 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |    pre | main |   bench_u |         u=5 | -2.640129 |        . | .5187768 |   5838 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   rf_bins |        Zb12 | -.0324228 | .0429225 | .4536363 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   rf_bins |        Zb34 |  .0222751 | .0446501 | .6200956 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   rf_bins |        Zb56 | -.0252667 | .0409749 | .5403275 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   rf_bins |       equal |         . |        . | .5606696 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                               H0: equal effects of 1-2, 3-4, 5-6 teen years        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   rf_bins |    all_zero |         . |        . | .7185987 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                          H0: all three zero        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   spline2 |        D_t1 |  .0056794 |  .063183 | .9287432 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 26.06247569216052 28.18264755151262; overid p = 0.327        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   spline2 |        D_t2 | -.0107619 | .0262235 | .6833087 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 26.06247569216052 28.18264755151262; overid p = 0.327        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   spline2 | t2_minus_t1 | -.0164412 | .0769476 | .8316929 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                        H0: same slope below and above E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline |        D_s1 | -.1625873 | .1722998 | .3499885 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline |        D_s2 |  .0924095 | .0948819 | .3348691 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline |        D_s3 | -.0507452 | .0475801 | .2914151 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline |       equal |         . |        . | .5426203 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     H0: same slope on all segments (linear)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline | s2_minus_s1 |  .2549967 | .2408533 | .2949176 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |    spline | s3_minus_s2 | -.1431547 | .1359062 | .2973545 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                                                                    |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |     D_modal |  .0130682 | .0791812 | .8695902 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |         first-stage F: 13.64634098436279 14.3531003999803; overid p = 0.396        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |        D_q2 | -.0156207 | .0607025 | .7980003 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |         first-stage F: 13.64634098436279 14.3531003999803; overid p = 0.396        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |    ME_at_E1 |  .0099441 | .0674692 | .8834316 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 1        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |    ME_at_E4 |  .0005717 | .0341773 | .9867227 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |    ME_at_E8 | -.0119249 |  .027983 | .6718672 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 8        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext | quadratic |   ME_at_E12 | -.0244214 |  .071516 | .7342012 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             marginal effect dG/dE at E = 12        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |     bench |         gap | -.2360656 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     women minus men, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |     bench |        Ebar |  1.725537 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     mean exposure E, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |         u=0 | -.0059907 | .0197464 | .7628846 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.688; J =  0.161; first-stage F: 19.45699041755765        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |         u=0 |  .1607789 |        . | .6884404 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |         u=0 | -.0103371 | .0340731 | .7628846 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |         u=0 | -.1368071 |        . | 2.53e-08 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |       u=0.1 |  -.008569 | .0479793 |   .85899 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.639; J =  0.221; first-stage F: 24.21121992893747        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |       u=0.1 |  .2205519 |        . | .6386197 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |       u=0.1 | -.0126102 | .0706066 |   .85899 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |       u=0.1 | -.1604136 |        . | .0026671 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |      u=0.25 | -.0081132 | .0990645 |  .935061 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.612; J =  0.258; first-stage F: 25.69815062446711        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |      u=0.25 |  .2578051 |        . | .6116321 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |      u=0.25 | -.0097805 | .1194225 |  .935061 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |      u=0.25 | -.1958235 |        . | .0640236 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |       u=0.5 |  .0002196 |  .203146 | .9991421 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.598; J =  0.278; first-stage F: 24.17165461404592        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |       u=0.5 |  .2780126 |        . | .5980068 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |       u=0.5 |  .0002034 |   .18818 | .9991421 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |       u=0.5 | -.2548399 |        . | .2152344 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |         u=1 |  .0367515 |  .469838 | .9379704 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.596; J =  0.282; first-stage F: 20.32131640804835        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |         u=1 |   .281564 |        . | .5956779 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |         u=1 |  .0232673 | .2974543 | .9379704 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |         u=1 | -.3728727 |        . |  .387547 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |         u=2 |  .1694067 | 1.197207 | .8880538 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.603; J =  0.270; first-stage F: 15.28033801909776        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |         u=2 |  .2699607 |        . | .6033581 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |         u=2 |  .0656735 | .4641182 | .8880538 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |         u=2 | -.6089383 |        . | .5186422 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_u |         u=5 |  .9329689 | 4.583759 | .8395575 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.621; J =  0.244; first-stage F: 9.030328115338952        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  theory_J |         u=5 |  .2442254 |        . | .6211708 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |  atmean_u |         u=5 |  .1672128 | .8215315 | .8395575 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool |  ext |   bench_u |         u=5 | -1.317135 |        . | .6256983 | 131253 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   spline2 |        D_t1 |  .4631799 | .3328208 | .1703052 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 32.89419529784672 35.59339513812719; overid p =     .        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   spline2 |        D_t2 |  .0736966 |   .05662 | .1991395 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 32.89419529784672 35.59339513812719; overid p =     .        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   spline2 | t2_minus_t1 | -.3894833 | .3077013 |  .211576 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                        H0: same slope below and above E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |     D_modal |   .250897 | .2463059 | .3133773 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 17.95410947503108 15.69120236893754; overid p = 0.519        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |        D_q2 | -.1208815 | .1514423 | .4286051 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |        first-stage F: 17.95410947503108 15.69120236893754; overid p = 0.519        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |    ME_at_E1 |  .2267208 | .2166411 | .3004528 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 1        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |    ME_at_E4 |  .1541919 | .1293918 | .2391322 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 4        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |    ME_at_E8 |  .0574867 | .0466303 | .2235259 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                              marginal effect dG/dE at E = 8        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main | quadratic |   ME_at_E12 | -.0392185 | .1302422 | .7645972 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             marginal effect dG/dE at E = 12        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |     bench |         gap | -.5199924 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     women minus men, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |     bench |        Ebar |  4.913906 |        . |        . |      . |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     mean exposure E, before singleton drops        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |         u=0 |  .0480954 | .0446391 | .2865656 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.396; J =  0.721; first-stage F: 24.34052240825721        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |         u=0 |  .7208223 |        . | .3958743 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |         u=0 |  .2363362 | .2193525 | .2865656 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |         u=0 | -.1058206 |        . | .0011694 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |       u=0.1 |  .2031613 | .1439208 | .1643811 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.546; J =  0.364; first-stage F: 23.73238706492825        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |       u=0.1 |  .3643622 |        . | .5460935 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |       u=0.1 |  .6693857 | .4741973 | .1643811 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |       u=0.1 | -.1578198 |        . | .0154954 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |      u=0.25 |  .7853301 | .5079079 | .1284897 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.780; J =  0.078; first-stage F: 22.53803409125257        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |      u=0.25 |  .0783646 |        . | .7795259 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |      u=0.25 |  1.731694 | 1.119963 | .1284897 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |      u=0.25 | -.2358187 |        . | .0498987 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |       u=0.5 |  2.895837 | 2.990337 | .3376013 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.444; J =  0.586; first-stage F: 15.84958196231765        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |       u=0.5 |   .586147 |        . |  .443913 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |       u=0.5 |  4.116305 | 4.250632 | .3376013 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |       u=0.5 | -.3658167 |        . | .2807258 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |         u=1 | -2.350319 | 3.296698 | .4792698 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.284; J =  1.147; first-stage F: 13.21527267010442        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |         u=1 |  1.146857 |        . |  .284208 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |         u=1 | -1.952897 | 2.739249 | .4792698 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |         u=1 | -.6258129 |        . | .6032615 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |         u=2 | -4.691857 | 3.773605 | .2196604 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.460; J =  0.547; first-stage F: 15.71543483891267        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |         u=2 |  .5466617 |        . | .4596849 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |         u=2 | -2.129271 | 1.712547 | .2196604 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |         u=2 | -1.145805 |        . | .3519816 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_u |         u=5 | -12.75442 | 9.029894 |  .164133 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |              overid p = 0.558; J =  0.343; first-stage F: 16.62604821925616        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  theory_J |         u=5 |  .3431573 |        . | .5580124 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                             Hansen J (cluster-robust), 1 df        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |  atmean_u |         u=5 | -2.451121 | 1.735349 |  .164133 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                                     effect at mean E = beta*Ebar/(1+u*Ebar)        |
+  +------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------+
+  | sample | spec |      test |        term |         b |       se |        p |      N |
+  |   pool | main |   bench_u |         u=5 | -2.705782 |        . |  .271216 |  26051 |
+  |------------------------------------------------------------------------------------|
+  |                                                                        note        |
+  |                H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139        |
+  +------------------------------------------------------------------------------------+
+
+. 
+end of do-file

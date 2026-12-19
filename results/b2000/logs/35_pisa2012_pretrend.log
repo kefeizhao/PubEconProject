@@ -1,0 +1,916 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/35_pisa2012_pretrend.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:27:23
+==== 35_pisa2012_pretrend ====  19 Dec 2026 07:27:23
+
+. *==============================================================================
+. * 35_pisa2012_pretrend.do -- T1, PISA half: pre-period check with PISA 2012
+. *
+. * Question. Step 28 compares time online at 15 in PISA 2015 (born 1999, five teen years in
+. * 2010-16) and PISA 2018 (born 2002, two): -3b is the change from 2015 to 2018 in the slope
+. * of daily minutes online on C_r. Was the slope already changing before? PISA 2012 (born
+. * 1996) has the same number of teen years in 2010-16 as PISA 2015 (W = 5 for both), so
+. * Z = C_r x W is the same for the two cohorts: the instrument predicts no change in the slope
+. * on C_r between 2012 and 2015. A change there is a trend that does not come from the teen
+. * years under fast broadband. This check does not change the verdict of T1 (step 28,
+. * pisa_decision.csv).
+. *
+. * Data      2012: INEE's PISA 2012 student file for Spain:
+. *             data/raw/pisa/inee/Alumnos SPSS_ESP_STU12_DEC03_SPSS.sav (25,313 students, 635
+. *             variables, the national sample with the regional extensions).
+. *           2015: step 28's sample (Spain's regional samples, $SD/pisa_spain.dta, cycle 2015),
+. *             unchanged; 2018 from the same file, for secondary result (v) only.
+. *           Source notes, from the 2012 dictionary:
+. *           - Community. STRATUM = "ESP" + PISA region code (characters 4-5; the numbering of
+. *             2015: Spanish alphabetical order, 10 Extremadura, 11 Galicia, 12 La Rioja,
+. *             13 Madrid, 14 Murcia, 15 Navarra, 16 Basque Country, 17 Valencia, 18 Ceuta and
+. *             Melilla) + national stratum (characters 6-7, 01-40). Every stratum label names its
+. *             community (e.g. ESP1020 "Extremadura, private"; ESP1737 "Valencia, public"). The
+. *             community is taken from the stratum number with the table below and checked
+. *             against the region code; SUBNATIO, which adjudicates 14 communities (Canarias,
+. *             Castilla-La Mancha and Valencia are "rest of the country", 7240000), is checked
+. *             where it names a community.
+. *           - Time online. IC06Q01 "Internet out-of-school - Weekday" and IC07Q01 "Internet
+. *             out-of-school - Weekend", string codes 01-07 = No time; 1-30 minutes; 31-60
+. *             minutes; between 1 and 2 hours; between 2 and 4 hours; between 4 and 6 hours;
+. *             more than 6 hours; 97-99 = N/A, invalid, missing. These are the seven bins of
+. *             2015's IC006Q01TA and IC007Q01TA, so the midpoints of step 28 apply. Stata drops
+. *             the value labels of string variables, and imports the codes 97-99 as empty
+. *             strings (1,087 and 1,107 in the 17 communities: the counts of 97-99 in the
+. *             file), so the check is on the answers: the number of codes 01-07 in the 17
+. *             communities must equal the count in the SPSS file: IC06Q01 24,046 (and 105 N/A,
+. *             15 invalid, 967 missing); IC07Q01 24,026 (105, 14, 988).
+. *           - IC01Q04 "At Home - Internet connection": 1 yes and I use it, 2 yes but I don't
+. *             use it, 3 no (the scale of 2015's IC001Q04TA). ST04Q01 sex: 1 female, 2 male.
+. *             W_FSTUWT final student weight.
+. *           - The 2012 activity items (IC08) ask about using a computer; 2015's ask about
+. *             digital devices. They are not used.
+. * Units     17 autonomous communities (Ceuta and Melilla dropped). C_r and its standardisation
+. *           as in steps 25, 27 and 28.
+. * Model     y_irc = a_r + d_c + beta (C_r x 1[c = 2015]) + e, PISA 2012 and 2015 only, OLS,
+. *           unweighted (as in step 28); community clusters (17): t(16) intervals and wild
+. *           cluster bootstrap p (Rademacher, null imposed, 9,999 draws). Girls and boys
+. *           separately. beta = change in the slope of the outcome on C_r from 2012 to 2015,
+. *           in the units of step 28's -3b (the change from 2015 to 2018).
+. * Primary outcome: daily minutes online outside school = (5 x weekday + 2 x weekend day) / 7,
+. *           midpoints 0, 15, 45, 90, 180, 300, 420, as in step 28.
+. *
+. * Reading rule, for each sex, with L = -3b from step 28 (pisa_t1.csv, min_day, that sex),
+. * in order:
+. *   "trend":                  beta has the sign of L and wild p < 0.05: the 2012-15 slope
+. *                             already moved in the direction of the 2015-18 change, so step 28's
+. *                             b cannot be read as an effect of the teen years under fast lines;
+. *   "opposite pre-trend":     beta has the sign opposite to L and wild p < 0.05;
+. *   "no pre-trend, later change larger": wild p >= 0.05 and the wild test of H0: beta = L
+. *                             rejects at 5% with |beta| < |L| on the side of zero (beta below L
+. *                             when L > 0, above L when L < 0);
+. *   "uninformative":          otherwise (no pre-trend detected, but a pre-trend as large as the
+. *                             2015-18 change is not excluded).
+. *   A beta of the opposite sign to L and larger in size, with wild p >= 0.05, falls under
+. *   "otherwise"; the text printed for "otherwise" says only that the rule does not classify
+. *   the result.
+. *
+. * Secondary results, all reported (none enters the reading)
+. *   (i)   weekday minutes and weekend-day minutes separately;
+. *   (ii)  an internet connection at home that the student uses (%);
+. *   (iii) the primary outcome as the category number (1-7);
+. *   (iv)  the primary model with final student weights;
+. *   (v)   2012, 2015 and 2018 together: y = a_r + d_c + lambda (C_r x t) + delta (C_r x 1[2018]),
+. *         t = 0, 1, 2 for 2012, 2015, 2018. delta is the 2015-18 change in the slope minus the
+. *         2012-15 change (the deviation from a linear trend in the slope); -delta/3 is step 28's
+. *         b net of that trend. Girls and boys;
+. *   (vi)  girls minus boys in beta (fully interacted model).
+. *
+. * Inputs    $RAW/pisa/inee/Alumnos SPSS_ESP_STU12_DEC03_SPSS.sav, $SD/pisa_spain.dta and
+. *           $SO/pisa_t1.csv (step 28), $DER/cnmc/province_market_structure_2007.csv
+. * Output    $SD/pisa_1215.dta, $SO/pisa12_samples.csv, $SO/pisa12_items.csv,
+. *           $SO/pisa12_pretrend.csv, $SO/pisa12_decision.csv
+. * Option    global T1_STAGE "data": build and check the data, then stop (no estimates).
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "35_pisa2012_pretrend runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 9999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. local F12 "$RAW/pisa/inee/Alumnos SPSS_ESP_STU12_DEC03_SPSS.sav"
+
+. confirm file "`F12'"
+
+. confirm file "$SD/pisa_spain.dta"
+
+. confirm file "$SO/pisa_t1.csv"
+
+. 
+. *------------------------------------------------------------------ A. PISA 2012 (INEE file)
+. quietly import spss CNT STRATUM SUBNATIO ST03Q02 ST04Q01 IC01Q04 IC06Q01 IC07Q01 W_FSTUWT ///
+>     using "`F12'", clear
+
+. display as text "PISA 2012, INEE file: " _N " students"
+PISA 2012, INEE file: 25313 students
+
+. assert _N == 25313
+
+. assert strtrim(CNT) == "ESP"
+
+. replace STRATUM  = strtrim(STRATUM)
+(0 real changes made)
+
+. replace SUBNATIO = strtrim(SUBNATIO)
+(0 real changes made)
+
+. assert substr(STRATUM, 1, 3) == "ESP" & strlen(STRATUM) == 7
+
+. * national stratum (characters 6-7) -> INE code of the community, from the stratum labels:
+. * 01-02 Andalusia, 03-04 Aragon, 05-06 Asturias, 07-08 Balearic Islands, 09-10 Canary Islands,
+. * 11-12 Cantabria, 13-14 Castile and Leon, 15-16 Castile-La Mancha, 17-18 Catalonia,
+. * 19-20 Extremadura, 21-22 Galicia, 23-24 La Rioja, 25-26 Madrid, 27-28 Murcia, 29-30 Navarra,
+. * 31-36 Basque Country, 37-38 Valencia, 39-40 Ceuta and Melilla
+. gen byte ss = real(substr(STRATUM, 6, 2))
+
+. recode ss (1/2=1) (3/4=2) (5/6=3) (7/8=4) (9/10=5) (11/12=6) (13/14=7) (15/16=8) (17/18=9) ///
+>     (19/20=11) (21/22=12) (23/24=17) (25/26=13) (27/28=14) (29/30=15) (31/36=16) (37/38=10) ///
+>     (39/40=18) (else=.), gen(cc)
+(24,259 differences between ss and cc)
+
+. assert !missing(cc)
+
+. * check 1: the PISA region code (characters 4-5) names the same community
+. gen byte preg = real(substr(STRATUM, 4, 2))
+
+. recode preg (1=1) (2=2) (3=3) (4=4) (5=5) (6=6) (7=7) (8=8) (9=9) (10=11) (11=12) (12=17) ///
+>     (13=13) (14=14) (15=15) (16=16) (17=10) (18=18) (else=.), gen(cc_reg)
+(5,074 differences between preg and cc_reg)
+
+. assert cc_reg == cc
+
+. * check 2: SUBNATIO, where it adjudicates a community, has the same region code
+. assert substr(SUBNATIO, 1, 3) == "724" & strlen(SUBNATIO) == 7
+
+. gen byte sreg = real(substr(SUBNATIO, 4, 2))
+
+. tab sreg cc, missing
+
+           |                                      RECODE of ss
+      sreg |         1          2          3          4          5          6          7          8 |     Total
+-----------+----------------------------------------------------------------------------------------+----------
+         0 |         0          0          0          0        220          0          0        231 |     1,095 
+         1 |     1,434          0          0          0          0          0          0          0 |     1,434 
+         2 |         0      1,393          0          0          0          0          0          0 |     1,393 
+         3 |         0          0      1,611          0          0          0          0          0 |     1,611 
+         4 |         0          0          0      1,435          0          0          0          0 |     1,435 
+         6 |         0          0          0          0          0      1,523          0          0 |     1,523 
+         7 |         0          0          0          0          0          0      1,592          0 |     1,592 
+         9 |         0          0          0          0          0          0          0          0 |     1,435 
+        10 |         0          0          0          0          0          0          0          0 |     1,536 
+        11 |         0          0          0          0          0          0          0          0 |     1,542 
+        12 |         0          0          0          0          0          0          0          0 |     1,532 
+        13 |         0          0          0          0          0          0          0          0 |     1,542 
+        14 |         0          0          0          0          0          0          0          0 |     1,374 
+        15 |         0          0          0          0          0          0          0          0 |     1,530 
+        16 |         0          0          0          0          0          0          0          0 |     4,739 
+-----------+----------------------------------------------------------------------------------------+----------
+     Total |     1,434      1,393      1,611      1,435        220      1,523      1,592        231 |    25,313 
+
+
+           |                                      RECODE of ss
+      sreg |         9         10         11         12         13         14         15         16 |     Total
+-----------+----------------------------------------------------------------------------------------+----------
+         0 |         0        464          0          0          0          0          0          0 |     1,095 
+         1 |         0          0          0          0          0          0          0          0 |     1,434 
+         2 |         0          0          0          0          0          0          0          0 |     1,393 
+         3 |         0          0          0          0          0          0          0          0 |     1,611 
+         4 |         0          0          0          0          0          0          0          0 |     1,435 
+         6 |         0          0          0          0          0          0          0          0 |     1,523 
+         7 |         0          0          0          0          0          0          0          0 |     1,592 
+         9 |     1,435          0          0          0          0          0          0          0 |     1,435 
+        10 |         0          0      1,536          0          0          0          0          0 |     1,536 
+        11 |         0          0          0      1,542          0          0          0          0 |     1,542 
+        12 |         0          0          0          0          0          0          0          0 |     1,532 
+        13 |         0          0          0          0      1,542          0          0          0 |     1,542 
+        14 |         0          0          0          0          0      1,374          0          0 |     1,374 
+        15 |         0          0          0          0          0          0      1,530          0 |     1,530 
+        16 |         0          0          0          0          0          0          0      4,739 |     4,739 
+-----------+----------------------------------------------------------------------------------------+----------
+     Total |     1,435        464      1,536      1,542      1,542      1,374      1,530      4,739 |    25,313 
+
+
+           |     RECODE of ss
+      sreg |        17         18 |     Total
+-----------+----------------------+----------
+         0 |         0        180 |     1,095 
+         1 |         0          0 |     1,434 
+         2 |         0          0 |     1,393 
+         3 |         0          0 |     1,611 
+         4 |         0          0 |     1,435 
+         6 |         0          0 |     1,523 
+         7 |         0          0 |     1,592 
+         9 |         0          0 |     1,435 
+        10 |         0          0 |     1,536 
+        11 |         0          0 |     1,542 
+        12 |     1,532          0 |     1,532 
+        13 |         0          0 |     1,542 
+        14 |         0          0 |     1,374 
+        15 |         0          0 |     1,530 
+        16 |         0          0 |     4,739 
+-----------+----------------------+----------
+     Total |     1,532        180 |    25,313 
+
+. assert sreg == preg if sreg != 0
+
+. * Canarias, Castilla-La Mancha and Valencia are not adjudicated in 2012
+. assert sreg == 0 if inlist(cc, 5, 8, 10)
+
+. tab ST03Q02, missing
+
+Birth -Year |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       1996 |     25,313      100.00      100.00
+------------+-----------------------------------
+      Total |     25,313      100.00
+
+. drop ss preg cc_reg sreg SUBNATIO
+
+. keep if inrange(cc, 1, 17)
+(180 observations deleted)
+
+. 
+. * outcomes: string codes 01-07 are answers; anything else is N/A, invalid or missing. The
+. * number of answers must equal the count read from the SPSS file (17 communities).
+. local N_IC06Q01 24046
+
+. local N_IC07Q01 24026
+
+. foreach v in IC06Q01 IC07Q01 {
+  2.     replace `v' = strtrim(`v')
+  3.     display as text "`v': codes other than 01-07 as imported by Stata"
+  4.     tab `v' if !ustrregexm(`v', "^0[1-7]$"), missing
+  5.     quietly count if ustrregexm(`v', "^0[1-7]$")
+  6.     assert r(N) == `N_`v''
+  7.     gen int n_`v' = real(`v') if ustrregexm(`v', "^0[1-7]$")
+  8.     recode n_`v' (1=0) (2=15) (3=45) (4=90) (5=180) (6=300) (7=420), gen(m_`v')
+  9. }
+(0 real changes made)
+IC06Q01: codes other than 01-07 as imported by Stata
+
+   Internet |
+out-of-scho |
+       ol - |
+    Weekday |      Freq.     Percent        Cum.
+------------+-----------------------------------
+            |      1,084       99.72       99.72
+   û?pÇ*êq |          2        0.18       99.91
+   ¿Î|À?33 |          1        0.09      100.00
+------------+-----------------------------------
+      Total |      1,087      100.00
+(1,087 missing values generated)
+(24,046 differences between n_IC06Q01 and m_IC06Q01)
+(0 real changes made)
+IC07Q01: codes other than 01-07 as imported by Stata
+
+   Internet |
+out-of-scho |
+       ol - |
+    Weekend |      Freq.     Percent        Cum.
+------------+-----------------------------------
+            |      1,104       99.73       99.73
+     3333Î? |          1        0.09       99.82
+      ‡?Ç* |          2        0.18      100.00
+------------+-----------------------------------
+      Total |      1,107      100.00
+(1,107 missing values generated)
+(24,026 differences between n_IC07Q01 and m_IC07Q01)
+
+. assert "`: label (ST04Q01) 1'" == "Female" & "`: label (ST04Q01) 2'" == "Male"
+
+. assert "`: label (IC01Q04) 1'" == "Yes, and I use it" & "`: label (IC01Q04) 3'" == "No"
+
+. gen byte female = ST04Q01 == 1 if inlist(ST04Q01, 1, 2)
+
+. gen double min_wd  = m_IC06Q01
+(1,087 missing values generated)
+
+. gen double min_we  = m_IC07Q01
+(1,107 missing values generated)
+
+. gen double min_day = (5 * min_wd + 2 * min_we) / 7
+(1,145 missing values generated)
+
+. gen double cat_day = (5 * n_IC06Q01 + 2 * n_IC07Q01) / 7
+(1,145 missing values generated)
+
+. gen double home_net = 100 * (IC01Q04 == 1) if inrange(IC01Q04, 1, 3)
+(834 missing values generated)
+
+. gen int cycle = 2012
+
+. gen byte W = 5
+
+. keep cycle W cc female min_day min_wd min_we cat_day home_net W_FSTUWT
+
+. tempfile P12
+
+. save `P12'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. 
+. *------------------------------------------------------------------ B. append 2015 and 2018 (step 28)
+. use cycle W cc female min_day min_wd min_we cat_day home_net W_FSTUWT using "$SD/pisa_spain.dta", clear
+
+. assert inlist(cycle, 2015, 2018)
+
+. assert W == 5 if cycle == 2015
+
+. append using `P12'
+(variable min_wd was int, now double to accommodate using data's values)
+(variable min_we was int, now double to accommodate using data's values)
+(variable home_net was byte, now double to accommodate using data's values)
+
+. assert inrange(cc, 1, 17)
+
+. label variable min_day "Minutes online outside school per day (weekday and weekend, category midpoints)"
+
+. compress
+  variable min_wd was double now int
+  variable min_we was double now int
+  variable home_net was double now byte
+  (1,762,060 bytes saved)
+
+. save "$SD/pisa_1215.dta", replace
+file <package>/data/derived/b2000/pisa_1215.dta saved
+
+. 
+. * samples by cycle, community and sex (students with the primary outcome)
+. preserve
+
+. gen byte has_min = !missing(min_day)
+
+. collapse (sum) n = has_min, by(cycle female cc)
+
+. drop if missing(female)
+(0 observations deleted)
+
+. reshape wide n, i(cycle cc) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              102   ->   51          
+Number of variables                   4   ->   4           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. rename (n0 n1) (n_boys n_girls)
+
+. sort cycle cc
+
+. list, noobs sepby(cycle)
+
+  +-------------------------------+
+  | cycle   cc   n_boys   n_girls |
+  |-------------------------------|
+  |  2012    1      716       669 |
+  |  2012    2      660       687 |
+  |  2012    3      787       798 |
+  |  2012    4      635       673 |
+  |  2012    5       97       114 |
+  |  2012    6      746       736 |
+  |  2012    7      768       770 |
+  |  2012    8      107       120 |
+  |  2012    9      683       635 |
+  |  2012   10      211       224 |
+  |  2012   11      721       742 |
+  |  2012   12      721       752 |
+  |  2012   13      754       725 |
+  |  2012   14      653       673 |
+  |  2012   15      717       748 |
+  |  2012   16     2214      2250 |
+  |  2012   17      712       770 |
+  |-------------------------------|
+  |  2015    1      850       900 |
+  |  2015    2      906       800 |
+  |  2015    3      868       858 |
+  |  2015    4      883       864 |
+  |  2015    5      859       873 |
+  |  2015    6      935       951 |
+  |  2015    7      897       917 |
+  |  2015    8      892       938 |
+  |  2015    9      890       833 |
+  |  2015   10      805       780 |
+  |  2015   11      876       852 |
+  |  2015   12      900       922 |
+  |  2015   13      888       881 |
+  |  2015   14      850       865 |
+  |  2015   15      930       864 |
+  |  2015   16     1688      1757 |
+  |  2015   17      717       692 |
+  |-------------------------------|
+  |  2018    1      861       832 |
+  |  2018    2      851       858 |
+  |  2018    3      885       911 |
+  |  2018    4      618       597 |
+  |  2018    5      745       753 |
+  |  2018    6      885       949 |
+  |  2018    7      860       865 |
+  |  2018    8      880       820 |
+  |  2018    9      803       823 |
+  |  2018   10      775       854 |
+  |  2018   11      693       752 |
+  |  2018   12      948       924 |
+  |  2018   13     2177      2158 |
+  |  2018   14      677       661 |
+  |  2018   15      717       684 |
+  |  2018   16     1571      1735 |
+  |  2018   17      685       702 |
+  +-------------------------------+
+
+. export delimited using "$SO/pisa12_samples.csv", replace
+file <package>/results/b2000/output/pisa12_samples.csv saved
+
+. assert n_boys > 0 & n_girls > 0
+
+. quietly count if cycle == 2012
+
+. assert r(N) == 17
+
+. restore
+
+. * national levels (final student weights), by cycle and sex
+. preserve
+
+. collapse (mean) min_day min_wd min_we cat_day home_net [aw = W_FSTUWT], by(cycle female)
+
+. list, noobs
+
+  +----------------------------------------------------------------------------+
+  | cycle   female     min_day      min_wd      min_we     cat_day    home_net |
+  |----------------------------------------------------------------------------|
+  |  2012        0    154.6333   141.03854   188.67416   4.3765292   93.240852 |
+  |  2012        1   163.50988   148.62456   200.35139   4.4795447     94.3526 |
+  |  2015        0   216.90878    202.2099   253.50938   5.0572051    95.41806 |
+  |  2015        1   238.16868   222.83092   275.90021   5.2772886   95.688065 |
+  |  2018        0   239.41422   224.32893   277.08624   5.3198146   95.397163 |
+  |----------------------------------------------------------------------------|
+  |  2018        1   251.76039    236.6378   288.90192   5.4609332   97.199539 |
+  +----------------------------------------------------------------------------+
+
+. export delimited using "$SO/pisa12_items.csv", replace
+file <package>/results/b2000/output/pisa12_items.csv saved
+
+. restore
+
+. if "$T1_STAGE" == "data" {
+.     display as text "T1_STAGE = data: stopping before the estimates"
+.     exit
+. }
+
+. 
+. *------------------------------------------------------------------ C. instrument C_r (as in steps 25, 27 and 28)
+. preserve
+
+. import delimited using "$DER/cnmc/province_market_structure_2007.csv", varnames(1) encoding("utf-8") clear
+(6 vars, 50 obs)
+
+. keep province region rivals_share_2007 population_2007
+
+. collapse (mean) C = rivals_share_2007 [aw = population_2007], by(region)
+
+. assert _N == 17
+
+. quietly summarize C
+
+. gen double Cz = (C - r(mean)) / r(sd)
+
+. tempfile creg
+
+. save `creg'
+file <tempdir>\ST_36b4_fh6k_000005.tmp saved as .dta format
+
+. clear
+
+. input byte cc str40 region
+
+           cc                                    region
+  1.  1 "Andaluc√≠a"
+  2.  2 "Arag√≥n"
+  3.  3 "Asturias, Principado de"
+  4.  4 "Balears, Illes"
+  5.  5 "Canarias"
+  6.  6 "Cantabria"
+  7.  7 "Castilla y Le√≥n"
+  8.  8 "Castilla - La Mancha"
+  9.  9 "Catalu√±a"
+ 10. 10 "Comunitat Valenciana"
+ 11. 11 "Extremadura"
+ 12. 12 "Galicia"
+ 13. 13 "Madrid, Comunidad de"
+ 14. 14 "Murcia, Regi√≥n de"
+ 15. 15 "Navarra, Comunidad Foral de"
+ 16. 16 "Pa√≠s Vasco"
+ 17. 17 "Rioja, La"
+ 18. end
+
+. merge 1:1 region using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                17  
+    -----------------------------------------
+
+. keep cc C Cz
+
+. save `creg', replace
+file <tempdir>\ST_36b4_fh6k_000005.tmp saved as .dta format
+
+. restore
+
+. merge m:1 cc using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            92,740  
+    -----------------------------------------
+
+. gen double D15  = Cz * (cycle == 2015)          // the pre-period regressor (2012 vs 2015)
+
+. gen double Zt   = Cz * (cycle == 2015) + 2 * Cz * (cycle == 2018)   // C_r x t, t = 0, 1, 2
+
+. gen double D18  = Cz * (cycle == 2018)
+
+. 
+. * step 28's b by sex: L = -3b, the 2015-18 change in the slope
+. preserve
+
+. import delimited using "$SO/pisa_t1.csv", varnames(1) clear
+(encoding automatically selected: ISO-8859-1)
+(16 vars, 20 obs)
+
+. keep if outcome == "min_day" & inlist(sex, "girls", "boys")
+(18 observations deleted)
+
+. assert _N == 2
+
+. foreach s in girls boys {
+  2.     quietly summarize b if sex == "`s'", meanonly
+  3.     local L_`s' = -3 * r(mean)
+  4. }
+
+. restore
+
+. display as text "step 28, 2015-18 change in the slope (-3b): girls " %6.2f `L_girls' ", boys " %6.2f `L_boys'
+step 28, 2015-18 change in the slope (-3b): girls   3.01, boys   2.42
+
+. 
+. *------------------------------------------------------------------ D. pre-period change, 2012 to 2015
+. capture program drop pre_fit
+
+. program define pre_fit
+  1.     * pre_fit y [if], post() outcome() sex() reps() [ell()]: beta on D15 (2012 and 2015 only);
+.     * ell() adds the wild test of H0: beta = ell.
+.     syntax varname [if], post(string) outcome(string) sex(string) reps(integer) [ell(real -999)]
+  2.     marksample touse
+  3.     quietly replace `touse' = 0 if !inlist(cycle, 2012, 2015)
+  4.     olsfe `varlist' D15 if `touse', fe(cc cycle) cluster(cc) wild(D15) reps(`reps')
+  5.     local b  = _b[D15]
+  6.     local se = _se[D15]
+  7.     local N  = e(N)
+  8.     local G  = e(N_clust)
+  9.     local wp = e(wild_p)
+ 10.     tempvar s yt
+ 11.     quietly gen byte `s' = e(sample)
+ 12.     quietly summarize `varlist' if `s'
+ 13.     local ym = r(mean)
+ 14.     local t = invttail(`G' - 1, 0.025)
+ 15.     local el = .
+ 16.     local pe = .
+ 17.     if `ell' != -999 {
+ 18.         local el = `ell'
+ 19.         quietly gen double `yt' = `varlist' - `ell' * D15
+ 20.         olsfe `yt' D15 if `s', fe(cc cycle) cluster(cc) wild(D15) reps(`reps')
+ 21.         local pe = e(wild_p)
+ 22.     }
+ 23.     post `post' ("`outcome'") ("`sex'") (`N') (`G') (`ym') (`b') (`se') (`b' - `t' * `se') (`b' + `t' * `se') ///
+>         (2 * ttail(`G' - 1, abs(`b' / `se'))) (`wp') (`el') (`pe')
+ 24. end
+
+. 
+. tempname R
+
+. postfile `R' str60 outcome str6 sex double(N G ymean b se lo hi p wild_p ell wild_p_ell) ///
+>     using "$SO/pisa12_pretrend.dta", replace
+
+. * primary
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "girls", "boys")
+  3.     pre_fit min_day if female == `s', post(`R') outcome("min_day") sex("`lab'") reps(`B') ell(`L_`lab'')
+  4. }
+
+. pre_fit min_day, post(`R') outcome("min_day") sex("all") reps(`B')
+
+. * (i), (ii), (iii)
+. foreach y in min_wd min_we home_net cat_day {
+  2.     foreach s in 1 0 {
+  3.         local lab = cond(`s', "girls", "boys")
+  4.         pre_fit `y' if female == `s', post(`R') outcome("`y'") sex("`lab'") reps(`B')
+  5.     }
+  6. }
+
+. * (iv) final student weights
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "girls", "boys")
+  3.     quietly regress min_day D15 i.cc i.cycle [pw = W_FSTUWT] if female == `s' & inlist(cycle, 2012, 2015), vce(cl
+> uster cc)
+  4.     local b  = _b[D15]
+  5.     local se = _se[D15]
+  6.     local t  = invttail(e(N_clust) - 1, 0.025)
+  7.     post `R' ("min_day (student weights)") ("`lab'") (e(N)) (e(N_clust)) (.) (`b') (`se') (`b' - `t' * `se') ///
+>         (`b' + `t' * `se') (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (.) (.) (.)
+  8. }
+
+. * (v) 2012, 2015 and 2018: delta = deviation of the 2015-18 change from the 2012-15 change
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "girls", "boys")
+  3.     olsfe min_day Zt D18 if female == `s', fe(cc cycle) cluster(cc) wild(D18) reps(`B')
+  4.     local b  = _b[D18]
+  5.     local se = _se[D18]
+  6.     local t  = invttail(e(N_clust) - 1, 0.025)
+  7.     post `R' ("min_day: delta (3 cycles)") ("`lab'") (e(N)) (e(N_clust)) (.) (`b') (`se') (`b' - `t' * `se') ///
+>         (`b' + `t' * `se') (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (e(wild_p)) (.) (.)
+  8.     post `R' ("min_day: step 28 b net of trend (-delta/3)") ("`lab'") (e(N)) (e(N_clust)) (.) (-`b' / 3) (`se' / 
+> 3) ///
+>         (-(`b' + `t' * `se') / 3) (-(`b' - `t' * `se') / 3) (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (e(wild_p))
+>  (.) (.)
+  9. }
+
+. * (vi) girls minus boys
+. preserve
+
+. keep if !missing(female) & inlist(cycle, 2012, 2015)
+(35,277 observations deleted)
+
+. gen double D15F = D15 * female
+
+. egen int cc_f = group(cc female)
+
+. egen int cy_f = group(cycle female)
+
+. olsfe min_day D15 D15F, fe(cc_f cy_f) cluster(cc) wild(D15F) reps(`B')
+
+. local b  = _b[D15F]
+
+. local se = _se[D15F]
+
+. local t  = invttail(e(N_clust) - 1, 0.025)
+
+. post `R' ("min_day: girls minus boys") ("diff") (e(N)) (e(N_clust)) (.) (`b') (`se') (`b' - `t' * `se') ///
+>     (`b' + `t' * `se') (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (e(wild_p)) (.) (.)
+
+. restore
+
+. postclose `R'
+
+. preserve
+
+. use "$SO/pisa12_pretrend.dta", clear
+
+. export delimited using "$SO/pisa12_pretrend.csv", replace
+file <package>/results/b2000/output/pisa12_pretrend.csv saved
+
+. list outcome sex N b se lo hi wild_p ell wild_p_ell, noobs abbreviate(12)
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                    min_day | girls | 27633 | -9.6952513 | 3.7434176 | -17.630942 | -1.7595605 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |              .0560056              |             3.0054199              |               .0260026              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                    min_day |  boys | 27536 | -3.8060504 | 1.8494309 | -7.7266687 |  .11456792 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .07920792              |             2.4225402              |               .0160016              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                    min_day |   all | 55169 | -6.5550902 | 2.6632829 | -12.200998 | -.90918271 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |              .0610061              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                     min_wd | girls | 27716 | -9.9797211 | 3.8304908 | -18.099999 | -1.8594434 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .05190519              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                     min_wd |  boys | 27698 | -3.9745192 | 1.8638762 | -7.9257602 | -.02327827 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .04280428              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                     min_we | girls | 27725 | -8.5399844 | 3.7397439 | -16.467887 |  -.6120815 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .09060906              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                     min_we |  boys | 27657 | -3.7590112 | 2.7379867 | -9.5632837 |  2.0452613 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .26742674              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                   home_net | girls | 27824 | -.36300123 | .52187404 | -1.4693248 |  .74332231 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .51575158              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                   home_net |  boys | 27921 | -.01628989 | .38935642 | -.84168863 |  .80910885 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .96909691              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                    cat_day | girls | 27633 |  -.1003156 | .04215997 | -.18969075 | -.01094045 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .07370737              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                                    cat_day |  boys | 27536 | -.03290237 |  .0215959 | -.07868365 |   .0128789 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .14581458              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                  min_day (student weights) | girls | 27633 |  .25882219 | 6.7757653 | -14.105159 |  14.622803 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |                     .              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                  min_day (student weights) |  boys | 27536 | -.29142897 | 2.1437365 | -4.8359474 |  4.2530895 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |                     .              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                  min_day: delta (3 cycles) | girls | 43511 |  12.692896 | 4.4168726 |  3.3295445 |  22.056248 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .03230323              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  | min_day: step 28 b net of trend (-delta/3) | girls | 43511 | -4.2309654 | 1.4722909 | -7.3520827 | -1.1098482 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .03230323              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                  min_day: delta (3 cycles) |  boys | 43167 |  5.4612639 | 3.1431965 | -1.2020151 |  12.124543 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .14221422              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  | min_day: step 28 b net of trend (-delta/3) |  boys | 43167 | -1.8204213 | 1.0477322 | -4.0415143 |  .40067169 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .14221422              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+  +---------------------------------------------------------------------------------------------------------------+
+  |                                    outcome |   sex |     N |          b |        se |         lo |         hi |
+  |                  min_day: girls minus boys |  diff | 55169 | -5.8892009 | 2.5833301 | -11.365616 | -.41278568 |
+  |-------------------------------------------------------------------------+-------------------------------------|
+  |                wild_p              |                   ell              |             wild_p_ell              |
+  |             .07360736              |                     .              |                      .              |
+  +---------------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *------------------------------------------------------------------ E. reading
+. use "$SO/pisa12_pretrend.dta", clear
+
+. keep if outcome == "min_day" & inlist(sex, "girls", "boys")
+(16 observations deleted)
+
+. tempname D
+
+. postfile `D' str80 item double value using "$SO/pisa12_decision.dta", replace
+
+. foreach s in girls boys {
+  2.     foreach k in b lo hi wild_p ell wild_p_ell {
+  3.         quietly summarize `k' if sex == "`s'", meanonly
+  4.         local `k'_`s' = r(mean)
+  5.     }
+  6.     local L = `ell_`s''
+  7.     local same = sign(`b_`s'') == sign(`L') & `b_`s'' != 0
+  8.     local rd 9
+  9.     if `wild_p_`s'' < 0.05 & `same'  local rd 1
+ 10.     if `wild_p_`s'' < 0.05 & !`same' local rd -1
+ 11.     if `wild_p_`s'' >= 0.05 & `wild_p_ell_`s'' < 0.05 & abs(`b_`s'') < abs(`L') & ((`L' > 0 & `b_`s'' < `L') | (`
+> L' < 0 & `b_`s'' > `L')) local rd 0
+ 12.     local rd_`s' = `rd'
+ 13.     post `D' ("beta, 2012-15 change in the slope, `s'") (`b_`s'')
+ 14.     post `D' ("beta 95% low, `s'") (`lo_`s'')
+ 15.     post `D' ("beta 95% high, `s'") (`hi_`s'')
+ 16.     post `D' ("wild p of beta = 0, `s'") (`wild_p_`s'')
+ 17.     post `D' ("L = -3b, 2015-18 change (step 28), `s'") (`L')
+ 18.     post `D' ("wild p of beta = L, `s'") (`wild_p_ell_`s'')
+ 19.     post `D' ("reading (1 trend, -1 opposite, 0 later larger, 9 uninf.), `s'") (`rd')
+ 20. }
+
+. postclose `D'
+
+. use "$SO/pisa12_decision.dta", clear
+
+. export delimited using "$SO/pisa12_decision.csv", replace
+file <package>/results/b2000/output/pisa12_decision.csv saved
+
+. list, noobs abbreviate(80)
+
+  +------------------------------------------------------------------------------+
+  |                                                            item        value |
+  |------------------------------------------------------------------------------|
+  |                        beta, 2012-15 change in the slope, girls   -9.6952513 |
+  |                                             beta 95% low, girls   -17.630942 |
+  |                                            beta 95% high, girls   -1.7595605 |
+  |                                       wild p of beta = 0, girls     .0560056 |
+  |                        L = -3b, 2015-18 change (step 28), girls    3.0054199 |
+  |------------------------------------------------------------------------------|
+  |                                       wild p of beta = L, girls     .0260026 |
+  | reading (1 trend, -1 opposite, 0 later larger, 9 uninf.), girls            9 |
+  |                         beta, 2012-15 change in the slope, boys   -3.8060504 |
+  |                                              beta 95% low, boys   -7.7266687 |
+  |                                             beta 95% high, boys    .11456792 |
+  |------------------------------------------------------------------------------|
+  |                                        wild p of beta = 0, boys    .07920792 |
+  |                         L = -3b, 2015-18 change (step 28), boys    2.4225402 |
+  |                                        wild p of beta = L, boys     .0160016 |
+  |  reading (1 trend, -1 opposite, 0 later larger, 9 uninf.), boys            9 |
+  +------------------------------------------------------------------------------+
+
+. foreach s in girls boys {
+  2.     local txt "otherwise (uninformative): not classified by the rule; see beta and L"
+  3.     if `rd_`s'' == 1  local txt "trend: the slope already moved in the direction of the 2015-18 change"
+  4.     if `rd_`s'' == -1 local txt "opposite pre-trend"
+  5.     if `rd_`s'' == 0  local txt "no pre-trend detected; the 2012-15 change is smaller in size than the 2015-18 ch
+> ange"
+  6.     display as text "`s': beta = " %6.2f `b_`s'' " [" %6.2f `lo_`s'' ", " %6.2f `hi_`s'' "], wild p " %5.3f `wild
+> _p_`s'' ///
+>         "; L = " %6.2f `ell_`s'' ", wild p of beta = L " %5.3f `wild_p_ell_`s''
+  7.     display as result "PISA 2012 pre-period check, `s': `txt'"
+  8. }
+girls: beta =  -9.70 [-17.63,  -1.76], wild p 0.056; L =   3.01, wild p of beta = L 0.026
+PISA 2012 pre-period check, girls: otherwise (uninformative): not classified by the rule; see beta and L
+boys: beta =  -3.81 [ -7.73,   0.11], wild p 0.079; L =   2.42, wild p of beta = L 0.016
+PISA 2012 pre-period check, boys: otherwise (uninformative): not classified by the rule; see beta and L
+
+. 
+end of do-file

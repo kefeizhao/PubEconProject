@@ -1,0 +1,17 @@
+item,value
+placebo: theta,-.0545816397607908
+placebo: randomization p,.8272058823529411
+first stage c_mob: b (percentage points),-.5769567797616721
+first stage c_mob: one-sided randomization p,.4485294117647059
+first stage c_int: b (percentage points),4.267783926863702
+first stage c_int: one-sided randomization p,.9558823529411765
+first stage shown (1 = yes),0
+theta (full secondary schooling under a ban),-.017777083612545
+"theta: se, cluster-robust",.1054606145589162
+"theta: p, cluster-robust",.8668318475489383
+theta: two-sided randomization p,.870343137254902
+theta = 0.25: randomization p,.1372549019607843
+"c1, cohorts up to 2002: theta",-.0745458893665002
+c1: randomization p,.7169117647058824
+"conditional on a first stage (1 supported, -1 rejected, 0 inconclusive)",0
+"decision (1, -1, 0; 9 uninformative; 8 no information)",8

@@ -1,0 +1,33 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/14_export.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:48:05
+==== 14_export ====  19 Dec 2026 05:48:05
+
+. *==============================================================================
+. * 14_export.do -- CSV copies of analysis data ($SD/export)
+. *==============================================================================
+. use "$SD/preelection.dta", clear
+
+. sort study row_in_study
+
+. export delimited using "$SD/export/preelection_stata.csv", replace nolabel
+file <package>/data/derived/b2000/export/preelection_stata.csv saved
+
+. 
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 19, 30) & cohort_modal <= 2003
+(818,515 observations deleted)
+
+. keep source study year prov female age cohort_modal ideol ideol_dk E_modal W_modal Cz D_modal Z_modal Zlev
+
+. export delimited using "$SD/export/analysis_19_30.csv", replace nolabel
+file <package>/data/derived/b2000/export/analysis_19_30.csv saved
+
+. display "exported rows: " _N
+exported rows: 158817
+
+. 
+end of do-file

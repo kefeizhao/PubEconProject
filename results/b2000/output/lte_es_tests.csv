@@ -1,0 +1,28 @@
+thr,est,name,b,se,p,n
+75,twfe,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.1307300762742316,134575
+75,twfe,"pre-event k <= -2 jointly zero, wild cluster bootstrap",,,.3393393393393394,134575
+75,twfe,mean of k = 0-5 (1-6 teen years),.0456427465241987,.181974037633722,.8030020003550329,134575
+75,twfe,mean of k = 0-5 = -0.25,,,.1106547990485563,134575
+75,twfe,"slope across k = 0-5, per teen year",.0346796162965303,.0481913328722426,.4751753131638735,134575
+75,twfe,k >= 6 (arrived before 13),.2528022038392794,.4010092831776779,.5313524509321248,134575
+90,twfe,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.0410695196439845,134575
+90,twfe,"pre-event k <= -2 jointly zero, wild cluster bootstrap",,,.2332332332332332,134575
+90,twfe,mean of k = 0-5 (1-6 teen years),.0415869158763768,.1463170552634577,.7774358832515577,134575
+90,twfe,mean of k = 0-5 = -0.25,,,.0518634051402684,134575
+90,twfe,"slope across k = 0-5, per teen year",.0489721178488726,.0442588997297425,.2739164186126827,134575
+90,twfe,k >= 6 (arrived before 13),.2693643178431985,.3881498604930226,.4909781677006394,134575
+75,twfe03,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.1369896857460374,131008
+75,twfe03,"pre-event k <= -2 jointly zero, wild cluster bootstrap",,,.3503503503503503,131008
+75,twfe03,mean of k = 0-5 (1-6 teen years),.0294809815815132,.1866706699857095,.8751606567579939,131008
+75,twfe03,mean of k = 0-5 = -0.25,,,.140758860794104,131008
+75,twfe03,"slope across k = 0-5, per teen year",.0292228999871918,.0501542542775756,.56279375367882,131008
+75,twfe03,k >= 6 (arrived before 13),.1835142638095984,.4188979733114793,.6632476105932903,131008
+75,iw,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.5288576083885543,111211
+75,iw,mean of identified k = 0-1,-.2652493396298808,.1868403576346241,.1620383808310489,111211
+75,iw,control: arrival in 2016 or later; cohorts up to 1997,,,,111211
+90,iw,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.1791942153084505,115516
+90,iw,mean of identified k = 0-2,-.1270968433513375,.1919260096275564,.5109342929161985,115516
+90,iw,control: arrival in 2017 or later; cohorts up to 1998,,,,115516
+,dose,c1: Female x LTE coverage at 13-18 (share 0-1),.1429475385500808,.401994867330425,.72366986823682,134575
+,dose,"c1: E_lte in the sample, mean (b) and sd (se)",.1561159835860067,.3102383242414656,,134575
+,dose,c1: respondents with E_lte strictly between 0 and 1,,,,36305

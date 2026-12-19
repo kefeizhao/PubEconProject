@@ -1,0 +1,42 @@
+Scrolling Apart, FID4553, started 19 Dec 2026 05:42:00
+
+01_exposure                ok                  0.0 min
+02_preelection             ok                  0.0 min
+03_fid_barometers          ok                  0.1 min
+04_fid_youth               ok                  0.0 min
+05_analysis_data           ok                  0.1 min
+06_audit                   ok                  0.1 min
+07_exposure_alt            ok                  0.0 min
+10_main                    ok                  0.3 min
+11_checks                  ok                  3.3 min
+12_dose_response           ok                  1.7 min
+13_amplification           ok                  0.5 min
+14_export                  ok                  0.0 min
+15_describe                ok                  0.2 min
+16_figures                 ok                  0.2 min
+17_age_windows             ok                  3.6 min
+18_alt_exposure            ok                  4.3 min
+19_period_split            ok                  0.3 min
+20_ext_cohort_rule         ok                  0.3 min
+21_age_bands               ok                  2.2 min
+22_exposure_event_study    ok                  5.2 min
+23_movers_newcomers        ok                  57.6 min
+24_phase_channels          ok                  0.5 min
+25_usage_pilot             ok                  0.1 min
+26_platform_pilot          ok                  0.0 min
+27_tich_usage              ok                  8.3 min
+28_pisa_usage              ok                  3.6 min
+29_ess_usage               ok                  1.3 min
+30_cis_internet            ok                  0.1 min
+31_gender_attitudes        ok                  0.2 min
+32_phone_bans              ok                  6.4 min
+33_gtrends                 ok                  0.1 min
+33b_gtrends_11             ok                  0.1 min
+34_lte_event_study         ok                  4.7 min
+35_pisa2012_pretrend       ok                  2.7 min
+36_eb_usage                ok                  3.4 min
+36b_eb_eu27                ok                  1.0 min
+37_design_checks           ok                  2.6 min
+
+Finished 19 Dec 2026 07:36:58 (1.92 hours).
+Every step ran.

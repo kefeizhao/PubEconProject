@@ -1,0 +1,27 @@
+item,value,province
+C_p: mean,.435534,
+C_p: standard deviation,.1098288587219373,
+C_p: minimum,.1945,Teruel
+C_p: maximum,.6371,Albacete
+cable share 2007: mean,.225804,
+cable share 2007: maximum,.5163,Albacete
+provinces with no cable lines in 2007,2,
+correlation of C_p and the 2007 cable share,.9031049970789287,
+third 1 of C_p: provinces,17,
+third 1 of C_p: lowest C_p,.1945,
+third 1 of C_p: highest C_p,.3732,
+third 1 of C_p: mean C_p,.3157764705882353,
+third 1 of C_p: mean cable share 2007,.1017823529411765,
+third 1 of C_p: provinces with no cable lines in 2007,2,
+third 2 of C_p: provinces,17,
+third 2 of C_p: lowest C_p,.3787,
+third 2 of C_p: highest C_p,.5155999999999999,
+third 2 of C_p: mean C_p,.4359058823529412,
+third 2 of C_p: mean cable share 2007,.2086882352941176,
+third 2 of C_p: provinces with no cable lines in 2007,0,
+third 3 of C_p: provinces,16,
+third 3 of C_p: lowest C_p,.5185999999999999,
+third 3 of C_p: highest C_p,.6371,
+third 3 of C_p: mean C_p,.5623812500000001,
+third 3 of C_p: mean cable share 2007,.3757625,
+third 3 of C_p: provinces with no cable lines in 2007,0,

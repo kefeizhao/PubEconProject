@@ -1,0 +1,530 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/25_usage_pilot.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:02:38
+==== 25_usage_pilot ====  19 Dec 2026 07:02:38
+
+. *==============================================================================
+. * 25_usage_pilot.do -- does the fast-broadband rollout move actual internet use?
+. *                      A regional pilot
+. *
+. * Question. Did the 2007 market structure C_p, which moves fast lines per 100 people in
+. * the main design, also move how much people use the internet? This pilot uses the only
+. * usage data published for every region and year: Eurostat's regional ICT tables (NUTS 2
+. * = autonomous community; individuals aged 16-74; households). The tests for teenagers
+. * use microdata (INE TIC-H and PISA, steps 27-28).
+. *
+. * Predictions:
+. *   P1 (the rollout moved use): the reduced form of each usage outcome on
+. *      Z_rt = C_r x 1[t >= 2010] is positive, and the event-study coefficients of
+. *      C_r x year rise from 2010, as fast lines do.
+. *   P0 (the rollout changed connection quality, not use): fast lines respond, usage does
+. *      not (reduced form about zero, no break in 2010).
+. *   Households with any broadband: the main design found no first stage for all fixed
+. *   broadband (F about 2), so no response is expected.
+. * Units      17 autonomous communities. Pooled models: 2007-2016 (the main design's window
+. *            2010-16 plus three earlier years) for the outcomes published from 2007-08;
+. *            daily use and social networks are published by region only from 2011, so for
+. *            them only the TWFE association with fast lines (2011-16) is reported.
+. *            Event studies: 2007-2019, base year 2009.
+. * Treatment  Fast_rt: fast lines (FTTH + cable HFC from 2010) per 100 people; provinces
+. *            aggregated with INE population weights.
+. * Instrument C_r: population-weighted mean of the provinces' 2007 rival share, standardised
+. *            across the 17 communities; Z_rt = C_r x 1[t >= 2010].
+. * Inference  community and year FE; 17 community clusters, t(16); wild cluster bootstrap
+. *            (Rademacher, 999 draws) for the reduced form.
+. * Inputs     $DER/cnmc/province_year_highspeed.csv, $DER/cnmc/province_market_structure_2007.csv,
+. *            $DER/ine/ine_padron_province_year_total.csv,
+. *            $DER/eurostat/eurostat_regional_ict_ES.csv (code/build/eurostat.do)
+. * Output     $SO/usage_pilot.csv, $SO/usage_pilot_es.csv, $FIG/fig_usage_pilot.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "25_usage_pilot runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. 
+. *------------------------------------------------------------------ region x year fast lines
+. import delimited using "$DER/ine/ine_padron_province_year_total.csv", varnames(1) encoding("utf-8") clear
+(7 vars, 800 obs)
+
+. keep province_cnmc year_1jan pop_total
+
+. rename (province_cnmc year_1jan pop_total) (province year pop)
+
+. tempfile pop
+
+. save `pop'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. import delimited using "$DER/cnmc/province_market_structure_2007.csv", varnames(1) encoding("utf-8") clear
+(6 vars, 50 obs)
+
+. keep province region rivals_share_2007 population_2007
+
+. tempfile ms
+
+. save `ms'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. import delimited using "$DER/cnmc/province_year_highspeed.csv", varnames(1) encoding("utf-8") clear
+(4 vars, 950 obs)
+
+. keep province year highspeed_lines_per100
+
+. merge m:1 province using `ms', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               950  
+    -----------------------------------------
+
+. merge 1:1 province year using `pop', keep(match master)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           150
+        from master                       150  (_merge==1)
+        from using                          0  (_merge==2)
+
+    Matched                               800  (_merge==3)
+    -----------------------------------------
+
+. tab year _merge
+
+           | Matching result from
+           |         merge
+      year | Master on  Matched ( |     Total
+-----------+----------------------+----------
+      2007 |         0         50 |        50 
+      2008 |         0         50 |        50 
+      2009 |         0         50 |        50 
+      2010 |         0         50 |        50 
+      2011 |         0         50 |        50 
+      2012 |         0         50 |        50 
+      2013 |         0         50 |        50 
+      2014 |         0         50 |        50 
+      2015 |         0         50 |        50 
+      2016 |         0         50 |        50 
+      2017 |         0         50 |        50 
+      2018 |         0         50 |        50 
+      2019 |         0         50 |        50 
+      2020 |         0         50 |        50 
+      2021 |         0         50 |        50 
+      2022 |         0         50 |        50 
+      2023 |        50          0 |        50 
+      2024 |        50          0 |        50 
+      2025 |        50          0 |        50 
+-----------+----------------------+----------
+     Total |       150        800 |       950 
+
+. drop _merge
+
+. * population weight: the year's population where available, else 2007
+. gen double w = cond(missing(pop), population_2007, pop)
+
+. preserve
+
+. collapse (mean) C = rivals_share_2007 [aw = population_2007], by(region)
+
+. quietly summarize C
+
+. gen double Cz = (C - r(mean)) / r(sd)
+
+. tempfile creg
+
+. save `creg'
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. restore
+
+. collapse (mean) fast = highspeed_lines_per100 [aw = w], by(region year)
+
+. merge m:1 region using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               323  
+    -----------------------------------------
+
+. gen str4 geo = ""
+(323 missing values generated)
+
+. replace geo = "ES11" if region == "Galicia"
+(19 real changes made)
+
+. replace geo = "ES12" if region == "Asturias, Principado de"
+(19 real changes made)
+
+. replace geo = "ES13" if region == "Cantabria"
+(19 real changes made)
+
+. replace geo = "ES21" if region == "País Vasco"
+(19 real changes made)
+
+. replace geo = "ES22" if region == "Navarra, Comunidad Foral de"
+(19 real changes made)
+
+. replace geo = "ES23" if region == "Rioja, La"
+(19 real changes made)
+
+. replace geo = "ES24" if region == "Aragón"
+(19 real changes made)
+
+. replace geo = "ES30" if region == "Madrid, Comunidad de"
+(19 real changes made)
+
+. replace geo = "ES41" if region == "Castilla y León"
+(19 real changes made)
+
+. replace geo = "ES42" if region == "Castilla - La Mancha"
+(19 real changes made)
+
+. replace geo = "ES43" if region == "Extremadura"
+(19 real changes made)
+
+. replace geo = "ES51" if region == "Cataluña"
+(19 real changes made)
+
+. replace geo = "ES52" if region == "Comunitat Valenciana"
+(19 real changes made)
+
+. replace geo = "ES53" if region == "Balears, Illes"
+(19 real changes made)
+
+. replace geo = "ES61" if region == "Andalucía"
+(19 real changes made)
+
+. replace geo = "ES62" if region == "Murcia, Región de"
+(19 real changes made)
+
+. replace geo = "ES70" if region == "Canarias"
+(19 real changes made)
+
+. assert geo != ""
+
+. tempfile fastreg
+
+. save `fastreg'
+file <tempdir>\ST_36b4_fh6k_000005.tmp saved as .dta format
+
+. 
+. *------------------------------------------------------------------ Eurostat outcomes
+. import delimited using "$DER/eurostat/eurostat_regional_ict_ES.csv", varnames(1) encoding("utf-8") clear
+(7 vars, 2,339 obs)
+
+. keep if inlist(unit, "PC_IND", "PC_HH") & !inlist(geo, "ES", "ES63", "ES64")
+(369 observations deleted)
+
+. gen str8 v = ""
+(1,970 missing values generated)
+
+. replace v = "y_week"  if indicator == "I_IUSE"
+(323 real changes made)
+
+. replace v = "y_day"   if indicator == "I_IDAY"
+(255 real changes made)
+
+. replace v = "y_3m"    if indicator == "I_IU3"
+(255 real changes made)
+
+. replace v = "y_never" if indicator == "I_IUX"
+(304 real changes made)
+
+. replace v = "y_snet"  if indicator == "I_IUSNET"
+(238 real changes made)
+
+. replace v = "h_acc"   if table == "isoc_r_iacc_h"
+(323 real changes made)
+
+. replace v = "h_bb"    if table == "isoc_r_broad_h"
+(255 real changes made)
+
+. keep if v != ""
+(17 observations deleted)
+
+. keep geo year v value
+
+. reshape wide value, i(geo year) j(v) string
+(j = h_acc h_bb y_3m y_day y_never y_snet y_week)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,953   ->   323         
+Number of variables                   4   ->   9           
+j variable (7 values)                 v   ->   (dropped)
+xij variables:
+                                  value   ->   valueh_acc valueh_bb ... valuey_week
+-----------------------------------------------------------------------------
+
+. rename value* *
+
+. merge 1:1 geo year using `fastreg', keep(match using) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               323  
+    -----------------------------------------
+
+. egen int rid = group(geo)
+
+. label variable fast    "Fast lines per 100 people (FTTH + HFC from 2010)"
+
+. label variable y_week  "Individuals 16-74 using the internet at least weekly (%)"
+
+. label variable y_day   "Individuals 16-74 using the internet daily (%)"
+
+. label variable y_3m    "Individuals 16-74 who used the internet in the last 3 months (%)"
+
+. label variable y_never "Individuals 16-74 who never used the internet (%)"
+
+. label variable y_snet  "Individuals 16-74 participating in social networks (%)"
+
+. label variable h_acc   "Households with internet access at home (%)"
+
+. label variable h_bb    "Households with broadband (%)"
+
+. gen double Z = Cz * (year >= 2010)
+
+. forvalues y = 2007/2019 {
+  2.     gen double cz`y' = Cz * (year == `y')
+  3. }
+
+. save "$SD/usage_region_year.dta", replace
+file <package>/data/derived/b2000/usage_region_year.dta saved
+
+. 
+. *------------------------------------------------------------------ pooled models
+. tempname U
+
+. postfile `U' str8 outcome str9 years N G ymean fs_b fs_se F rf_b rf_se rf_p rf_wild_p b se p ar_lo ar_hi ols_b ols_s
+> e ///
+>     using "$SO/usage_pilot.dta", replace
+
+. foreach y in fast h_bb h_acc y_week y_never {
+  2.     local cond "inrange(year, 2007, 2016)"
+  3.     if "`y'" == "fast" {
+  4.         olsfe fast Z if `cond', fe(rid year) cluster(rid) wild(Z) reps(`B')
+  5.         local rfb = _b[Z]
+  6.         local rfs = _se[Z]
+  7.         post `U' ("`y'") ("2007-16") (e(N)) (e(N_clust)) (.) (`rfb') (`rfs') ((`rfb' / `rfs')^2) (`rfb') (`rfs') 
+> ///
+>             (2 * ttail(e(N_clust) - 1, abs(`rfb' / `rfs'))) (e(wild_p)) (.) (.) (.) (.) (.) (.) (.)
+  8.         continue
+  9.     }
+ 10.     ivfe `y' fast Z if `cond', fe(rid year) cluster(rid) ar arlo(-30) arhi(30) arstep(0.01)
+ 11.     local s N G ymean fs_b fs_se F rf_b rf_se rf_p b se p ar_lo ar_hi ols_b ols_se
+ 12.     foreach k of local s {
+ 13.         local `k' = r(`k')
+ 14.     }
+ 15.     olsfe `y' Z if `cond', fe(rid year) cluster(rid) wild(Z) reps(`B')
+ 16.     local wp = e(wild_p)
+ 17.     post `U' ("`y'") ("2007-16") (`N') (`G') (`ymean') (`fs_b') (`fs_se') (`F') (`rf_b') (`rf_se') (`rf_p') (`wp'
+> ) ///
+>         (`b') (`se') (`p') (`ar_lo') (`ar_hi') (`ols_b') (`ols_se')
+ 18. }
+
+. * daily use and social networks: published by region from 2011 only -> TWFE association
+. foreach y in y_day y_snet y_3m {
+  2.     olsfe `y' fast if inrange(year, 2011, 2016), fe(rid year) cluster(rid)
+  3.     local ob = _b[fast]
+  4.     local os = _se[fast]
+  5.     quietly summarize `y' if e(sample)
+  6.     post `U' ("`y'") ("2011-16") (e(N)) (e(N_clust)) (r(mean)) (.) (.) (.) (.) (.) (.) (.) (.) (.) ///
+>         (2 * ttail(e(N_clust) - 1, abs(`ob' / `os'))) (.) (.) (`ob') (`os')
+  7. }
+
+. postclose `U'
+
+. preserve
+
+. use "$SO/usage_pilot.dta", clear
+
+. export delimited using "$SO/usage_pilot.csv", replace
+file <package>/results/b2000/output/usage_pilot.csv saved
+
+. list, noobs abbreviate(10)
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |    fast | 2007-16 | 170 | 17 |        . | 1.827855 | .5611346 | 10.61083 |  1.827855 | .5611346 | .0049432 |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |    .011011   |          .   |         .   |         .   |      .   |      .   |          .   |         .   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |    h_bb | 2007-16 | 170 | 17 | 60.27853 | 1.827855 | .5611346 | 10.61083 |  1.062933 |  .686612 | .1411527 |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |   .1521522   |   .5815192   |  .5045733   |  .2660459   |   -.15   |   3.26   |  -.4428878   |  .1128479   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |   h_acc | 2007-16 | 170 | 17 | 62.67212 | 1.827855 | .5611346 | 10.61083 |  .4807488 | .6965933 | .4999936 |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |   .4884885   |   .2630126   |  .4489873   |  .5661882   |   -.36   |   2.75   |  -.5405896   |  .1174316   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |  y_week | 2007-16 | 170 | 17 |  60.6287 | 1.827855 | .5611346 | 10.61083 |   .370834 | .5253246 | .4903933 |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |   .4954955   |   .2028794   |  .3312099   |  .5487881   |    -.3   |   1.89   |   -.347726   |  .1236276   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  | y_never | 2007-16 | 153 | 17 | 28.13248 | 1.823024 | .5582865 | 10.66279 | -.7784348 | .6176444 | .2256225 |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |   .3183183   |  -.4270019   |  .4533538   |  .3602623   |     -3   |    .19   |   .2983209   |  .0826732   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |   y_day | 2011-16 | 102 | 17 | 56.33677 |        . |        . |        . |         . |        . |        . |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |          .   |          .   |         .   |  .1609732   |      .   |      .   |  -.2670732   |  .1816923   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |  y_snet | 2011-16 |  85 | 17 |   45.816 |        . |        . |        . |         . |        . |        . |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |          .   |          .   |         .   |  .2288624   |      .   |      .   |  -.1859708   |  .1486388   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | outcome |   years |   N |  G |    ymean |     fs_b |    fs_se |        F |      rf_b |    rf_se |     rf_p |
+  |    y_3m | 2011-16 | 102 | 17 | 73.19627 |        . |        . |        . |         . |        . |        . |
+  |------------------------------------------------------------------------------------------------------------|
+  |  rf_wild_p   |          b   |        se   |         p   |  ar_lo   |  ar_hi   |      ols_b   |    ols_se   |
+  |          .   |          .   |         .   |  .0170573   |      .   |      .   |  -.2285762   |  .0858763   |
+  +------------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *------------------------------------------------------------------ event studies (base 2009)
+. tempname E
+
+. postfile `E' str8 outcome int year double(b se) using "$SO/usage_pilot_es.dta", replace
+
+. local ES cz2007 cz2008 cz2010 cz2011 cz2012 cz2013 cz2014 cz2015 cz2016 cz2017 cz2018 cz2019
+
+. foreach y in fast h_bb h_acc y_week y_never {
+  2.     olsfe `y' `ES' if inrange(year, 2007, 2019), fe(rid year) cluster(rid)
+  3.     foreach v of local ES {
+  4.         post `E' ("`y'") (real(substr("`v'", 3, 4))) (_b[`v']) (_se[`v'])
+  5.     }
+  6.     post `E' ("`y'") (2009) (0) (0)
+  7. }
+
+. * outcomes published from 2011: base 2011
+. local ES11 cz2012 cz2013 cz2014 cz2015 cz2016 cz2017 cz2018 cz2019
+
+. foreach y in y_day y_snet {
+  2.     olsfe `y' `ES11' if inrange(year, 2011, 2019), fe(rid year) cluster(rid)
+  3.     foreach v of local ES11 {
+  4.         post `E' ("`y'") (real(substr("`v'", 3, 4))) (_b[`v']) (_se[`v'])
+  5.     }
+  6.     post `E' ("`y'") (2011) (0) (0)
+  7. }
+
+. postclose `E'
+
+. use "$SO/usage_pilot_es.dta", clear
+
+. sort outcome year
+
+. export delimited using "$SO/usage_pilot_es.csv", replace
+file <package>/results/b2000/output/usage_pilot_es.csv saved
+
+. 
+. *------------------------------------------------------------------ figure
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE   "42 120 214"
+
+. local ORANGE "235 104 52"
+
+. local AQUA   "27 175 122"
+
+. local INK    "11 11 11"
+
+. local INK2   "82 81 78"
+
+. local GRID   "230 229 225"
+
+. local AX   lcolor("`INK2'") lwidth(0.5pt)
+
+. local GOPT graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none) margin(1 1 1 1))
+
+. local ZERO yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid))
+
+. local GRD  grid glcolor("`GRID'") glwidth(0.4pt) glpattern(solid)
+
+. local LEG  region(lstyle(none) fcolor(none)) symxsize(8pt) rowgap(0.3pt)
+
+. local NOTE size(7.5pt) color("`INK2'") position(7)
+
+. local T16 = invttail(16, 0.025)
+
+. gen double lo = b - `T16' * se
+
+. gen double hi = b + `T16' * se
+
+. gen double yr = year + cond(outcome == "y_week", -0.12, cond(outcome == "h_acc", 0.12, 0))
+
+. twoway (rcap lo hi year if outcome == "fast", lcolor("`BLUE'")) ///
+>        (connected b year if outcome == "fast", lcolor("`BLUE'") mcolor("`BLUE'") msymbol(O) msize(3pt) lwidth(1pt)),
+>  ///
+>        `ZERO' xline(2009.5, lcolor("`INK2'") lpattern(dash)) xscale(range(2006.6 2019.4) `AX') ///
+>        xlabel(2007(2)2019, labsize(8.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.1f) `GRD') yscale(`AX') ///
+>        xtitle("") ytitle("Fast lines per 100", size(9pt) color("`INK'")) ///
+>        title("Fast lines", size(10pt) color("`INK'") position(11)) legend(off) `GOPT' name(pA, replace) nodraw
+
+. twoway (rcap lo hi yr if outcome == "y_week", lcolor("`ORANGE'")) ///
+>        (connected b yr if outcome == "y_week", lcolor("`ORANGE'") mcolor("`ORANGE'") msymbol(O) msize(3pt) lwidth(1p
+> t)) ///
+>        (rcap lo hi yr if outcome == "h_acc", lcolor("`AQUA'")) ///
+>        (connected b yr if outcome == "h_acc", lcolor("`AQUA'") mcolor("`AQUA'") msymbol(D) msize(3pt) lwidth(1pt)), 
+> ///
+>        `ZERO' xline(2009.5, lcolor("`INK2'") lpattern(dash)) xscale(range(2006.6 2019.4) `AX') ///
+>        xlabel(2007(2)2019, labsize(8.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.0f) `GRD') yscale(`AX') ///
+>        xtitle("") ytitle("Percentage points", size(9pt) color("`INK'")) ///
+>        title("Internet use and home access", size(10pt) color("`INK'") position(11)) ///
+>        legend(order(2 "Weekly users, 16-74" 4 "Households with access") rows(1) position(6) size(8pt) `LEG') ///
+>        `GOPT' name(pB, replace) nodraw
+
+. graph combine pA pB, cols(2) iscale(1) imargin(0 0 0 0) graphregion(color(white)) xsize(7.6) ysize(3.0) ///
+>     note("Source: CNMC; INE; Eurostat regional ICT statistics.", `NOTE')
+
+. graph export "$FIG/fig_usage_pilot.png", width(2280) replace
+file <package>/results/b2000/figures/fig_usage_pilot.png saved as PNG format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file

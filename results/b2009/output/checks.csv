@@ -1,0 +1,30 @@
+sample,name,b,se,p,N,F
+pre,"event study: cohorts 1978-90 jointly zero, cluster-robust Wald",,,.47773415,20276,.98667687
+pre,"event study: cohorts 1978-90 jointly zero, wild cluster bootstrap",,,.88488489,20276,
+pre,event study: mean coefficient of cohorts 1978-90,.02133351,.16859481,.89982456,20276,
+pre,event study: linear trend across cohorts 1978-90 (per cohort),-.017812658,.013193582,.18318748,20276,
+pool,"event study: cohorts 1978-90 jointly zero, cluster-robust Wald",,,.0027136542,88540,2.9952178
+pool,"event study: cohorts 1978-90 jointly zero, wild cluster bootstrap",,,.24224225,88540,
+pool,event study: mean coefficient of cohorts 1978-90,.018504875,.06486892,.77664298,88540,
+pool,event study: linear trend across cohorts 1978-90 (per cohort),-.012589075,.0080973152,.12644812,88540,
+pre,"placebo 2002-08: pre-election 2008/11, ages 19-24",.052280329,.041782383,.21678333,2133,
+pre,"  same, wild cluster bootstrap p",,,.22222222,2133,
+pre,"placebo 2002-08: pre-election 2008/11, ages 19-30",.0073851156,.030020807,.80670989,5371,
+pre,"  same, wild cluster bootstrap p",,,.7957958,5371,
+bar,"placebo 2002-08: barometers 2009-12, ages 19-24, W = 0",-.020608967,.037732575,.58741713,6013,
+bar,"  same, wild cluster bootstrap p",,,.5975976,6013,
+pool,"placebo 2002-08: all surveys to 2012, ages 19-30, W = 0",-.023931388,.011395589,.040894832,21065,
+pool,"  same, wild cluster bootstrap p",,,.05105105,21065,
+youth,"anticipation placebo, youth surveys 2002-09, ages 15-29",-.19596614,.17895149,.27883536,24315,
+youth,"  same, wild cluster bootstrap p",,,.2892893,24315,
+youth,"anticipation placebo, youth surveys 2002-09, ages 15-19",-.17706755,.19562405,.36981931,5719,
+youth,"  same, wild cluster bootstrap p",,,.38138139,5719,
+pool,"by sex (exposure x C_p x W, no sex interaction): men",-.013403176,.046268698,.77328235,14012,45.25629
+pool,"by sex (exposure x C_p x W, no sex interaction): women",.095243886,.036751766,.012554727,11962,44.523396
+pool,outcome: ideol_dk,-.003197209,.0065924074,.62984926,29765,42.045227
+pool,outcome: right_ideol,.0013887085,.0099304216,.88935661,26051,45.305614
+pool,outcome: left_ideol,-.0090073422,.0084390882,.29105073,26051,45.305614
+pool,+ region x cohort x sex FE,.060672384,.079109117,.44679353,26051,129.90787
+pool,face-to-face interviews only,.020776886,.047004305,.66041887,11823,40.975243
+pool,excluding 2026,.058556125,.047266416,.22130184,24242,44.298492
+pool,probability-weighted exposure,.034689184,.044020347,.43447718,26051,43.995548

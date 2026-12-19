@@ -1,0 +1,948 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/37_design_checks.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:34:25
+==== 37_design_checks ====  19 Dec 2026 07:34:25
+
+. *==============================================================================
+. * 37_design_checks.do -- three checks of the design: balance of the instrument, exposure
+. *                        windows, and the timing of the break in ESS Spain   [long run only]
+. *
+. * Notes. (i) The audit of B1 asks for the same N as Table 1, column 2 and b within 1e-3: E13
+. *   is rebuilt here at full precision, while E_pc is stored with 3 decimals. (ii) In the ESS
+. *   Spain file, region (NUTS-2) is empty in rounds 1-4, where the same codes are in regiones
+. *   (rounds 1-2) and regioaes (rounds 3-4); the clusters combine the three, with Ceuta and
+. *   Melilla as one region, as rounds 1-2 code them.
+. *
+. * A. Balance of the instrument and province controls (Goldsmith-Pinkham, Sorkin and Swift 2020)
+. *    Data    $DER/ine/ine_province_covariates_2007.csv, built by code/build/ine.do (INE Tempus
+. *            API). Main: unemp (unemployment rate, 2007, EPA table 65349), constr (construction's
+. *            share of employment, 2007, regional accounts table 80152), urban50 (share of the
+. *            population in municipalities over 50,000, 1 Jan 2007, Padron table 2917). Secondary:
+. *            factr (activity rate of women, 2007, 65349), gdppc (GDP per head, 2007, table 82285,
+. *            in logs). Each is standardised across the 50 provinces. If the file is missing, Part A
+. *            is skipped and Parts B and C still run.
+. *    A1      Balance: Cz on each covariate across the 50 provinces (OLS, robust standard errors);
+. *            then on the three main covariates together and on all five (joint F, R2).
+. *    A2      The main 2SLS (pooled, ages 19-24, W > 0; 10_main.do) with controls. Main form:
+. *            X x female x cohort dummies (X x cohort and X x female are absorbed by the province x
+. *            cohort and province x sex effects). Secondary form: X x female x W_c, the same shape
+. *            as the instrument. For each covariate alone, the three main together, and all five.
+. *            Reported: 2SLS, first-stage F, Anderson-Rubin set, bound = AR lower end / beta*
+. *            (beta* = in-sample gap / mean E, as in Table 1), and the wild cluster bootstrap p of
+. *            the reduced form with the same controls.
+. *    Rule    With the three main covariates together (main form): the conclusion that, under
+. *            linearity, teen access cannot explain the whole gap at ages 19-24 holds if the AR set
+. *            excludes beta*, and does not hold if it contains beta*. A negative 2SLS estimate with
+. *            p < 0.05 in that model is reported as a change of sign.
+. *
+. * B. Exposure windows: does access at ages 19-24 matter?
+. *    Exposure from $SD/exposure_series.dta (step 07), fast lines per 100 people averaged over the
+. *    ages of a window, counting only the years 2010-2016, as E_pc:
+. *      E13   ages 13-18 (the main measure; audited against E_pc), W13 its years in 2010-16 (0-6)
+. *      E19   ages 19-24, W19 (0-6)
+. *      E1324 ages 13-24 (sum divided by 12), W1324 (0-7)
+. *    Sample: pooled pre-election surveys and barometers, ages 25-30 (after both windows), cohorts
+. *    with W > 0 for the window used. Instrument: female x Cz x W of the window. Fixed effects and
+. *    clusters as in 10_main.do.
+. *      B1 E13 (replicates Table 1, column 2)   B2 E19   B3 E1324 (main)
+. *      B4 E13 and E19 together, two instruments, cohorts with W1324 > 0 (no AR set)
+. *    Rule (B3), in this order: supported (access at 13-24 widened the gap) if the 2SLS estimate is
+. *            negative with p < 0.05 and the first-stage F is at least 10; rejected as a full
+. *            explanation if the AR set excludes beta*; uninformative if F < 10; else inconclusive.
+. *
+. * C. ESS Spain: the timing of the break outside CIS data
+. *    Data    data/derived/ess/es_only/ESS country data - ES.dta (rounds 1-11, 2002-2024).
+. *    Coding  y = lrscale (0 = left, 10 = right; other codes missing); women = gndr 2; young = agea
+. *            18-29; older = 35-64. Interview month from inwyys/inwmms (rounds 1-2: inwyr/inwmm).
+. *            post = interviewed from December 2018; respondents without a date are placed by
+. *            round (1-8 before, 10-11 after; round 9 without a date is dropped). Unweighted OLS,
+. *            as in the rest of the project; heteroskedasticity-robust standard errors.
+. *    C1      Young: y = FE(round) + female + post + theta * female x post.
+. *    C2      Young and older: y = FE(round x young) + FE(female x young) + FE(female x post)
+. *            + FE(young x post) + theta3 * female x young x post.
+. *    C3      Pre-period, young, interviews before December 2018: y = FE(round) + female
+. *            + slope * female x (interview year - 2010).
+. *    Rule    The break is confirmed outside CIS data if theta < 0 with p < 0.05 and the C3 slope is
+. *            not negative with p < 0.05; otherwise not confirmed.
+. *    Checks  (c1) without round 10, which Spain ran by self-completion; (c2) pspwght weights;
+. *            (c3) only rounds 1-9 (did the gap open by 2019?); (c4) wild cluster bootstrap p with
+. *            NUTS-2 regions as clusters. Descriptive: the young gap by round; the change in young
+. *            men's and young women's placement by domicile (big city or suburbs; town; village
+. *            or countryside), for comparison with Bernard and Jacobs (2025).
+. *
+. * Output  $SO/dc_balance.csv, dc_controls.csv, dc_windows.csv, dc_ess_rounds.csv,
+. *         dc_ess_tests.csv, dc_ess_domicil.csv, dc_decision.csv
+. * Option  global MN_REPS sets the wild bootstrap draws (default 999, as Table 2).
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "37_design_checks runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. 
+. *------------------------------------------------------------------ 2SLS with controls
+. capture program drop ivfe_ctrl
+
+. program define ivfe_ctrl, rclass
+  1.     * ivfe_ctrl y d z [if], fe() cluster() [controls(varlist) arlo() arhi() arstep()]
+.     * As ivfe (programs.do), with exogenous controls: the fixed effects are absorbed first, the
+.     * controls are then partialled out of y, d and z (Frisch-Waugh-Lovell), and they count in the
+.     * small-sample factor like the fixed effects that are not nested in the clusters.
+.     syntax varlist(min=3 max=3) [if], fe(varlist) cluster(varname) [controls(varlist) ///
+>         arlo(real -1.5) arhi(real 1.5) arstep(real 0.001)]
+  2.     tokenize `varlist'
+  3.     local y `1'
+  4.     local d `2'
+  5.     local z `3'
+  6.     tempvar touse
+  7.     marksample touse, novarlist
+  8.     quietly replace `touse' = 0 if missing(`y', `d', `z', `cluster')
+  9.     foreach v of local controls {
+ 10.         quietly replace `touse' = 0 if missing(`v')
+ 11.     }
+ 12.     foreach f of local fe {
+ 13.         quietly replace `touse' = 0 if missing(`f')
+ 14.     }
+ 15.     drop_singletons `touse', fe(`fe')
+ 16.     count_kfe, fe(`fe') touse(`touse') cluster(`cluster')
+ 17.     local kfe = r(kfe)
+ 18.     demean `y' `d' `z' `controls', fe(`fe') touse(`touse') prefix(dm_)
+ 19.     local kc 0
+ 20.     local dmc
+ 21.     foreach v of local controls {
+ 22.         local dmc `dmc' dm_`v'
+ 23.     }
+ 24.     foreach v in `y' `d' `z' {
+ 25.         capture drop rx_`v'
+ 26.         if "`controls'" != "" {
+ 27.             quietly regress dm_`v' `dmc' if `touse', noconstant
+ 28.             local kc = e(rank)
+ 29.             quietly predict double rx_`v' if `touse', residuals
+ 30.         }
+ 31.         else quietly gen double rx_`v' = dm_`v' if `touse'
+ 32.     }
+ 33.     local kall = `kfe' + `kc'
+ 34.     quietly count if `touse'
+ 35.     local N = r(N)
+ 36.     local adj = (`N' - 1) / (`N' - 1 - `kall')
+ 37.     quietly ivregress 2sls rx_`y' (rx_`d' = rx_`z') if `touse', noconstant small vce(cluster `cluster')
+ 38.     local G = e(N_clust)
+ 39.     local b  = _b[rx_`d']
+ 40.     local se = _se[rx_`d'] * sqrt(`adj')
+ 41.     local p  = 2 * ttail(`G' - 1, abs(`b' / `se'))
+ 42.     quietly regress rx_`d' rx_`z' if `touse', noconstant vce(cluster `cluster')
+ 43.     local fs_b  = _b[rx_`z']
+ 44.     local fs_se = _se[rx_`z'] * sqrt(`adj')
+ 45.     local F = (`fs_b' / `fs_se')^2
+ 46.     quietly regress rx_`y' rx_`z' if `touse', noconstant vce(cluster `cluster')
+ 47.     local rf_b  = _b[rx_`z']
+ 48.     local rf_se = _se[rx_`z'] * sqrt(`adj')
+ 49.     mata: st_matrix("__ar", ar_set("rx_`y'", "rx_`d'", "rx_`z'", "`cluster'", "`touse'", `kall', `arlo', `arhi', 
+> `arstep'))
+ 50.     local ar_lo = __ar[1, 1]
+ 51.     local ar_hi = __ar[1, 2]
+ 52.     local ar_closed = __ar[1, 3]
+ 53.     foreach s in N G kfe kc b se p fs_b fs_se F rf_b rf_se ar_lo ar_hi ar_closed {
+ 54.         return scalar `s' = ``s''
+ 55.     }
+ 56.     capture drop dm_`y' dm_`d' dm_`z' rx_`y' rx_`d' rx_`z'
+ 57.     foreach v of local controls {
+ 58.         capture drop dm_`v'
+ 59.     }
+ 60. end
+
+. 
+. * bound and exclusion of beta*, from an AR set on the grid [-1.5, 1.5] (an edge value = unbounded)
+. capture program drop dc_bound
+
+. program define dc_bound, rclass
+  1.     args lo hi bstar
+  2.     local open = missing(`lo') | `lo' <= -1.4995 | `hi' >= 1.4995
+  3.     local bd = .
+  4.     if !`open' & `bstar' < 0 local bd = cond(`lo' < 0, `lo' / `bstar', 0)
+  5.     local ex = cond(`open', ., (`bstar' < `lo') | (`bstar' > `hi'))
+  6.     return scalar bound = `bd'
+  7.     return scalar excl = `ex'
+  8. end
+
+. 
+. tempname DEC
+
+. postfile `DEC' str2 part str48 test str90 verdict using "$SO/dc_decision.dta", replace
+
+. 
+. *==============================================================================
+. * A. Balance and controls
+. *==============================================================================
+. local COV "$DER/ine/ine_province_covariates_2007.csv"
+
+. capture confirm file "`COV'"
+
+. local doA = (_rc == 0)
+
+. if !`doA' {
+.     display as text "Part A skipped: `COV' not found (run code/build/ine.do first)"
+.     post `DEC' ("A") ("all") ("not run: covariate file missing")
+. }
+
+. if `doA' {
+.     import delimited using "`COV'", varnames(1) encoding("utf-8") asdouble clear
+(6 vars, 260 obs)
+.     keep prov variable value
+.     keep if inrange(prov, 1, 50)
+(10 observations deleted)
+.     reshape wide value, i(prov) j(variable) string
+(j = constr factr gdppc unemp urban50)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              250   ->   50          
+Number of variables                   3   ->   6           
+j variable (5 values)          variable   ->   (dropped)
+xij variables:
+                                  value   ->   valueconstr valuefactr ... valueurban50
+-----------------------------------------------------------------------------
+.     rename value* *
+.     quietly count
+.     assert r(N) == 50
+.     foreach v in unemp constr urban50 factr gdppc {
+  2.         assert !missing(`v')
+  3.     }
+.     replace gdppc = ln(gdppc)
+(50 real changes made)
+.     foreach v in unemp constr urban50 factr gdppc {
+  2.         quietly summarize `v'
+  3.         gen double z_`v' = (`v' - r(mean)) / r(sd)
+  4.     }
+.     merge 1:1 prov using "$SD/province.dta", keepusing(Cz) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                50  
+    -----------------------------------------
+.     tempfile XP
+.     save `XP'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+. 
+.     *-------------------------------------------------------------- A1 balance
+.     tempname BAL
+.     postfile `BAL' str10 model str8 covariate b se p r2 F Fp N using "$SO/dc_balance.dta", replace
+.     foreach v in unemp constr urban50 factr gdppc {
+  2.         quietly regress Cz z_`v', vce(robust)
+  3.         post `BAL' ("single") ("`v'") (_b[z_`v']) (_se[z_`v']) ///
+>             (2 * ttail(e(df_r), abs(_b[z_`v'] / _se[z_`v']))) (e(r2)) (.) (.) (e(N))
+  4.         display as result "balance `v': " %7.3f _b[z_`v'] " (" %5.3f _se[z_`v'] ")  R2 " %5.3f e(r2)
+  5.     }
+balance unemp:   0.030 (0.130)  R2 0.001
+balance constr:  -0.469 (0.101)  R2 0.220
+balance urban50:   0.367 (0.135)  R2 0.134
+balance factr:  -0.121 (0.127)  R2 0.015
+balance gdppc:   0.005 (0.141)  R2 0.000
+.     foreach m in main3 all5 {
+  2.         local L unemp constr urban50
+  3.         if "`m'" == "all5" local L unemp constr urban50 factr gdppc
+  4.         local zl
+  5.         foreach v of local L {
+  6.             local zl `zl' z_`v'
+  7.         }
+  8.         quietly regress Cz `zl', vce(robust)
+  9.         local r2 = e(r2)
+ 10.         local nn = e(N)
+ 11.         foreach v of local L {
+ 12.             post `BAL' ("`m'") ("`v'") (_b[z_`v']) (_se[z_`v']) ///
+>                 (2 * ttail(e(df_r), abs(_b[z_`v'] / _se[z_`v']))) (`r2') (.) (.) (`nn')
+ 13.         }
+ 14.         quietly test `zl'
+ 15.         post `BAL' ("`m'") ("joint") (.) (.) (.) (`r2') (r(F)) (r(p)) (`nn')
+ 16.         display as result "balance `m': joint F " %6.2f r(F) "  p " %5.3f r(p) "  R2 " %5.3f `r2'
+ 17.     }
+balance main3: joint F   8.04  p 0.000  R2 0.275
+balance all5: joint F   9.82  p 0.000  R2 0.364
+.     postclose `BAL'
+.     preserve
+.     use "$SO/dc_balance.dta", clear
+.     export delimited using "$SO/dc_balance.csv", replace
+file <package>/results/b2000/output/dc_balance.csv saved
+.     list, noobs sep(5) abbreviate(10)
+
+  +--------------------------------------------------------------------------------------------+
+  |  model   covariate           b         se          p         r2          F         Fp    N |
+  |--------------------------------------------------------------------------------------------|
+  | single       unemp    .0301431   .1301719    .817861   .0009086          .          .   50 |
+  | single      constr   -.4688331   .1012331    .000028   .2198045          .          .   50 |
+  | single     urban50    .3666213   .1350513   .0091899   .1344112          .          .   50 |
+  | single       factr    -.120664    .127174   .3474701   .0145598          .          .   50 |
+  | single       gdppc    .0053376   .1406756    .969891   .0000285          .          .   50 |
+  |--------------------------------------------------------------------------------------------|
+  |  main3       unemp    .0943075   .1159912   .4203737   .2745312          .          .   50 |
+  |  main3      constr   -.4213163   .1044612   .0002053   .2745312          .          .   50 |
+  |  main3     urban50    .2022837   .1394826   .1537756   .2745312          .          .   50 |
+  |  main3       joint           .          .          .   .2745312   8.039248   .0002062   50 |
+  |   all5       unemp    -.094668   .1444798   .5157286   .3635719          .          .   50 |
+  |--------------------------------------------------------------------------------------------|
+  |   all5      constr   -.4503271    .132611   .0014601   .3635719          .          .   50 |
+  |   all5     urban50    .3438877   .1300205   .0112872   .3635719          .          .   50 |
+  |   all5       factr   -.2492567   .2341793   .2929613   .3635719          .          .   50 |
+  |   all5       gdppc   -.1603014   .2737203   .5611098   .3635719          .          .   50 |
+  |   all5       joint           .          .          .   .3635719   9.821079   2.36e-06   50 |
+  +--------------------------------------------------------------------------------------------+
+.     restore
+. 
+.     *-------------------------------------------------------------- A2 controls in the main 2SLS
+.     use "$SD/analysis.dta", clear
+.     keep if inlist(source, 1, 2) & inrange(age, 19, 24) & W_modal > 0 & cohort_modal <= 2003
+(947,461 observations deleted)
+.     merge m:1 prov using `XP', keepusing(z_unemp z_constr z_urban50 z_factr z_gdppc) keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            29,871  
+    -----------------------------------------
+.     gen byte ok = !missing(ideol, D_modal, Z_modal, prov)
+.     levelsof cohort_modal if ok, local(cohs)
+1992 1993 1994 1995 1996 1997 1998 1999 2000 2001 2002 2003
+.     local c0 : word 1 of `cohs'
+.     foreach v in unemp constr urban50 factr gdppc {
+  2.         local CC_`v'
+  3.         foreach c of local cohs {
+  4.             if `c' == `c0' continue
+  5.             quietly gen double k`v'_`c' = z_`v' * female * (cohort_modal == `c')
+  6.             local CC_`v' `CC_`v'' k`v'_`c'
+  7.         }
+  8.         quietly gen double w`v' = z_`v' * female * W_modal
+  9.     }
+.     * benchmark on the sample before singleton drops, as Table 1
+.     quietly summarize ideol if ok & female == 1
+.     local mf = r(mean)
+.     quietly summarize ideol if ok & female == 0
+.     local mm = r(mean)
+.     quietly summarize E_modal if ok
+.     local Eb = r(mean)
+.     local gap = `mf' - `mm'
+.     local bstar = `gap' / `Eb'
+.     display as result "benchmark: gap " %7.4f `gap' "  mean E " %6.4f `Eb' "  beta* " %7.4f `bstar'
+benchmark: gap -0.5200  mean E 4.9139  beta* -0.1058
+. 
+.     * audit: without controls, ivfe_ctrl reproduces ivfe and step 10 (main_results.csv, pool main)
+.     ivfe ideol D_modal Z_modal if ok, fe(`FE') cluster(prov) ar arlo(-1.5) arhi(1.5) arstep(0.001)
+.     local b0 = r(b)
+.     local se0 = r(se)
+.     local lo0 = r(ar_lo)
+.     local hi0 = r(ar_hi)
+.     ivfe_ctrl ideol D_modal Z_modal if ok, fe(`FE') cluster(prov)
+.     local b1 = r(b)
+.     local se1 = r(se)
+.     local lo1 = r(ar_lo)
+.     local hi1 = r(ar_hi)
+.     assert reldif(`b1', `b0') < 1e-9 & reldif(`se1', `se0') < 1e-9
+.     assert reldif(`lo1', `lo0') < 1e-9 & reldif(`hi1', `hi0') < 1e-9
+.     preserve
+.     import delimited using "$SO/main_results.csv", varnames(1) clear
+(encoding automatically selected: ISO-8859-9)
+(20 vars, 9 obs)
+.     keep if sample == "pool" & spec == "main"
+(8 observations deleted)
+.     assert _N == 1
+.     local bmain = b[1]
+.     restore
+.     assert reldif(`b0', `bmain') < 1e-6
+.     display as text "audit passed: no-control model = ivfe = main_results.csv (pool main)"
+audit passed: no-control model = ivfe = main_results.csv (pool main)
+. 
+.     tempname CT
+.     postfile `CT' str8 controls str6 form N kc F b se p ar_lo ar_hi ar_closed rf_b rf_se rf_wild_p ///
+>         gap Ebar bstar bound excl using "$SO/dc_controls.dta", replace
+.     foreach s in none unemp constr urban50 main3 factr gdppc all5 {
+  2.         foreach form in cohort W {
+  3.             if "`s'" == "none" & "`form'" == "W" continue
+  4.             local list `s'
+  5.             if "`s'" == "none"  local list
+  6.             if "`s'" == "main3" local list unemp constr urban50
+  7.             if "`s'" == "all5"  local list unemp constr urban50 factr gdppc
+  8.             local ctrl
+  9.             foreach v of local list {
+ 10.                 if "`form'" == "cohort" local ctrl `ctrl' `CC_`v''
+ 11.                 else local ctrl `ctrl' w`v'
+ 12.             }
+ 13.             local copt
+ 14.             if "`ctrl'" != "" local copt controls(`ctrl')
+ 15.             ivfe_ctrl ideol D_modal Z_modal if ok, fe(`FE') cluster(prov) `copt'
+ 16.             local N = r(N)
+ 17.             local kc = r(kc)
+ 18.             local F = r(F)
+ 19.             local b = r(b)
+ 20.             local se = r(se)
+ 21.             local p = r(p)
+ 22.             local lo = r(ar_lo)
+ 23.             local hi = r(ar_hi)
+ 24.             local cl = r(ar_closed)
+ 25.             local rb = r(rf_b)
+ 26.             local rs = r(rf_se)
+ 27.             olsfe ideol Z_modal `ctrl' if ok, fe(`FE') cluster(prov) wild(Z_modal) reps(`B')
+ 28.             local rw = e(wild_p)
+ 29.             dc_bound `lo' `hi' `bstar'
+ 30.             local bd = r(bound)
+ 31.             local ex = r(excl)
+ 32.             post `CT' ("`s'") ("`form'") (`N') (`kc') (`F') (`b') (`se') (`p') (`lo') (`hi') (`cl') ///
+>                 (`rb') (`rs') (`rw') (`gap') (`Eb') (`bstar') (`bd') (`ex')
+ 33.             display as result "controls `s' (`form'): N=`N'  2SLS " %7.4f `b' " (" %6.4f `se' ")  F=" %5.1f `F' /
+> //
+>                 "  AR [" %6.3f `lo' ", " %6.3f `hi' "]  bound " %5.2f `bd' "  RF wild p " %5.3f `rw'
+ 34.             if "`s'" == "main3" & "`form'" == "cohort" {
+ 35.                 local v1 = cond(missing(`ex'), "AR set unbounded: no verdict", ///
+>                     cond(`ex', "holds: the AR set excludes beta*", "does not hold: the AR set contains beta*"))
+ 36.                 if `b' < 0 & `p' < 0.05 local v1 "`v1'; change of sign (negative, p < 0.05)"
+ 37.                 post `DEC' ("A") ("main three covariates, cohort form") ("`v1'")
+ 38.             }
+ 39.         }
+ 40.     }
+controls none (cohort): N=26051  2SLS  0.0494 (0.0442)  F= 45.3  AR [-0.040,  0.145]  bound  0.38  RF wild p 0.276
+controls unemp (cohort): N=26051  2SLS  0.0492 (0.0454)  F= 37.2  AR [-0.046,  0.146]  bound  0.43  RF wild p 0.318
+controls unemp (W): N=26051  2SLS  0.0496 (0.0452)  F= 37.1  AR [-0.045,  0.146]  bound  0.43  RF wild p 0.317
+controls constr (cohort): N=26051  2SLS  0.0754 (0.0547)  F= 24.2  AR [-0.030,  0.212]  bound  0.28  RF wild p 0.158
+controls constr (W): N=26051  2SLS  0.0747 (0.0544)  F= 24.5  AR [-0.030,  0.210]  bound  0.28  RF wild p 0.154
+controls urban50 (cohort): N=26051  2SLS  0.0543 (0.0479)  F= 38.7  AR [-0.041,  0.162]  bound  0.39  RF wild p 0.262
+controls urban50 (W): N=26051  2SLS  0.0550 (0.0470)  F= 40.1  AR [-0.038,  0.161]  bound  0.36  RF wild p 0.250
+controls main3 (cohort): N=26051  2SLS  0.0740 (0.0512)  F= 32.7  AR [-0.025,  0.194]  bound  0.24  RF wild p 0.172
+controls main3 (W): N=26051  2SLS  0.0739 (0.0497)  F= 33.3  AR [-0.023,  0.191]  bound  0.22  RF wild p 0.159
+controls factr (cohort): N=26051  2SLS  0.0377 (0.0383)  F= 60.3  AR [-0.042,  0.117]  bound  0.40  RF wild p 0.341
+controls factr (W): N=26051  2SLS  0.0382 (0.0379)  F= 62.0  AR [-0.041,  0.116]  bound  0.39  RF wild p 0.334
+controls gdppc (cohort): N=26051  2SLS  0.0486 (0.0435)  F= 42.2  AR [-0.039,  0.144]  bound  0.37  RF wild p 0.281
+controls gdppc (W): N=26051  2SLS  0.0481 (0.0429)  F= 42.3  AR [-0.039,  0.142]  bound  0.37  RF wild p 0.281
+controls all5 (cohort): N=26051  2SLS  0.0491 (0.0458)  F= 47.5  AR [-0.047,  0.145]  bound  0.44  RF wild p 0.317
+controls all5 (W): N=26051  2SLS  0.0504 (0.0445)  F= 49.5  AR [-0.043,  0.143]  bound  0.41  RF wild p 0.293
+.     postclose `CT'
+.     use "$SO/dc_controls.dta", clear
+.     export delimited using "$SO/dc_controls.csv", replace
+file <package>/results/b2000/output/dc_controls.csv saved
+.     list controls form N F b se p ar_lo ar_hi bound rf_wild_p, noobs sep(2) abbreviate(9)
+
+  +--------------------------------------------------------------------------------------------------------------+
+  | controls     form       N          F          b         se          p   ar_lo   ar_hi      bound   rf_wild_p |
+  |--------------------------------------------------------------------------------------------------------------|
+  |     none   cohort   26051   45.30561   .0494213   .0441979   .2689419    -.04    .145   .3779983    .2762763 |
+  |    unemp   cohort   26051   37.21693   .0492074   .0454303   .2840479   -.046    .146   .4346981    .3183183 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |    unemp        W   26051   37.11485   .0495639   .0451736   .2779227   -.045    .146   .4252481    .3173173 |
+  |   constr   cohort   26051   24.21059    .075352   .0547138    .174709    -.03    .212   .2834988    .1581582 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |   constr        W   26051   24.49575   .0747369    .054355   .1753932    -.03     .21   .2834988    .1541542 |
+  |  urban50   cohort   26051   38.70559   .0542637   .0479043   .2628313   -.041    .162   .3874483    .2622623 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |  urban50        W   26051    40.0903   .0549682   .0469803   .2476496   -.038    .161   .3590984    .2502503 |
+  |    main3   cohort   26051   32.72326   .0740189   .0511572   .1542943   -.025    .194    .236249    .1721722 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |    main3        W   26051   33.25155   .0738795   .0497487   .1439351   -.023    .191    .217349    .1591592 |
+  |    factr   cohort   26051   60.34776   .0377006   .0383456   .3303496   -.042    .117   .3968982    .3413413 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |    factr        W   26051   62.02522   .0381897   .0379422   .3191094   -.041    .116   .3874483    .3343343 |
+  |    gdppc   cohort   26051   42.19443   .0486307   .0435103    .269152   -.039    .144   .3685484    .2812813 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |    gdppc        W   26051   42.25788   .0481024   .0429444   .2681277   -.039    .142   .3685484    .2812813 |
+  |     all5   cohort   26051   47.52311   .0490852    .045818   .2892797   -.047    .145    .444148    .3173173 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |     all5        W   26051   49.47649   .0503548    .044544   .2637889   -.043    .143   .4063482    .2932933 |
+  +--------------------------------------------------------------------------------------------------------------+
+. }
+
+. 
+. *==============================================================================
+. * B. Exposure windows
+. *==============================================================================
+. use "$SD/exposure_series.dta", clear
+
+. keep prov year H_fast
+
+. tempfile ser
+
+. save `ser'
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. clear
+
+. set obs 50
+Number of observations (_N) was 0, now 50.
+
+. gen int prov = _n
+
+. expand 33
+(1,600 observations created)
+
+. bysort prov: gen int cohort = 1974 + _n                  // 1975-2007, as step 07
+
+. foreach w in 13 19 1324 {
+  2.     gen double E`w' = 0
+  3.     gen byte W`w' = 0
+  4. }
+
+. forvalues a = 13/24 {
+  2.     gen int year = cohort + `a'
+  3.     quietly merge m:1 prov year using `ser', keep(master match) keepusing(H_fast) nogenerate
+  4.     quietly replace H_fast = 0 if missing(H_fast)
+  5.     gen byte _win = inrange(year, 2010, 2016)
+  6.     if `a' <= 18 {
+  7.         quietly replace E13 = E13 + H_fast / 6 * _win
+  8.         quietly replace W13 = W13 + _win
+  9.     }
+ 10.     else {
+ 11.         quietly replace E19 = E19 + H_fast / 6 * _win
+ 12.         quietly replace W19 = W19 + _win
+ 13.     }
+ 14.     quietly replace E1324 = E1324 + H_fast / 12 * _win
+ 15.     quietly replace W1324 = W1324 + _win
+ 16.     drop year H_fast _win
+ 17. }
+
+. * audit: E13 is the stored E_pc (3 decimals)
+. merge 1:1 prov cohort using "$SD/exposure_pc.dta", keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           250
+        from master                       250  
+        from using                          0  
+
+    Matched                             1,400  
+    -----------------------------------------
+
+. replace E = 0 if missing(E)
+(250 real changes made)
+
+. gen double _d = abs(E13 - E)
+
+. quietly summarize _d
+
+. assert r(max) < 0.001
+
+. drop _d E
+
+. summarize E13 E19 E1324 if inrange(cohort, 1986, 2003)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+         E13 |        900    2.597557    3.004529          0   15.27635
+         E19 |        900    2.597557    3.004529          0   15.27635
+       E1324 |        900    2.597557     1.86623   .0002301   8.577124
+
+. tempfile EXW
+
+. save `EXW'
+file <tempdir>\ST_36b4_fh6k_000005.tmp saved as .dta format
+
+. 
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 25, 30) & cohort_modal <= 2003
+(887,376 observations deleted)
+
+. rename cohort_modal cohort
+
+. merge m:1 prov cohort using `EXW', keep(master match) nogenerate
+(variable prov was byte, now int to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         9,520
+        from master                     9,520  
+        from using                          0  
+
+    Matched                            80,436  
+    -----------------------------------------
+
+. rename cohort cohort_modal
+
+. foreach w in 13 19 1324 {
+  2.     quietly replace E`w' = 0 if missing(E`w')
+  3.     quietly replace W`w' = 0 if missing(W`w')
+  4.     gen double D`w' = female * E`w'
+  5.     gen double Z`w' = female * Cz * W`w'
+  6. }
+
+. assert W13 == W_modal if !missing(W_modal) & inrange(prov, 1, 50)
+
+. assert abs(E13 - E_modal) < 0.001 if !missing(E_modal) & inrange(prov, 1, 50)
+
+. tempname WN
+
+. postfile `WN' str6 spec str6 endog N F b se p ar_lo ar_hi ar_closed gap Ebar bstar bound excl ///
+>     using "$SO/dc_windows.dta", replace
+
+. foreach w in 13 19 1324 {
+  2.     local s "W`w' > 0 & !missing(ideol, D`w', Z`w', prov)"
+  3.     ivfe ideol D`w' Z`w' if `s', fe(`FE') cluster(prov) ar arlo(-1.5) arhi(1.5) arstep(0.001)
+  4.     local N = r(N)
+  5.     local F = r(F)
+  6.     local b = r(b)
+  7.     local se = r(se)
+  8.     local p = r(p)
+  9.     local lo = r(ar_lo)
+ 10.     local hi = r(ar_hi)
+ 11.     local cl = r(ar_closed)
+ 12.     quietly summarize ideol if `s' & female == 1
+ 13.     local mf = r(mean)
+ 14.     quietly summarize ideol if `s' & female == 0
+ 15.     local mm = r(mean)
+ 16.     quietly summarize E`w' if `s'
+ 17.     local Eb = r(mean)
+ 18.     local bs = (`mf' - `mm') / `Eb'
+ 19.     dc_bound `lo' `hi' `bs'
+ 20.     local bd = r(bound)
+ 21.     local ex = r(excl)
+ 22.     local spec = cond(`w' == 13, "B1", cond(`w' == 19, "B2", "B3"))
+ 23.     post `WN' ("`spec'") ("E`w'") (`N') (`F') (`b') (`se') (`p') (`lo') (`hi') (`cl') ///
+>         (`mf' - `mm') (`Eb') (`bs') (`bd') (`ex')
+ 24.     display as result "`spec' E`w' (ages 25-30): N=`N'  2SLS " %7.4f `b' " (" %6.4f `se' ")  F=" %5.1f `F' ///
+>         "  AR [" %6.3f `lo' ", " %6.3f `hi' "]  beta* " %7.4f `bs' "  bound " %5.2f `bd'
+ 25.     if `w' == 13 {
+ 26.         * audit: B1 is Table 1, column 2 (main_results.csv, pool b25): the same sample and, up to
+.         * the 3 decimals with which E_pc was stored, the same estimate
+.         preserve
+ 27.         import delimited using "$SO/main_results.csv", varnames(1) case(lower) clear
+ 28.         keep if sample == "pool" & spec == "b25"
+ 29.         assert _N == 1
+ 30.         local b25 = b[1]
+ 31.         local N25 = n[1]
+ 32.         restore
+ 33.         assert `N' == `N25'
+ 34.         assert reldif(`b', `b25') < 1e-3
+ 35.         display as text "audit passed: B1 = main_results.csv (pool b25): N " `N' ///
+>             ", b " %10.7f `b' " here, " %10.7f `b25' " in Table 1"
+ 36.     }
+ 37.     if `w' == 1324 {
+ 38.         local v3 "inconclusive"
+ 39.         if `F' < 10 local v3 "uninformative: first-stage F below 10"
+ 40.         if `ex' == 1 local v3 "rejected as a full explanation: the AR set excludes beta*"
+ 41.         if `b' < 0 & `p' < 0.05 & `F' >= 10 local v3 "supported: negative with p < 0.05"
+ 42.         post `DEC' ("B") ("B3: access at ages 13-24, outcome at 25-30") ("`v3'")
+ 43.     }
+ 44. }
+B1 E13 (ages 25-30): N=22946  2SLS -0.0579 (0.0524)  F= 30.6  AR [-0.183,  0.043]  beta* -0.1285  bound  1.42
+(encoding automatically selected: ISO-8859-9)
+(20 vars, 9 obs)
+(8 observations deleted)
+audit passed: B1 = main_results.csv (pool b25): N 22946, b -0.0579467 here, -0.0579439 in Table 1
+B2 E19 (ages 25-30): N=32118  2SLS  0.0224 (0.0311)  F= 43.4  AR [-0.044,  0.086]  beta* -0.0682  bound  0.65
+B3 E1324 (ages 25-30): N=37211  2SLS  0.0005 (0.0860)  F= 27.7  AR [-0.186,  0.187]  beta* -0.1182  bound  1.57
+
+. ivfem ideol if W1324 > 0, endog(D13 D19) instr(Z13 Z19) fe(`FE') cluster(prov)
+
+. local Fs `e(firstF)'
+
+. local j 0
+
+. foreach w in 13 19 {
+  2.     local ++j
+  3.     local Fw : word `j' of `Fs'
+  4.     local bw = _b[D`w']
+  5.     local sw = _se[D`w']
+  6.     post `WN' ("B4") ("E`w'") (e(N)) (`Fw') (`bw') (`sw') (2 * ttail(e(N_clust) - 1, abs(`bw' / `sw'))) ///
+>         (.) (.) (.) (.) (.) (.) (.) (.)
+  7.     display as result "B4 joint, E`w': " %7.4f `bw' " (" %6.4f `sw' ")  first-stage F " %6.1f `Fw'
+  8. }
+B4 joint, E13: -0.0105 (0.0473)  first-stage F   26.7
+B4 joint, E19:  0.0352 (0.0420)  first-stage F   26.0
+
+. postclose `WN'
+
+. use "$SO/dc_windows.dta", clear
+
+. export delimited using "$SO/dc_windows.csv", replace
+file <package>/results/b2000/output/dc_windows.csv saved
+
+. list, noobs abbreviate(8)
+
+  +----------------------------------------------------------------------------------------------------------+
+  | spec | endog |     N |        F |         b |       se |        p | ar_lo | ar_hi | ar_clo~d |       gap |
+  |   B1 |   E13 | 22946 |  30.5506 | -.0579467 | .0524377 | .2745308 | -.183 |  .043 |        1 | -.5506427 |
+  |----------------------------------------------------------------------------------------------------------|
+  |             Ebar         |             bstar         |            bound          |         excl          |
+  |         4.284445         |         -.1285214         |         1.423888          |            0          |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  | spec | endog |     N |        F |         b |       se |        p | ar_lo | ar_hi | ar_clo~d |       gap |
+  |   B2 |   E19 | 32118 | 43.44349 |  .0224295 |  .031127 | .4745914 | -.044 |  .086 |        1 |  -.329663 |
+  |----------------------------------------------------------------------------------------------------------|
+  |             Ebar         |             bstar         |            bound          |         excl          |
+  |         4.835616         |         -.0681739         |         .6454079          |            1          |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  | spec | endog |     N |        F |         b |       se |        p | ar_lo | ar_hi | ar_clo~d |       gap |
+  |   B3 | E1324 | 37211 | 27.73373 |  .0004711 | .0859949 | .9956511 | -.186 |  .187 |        1 | -.4027614 |
+  |----------------------------------------------------------------------------------------------------------|
+  |             Ebar         |             bstar         |            bound          |         excl          |
+  |         3.408162         |         -.1181755         |          1.57393          |            0          |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  | spec | endog |     N |        F |         b |       se |        p | ar_lo | ar_hi | ar_clo~d |       gap |
+  |   B4 |   E13 | 37211 | 26.72678 | -.0104734 | .0472902 | .8256454 |     . |     . |        . |         . |
+  |----------------------------------------------------------------------------------------------------------|
+  |             Ebar         |             bstar         |            bound          |         excl          |
+  |                .         |                 .         |                .          |            .          |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  | spec | endog |     N |        F |         b |       se |        p | ar_lo | ar_hi | ar_clo~d |       gap |
+  |   B4 |   E19 | 37211 | 25.95592 |  .0352151 | .0419783 | .4056059 |     . |     . |        . |         . |
+  |----------------------------------------------------------------------------------------------------------|
+  |             Ebar         |             bstar         |            bound          |         excl          |
+  |                .         |                 .         |                .          |            .          |
+  +----------------------------------------------------------------------------------------------------------+
+
+. 
+. *==============================================================================
+. * C. ESS Spain
+. *==============================================================================
+. local ESF "$DER/ess/es_only/ESS country data - ES.dta"
+
+. capture confirm file "`ESF'"
+
+. if _rc {
+.     display as text "Part C skipped: `ESF' not found"
+.     post `DEC' ("C") ("all") ("not run: ESS Spain file missing")
+. }
+
+. else {
+.     use essround cntry gndr agea lrscale pspwght domicil region regiones regioaes inwyys inwmms ///
+>         inwyr inwmm using "`ESF'", clear
+.     assert cntry == "ES"
+.     keep if inlist(gndr, 1, 2) & inrange(lrscale, 0, 10)
+(2,702 observations deleted)
+.     gen byte female = gndr == 2
+.     gen byte young = cond(inrange(agea, 18, 29), 1, cond(inrange(agea, 35, 64), 0, .))
+(5,869 missing values generated)
+.     keep if !missing(young)
+(5,869 observations deleted)
+.     gen int iy = inwyys
+(4,447 missing values generated)
+.     replace iy = inwyr if missing(iy) | !inrange(iy, 2002, 2025)
+(1,812 real changes made)
+.     replace iy = . if !inrange(iy, 2002, 2025)
+(0 real changes made)
+.     gen int im = inwmms
+(4,447 missing values generated)
+.     replace im = inwmm if missing(im) | !inrange(im, 1, 12)
+(1,812 real changes made)
+.     replace im = . if !inrange(im, 1, 12)
+(0 real changes made)
+.     gen int tm = ym(iy, im)
+(2,635 missing values generated)
+.     gen byte post = tm >= ym(2018, 12) if !missing(tm)
+(2,635 missing values generated)
+.     replace post = 0 if missing(post) & essround <= 8
+(0 real changes made)
+.     replace post = 1 if missing(post) & essround >= 10
+(2,635 real changes made)
+.     count if missing(post)
+  0
+.     drop if missing(post)
+(0 observations deleted)
+.     tab essround post
+
+           |         post
+ ESS round |         0          1 |     Total
+-----------+----------------------+----------
+         1 |       860          0 |       860 
+         2 |       952          0 |       952 
+         3 |     1,117          0 |     1,117 
+         4 |     1,388          0 |     1,388 
+         5 |     1,201          0 |     1,201 
+         6 |     1,201          0 |     1,201 
+         7 |     1,159          0 |     1,159 
+         8 |     1,205          0 |     1,205 
+         9 |         0      1,007 |     1,007 
+        10 |         0      1,508 |     1,508 
+        11 |         0      1,127 |     1,127 
+-----------+----------------------+----------
+     Total |     9,083      3,642 |    12,725 
+.     gen double tt = cond(missing(iy), 2000 + 2 * essround, iy) - 2010
+.     gen double ftt = female * tt
+.     gen byte fpost = female * post
+.     gen byte fyp = female * young * post
+.     egen long fe_r  = group(essround)
+.     egen long fe_ry = group(essround young)
+.     egen long fe_fy = group(female young)
+.     egen long fe_fp = group(female post)
+.     egen long fe_yp = group(young post)
+.     * NUTS-2 region (clusters of c4): region ("ES11"-"ES70", rounds 5-11), regiones (rounds 1-2) and
+.     * regioaes (rounds 3-4) hold the same codes; Ceuta (63) and Melilla (64) form one region
+.     gen int reg = real(substr(region, 3, 2)) if essround >= 5
+(4,317 missing values generated)
+.     replace reg = regiones if essround <= 2
+(1,812 real changes made)
+.     replace reg = regioaes if inlist(essround, 3, 4)
+(2,505 real changes made)
+.     replace reg = 63 if reg == 64
+(16 real changes made)
+.     assert inlist(reg, 11, 12, 13, 21, 22, 23, 24, 30, 41, 42, 43, 51, 52, 53, 61, 62, 63, 70) if !missing(reg)
+.     count if missing(reg)
+  0
+.     if r(N) > 0 tab essround if missing(reg)
+.     gen byte area = cond(inlist(domicil, 1, 2), 1, cond(domicil == 3, 2, cond(inlist(domicil, 4, 5), 3, .)))
+(32 missing values generated)
+.     label define area 1 "big city or suburbs" 2 "town or small city" 3 "village or countryside", replace
+.     label values area area
+. 
+.     * descriptive: the young gap by round
+.     tempname RD
+.     postfile `RD' byte essround b se N year_lo year_hi using "$SO/dc_ess_rounds.dta", replace
+.     forvalues r = 1/11 {
+  2.         quietly count if young & essround == `r'
+  3.         if r(N) == 0 continue
+  4.         quietly regress lrscale female if young & essround == `r', vce(robust)
+  5.         local bb = _b[female]
+  6.         local ss = _se[female]
+  7.         local nn = e(N)
+  8.         quietly summarize iy if young & essround == `r'
+  9.         post `RD' (`r') (`bb') (`ss') (`nn') (r(min)) (r(max))
+ 10.     }
+.     postclose `RD'
+. 
+.     tempname ET
+.     postfile `ET' str24 model str6 term b se p_robust p_wild N using "$SO/dc_ess_tests.dta", replace
+.     * C1 and its checks (robust p; wild cluster p by region, c4)
+.     foreach m in C1 c1_noR10 c2_weighted c3_R1to9 {
+  2.         local cond "young == 1"
+  3.         local wt
+  4.         if "`m'" == "c1_noR10"    local cond "young == 1 & essround != 10"
+  5.         if "`m'" == "c2_weighted" local wt "[pw = pspwght]"
+  6.         if "`m'" == "c3_R1to9"    local cond "young == 1 & essround <= 9"
+  7.         quietly regress lrscale female post fpost i.essround if `cond' `wt', vce(robust)
+  8.         local bb = _b[fpost]
+  9.         local ss = _se[fpost]
+ 10.         local pr = 2 * ttail(e(df_r), abs(`bb' / `ss'))
+ 11.         local nn = e(N)
+ 12.         local pw = .
+ 13.         if "`m'" == "C1" {
+ 14.             olsfe lrscale female post fpost if `cond' & !missing(reg), fe(fe_r) cluster(reg) wild(fpost) reps(`B'
+> )
+ 15.             local pw = e(wild_p)
+ 16.             local thC1 = `bb'
+ 17.             local pC1 = `pr'
+ 18.         }
+ 19.         post `ET' ("`m'") ("fpost") (`bb') (`ss') (`pr') (`pw') (`nn')
+ 20.         display as result "`m': theta " %7.3f `bb' " (" %5.3f `ss' ")  p " %5.3f `pr' "  wild p " %5.3f `pw' "  N
+>  `nn'"
+ 21.     }
+C1: theta  -0.601 (0.191)  p 0.002  wild p 0.009  N 3118
+c1_noR10: theta  -0.648 (0.225)  p 0.004  wild p     .  N 2777
+c2_weighted: theta  -0.644 (0.196)  p 0.001  wild p     .  N 3118
+c3_R1to9: theta  -0.364 (0.328)  p 0.266  wild p     .  N 2516
+.     * C2
+.     quietly regress lrscale fyp i.fe_ry i.fe_fy i.fe_fp i.fe_yp, vce(robust)
+.     local bb = _b[fyp]
+.     local ss = _se[fyp]
+.     local pr = 2 * ttail(e(df_r), abs(`bb' / `ss'))
+.     local nn = e(N)
+.     olsfe lrscale fyp if !missing(reg), fe(fe_ry fe_fy fe_fp fe_yp) cluster(reg) wild(fyp) reps(`B')
+.     post `ET' ("C2") ("fyp") (`bb') (`ss') (`pr') (e(wild_p)) (`nn')
+.     display as result "C2: theta3 " %7.3f `bb' " (" %5.3f `ss' ")  p " %5.3f `pr' "  wild p " %5.3f e(wild_p)
+C2: theta3  -0.225 (0.219)  p 0.304  wild p 0.338
+.     * C3
+.     quietly regress lrscale female ftt i.essround if young == 1 & post == 0, vce(robust)
+.     local sl = _b[ftt]
+.     local ssl = _se[ftt]
+.     local psl = 2 * ttail(e(df_r), abs(`sl' / `ssl'))
+.     post `ET' ("C3 pre-period slope") ("ftt") (`sl') (`ssl') (`psl') (.) (e(N))
+.     display as result "C3: pre-period slope of the young gap per year " %7.4f `sl' " (" %6.4f `ssl' ")  p " %5.3f `p
+> sl'
+C3: pre-period slope of the young gap per year  0.0011 (0.0178)  p 0.951
+.     postclose `ET'
+.     local vC "not confirmed"
+.     if `thC1' < 0 & `pC1' < 0.05 & !(`sl' < 0 & `psl' < 0.05) local vC "confirmed outside CIS data"
+.     post `DEC' ("C") ("ESS Spain: timing of the break") ("`vC'")
+. 
+.     * descriptive: change in young men's and women's placement by domicile
+.     tempname DM
+.     postfile `DM' byte female byte area b se N using "$SO/dc_ess_domicil.dta", replace
+.     forvalues f = 0/1 {
+  2.         forvalues k = 1/3 {
+  3.             quietly regress lrscale post if young & female == `f' & area == `k', vce(robust)
+  4.             post `DM' (`f') (`k') (_b[post]) (_se[post]) (e(N))
+  5.         }
+  6.     }
+.     postclose `DM'
+.     foreach f in dc_ess_rounds dc_ess_tests dc_ess_domicil {
+  2.         use "$SO/`f'.dta", clear
+  3.         export delimited using "$SO/`f'.csv", replace
+  4.         list, noobs abbreviate(10)
+  5.     }
+file <package>/results/b2000/output/dc_ess_rounds.csv saved
+
+  +-----------------------------------------------------------+
+  | essround           b         se     N   year_lo   year_hi |
+  |-----------------------------------------------------------|
+  |        1   -.0553776   .2350321   210      2002      2003 |
+  |        2   -.3595228   .2394033   301      2004      2005 |
+  |        3    .0381104   .2024039   337      2006      2007 |
+  |        4    .1570681   .2004051   382      2008      2009 |
+  |        5   -.1645291    .224037   321      2011      2011 |
+  |-----------------------------------------------------------|
+  |        6   -.2530583   .2895273   249      2013      2013 |
+  |        7    .1544715   .2374447   256      2015      2015 |
+  |        8   -.2327283   .2773432   234      2017      2017 |
+  |        9   -.4416765   .3176615   226      2019      2020 |
+  |       10   -.6115355   .2912826   341         .         . |
+  |-----------------------------------------------------------|
+  |       11   -.9714286   .2775795   261         .         . |
+  +-----------------------------------------------------------+
+file <package>/results/b2000/output/dc_ess_tests.csv saved
+
+  +----------------------------------------------------------------------------------+
+  |               model    term           b         se   p_robust     p_wild       N |
+  |----------------------------------------------------------------------------------|
+  |                  C1   fpost   -.6014217   .1908789   .0016437    .009009    3118 |
+  |            c1_noR10   fpost   -.6481074   .2253377   .0040563          .    2777 |
+  |         c2_weighted   fpost   -.6440345   .1955064   .0009981          .    3118 |
+  |            c3_R1to9   fpost   -.3643106   .3277141   .2663859          .    2516 |
+  |                  C2     fyp   -.2251111   .2190953   .3042248   .3383383   12725 |
+  |----------------------------------------------------------------------------------|
+  | C3 pre-period slope     ftt    .0010868   .0178265   .9513898          .    2290 |
+  +----------------------------------------------------------------------------------+
+file <package>/results/b2000/output/dc_ess_domicil.csv saved
+
+  +--------------------------------------------+
+  | female   area           b         se     N |
+  |--------------------------------------------|
+  |      0      1     .445728   .2543947   459 |
+  |      0      2    .3880179   .2363684   515 |
+  |      0      3    .3994371   .2374169   587 |
+  |      1      1   -.4243206    .267806   420 |
+  |      1      2   -.5571578   .2173359   506 |
+  |--------------------------------------------|
+  |      1      3    .1389963   .2055862   620 |
+  +--------------------------------------------+
+. }
+
+. 
+. postclose `DEC'
+
+. use "$SO/dc_decision.dta", clear
+
+. export delimited using "$SO/dc_decision.csv", replace
+file <package>/results/b2000/output/dc_decision.csv saved
+
+. list, noobs abbreviate(12)
+
+  +--------------------------------------------------------------------------------------+
+  | part                                         test                            verdict |
+  |--------------------------------------------------------------------------------------|
+  |    A           main three covariates, cohort form   holds: the AR set excludes beta* |
+  |    B   B3: access at ages 13-24, outcome at 25-30                       inconclusive |
+  |    C               ESS Spain: timing of the break         confirmed outside CIS data |
+  +--------------------------------------------------------------------------------------+
+
+. 
+end of do-file

@@ -1,0 +1,692 @@
+DATA LIST FILE= 'DA3141'
+/ESTU 1-4 CUES 5-9 CCAA 10-11 PROV 12-13 MUN 14-16 TAMUNI 17 CAPITAL 18 DISTR 19-20 SECCION 21-23
+ENTREV 24-27 P0A 28 P0B 29-30 P1 31 P2 32 P3 33 P4 34 P501 35 P502 36 P503 37 P504 38 P505 39
+P506 40 P507 41 P508 42 P509 43 P510 44 P511 45 P512 46 P513 47 P514 48 P515 49 P516 50 P6 51
+P6A 52 P6B01 53-54 P6B02 55-56 P7 57-58 P8 59-60 P9 61-62 P10 63-64 P1101 65-66 P1102 67-68
+P1103 69-70 P1104 71-72 P1105 73-74 P1106 75-76 P1107 77-78 P1108 79-80 P1109 81-82 P1110 83-84
+P1111 85-86 P1112 87-88 P1113 89-90 P1114 91-92 P1115 93-94 P1116 95-96 P12 97-98 P1301 99-100
+P1302 101-102 P1303 103-104 P1304 105-106 P1305 107-108 P1306 109-110 P1307 111-112 P1308 113-114
+P1309 115-116 P1310 117-118 P1311 119-120 P1312 121-122 P1313 123-124 P1314 125-126 P1315 127-128
+P1316 129-130 P14 131 P14A 132-133 P15 134-135 P1601 136-137 P1602 138-139 P1603 140-141 P1604 142-143
+P1605 144-145 P1606 146-147 P1607 148-149 P1608 150-151 P1609 152-153 P1610 154-155 P1611 156-157
+P1612 158-159 P1613 160-161 P1614 162-163 P1615 164-165 P1616 166-167 P17 168-169 P17A 170-171
+P18 172 P19 173 P20 174 P20A 175-176 P21 177 P22 178-179 P23 180 P23A 181-182 P24 183 P25 184
+P26 185 P26A 186-187 P26B 188-189 P27 190 P28 191 P29 192 P30 193 P31 194 P31A 195 P32 196 E101 197-198
+E102 199-200 E103 201-202 E3 203-205 E4 206 C1 207 C1A 208-209 P6BCOM 210-213 P6BCOMR 214-217
+P7R 218-219 P8R 220-221 VOTOSIMG 222-223 VOTOSIMGR 224-225 P14AR 226-227 RECUERDO 228-229 RECUERDO11 230-231
+ESTUDIOS 232 PESO 233-239(5) PESOCCAA 240-246(5) .
+
+VARIABLE LABELS
+CCAA 'Comunidad autónoma'
+/PROV 'Provincia'
+/MUN 'Municipio'
+/TAMUNI 'Tamaño de hábitat'
+/CAPITAL 'Capital'
+/P0A 'Nacionalidad de la persona entrevistada'
+/P0B 'Nacionalidad de la persona entrevistada (extranjeros)'
+/P1 'Grado de interés por la política'
+/P2 'Frecuencia con la que se habla de política con diferentes personas del entorno social próximo'
+/P3 'Valoración de la situación política general de España'
+/P4 'Valoración de la situación económica general de España'
+/P501 'PP'
+/P502 'PSOE'
+/P503 'Podemos'
+/P504 'Ciudadanos'
+/P505 'IU (Unidad Popular)'
+/P506 'En Comú Podem'
+/P507 'Compromís'
+/P508 'ERC'
+/P509 'Convergència (Democràcia i Llibertat)'
+/P510 'En Marea'
+/P511 'PNV'
+/P512 'EH Bildu'
+/P513 'CC'
+/P514 'Nueva Canarias'
+/P515 'UPN'
+/P516 'FAC (Foro Asturias)'
+/P6 'Intención de ir a votar en las elecciones generales de 2016'
+/P6A 'Decisión de votar a un partido en las elecciones generales de 2016'
+/P6B01 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2016'
+/P6B02 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2016'
+/P7 'Intención de voto en las elecciones generales de 2016'
+/P8 'Partido político por el que se siente más simpatía en las elecciones generales de 2016 (sin filtro)'
+/P9 'Partido político que se cree va a tener más votos en las elecciones generales de 2016'
+/P10 'Partido político que gustaría que tuviera más votos en las elecciones generales de 2016'
+/P1101 'Íñigo Alli'
+/P1102 'Joan Baldoví Roda'
+/P1103 'Xavier Domènech'
+/P1104 'Onintza Enbeita'
+/P1105 'Aitor Esteban'
+/P1106 'Alexandra Fernández'
+/P1107 'Alberto Garzón'
+/P1108 'Francesc Homs'
+/P1109 'Pablo Iglesias'
+/P1110 'Isidro Martínez Oblanca'
+/P1111 'Ana María Oramas'
+/P1112 'Pedro Quevedo'
+/P1113 'Mariano Rajoy'
+/P1114 'Albert Rivera'
+/P1115 'Pedro Sánchez'
+/P1116 'Joan Tardà'
+/P12 'Escala de probabilidad (0-10) de votar en las elecciones generales de 2016'
+/P1301 'PP'
+/P1302 'PSOE'
+/P1303 'Podemos'
+/P1304 'Ciudadanos'
+/P1305 'IU'
+/P1306 'Convergència (Democràcia i Llibertat) (Sólo en Cataluña)'
+/P1307 'ERC (Sólo en Cataluña)'
+/P1308 'En Comú Podem (Sólo en Cataluña)'
+/P1309 'PNV (Sólo en País Vasco)'
+/P1310 'EH Bildu (Sólo en País Vasco)'
+/P1311 'En Marea (Sólo en Galicia)'
+/P1312 'CC (Sólo en Canarias)'
+/P1313 'Nueva Canarias (Sólo en Canarias)'
+/P1314 'Compromís (Sólo en Comunidad Valenciana)'
+/P1315 'UPN (Sólo en Navarra)'
+/P1316 'FAC (Foro Asturias) (Sólo en Asturias)'
+/P14 'Participación electoral en las elecciones generales de 2015'
+/P14A 'Recuerdo de voto en las elecciones generales de 2015 de los votantes'
+/P15 'Escala de autoubicación ideológica (1-10)'
+/P1601 'PP'
+/P1602 'PSOE'
+/P1603 'Podemos'
+/P1604 'Ciudadanos'
+/P1605 'IU'
+/P1606 'Convergència (Democràcia i Llibertat) (Sólo en Cataluña)'
+/P1607 'ERC (Sólo en Cataluña)'
+/P1608 'En Comú Podem (Sólo en Cataluña)'
+/P1609 'PNV (Sólo en País Vasco)'
+/P1610 'EH Bildu (Sólo en País Vasco)'
+/P1611 'En Marea (Sólo en Galicia)'
+/P1612 'CC (Sólo en Canarias)'
+/P1613 'Nueva Canarias (Sólo en Canarias)'
+/P1614 'Compromís (Sólo en Comunidad Valenciana)'
+/P1615 'UPN (Sólo en Navarra)'
+/P1616 'FAC (Foro Asturias) (Sólo en Asturias)'
+/P17 'Autodefinición de su ideología política'
+/P17A 'Autodefinición de su ideología política (2ª opción)'
+/P18 'Sentimiento nacionalista'
+/P19 'Preferencia entre diferentes alternativas de organización territorial del Estado en España'
+/P20 'Participación electoral en las elecciones generales de 2011'
+/P20A 'Recuerdo de voto en las elecciones generales de 2011 de los votantes'
+/P21 'Sexo de la persona entrevistada'
+/P22 'Edad de la persona entrevistada'
+/P23 'Escolarización de la persona entrevistada'
+/P23A 'Nivel de estudios alcanzado por la persona entrevistada'
+/P24 'Situación laboral de la persona entrevistada'
+/P25 'Momento de la adquisición de la nacionalidad española'
+/P26 'Lugar de nacimiento (país)'
+/P26A 'Lugar de nacimiento (comunidad autónoma)'
+/P26B 'Lugar de nacimiento de los nacidos fuera de España (país)'
+/P27 'Uso de Internet (últimos 3 meses)'
+/P28 'Tenencia de teléfono fijo en el hogar'
+/P29 'Tenencia de teléfono móvil'
+/P30 'Número de teléfono'
+/P31 'Se ha realizado la entrevista en presencia de terceras personas'
+/P31A 'Intervención activa de terceras personas en el desarrollo de la entrevista'
+/P32 'Utilización de las tarjetas'
+/E101 'Fecha de realización (día)'
+/E102 'Fecha de realización (mes)'
+/E103 'Fecha de realización (año)'
+/E3 'Duración de la entrevista (en minutos)'
+/E4 'Hora de realización'
+/C1 'Resultado de la inspección'
+/C1A 'Motivo de la entrevista incorrecta'
+/P6BCOM 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2016'
+/P6BCOMR 'Partidos políticos entre los que se duda el voto en las elecciones generales de 2016 [recodificada]'
+/P7R 'Intención de voto en las elecciones generales de 2016 [recodificada]'
+/P8R 'Partido político por el que se siente más simpatía en las elecciones generales de 2016 (sin filtro)'
+/VOTOSIMG 'Voto+simpatía en las elecciones generales de 2016'
+/VOTOSIMGR 'Voto+simpatía en las elecciones generales de 2016 [recodificada]'
+/P14AR 'Recuerdo de voto en las elecciones generales de 2015 de los votantes [recodificada]'
+/RECUERDO 'Recuerdo de voto en las elecciones generales de 2015'
+/RECUERDO11 'Recuerdo de voto en las elecciones generales de 2011'
+/ESTUDIOS 'Estudios de la persona entrevistada'
+/PESO 'Ponderación nacional'
+/PESOCCAA 'Ponderación autonómica'
+.
+
+VALUE LABELS
+ESTU
+/CUES
+/CCAA
+1 'Andalucía' 2 'Aragón' 3 'Asturias (Principado de)' 4 'Balears (Illes)' 5 'Canarias' 6 'Cantabria'
+7 'Castilla-La Mancha' 8 'Castilla y León' 9 'Cataluña' 10 'Comunitat Valenciana' 11 'Extremadura'
+12 'Galicia' 13 'Madrid (Comunidad de)' 14 'Murcia (Región de)' 15 'Navarra (Comunidad Foral de)'
+16 'País Vasco' 17 'Rioja (La)' 18 'Ceuta (Ciudad autónoma de)' 19 'Melilla (Ciudad autónoma de)'
+/PROV
+1 'Araba-Álava' 2 'Albacete' 3 'Alacant/Alicante' 4 'Almería' 33 'Asturias' 5 'Ávila' 6 'Badajoz'
+7 'Illes Balears' 8 'Barcelona' 9 'Burgos' 10 'Cáceres' 11 'Cádiz' 39 'Cantabria' 12 'Castelló/Castellón'
+13 'Ciudad Real' 14 'Córdoba' 15 'Coruña (A)' 16 'Cuenca' 17 'Girona' 18 'Granada' 19 'Guadalajara'
+20 'Gipuzkoa' 21 'Huelva' 22 'Huesca' 23 'Jaén' 24 'León' 25 'Lleida' 27 'Lugo' 28 'Madrid'
+29 'Málaga' 30 'Murcia' 31 'Navarra' 32 'Ourense' 34 'Palencia' 35 'Palmas (Las)' 36 'Pontevedra'
+26 'Rioja (La)' 37 'Salamanca' 38 'Santa Cruz de Tenerife' 40 'Segovia' 41 'Sevilla' 42 'Soria'
+43 'Tarragona' 44 'Teruel' 45 'Toledo' 46 'València/Valencia' 47 'Valladolid' 48 'Bizkaia' 49 'Zamora'
+50 'Zaragoza' 51 'Ceuta' 52 'Melilla'
+/MUN
+0 'Mun.<=100.000 hab. no capitales de CA o provincia' 1 'Ceuta / Melilla' 3 'Albacete' 4 'Algeciras'
+5 'Alcalá de Henares' 6 'Alcobendas' 7 'Alcorcón' 12 'Cádiz' 13 'Almería / Barakaldo' 14 'Alicante/Alacant'
+15 'Badalona / Badajoz' 16 'Cartagena / Palmas de Gran Canaria (Las)' 19 'Ávila / Barcelona'
+20 'Bilbao / Jerez de la Frontera' 21 'Córdoba' 23 'La Laguna' 24 'Gijón' 26 'Telde' 28 'Lugo'
+30 'Coruña (A) / Murcia' 34 'Ciudad Real' 37 'Cáceres' 38 'Pontevedra / Santa Cruz de Tenerife / Dos Hermanas'
+40 'Castellón de la Plana/Castelló de la Plana / Palma de Mallorca' 41 'Huelva' 44 'Oviedo'
+50 'Jaén' 54 'Ourense' 57 'Vigo' 58 'Fuenlabrada' 59 'Burgos / Vitoria-Gasteiz' 65 'Elche/Elx / Getafe'
+67 'Málaga' 69 'Donostia/San Sebastián / Marbella' 74 'Leganés' 75 'Santander' 78 'Cuenca / Santiago de Compostela'
+79 'Girona / Madrid' 83 'Mérida' 87 'Granada' 89 'León / Logroño' 91 'Sevilla' 92 'Móstoles'
+101 'Hospitalet de Llobregat' 106 'Parla' 120 'Lleida / Palencia' 121 'Mataró' 123 'Reus' 125 'Huesca'
+130 'Guadalajara' 148 'Tarragona / Torrejón de Ardoz' 168 'Toledo' 173 'Soria' 186 'Valladolid'
+187 'Sabadell' 194 'Segovia' 201 'Pamplona/Iruña' 216 'Teruel' 245 'Santa Coloma de Gramenet'
+250 'Valencia' 274 'Salamanca' 275 'Zamora' 279 'Terrassa' 297 'Zaragoza'
+/TAMUNI
+1 'Menos o igual a 2.000 habitantes' 2 '2.001 a 10.000 habitantes' 3 '10.001 a 50.000 habitantes'
+4 '50.001 a 100.000 habitantes' 5 '100.001 a 400.000 habitantes' 6 '400.001 a 1.000.000 habitantes'
+7 'Más de 1.000.000 habitantes'
+/CAPITAL
+1 'Capital de CC.AA.' 2 'Capital de provincia' 3 'Otros municipios'
+/DISTR
+0 'Anonimizado'
+/SECCION
+0 'Anonimizado'
+/ENTREV
+0 'Anonimizado'
+/P0A
+1 'Sólo la nacionalidad española' 2 'La nacionalidad española y otra' 3 'Sólo otra nacionalidad'
+9 'N.C.'
+/P0B
+0 'N.P.' 1 'Alemana' 2 'Argentina' 3 'Boliviana' 4 'Brasileña' 5 'Búlgara' 6 'Colombiana' 7 'Cubana'
+8 'Dominicana' 9 'Ecuatoriana' 10 'Francesa' 11 'Italiana' 12 'Marroquí' 13 'Peruana' 14 'Portuguesa'
+15 'Británica' 16 'Rumana' 17 'Uruguaya' 18 'Venezolana' 19 'Otra' 99 'N.C.'
+/P1
+1 'Mucho' 2 'Bastante' 3 'Poco' 4 'Nada' 9 'N.C.'
+/P2
+1 'Habitualmente' 2 'De vez en cuando' 3 'Rara vez' 4 'Nunca o casi nunca' 9 'N.C.'
+/P3
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P4
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P501
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P502
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P503
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P504
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P505
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P506
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P507
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P508
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P509
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P510
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P511
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P512
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P513
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P514
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P515
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P516
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P6
+1 'Sí, con toda seguridad' 2 'Probablemente sí' 3 'Probablemente no' 4 'No, con toda seguridad'
+8 '(NO LEER) Aún no lo tiene decidido' 9 'N.C.'
+/P6A
+0 'N.P.' 1 'Sí, lo tiene decidido' 2 'No, no lo ha decidido aún' 9 'N.C.'
+/P6B01
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem'
+7 'Compromís' 8 'ERC' 9 'CDC' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC' 14 'Nueva Canarias'
+15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP (Candidatura de Unidad Popular)' 19 'Geroa Bai'
+20 'BNG (Bloque Nacionalista Galego)' 21 'Partido Aragonés (PAR)' 22 'CHA (Chunta Aragonesista)'
+23 'MÉS (PSM-Entesa)' 24 'PI (Proposta per les Illes)' 25 'PRC (Partido Regionalista de Cantabria)'
+26 'UPL (Unión del Pueblo Leonés)' 27 'Coalición Caballas' 28 'MDyC (Mov. por la Dignidad y la Ciudadanía)'
+29 'Coalición por Melilla' 30 'PPL (Populares en Libertad)' 31 'Unidos Podemos' 90 'Otro partido'
+95 'Voto nulo' 96 'Voto en blanco' 97 'Abstenerse' 98 'N.S.' 99 'N.C.'
+/P6B02
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem'
+7 'Compromís' 8 'ERC' 9 'CDC' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC' 14 'Nueva Canarias'
+15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP (Candidatura de Unidad Popular)' 19 'Geroa Bai'
+20 'BNG (Bloque Nacionalista Galego)' 21 'Partido Aragonés (PAR)' 22 'CHA (Chunta Aragonesista)'
+23 'MÉS (PSM-Entesa)' 24 'PI (Proposta per les Illes)' 25 'PRC (Partido Regionalista de Cantabria)'
+26 'UPL (Unión del Pueblo Leonés)' 27 'Coalición Caballas' 28 'MDyC (Mov. por la Dignidad y la Ciudadanía)'
+29 'Coalición por Melilla' 30 'PPL (Populares en Libertad)' 31 'Unidos Podemos' 90 'Otro partido'
+95 'Voto nulo' 96 'Voto en blanco' 97 'Abstenerse' 98 'N.S.' 99 'N.C.'
+/P7
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem' 7 'Compromís'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+14 'Nueva Canarias' 15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP' 19 'Geroa Bai' 20 'BNG' 21 'Partido Aragonés (PAR)'
+22 'CHA' 23 'MÉS (PSM-Entesa)' 24 'PI' 25 'PRC' 26 'UPL' 27 'Coalición Caballas' 28 'MDyC' 29 'Coalición por Melilla'
+30 'PPL' 31 'Unidos Podemos' 32 'PACMA' 33 'Los Verdes' 34 'VOX' 35 'Escaños en Blanco' 36 'Falange Española de las JONS'
+37 'España 2000' 38 'Unió' 39 'Partido Pirata' 40 'PCOE' 90 'Otro partido' 95 'Voto nulo' 96 'Voto en blanco'
+97 'No votaría' 98 'N.S.' 99 'N.C.'
+/P8
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem' 7 'Compromís'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+14 'Nueva Canarias' 15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP' 19 'Geroa Bai' 20 'BNG' 21 'Partido Aragonés (PAR)'
+22 'CHA' 23 'MÉS (PSM-Entesa)' 24 'PI' 25 'PRC' 26 'UPL' 27 'Coalición Caballas' 28 'MDyC' 29 'Coalición por Melilla'
+30 'PPL' 31 'Unidos Podemos' 32 'PACMA' 33 'Los Verdes' 34 'VOX' 35 'Escaños en Blanco' 36 'Falange Española de las JONS'
+37 'España 2000' 38 'Unió' 39 'Partido Pirata' 40 'PCOE' 90 'Otro partido' 95 'Voto nulo' 96 'Voto en blanco'
+97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P9
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem' 7 'Compromís'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+14 'Nueva Canarias' 15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP' 19 'Geroa Bai' 20 'BNG' 21 'Partido Aragonés (PAR)'
+22 'CHA' 23 'MÉS (PSM-Entesa)' 24 'PI' 25 'PRC' 26 'UPL' 27 'Coalición Caballas' 28 'MDyC' 29 'Coalición por Melilla'
+30 'PPL' 31 'Unidos Podemos' 90 'Otro partido' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P10
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem' 7 'Compromís'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+14 'Nueva Canarias' 15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP' 19 'Geroa Bai' 20 'BNG' 21 'Partido Aragonés (PAR)'
+22 'CHA' 23 'MÉS (PSM-Entesa)' 24 'PI' 25 'PRC' 26 'UPL' 27 'Coalición Caballas' 28 'MDyC' 29 'Coalición por Melilla'
+30 'PPL' 31 'Unidos Podemos' 90 'Otro partido' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P1101
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1102
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1103
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1104
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1105
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1106
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1107
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1108
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1109
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1110
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1111
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1112
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1113
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1114
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1115
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P1116
+0 '0 Muy mal' 10 '10 Muy bien' 97 'No conoce' 98 'N.S.' 99 'N.C.'
+/P12
+0 '0 Con toda seguridad, no irá a votar' 10 '10 Con toda seguridad, irá a votar' 98 'N.S.' 99 'N.C.'
+/P1301
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1302
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1303
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1304
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1305
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1306
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1307
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1308
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1309
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1310
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1311
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1312
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1313
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1314
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1315
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P1316
+0 '0 Con toda seguridad, no lo votaría nunca' 10 '10 Con toda seguridad, lo votaría siempre'
+98 'N.S.' 99 'N.C.'
+/P14
+1 'Fue a votar y votó' 2 'No tenía edad para votar' 3 'Fue a votar pero no pudo hacerlo' 4 'No fue a votar porque no pudo'
+5 'Prefirió no votar' 8 'No recuerda' 9 'N.C.'
+/P14A
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem'
+7 'Compromís-Podemos-EUPV' 8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV'
+12 'EH Bildu' 13 'CC' 14 'Otros partidos' 15 'En blanco' 77 'Voto nulo' 98 'No recuerda' 99 'N.C.'
+/P15
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1601
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1602
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1603
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1604
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1605
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1606
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1607
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1608
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1609
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1610
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1611
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1612
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1613
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1614
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1615
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P1616
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P17
+1 'Conservador/a' 2 'Demócrata cristiano/a' 3 'Liberal' 4 'Progresista' 5 'Socialdemócrata'
+6 'Socialista' 7 'Comunista' 8 'Nacionalista' 9 'Feminista' 10 'Ecologista' 11 'Otras respuestas'
+97 'Apolítico/a' 98 'N.S.' 99 'N.C.'
+/P17A
+1 'Conservador/a' 2 'Demócrata cristiano/a' 3 'Liberal' 4 'Progresista' 5 'Socialdemócrata'
+6 'Socialista' 7 'Comunista' 8 'Nacionalista' 9 'Feminista' 10 'Ecologista' 11 'Otras respuestas'
+97 'Apolítico/a' 98 'N.S.' 99 'N.C.'
+/P18
+1 'Se siente únicamente español/a' 2 'Se siente más español/a que (gentilicio CA)' 3 'Se siente tan español/a como (gentilicio CA)'
+4 'Se siente más (gentilicio CA) que español/a' 5 'Se siente únicamente (gentilicio CA)' 7 '(NO LEER) Ninguna de las anteriores'
+8 'N.S.' 9 'N.C.'
+/P19
+1 'Un Estado con un único Gobierno central sin autonomías' 2 'Un Estado en el que las comunidades autónomas tengan menor autonomía que en la actualidad'
+3 'Un Estado con comunidades autónomas como en la actualidad' 4 'Un Estado en el que las comunidades autónomas tengan mayor autonomía que en la actualidad'
+5 'Un Estado en el que se reconociese a las comunidades autónomas la posibilidad de convertirse en estados independientes'
+8 'N.S.' 9 'N.C.'
+/P20
+1 'Fue a votar y votó' 2 'No tenía edad para votar' 3 'Fue a votar pero no pudo hacerlo' 4 'No fue a votar porque no pudo'
+5 'Prefirió no votar' 8 'No recuerda' 9 'N.C.'
+/P20A
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'IU (ICV en Cataluña)' 4 'UPyD' 5 'CiU' 6 'Amaiur' 7 'PNV' 8 'ERC'
+9 'BNG' 10 'CC-NC' 11 'Compromís-Equo' 12 'FAC' 13 'Geroa Bai' 14 'Otros partidos' 15 'En blanco'
+77 'Voto nulo' 98 'No recuerda' 99 'N.C.'
+/P21
+1 'Hombre' 2 'Mujer' 9 'N.C.'
+/P22
+99 'N.C.'
+/P23
+1 'No, es analfabeto/a' 2 'No, pero sabe leer y escribir' 3 'Sí, ha ido a la escuela' 9 'N.C.'
+/P23A
+0 'N.P.' 1 'Menos de 5 años de escolarización' 2 'Primaria (enseñanza primaria o hasta 5º de EGB)'
+3 'Formación Profesional inicial' 4 'Secundaria (Bachillerato Elemental, EGB completa, ESO completa)'
+5 'Formación Profesional de grado medio (FP I)' 6 'Bachillerato/COU/PREU (Bachillerato Superior, BUP, Bachillerato)'
+7 'Formación Profesional de grado superior (FP II)' 8 'Universitario Medios (Diplomatura, Arquitectura o Ingeniería técnica)'
+9 'Universitarios Superiores (Licenciatura, Grado, Máster oficial, Doctorado)' 10 'Otros estudios no reglados'
+99 'N.C.'
+/P24
+1 'Trabaja' 2 'Jubilado/a o pensionista (anteriormente ha trabajado)' 3 'Pensionista (anteriormente no ha trabajado)'
+4 'En paro y ha trabajado antes' 5 'En paro y busca su primer empleo' 6 'Estudiante' 7 'Trabajo doméstico no remunerado'
+8 'Otra situación' 9 'N.C.'
+/P25
+1 'Desde que nació' 2 'La ha adquirido con posterioridad' 9 'N.C.'
+/P26
+1 'En España' 2 'En otro país' 9 'N.C.'
+/P26A
+0 'N.P.' 1 'Andalucía' 2 'Aragón' 3 'Asturias (Principado de)' 4 'Balears (Illes)' 5 'Canarias'
+6 'Cantabria' 7 'Castilla-La Mancha' 8 'Castilla y León' 9 'Cataluña' 10 'Comunitat Valenciana'
+11 'Extremadura' 12 'Galicia' 13 'Madrid (Comunidad de)' 14 'Murcia (Región de)' 15 'Navarra (Comunidad Foral de)'
+16 'País Vasco' 17 'Rioja (La)' 18 'Ceuta (Ciudad autónoma de)' 19 'Melilla (Ciudad autónoma de)'
+99 'N.C.'
+/P26B
+0 'N.P.' 1 'Alemania' 2 'Argentina' 3 'Bolivia' 4 'Brasil' 5 'Bulgaria' 6 'Colombia' 7 'Cuba'
+8 'Dominicana (República)' 9 'Ecuador' 10 'Francia' 11 'Italia' 12 'Marruecos' 13 'Perú' 14 'Portugal'
+15 'Reino Unido' 16 'Rumanía' 17 'Uruguay' 18 'Venezuela' 19 'Otro' 99 'N.C.'
+/P27
+1 'Sí' 2 'No' 9 'N.C.'
+/P28
+1 'Sí' 2 'No' 9 'N.C.'
+/P29
+1 'Sí, una línea' 2 'Sí, más de una línea' 3 'No' 9 'N.C.'
+/P30
+1 'Da sólo número fijo' 2 'Da sólo número móvil' 3 'Da número fijo y móvil' 4 'No da número ni fijo ni móvil'
+9 'N.C.'
+/P31
+1 'Sí' 2 'No' 9 'No consta'
+/P31A
+0 'N.P.' 1 'Sí' 2 'No' 9 'No consta'
+/P32
+1 'La persona entrevistada las ha usado todas' 2 'Sólo ha usado algunas' 3 'Las he leído yo'
+9 'No consta'
+/E101
+/E102
+5 'Mayo'
+/E103
+16 '2016'
+/E3
+999 'No consta'
+/E4
+1 'Entre las 9-12 horas' 2 'Entre las 12’05 y las 14 horas' 3 'Entre las 14’05 y las 16 horas'
+4 'Entre las 16’05 y las 18 horas' 5 'Entre las 18’05 y las 21 horas' 6 'Después de las 21 horas'
+9 'No consta'
+/C1
+1 'Entrevista correcta' 2 'Entrevista incorrecta' 3 'No se ha establecido contacto' -99 'No consta'
+/C1A
+0 'N.P.' 1 'Dirección inexistente (no existe número en la calle, piso, etc.)' 2 'Dirección ilocalizable (faltan datos: número, piso, letra, etc.)'
+3 'Negativa. No coinciden datos personales y no ha sido realizada en la dirección que se hace constar (causa de anulación)'
+4 'Negativa que ofrece dudas. Coinciden datos personales, pero niegan haber realizado la entrevista (causa de anulación)'
+5 'Realizada a una persona, recogiendo los datos de otra (causa de anulación)' 6 'Realizada cambiando el género de la persona entrevistada (causa de anulación)'
+7 'Cambio de edad por otra de un tramo contiguo' 8 'Cambio de edad por otra de un tramo no contiguo'
+9 'Realizada fuera de la vivienda, pero vive en la sección electoral' 10 'Realizada fuera de la vivienda, y no vive en la sección electoral'
+11 'Realizada en dirección que no corresponde a la sección electoral' 12 'Realizada, pero no respeta las normas de ruta'
+13 'Se detecta que no ha hecho todas las preguntas' 14 'Negativa que ofrece dudas: no coincide la dirección ni datos personales. Posibilidad de error en el teléfono'
+/P6BCOM
+0 'N.P.' 102 'PP/PSOE' 103 'PP/Podemos' 104 'PP/Ciudadanos' 105 'PP/IU' 106 'PP/En Comú Podem'
+107 'PP/Compromís' 108 'PP/ERC' 109 'PP/CDC' 110 'PP/En Marea' 111 'PP/PNV' 112 'PP/EH Bildu'
+113 'PP/CC' 114 'PP/Nueva Canarias' 115 'PP/UPN' 116 'PP/Foro Asturias' 117 'PP/UPyD' 118 'PP/CUP'
+119 'PP/Geroa Bai' 120 'PP/BNG' 121 'PP/PAR' 122 'PP/CHA' 123 'PP/MÉS' 124 'PP/PI' 125 'PP/PRC'
+126 'PP/UPL' 127 'PP/Coalición Caballas' 128 'PP/MDyC' 129 'PP/Coalición por Melilla' 130 'PP/PPL'
+131 'PP/Unidos Podemos' 190 'PP/Otros' 195 'PP/Voto nulo' 196 'PP/En blanco' 197 'PP/Abstención'
+203 'PSOE/Podemos' 204 'PSOE/Ciudadanos' 205 'PSOE/IU' 206 'PSOE/En Comú Podem' 207 'PSOE/Compromís'
+208 'PSOE/ERC' 209 'PSOE/CDC' 210 'PSOE/En Marea' 211 'PSOE/PNV' 212 'PSOE/EH Bildu' 213 'PSOE/CC'
+214 'PSOE/Nueva Canarias' 215 'PSOE/UPN' 216 'PSOE/Foro Asturias' 217 'PSOE/UPyD' 218 'PSOE/CUP'
+219 'PSOE/Geroa Bai' 220 'PSOE/BNG' 221 'PSOE/PAR' 222 'PSOE/CHA' 223 'PSOE/MÉS' 224 'PSOE/PI'
+225 'PSOE/PRC' 226 'PSOE/UPL' 227 'PSOE/Coalición Caballas' 228 'PSOE/MDyC' 229 'PSOE/Coalición por Melilla'
+230 'PSOE/PPL' 231 'PSOE/Unidos Podemos' 290 'PSOE/Otros' 295 'PSOE/Voto nulo' 296 'PSOE/En blanco'
+297 'PSOE/Abstención' 304 'Podemos/Ciudadanos' 305 'Podemos/IU' 306 'Podemos/En Comú Podem'
+307 'Podemos/Compromís' 308 'Podemos/ERC' 309 'Podemos/CDC' 310 'Podemos/En Marea' 311 'Podemos/PNV'
+312 'Podemos/EH Bildu' 313 'Podemos/CC' 314 'Podemos/Nueva Canarias' 315 'Podemos/UPN' 316 'Podemos/Foro Asturias'
+317 'Podemos/UPyD' 318 'Podemos/CUP' 319 'Podemos/Geroa Bai' 320 'Podemos/BNG' 321 'Podemos/PAR'
+322 'Podemos/CHA' 323 'Podemos/MÉS' 324 'Podemos/PI' 325 'Podemos/PRC' 326 'Podemos/UPL' 327 'Podemos/Coalición Caballas'
+328 'Podemos/MDyC' 329 'Podemos/Coalición por Melilla' 330 'Podemos/PPL' 331 'Podemos/Unidos Podemos'
+390 'Podemos/Otros' 395 'Podemos/Voto nulo' 396 'Podemos/En blanco' 397 'Podemos/Abstención'
+405 'Ciudadanos/IU' 406 'Ciudadanos/En Comú Podem' 407 'Ciudadanos/Compromís' 408 'Ciudadanos/ERC'
+409 'Ciudadanos/CDC' 410 'Ciudadanos/En Marea' 411 'Ciudadanos/PNV' 412 'Ciudadanos/EH Bildu'
+413 'Ciudadanos/CC' 414 'Ciudadanos/Nueva Canarias' 415 'Ciudadanos/UPN' 416 'Ciudadanos/Foro Asturias'
+417 'Ciudadanos/UPyD' 418 'Ciudadanos/CUP' 419 'Ciudadanos/Geroa Bai' 420 'Ciudadanos/BNG' 421 'Ciudadanos/PAR'
+422 'Ciudadanos/CHA' 423 'Ciudadanos/MÉS' 424 'Ciudadanos/PI' 425 'Ciudadanos/PRC' 426 'Ciudadanos/UPL'
+427 'Ciudadanos/Coalición Caballas' 428 'Ciudadanos/MDyC' 429 'Ciudadanos/Coalición por Melilla'
+430 'Ciudadanos/PPL' 431 'Ciudadanos/Unidos Podemos' 490 'Ciudadanos/Otros' 495 'Ciudadanos/Voto nulo'
+496 'Ciudadanos/En blanco' 497 'Ciudadanos/Abstención' 506 'IU/En Comú Podem' 507 'IU/Compromís'
+508 'IU/ERC' 509 'IU/CDC' 510 'IU/En Marea' 511 'IU/PNV' 512 'IU/EH Bildu' 513 'IU/CC' 514 'IU/Nueva Canarias'
+515 'IU/UPN' 516 'IU/Foro Asturias' 517 'IU/UPyD' 518 'IU/CUP' 519 'IU/Geroa Bai' 520 'IU/BNG'
+521 'IU/PAR' 522 'IU/CHA' 523 'IU/MÉS' 524 'IU/PI' 525 'IU/PRC' 526 'IU/UPL' 527 'IU/Coalición Caballas'
+528 'IU/MDyC' 529 'IU/Coalición por Melilla' 530 'IU/PPL' 531 'IU/Unidos Podemos' 590 'IU/Otros'
+595 'IU/Voto nulo' 596 'IU/En blanco' 597 'IU/Abstención' 607 'En Comú Podem/Compromís' 608 'En Comú Podem/ERC'
+609 'En Comú Podem/CDC' 610 'En Comú Podem/En Marea' 611 'En Comú Podem/PNV' 612 'En Comú Podem/EH Bildu'
+613 'En Comú Podem/CC' 614 'En Comú Podem/Nueva Canarias' 615 'En Comú Podem/UPN' 616 'En Comú Podem/Foro Asturias'
+617 'En Comú Podem/UPyD' 618 'En Comú Podem/CUP' 619 'En Comú Podem/Geroa Bai' 620 'En Comú Podem/BNG'
+621 'En Comú Podem/PAR' 622 'En Comú Podem/CHA' 623 'En Comú Podem/MÉS' 624 'En Comú Podem/PI'
+625 'En Comú Podem/PRC' 626 'En Comú Podem/UPL' 627 'En Comú Podem/Coalición Caballas' 628 'En Comú Podem/MDyC'
+629 'En Comú Podem/Coalición por Melilla' 630 'En Comú Podem/PPL' 631 'En Comú Podem/Unidos Podemos'
+690 'En Comú Podem/Otros' 695 'En Comú Podem/Voto nulo' 696 'En Comú Podem/En blanco' 697 'En Comú Podem/Abstención'
+708 'Compromís/ERC' 709 'Compromís/CDC' 710 'Compromís/En Marea' 711 'Compromís/PNV' 712 'Compromís/EH Bildu'
+713 'Compromís/CC' 714 'Compromís/Nueva Canarias' 715 'Compromís/UPN' 716 'Compromís/Foro Asturias'
+717 'Compromís/UPyD' 718 'Compromís/CUP' 719 'Compromís/Geroa Bai' 720 'Compromís/BNG' 721 'Compromís/PAR'
+722 'Compromís/CHA' 723 'Compromís/MÉS' 724 'Compromís/PI' 725 'Compromís/PRC' 726 'Compromís/UPL'
+727 'Compromís/Coalición Caballas' 728 'Compromís/MDyC' 729 'Compromís/Coalición por Melilla'
+730 'Compromís/PPL' 731 'Compromís/Unidos Podemos' 790 'Compromís/Otros' 795 'Compromís/Voto nulo'
+796 'Compromís/En blanco' 797 'Compromís/Abstención' 809 'ERC/CDC' 810 'ERC/En Marea' 811 'ERC/PNV'
+812 'ERC/EH Bildu' 813 'ERC/CC' 814 'ERC/Nueva Canarias' 815 'ERC/UPN' 816 'ERC/Foro Asturias'
+817 'ERC/UPyD' 818 'ERC/CUP' 819 'ERC/Geroa Bai' 820 'ERC/BNG' 821 'ERC/PAR' 822 'ERC/CHA' 823 'ERC/MÉS'
+824 'ERC/PI' 825 'ERC/PRC' 826 'ERC/UPL' 827 'ERC/Coalición Caballas' 828 'ERC/MDyC' 829 'ERC/Coalición por Melilla'
+830 'ERC/PPL' 831 'ERC/Unidos Podemos' 890 'ERC/Otros' 895 'ERC/Voto nulo' 896 'ERC/En blanco'
+897 'ERC/Abstención' 910 'CDC/En Marea' 911 'CDC/PNV' 912 'CDC/EH Bildu' 913 'CDC/CC' 914 'CDC/Nueva Canarias'
+915 'CDC/UPN' 916 'CDC/Foro Asturias' 917 'CDC/UPyD' 918 'CDC/CUP' 919 'CDC/Geroa Bai' 920 'CDC/BNG'
+921 'CDC/PAR' 922 'CDC/CHA' 923 'CDC/MÉS' 924 'CDC/PI' 925 'CDC/PRC' 926 'CDC/UPL' 927 'CDC/Coalición Caballas'
+928 'CDC/MDyC' 929 'CDC/Coalición por Melilla' 930 'CDC/PPL' 931 'CDC/Unidos Podemos' 990 'CDC/Otros'
+995 'CDC/Voto nulo' 996 'CDC/En blanco' 997 'CDC/Abstención' 1011 'En Marea/PNV' 1012 'En Marea/EH Bildu'
+1013 'En Marea/CC' 1014 'En Marea/Nueva Canarias' 1015 'En Marea/UPN' 1016 'En Marea/Foro Asturias'
+1017 'En Marea/UPyD' 1018 'En Marea/CUP' 1019 'En Marea/Geroa Bai' 1020 'En Marea/BNG' 1021 'En Marea/PAR'
+1022 'En Marea/CHA' 1023 'En Marea/MÉS' 1024 'En Marea/PI' 1025 'En Marea/PRC' 1026 'En Marea/UPL'
+1027 'En Marea/Coalición Caballas' 1028 'En Marea/MDyC' 1029 'En Marea/Coalición por Melilla'
+1030 'En Marea/PPL' 1031 'En Marea/Unidos Podemos' 1090 'En Marea/Otros' 1095 'En Marea/Voto nulo'
+1096 'En Marea/En blanco' 1097 'En Marea/Abstención' 1112 'PNV/EH Bildu' 1113 'PNV/CC' 1114 'PNV/Nueva Canarias'
+1115 'PNV/UPN' 1116 'PNV/Foro Asturias' 1117 'PNV/UPyD' 1118 'PNV/CUP' 1119 'PNV/Geroa Bai'
+1120 'PNV/BNG' 1121 'PNV/PAR' 1122 'PNV/CHA' 1123 'PNV/MÉS' 1124 'PNV/PI' 1125 'PNV/PRC' 1126 'PNV/UPL'
+1127 'PNV/Coalición Caballas' 1128 'PNV/MDyC' 1129 'PNV/Coalición por Melilla' 1130 'PNV/PPL'
+1131 'PNV/Unidos Podemos' 1190 'PNV/Otros' 1195 'PNV/Voto nulo' 1196 'PNV/En blanco' 1197 'PNV/Abstención'
+1213 'EH Bildu/CC' 1214 'EH Bildu/Nueva Canarias' 1215 'EH Bildu/UPN' 1216 'EH Bildu/Foro Asturias'
+1217 'EH Bildu/UPyD' 1218 'EH Bildu/CUP' 1219 'EH Bildu/Geroa Bai' 1220 'EH Bildu/BNG' 1221 'EH Bildu/PAR'
+1222 'EH Bildu/CHA' 1223 'EH Bildu/MÉS' 1224 'EH Bildu/PI' 1225 'EH Bildu/PRC' 1226 'EH Bildu/UPL'
+1227 'EH Bildu/Coalición Caballas' 1228 'EH Bildu/MDyC' 1229 'EH Bildu/Coalición por Melilla'
+1230 'EH Bildu/PPL' 1231 'EH Bildu/Unidos Podemos' 1290 'EH Bildu/Otros' 1295 'EH Bildu/Voto nulo'
+1296 'EH Bildu/En blanco' 1297 'EH Bildu/Abstención' 1314 'CC/Nueva Canarias' 1315 'CC/UPN'
+1316 'CC/Foro Asturias' 1317 'CC/UPyD' 1318 'CC/CUP' 1319 'CC/Geroa Bai' 1320 'CC/BNG' 1321 'CC/PAR'
+1322 'CC/CHA' 1323 'CC/MÉS' 1324 'CC/PI' 1325 'CC/PRC' 1326 'CC/UPL' 1327 'CC/Coalición Caballas'
+1328 'CC/MDyC' 1329 'CC/Coalición por Melilla' 1330 'CC/PPL' 1331 'CC/Unidos Podemos' 1390 'CC/Otros'
+1395 'CC/Voto nulo' 1396 'CC/En blanco' 1397 'CC/Abstención' 1415 'Nueva Canarias/UPN' 1416 'Nueva Canarias/Foro Asturias'
+1417 'Nueva Canarias/UPyD' 1418 'Nueva Canarias/CUP' 1419 'Nueva Canarias/Geroa Bai' 1420 'Nueva Canarias/BNG'
+1421 'Nueva Canarias/PAR' 1422 'Nueva Canarias/CHA' 1423 'Nueva Canarias/MÉS' 1424 'Nueva Canarias/PI'
+1425 'Nueva Canarias/PRC' 1426 'Nueva Canarias/UPL' 1427 'Nueva Canarias/Coalición Caballas'
+1428 'Nueva Canarias/MDyC' 1429 'Nueva Canarias/Coalición por Melilla' 1430 'Nueva Canarias/PPL'
+1431 'Nueva Canarias/Unidos Podemos' 1490 'Nueva Canarias/Otros' 1495 'Nueva Canarias/Voto nulo'
+1496 'Nueva Canarias/En blanco' 1497 'Nueva Canarias/Abstención' 1516 'UPN/Foro Asturias' 1517 'UPN/UPyD'
+1518 'UPN/CUP' 1519 'UPN/Geroa Bai' 1520 'UPN/BNG' 1521 'UPN/PAR' 1522 'UPN/CHA' 1523 'UPN/MÉS'
+1524 'UPN/PI' 1525 'UPN/PRC' 1526 'UPN/UPL' 1527 'UPN/Coalición Caballas' 1528 'UPN/MDyC' 1529 'UPN/Coalición por Melilla'
+1530 'UPN/PPL' 1531 'UPN/Unidos Podemos' 1590 'UPN/Otros' 1595 'UPN/Voto nulo' 1596 'UPN/En blanco'
+1597 'UPN/Abstención' 1617 'Foro Asturias/UPyD' 1618 'Foro Asturias/CUP' 1619 'Foro Asturias/Geroa Bai'
+1620 'Foro Asturias/BNG' 1621 'Foro Asturias/PAR' 1622 'Foro Asturias/CHA' 1623 'Foro Asturias/MÉS'
+1624 'Foro Asturias/PI' 1625 'Foro Asturias/PRC' 1626 'Foro Asturias/UPL' 1627 'Foro Asturias/Coalición Caballas'
+1628 'Foro Asturias/MDyC' 1629 'Foro Asturias/Coalición por Melilla' 1630 'Foro Asturias/PPL'
+1631 'Foro Asturias/Unidos Podemos' 1690 'Foro Asturias/Otros' 1695 'Foro Asturias/Voto nulo'
+1696 'Foro Asturias/En blanco' 1697 'Foro Asturias/Abstención' 1718 'UPyD/CUP' 1719 'UPyD/Geroa Bai'
+1720 'UPyD/BNG' 1721 'UPyD/PAR' 1722 'UPyD/CHA' 1723 'UPyD/MÉS' 1724 'UPyD/PI' 1725 'UPyD/PRC'
+1726 'UPyD/UPL' 1727 'UPyD/Coalición Caballas' 1728 'UPyD/MDyC' 1729 'UPyD/Coalición por Melilla'
+1730 'UPyD/PPL' 1731 'UPyD/Unidos Podemos' 1790 'UPyD/Otros' 1795 'UPyD/Voto nulo' 1796 'UPyD/En blanco'
+1797 'UPyD/Abstención' 1819 'CUP/Geroa Bai' 1820 'CUP/BNG' 1821 'CUP/PAR' 1822 'CUP/CHA' 1823 'CUP/MÉS'
+1824 'CUP/PI' 1825 'CUP/PRC' 1826 'CUP/UPL' 1827 'CUP/Coalición Caballas' 1828 'CUP/MDyC' 1829 'CUP/Coalición por Melilla'
+1830 'CUP/PPL' 1831 'CUP/Unidos Podemos' 1890 'CUP/Otros' 1895 'CUP/Voto nulo' 1896 'CUP/En blanco'
+1897 'CUP/Abstención' 1920 'Geroa Bai/BNG' 1921 'Geroa Bai/PAR' 1922 'Geroa Bai/CHA' 1923 'Geroa Bai/MÉS'
+1924 'Geroa Bai/PI' 1925 'Geroa Bai/PRC' 1926 'Geroa Bai/UPL' 1927 'Geroa Bai/Coalición Caballas'
+1928 'Geroa Bai/MDyC' 1929 'Geroa Bai/Coalición por Melilla' 1930 'Geroa Bai/PPL' 1931 'Geroa Bai/Unidos Podemos'
+1990 'Geroa Bai/Otros' 1995 'Geroa Bai/Voto nulo' 1996 'Geroa Bai/En blanco' 1997 'Geroa Bai/Abstención'
+2021 'BNG/PAR' 2022 'BNG/CHA' 2023 'BNG/MÉS' 2024 'BNG/PI' 2025 'BNG/PRC' 2026 'BNG/UPL' 2027 'BNG/Coalición Caballas'
+2028 'BNG/MDyC' 2029 'BNG/Coalición por Melilla' 2030 'BNG/PPL' 2031 'BNG/Unidos Podemos' 2090 'BNG/Otros'
+2095 'BNG/Voto nulo' 2096 'BNG/En blanco' 2097 'BNG/Abstención' 2122 'PAR/CHA' 2123 'PAR/MÉS'
+2124 'PAR/PI' 2125 'PAR/PRC' 2126 'PAR/UPL' 2127 'PAR/Coalición Caballas' 2128 'PAR/MDyC' 2129 'PAR/Coalición por Melilla'
+2130 'PAR/PPL' 2131 'PAR/Unidos Podemos' 2190 'PAR/Otros' 2195 'PAR/Voto nulo' 2196 'PAR/En blanco'
+2197 'PAR/Abstención' 2223 'CHA/MÉS' 2224 'CHA/PI' 2225 'CHA/PRC' 2226 'CHA/UPL' 2227 'CHA/Coalición Caballas'
+2228 'CHA/MDyC' 2229 'CHA/Coalición por Melilla' 2230 'CHA/PPL' 2231 'CHA/Unidos Podemos' 2290 'CHA/Otros'
+2295 'CHA/Voto nulo' 2296 'CHA/En blanco' 2297 'CHA/Abstención' 2324 'MÉS/PI' 2325 'MÉS/PRC'
+2326 'MÉS/UPL' 2327 'MÉS/Coalición Caballas' 2328 'MÉS/MDyC' 2329 'MÉS/Coalición por Melilla'
+2330 'MÉS/PPL' 2331 'MÉS/Unidos Podemos' 2390 'MÉS/Otros' 2395 'MÉS/Voto nulo' 2396 'MÉS/En blanco'
+2397 'MÉS/Abstención' 2425 'PI/PRC' 2426 'PI/UPL' 2427 'PI/Coalición Caballas' 2428 'PI/MDyC'
+2429 'PI/Coalición por Melilla' 2430 'PI/PPL' 2431 'PI/Unidos Podemos' 2490 'PI/Otros' 2495 'PI/Voto nulo'
+2496 'PI/En blanco' 2497 'PI/Abstención' 2526 'PRC/UPL' 2527 'PRC/Coalición Caballas' 2528 'PRC/MDyC'
+2529 'PRC/Coalición por Melilla' 2530 'PRC/PPL' 2531 'PRC/Unidos Podemos' 2590 'PRC/Otros' 2595 'PRC/Voto nulo'
+2596 'PRC/En blanco' 2597 'PRC/Abstención' 2627 'UPL/Coalición Caballas' 2628 'UPL/MDyC' 2629 'UPL/Coalición por Melilla'
+2630 'UPL/PPL' 2631 'UPL/Unidos Podemos' 2690 'UPL/Otros' 2695 'UPL/Voto nulo' 2696 'UPL/En blanco'
+2697 'UPL/Abstención' 2728 'Coalición Caballas/MDyC' 2729 'Coalición Caballas/Coalición por Melilla'
+2730 'Coalición Caballas/PPL' 2731 'Coalición Caballas/Unidos Podemos' 2790 'Coalición Caballas/Otros'
+2795 'Coalición Caballas/Voto nulo' 2796 'Coalición Caballas/En blanco' 2797 'Coalición Caballas/Abstención'
+2829 'MDyC/Coalición por Melilla' 2830 'MDyC/PPL' 2831 'MDyC/Unidos Podemos' 2890 'MDyC/Otros'
+2895 'MDyC/Voto nulo' 2896 'MDyC/En blanco' 2897 'MDyC/Abstención' 2930 'Coalición por Melilla/PPL'
+2931 'Coalición por Melilla/Unidos Podemos' 2990 'Coalición por Melilla/Otros' 2995 'Coalición por Melilla/Voto nulo'
+2996 'Coalición por Melilla/En blanco' 2997 'Coalición por Melilla/Abstención' 3031 'PPL/Unidos Podemos'
+3090 'PPL/Otros' 3095 'PPL/Voto nulo' 3096 'PPL/En blanco' 3097 'PPL/Abstención' 3190 'Unidos Podemos/Otros'
+3195 'Unidos Podemos/Voto nulo' 3196 'Unidos Podemos/En blanco' 3197 'Unidos Podemos/Abstención'
+9095 'Otros/Voto nulo' 9096 'Otros/En blanco' 9097 'Otros/Abstención' 9596 'Voto nulo/En blanco'
+9597 'Voto nulo/Abstención' 9697 'En blanco/Abstención' 9994 'Otras respuestas' 9999 'N.C.'
+/P6BCOMR
+0 'N.P.' 102 'PP/PSOE' 103 'PP/Podemos' 104 'PP/Ciudadanos' 105 'PP/IU' 190 'PP/Otros' 195 'PP/Voto nulo'
+196 'PP/En blanco' 197 'PP/Abstención' 203 'PSOE/Podemos' 204 'PSOE/Ciudadanos' 205 'PSOE/IU'
+206 'PSOE/En Comú Podem' 207 'PSOE/Compromís' 208 'PSOE/ERC' 290 'PSOE/Otros' 295 'PSOE/Voto nulo'
+296 'PSOE/En blanco' 297 'PSOE/Abstención' 304 'Podemos/Ciudadanos' 305 'Podemos/IU' 390 'Podemos/Otros'
+395 'Podemos/Voto nulo' 396 'Podemos/En blanco' 397 'Podemos/Abstención' 405 'Ciudadanos/IU'
+490 'Ciudadanos/Otros' 495 'Ciudadanos/Voto nulo' 496 'Ciudadanos/En blanco' 497 'Ciudadanos/Abstención'
+590 'IU/Otros' 595 'IU/Voto nulo' 596 'IU/En blanco' 597 'IU/Abstención' 608 'En Comú Podem/ERC'
+809 'ERC/CDC' 9596 'Voto nulo/En blanco' 9597 'Voto nulo/Abstención' 9697 'En blanco/Abstención'
+9994 'Otras respuestas' 9999 'N.C.'
+/P7R
+1 'PP' 2 'PSOE' 31 'Unidos Podemos' 4 'Ciudadanos' 6 'En Comú Podem' 7 'Compromís-Podemos-EUPV'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+90 'Otro partido' 95 'Voto nulo' 96 'Voto en blanco' 97 'No votaría' 98 'N.S.' 99 'N.C.'
+/P8R
+1 'PP' 2 'PSOE' 31 'Unidos Podemos' 4 'Ciudadanos' 6 'En Comú Podem' 7 'Compromís-Podemos-EUPV'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+90 'Otro partido' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/VOTOSIMG
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem' 7 'Compromís'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+14 'Nueva Canarias' 15 'UPN' 16 'Foro Asturias' 17 'UPyD' 18 'CUP' 19 'Geroa Bai' 20 'BNG' 21 'Partido Aragonés (PAR)'
+22 'CHA' 23 'MÉS (PSM-Entesa)' 24 'PI' 25 'PRC' 26 'UPL' 27 'Coalición Caballas' 28 'MDyC' 29 'Coalición por Melilla'
+30 'PPL' 31 'Unidos Podemos' 32 'PACMA' 33 'Los Verdes' 34 'VOX' 35 'Escaños en Blanco' 36 'Falange Española de las JONS'
+37 'España 2000' 38 'Unió' 39 'Partido Pirata' 40 'PCOE' 90 'Otro partido' 95 'Voto nulo' 96 'Voto en blanco'
+97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/VOTOSIMGR
+1 'PP' 2 'PSOE' 31 'Unidos Podemos' 4 'Ciudadanos' 6 'En Comú Podem' 7 'Compromís-Podemos-EUPV'
+8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV' 12 'EH Bildu' 13 'CC'
+90 'Otro partido' 95 'Voto nulo' 96 'Voto en blanco' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P14AR
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Podemos' 4 'Ciudadanos' 5 'IU (Unidad Popular)' 6 'En Comú Podem'
+7 'Compromís-Podemos-EUPV' 8 'ERC' 9 'Convergència (Democràcia i Llibertat)' 10 'En Marea' 11 'PNV'
+12 'EH Bildu' 13 'CC' 14 'Otros partidos' 15 'En blanco' 77 'Voto nulo' 98 'No recuerda' 99 'N.C.'
+/RECUERDO
+1 'PP' 2 'PSOE' 3 'Podemos' 4 'C''s' 5 'IU-UP' 6 'En Comú Podem' 7 'Com-Pod-EUPV' 8 'ERC' 9 'DiL-CDC'
+10 'En Marea' 14 'Otros partidos' 15 'En blanco' 77 'Voto nulo' 95 'No tenía edad' 97 'No votó'
+98 'No recuerda' 99 'N.C.'
+/RECUERDO11
+1 'PP' 2 'PSOE' 3 'IU (en Cataluña ICV)' 4 'UPyD' 5 'CiU' 14 'Otros partidos' 15 'En blanco'
+77 'Voto nulo' 95 'No tenía edad' 97 'No votó' 98 'No recuerda' 99 'N.C.'
+/ESTUDIOS
+1 'Sin estudios' 2 'Primaria' 3 'Secundaria 1ª etapa' 4 'Secundaria 2ª etapa' 5 'FP' 6 'Superiores'
+7 'Otros' 9 'N.C.'
+/PESO
+/PESOCCAA
+.
+EXECUTE.
+
+MISSING VALUES
+ P0B (0) P6A (0) P6B01 (0) P6B02 (0) P14A (0) P20A (0) P23A (0) P26A (0) P26B (0) P31A (0) C1A (0)
+ P6BCOM (0) P6BCOMR (0) P14AR (0).
+EXECUTE.
+
+WEIGHT BY PESO.
+*WEIGHT BY PESOCCAA.
+
+FREQUENCIES VARIABLES ALL.

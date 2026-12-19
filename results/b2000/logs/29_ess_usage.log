@@ -1,0 +1,923 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/29_ess_usage.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:14:36
+==== 29_ess_usage ====  19 Dec 2026 07:14:36
+
+. *==============================================================================
+. * 29_ess_usage.do -- T3: time online and the youth gender gap across Europe
+. *                     European Social Survey, rounds 8-11 (2016-2024)
+. *
+. * Question. T3 moves from access, which no longer varies, to use, which still does: is the
+. * young gender gap in left-right placement larger, and did it widen more, among young people
+. * who spend more time online? This tests the model's prediction Q2: the internet amplifies
+. * gender salience, I(1 + eta*h*s_t), with feed sorting s_t rising after 2016, so a use
+. * gradient in the gap should be absent in 2016 and appear afterwards.
+. *
+. * Data      ESS data from the ESS data portal (https://ess.sikt.no), in data/raw/ess, unzipped
+. *           by code/build/unzip.do to data/derived/ess/extracted (any folder depth of one), all
+. *           countries: round 8 (2016-17), round 9 (2018-19), round 10 (2020-22; one file for the
+. *           face-to-face countries and one for the self-completion countries, Spain among the
+. *           latter) and round 11 (2023-24), either as the integrated files of each round or as one
+. *           Datafile Builder file with rounds 8, 9, 10, 10SC and 11. Each country and round must
+. *           be in one file only (the step stops if a respondent appears twice).
+. *           Round 12 (fieldwork 2025-26) is not yet released.
+. *           Variables: essround, cntry, gndr, agea, lrscale (0-10), netusoft (internet use
+. *           frequency; 1 = never), netustm (minutes online on a typical day, asked of users, from
+. *           round 8), pspwght, pweight, anweight.
+. * Countries Every country observed in round 8 and in round 10 or 11.
+. * Coding    y = lrscale (0 = left, 10 = right; other codes missing). Minutes online = netustm
+. *           (0-1440; other codes missing), and 0 for those who never use the internet.
+. *           Young = ages 18-29; older adults = 35-64. Heavy user = more minutes than the median
+. *           among 18-29-year-olds in round 8 (all countries pooled, unweighted); the same
+. *           threshold in every round, so it measures absolute time online.
+. *
+. * (i) Main model, young respondents (gaps are women minus men):
+. *       y = FE(country x round x heavy) + FE(country x round x female)
+. *           + g8 * female x heavy + d9 * female x heavy x [round 9]
+. *           + theta * female x heavy x [round 10 or 11] + e
+. *     g8 is the extra gap among heavy users in round 8 (2016-17), within country and round;
+. *     theta is how much more negative that extra gap became in rounds 10-11 than in round 8.
+. *     OLS, unweighted (as in the rest of the project); country clusters, t(G-1) intervals and
+. *     wild cluster bootstrap p (Rademacher, null imposed, 9,999 draws).
+. * Decision rule for Q2, applied in this order:
+. *     1. Rejected if g8 < 0 with wild p < 0.05: the use gradient was already there in 2016.
+. *     2. Supported if theta < 0 with wild p < 0.05.
+. *     3. Rejected if the wild test of H0: theta = -0.2 rejects at 5% with theta > -0.2: the
+. *        extra widening among heavy users is smaller than 0.2 points on the 0-10 scale.
+. *     4. Otherwise inconclusive.
+. *     The benchmark is 0.2 points. For scale only: Spain's 19-24 gap in the 2024-26 CIS
+. *     barometers is -0.97 on the 1-10 scale (windows.csv).
+. * (ii) Country x round panel, the second test of T3 (reported with its sign and wild p):
+. *       D_cr = gap at 18-29 - gap at 35-64 (pspwght-weighted cell means),
+. *       D_cr = FE(country) + FE(round) + delta * H_cr, H_cr = mean daily hours online at 18-29.
+. *     Internet as a channel: delta < 0. Internet as the medium of a political shock: delta = 0.
+. * Checks, all reported: (c1) late = round 11 only; (c2) without the round-10 interviews of the
+. *     countries that ran round 10 by self-completion (AT, CY, DE, ES, IL, LV, PL, RS, SE);
+. *     (c3) analysis weights (anweight); (c4) daily hours online (capped at 12) instead of the
+. *     heavy-user split, within bins of time online; (c5) the same model at ages 35-64, where the
+. *     model predicts a weaker gradient; (c6) Spain alone, descriptive: the young gap by
+. *     round and by heavy or light use.
+. * Predictions: internet as a channel -> the young gap widens more where
+. *     and among whom online time grew more; internet as the medium of the 2018 shock -> the
+. *     young gap widens where gender became politically salient, regardless of use.
+. *
+. * Output    $SD/ess.dta, $SO/ess_samples.csv, $SO/ess_t3.csv, $SO/ess_round_gradient.csv,
+. *           $SO/ess_cells.csv, $SO/ess_spain.csv, $SO/ess_decision.csv, $FIG/fig_ess_t3.png
+. * Option    global T3_STAGE "data": build and check the data, then stop (no estimates).
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "29_ess_usage runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 9999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. local EX "$DER/ess/extracted"
+
+. 
+. *------------------------------------------------------------------ A. read every ESS file (.dta)
+. local paths ""
+
+. local fs : dir "`EX'" files "*.dta"
+
+. foreach f of local fs {
+  2.     local paths `"`paths' "`EX'/`f'""'
+  3. }
+
+. local ds : dir "`EX'" dirs "*"
+
+. foreach d of local ds {
+  2.     local fs : dir "`EX'/`d'" files "*.dta"
+  3.     foreach f of local fs {
+  4.         local paths `"`paths' "`EX'/`d'/`f'""'
+  5.     }
+  6. }
+
+. if `"`paths'"' == "" {
+.     display as text "No ESS .dta files in data/derived/ess/extracted: 29_ess_usage stops before reading any data"
+.     exit
+. }
+
+. local V "essround cntry idno gndr agea lrscale netusoft netustm pspwght pweight anweight"
+
+. tempfile ALL
+
+. local first 1
+
+. foreach p of local paths {
+  2.     * read only the variables used here (a Datafile Builder file can hold thousands)
+.     quietly describe using "`p'", varlist
+  3.     local have `r(varlist)'
+  4.     local keep : list V & have
+  5.     local hasround : list posof "essround" in keep
+  6.     if !`hasround' {
+  7.         display as text "skipped (no essround): `p'"
+  8.         continue
+  9.     }
+ 10.     quietly use `keep' using "`p'", clear
+ 11.     quietly keep if inrange(essround, 8, 11)
+ 12.     if _N == 0 {
+ 13.         display as text "skipped (no round 8-11 respondents): `p'"
+ 14.         continue
+ 15.     }
+ 16.     quietly summarize essround
+ 17.     display as text "`p': round " r(min) "-" r(max) ", " _N " respondents; kept: `keep'"
+ 18.     if !`first' quietly append using `ALL'
+ 19.     quietly save `ALL', replace
+ 20.     local first 0
+ 21. }
+<package>/data/derived/ess/extracted/ess8e02_3-ess9e03_3-ess10e03_3-ess10sce03
+> _2-ess11e04_2.dta: round 8-11, 203707 respondents; kept: essround cntry idno gndr agea lrscale netusoft netustm pspw
+> ght pweight anweight
+
+. if `first' {
+.     display as text "No ESS respondents from rounds 8-11 in data/derived/ess/extracted: 29_ess_usage stops"
+.     exit
+. }
+
+. use `ALL', clear
+
+. * each respondent once: two files must not hold the same country and round
+. capture isid essround cntry idno, missok
+
+. if _rc {
+.     duplicates tag essround cntry idno, generate(dup)
+.     tab cntry essround if dup
+.     display as error "the same respondents are in two files (for example a country file next to the integrated files
+> ): keep one copy of each country and round in data/derived/ess/extracted"
+.     exit 459
+. }
+
+. tab cntry essround
+
+           |                  ESS round
+   Country |         8          9         10         11 |     Total
+-----------+--------------------------------------------+----------
+        AT |     2,010      2,499      2,003      2,354 |     8,866 
+        BE |     1,766      1,767      1,341      1,594 |     6,468 
+        BG |         0      2,198      2,718      2,239 |     7,155 
+        CH |     1,525      1,542      1,523      1,384 |     5,974 
+        CY |         0        781        875        685 |     2,341 
+        CZ |     2,269      2,398      2,476          0 |     7,143 
+        DE |     2,852      2,358      8,725      2,420 |    16,355 
+        DK |         0      1,572          0          0 |     1,572 
+        EE |     2,019      1,904      1,542      1,293 |     6,758 
+        ES |     1,958      1,668      2,283      1,844 |     7,753 
+        FI |     1,925      1,755      1,577      1,563 |     6,820 
+        FR |     2,070      2,010      1,977      1,771 |     7,828 
+        GB |     1,959      2,204      1,149      1,684 |     6,996 
+        GR |         0          0      2,799      2,757 |     5,556 
+        HR |         0      1,810      1,592      1,563 |     4,965 
+        HU |     1,614      1,661      1,849      2,118 |     7,242 
+        IE |     2,757      2,216      1,770      2,017 |     8,760 
+        IL |     2,557          0      1,308        906 |     4,771 
+        IS |       880        861        903        842 |     3,486 
+        IT |     2,626      2,745      2,640      2,865 |    10,876 
+        LT |     2,122      1,835      1,659      1,365 |     6,981 
+        LV |         0        918      1,023      1,252 |     3,193 
+        ME |         0      1,200      1,278      1,609 |     4,087 
+        MK |         0          0      1,429          0 |     1,429 
+        NL |     1,681      1,673      1,470      1,695 |     6,519 
+        NO |     1,545      1,406      1,411      1,337 |     5,699 
+        PL |     1,694      1,500      2,065      1,442 |     6,701 
+        PT |     1,270      1,055      1,838      1,373 |     5,536 
+        RS |         0      2,043      1,505      1,563 |     5,111 
+        RU |     2,430          0          0          0 |     2,430 
+        SE |     1,551      1,539      2,287      1,230 |     6,607 
+        SI |     1,307      1,318      1,252      1,248 |     5,125 
+        SK |         0      1,083      1,418      1,442 |     3,943 
+        UA |         0          0          0      2,661 |     2,661 
+-----------+--------------------------------------------+----------
+     Total |    44,387     49,519     59,685     50,116 |   203,707 
+
+. foreach v in anweight pspwght pweight {
+  2.     capture confirm variable `v'
+  3.     if _rc gen double `v' = .
+  4. }
+
+. * analysis weight where a file lacks it (ESS definition: pspwght x pweight x 10,000)
+. replace anweight = pspwght * pweight * 10000 if missing(anweight) & !missing(pspwght, pweight)
+(0 real changes made)
+
+. * response codes, for the log
+. foreach v in gndr netusoft {
+  2.     local vl : value label `v'
+  3.     if "`vl'" != "" label list `vl'
+  4. }
+gndr:
+           1 Male
+           2 Female
+          .a No answer
+netusoft:
+           1 Never
+           2 Only occasionally
+           3 A few times a week
+           4 Most days
+           5 Every day
+          .a Refusal
+          .b Don't know
+          .c No answer
+
+. gen byte female = gndr == 2 if inlist(gndr, 1, 2)
+(644 missing values generated)
+
+. gen double y = lrscale if inrange(lrscale, 0, 10)
+(27,170 missing values generated)
+
+. gen int age = agea if inrange(agea, 15, 110)
+(2,108 missing values generated)
+
+. gen double mins = netustm if inrange(netustm, 0, 1440)
+(54,281 missing values generated)
+
+. * never users: no minutes asked; they spend 0 minutes online
+. count if netusoft == 1 & inrange(netustm, 1, 1440)
+  25
+
+. replace mins = 0 if missing(mins) & netusoft == 1
+(29,956 real changes made)
+
+. gen double hours = min(mins, 720) / 60 if !missing(mins)
+(24,325 missing values generated)
+
+. gen byte ok = !missing(y, mins, female, age)
+
+. bysort cntry: egen byte in8 = max(essround == 8 & ok)
+
+. bysort cntry: egen byte inlate = max(inlist(essround, 10, 11) & ok)
+
+. keep if in8 & inlate
+(44,443 observations deleted)
+
+. egen int cid = group(cntry)
+
+. gen byte young = inrange(age, 18, 29)
+
+. gen byte older = inrange(age, 35, 64)
+
+. quietly summarize mins if essround == 8 & young & ok, detail
+
+. local thr = r(p50)
+
+. display as result "heavy-user threshold (median minutes a day at 18-29 in round 8): `thr'"
+heavy-user threshold (median minutes a day at 18-29 in round 8): 210
+
+. gen byte heavy = mins > `thr' if !missing(mins)
+(18,216 missing values generated)
+
+. gen byte sc10 = essround == 10 & inlist(cntry, "AT", "CY", "DE", "ES", "IL", "LV", "PL", "RS", "SE")
+
+. compress
+  variable agea was int now byte
+  variable age was int now byte
+  variable cid was int now byte
+  variable y was double now byte
+  variable mins was double now int
+  (2,548,224 bytes saved)
+
+. save "$SD/ess.dta", replace
+file <package>/data/derived/b2000/ess.dta saved
+
+. 
+. * samples by country and round, and time online by round
+. preserve
+
+. gen byte n_young = young & ok
+
+. gen byte n_older = older & ok
+
+. collapse (sum) n_young n_older, by(cntry essround)
+
+. reshape wide n_young n_older, i(cntry) j(essround)
+(j = 8 9 10 11)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               86   ->   22          
+Number of variables                   4   ->   9           
+j variable (4 values)          essround   ->   (dropped)
+xij variables:
+                                n_young   ->   n_young8 n_young9 ... n_young11
+                                n_older   ->   n_older8 n_older9 ... n_older11
+-----------------------------------------------------------------------------
+
+. list, noobs
+
+  +-----------------------------------------------------------------------------------------------+
+  | cntry   n_young8   n_older8   n_young9   n_older9   n_you~10   n_old~10   n_you~11   n_old~11 |
+  |-----------------------------------------------------------------------------------------------|
+  |    AT        293        749        272       1028        237        889        168        963 |
+  |    BE        299        754        301        714        192        562        240        689 |
+  |    CH        237        619        236        656        216        678        173        615 |
+  |    CZ        303        838        297        892        283        899          .          . |
+  |    DE        400       1218        354       1020       1173       3498        346       1069 |
+  |-----------------------------------------------------------------------------------------------|
+  |    EE        268        734        241        752        157        672        126        574 |
+  |    ES        229        824        218        677        335       1073        259        816 |
+  |    FI        277        844        231        788        188        678        185        659 |
+  |    FR        216        831        207        793        245        829        242        725 |
+  |    GB        200        786        199        948         93        483        122        618 |
+  |-----------------------------------------------------------------------------------------------|
+  |    HU        153        520        153        583        186        670        218        781 |
+  |    IE        242       1068        161        948        134        714        123        827 |
+  |    IL        444        878          .          .        256        450        225        342 |
+  |    IS        120        411        108        410        118        411        103        404 |
+  |    IT        262        717        279        811        244        851        251        886 |
+  |-----------------------------------------------------------------------------------------------|
+  |    LT        136        549        100        510        132        508        116        480 |
+  |    NL        217        750        228        746        254        686        215        784 |
+  |    NO        235        660        231        672        214        685        197        654 |
+  |    PL        223        530        191        457        281        701        190        560 |
+  |    PT        129        496        107        417        135        632        121        519 |
+  |-----------------------------------------------------------------------------------------------|
+  |    SE        195        693        205        645        293        920        128        555 |
+  |    SI        148        443        149        436        154        462        182        436 |
+  +-----------------------------------------------------------------------------------------------+
+
+. export delimited using "$SO/ess_samples.csv", replace
+file <package>/results/b2000/output/ess_samples.csv saved
+
+. restore
+
+. tabstat mins heavy if young & ok, by(essround) statistics(mean p50 n)
+
+Summary statistics: Mean, p50, N
+Group variable: essround (ESS round)
+
+essround |      mins     heavy
+---------+--------------------
+       8 |  257.9989  .4797168
+         |       210         0
+         |      5226      5226
+---------+--------------------
+       9 |  274.8959  .5230528
+         |       240         1
+         |      4468      4468
+---------+--------------------
+      10 |  356.3067   .690942
+         |       300         1
+         |      5520      5520
+---------+--------------------
+      11 |  337.4723  .7020356
+         |       300         1
+         |      3930      3930
+---------+--------------------
+   Total |  306.6034  .5963748
+         |       240         1
+         |     19144     19144
+------------------------------
+
+. if "$T3_STAGE" == "data" {
+.     display as text "T3_STAGE = data: stopping before the estimates"
+.     exit
+. }
+
+. 
+. *------------------------------------------------------------------ B. (i) main model and checks
+. gen byte fh  = female * heavy
+(18,669 missing values generated)
+
+. gen byte fh9 = fh * (essround == 9)
+(18,669 missing values generated)
+
+. gen byte fhl = fh * inlist(essround, 10, 11)
+(18,669 missing values generated)
+
+. forvalues r = 8/11 {
+  2.     gen byte fhr`r' = fh * (essround == `r')
+  3. }
+(18,669 missing values generated)
+(18,669 missing values generated)
+(18,669 missing values generated)
+(18,669 missing values generated)
+
+. egen long crh = group(cntry essround heavy)
+(18,216 missing values generated)
+
+. egen long crf = group(cntry essround female)
+(565 missing values generated)
+
+. 
+. capture program drop t3_post
+
+. program define t3_post
+  1.     * t3_post, post() model() coef() [wp()]: posts the coefficient of the last estimation
+.     syntax, post(string) model(string) coef(string) [wp(real -1)]
+  2.     local b  = _b[`coef']
+  3.     local se = _se[`coef']
+  4.     local G  = e(N_clust)
+  5.     local t  = invttail(`G' - 1, 0.025)
+  6.     local w  = cond(`wp' == -1, ., `wp')
+  7.     post `post' ("`model'") ("`coef'") (e(N)) (`G') (`b') (`se') (`b' - `t' * `se') (`b' + `t' * `se') ///
+>         (2 * ttail(`G' - 1, abs(`b' / `se'))) (`w')
+  8. end
+
+. 
+. tempname R
+
+. postfile `R' str40 model str8 coef double(N G b se lo hi p wild_p) using "$SO/ess_t3.dta", replace
+
+. * main: g8 (wild test of g8 = 0), then theta (wild test of theta = 0)
+. olsfe y fh fh9 fhl if young, fe(crh crf) cluster(cid) wild(fh) reps(`B')
+
+. local g8 = _b[fh]
+
+. local wp_g8 = e(wild_p)
+
+. t3_post, post(`R') model("main, ages 18-29") coef("fh") wp(`wp_g8')
+
+. olsfe y fh fh9 fhl if young, fe(crh crf) cluster(cid) wild(fhl) reps(`B')
+
+. local th = _b[fhl]
+
+. local se_th = _se[fhl]
+
+. local G_th = e(N_clust)
+
+. local wp_th = e(wild_p)
+
+. t3_post, post(`R') model("main, ages 18-29") coef("fh9")
+
+. t3_post, post(`R') model("main, ages 18-29") coef("fhl") wp(`wp_th')
+
+. * the benchmark: wild test of H0: theta = -0.2
+. gen double yb = y + 0.2 * fhl
+(33,383 missing values generated)
+
+. olsfe yb fh fh9 fhl if young, fe(crh crf) cluster(cid) wild(fhl) reps(`B')
+
+. local wp_bench = e(wild_p)
+
+. drop yb
+
+. * (c1) late = round 11 only
+. olsfe y fh fh9 fhl if young & essround != 10, fe(crh crf) cluster(cid) wild(fhl) reps(`B')
+
+. t3_post, post(`R') model("c1 late = round 11") coef("fh")
+
+. t3_post, post(`R') model("c1 late = round 11") coef("fhl") wp(`e(wild_p)')
+
+. * (c2) without the self-completion interviews of round 10
+. olsfe y fh fh9 fhl if young & !sc10, fe(crh crf) cluster(cid) wild(fhl) reps(`B')
+
+. t3_post, post(`R') model("c2 without round-10 self-completion") coef("fh")
+
+. t3_post, post(`R') model("c2 without round-10 self-completion") coef("fhl") wp(`e(wild_p)')
+
+. * (c3) analysis weights
+. quietly regress y fh fh9 fhl i.crh i.crf [pw = anweight] if young, vce(cluster cid)
+
+. t3_post, post(`R') model("c3 analysis weights") coef("fh")
+
+. t3_post, post(`R') model("c3 analysis weights") coef("fhl")
+
+. * (c4) daily hours online, within bins of time online
+. gen byte hbin = 0 if mins == 0
+(138,164 missing values generated)
+
+. replace hbin = 1 if inrange(mins, 1, 60)
+(25,774 real changes made)
+
+. replace hbin = 2 if inrange(mins, 61, 120)
+(26,598 real changes made)
+
+. replace hbin = 3 if inrange(mins, 121, 240)
+(30,979 real changes made)
+
+. replace hbin = 4 if mins > 240 & !missing(mins)
+(36,597 real changes made)
+
+. egen long crb = group(cntry essround hbin)
+(18,216 missing values generated)
+
+. gen double fhh  = female * hours
+(18,669 missing values generated)
+
+. gen double fhh9 = fhh * (essround == 9)
+(18,669 missing values generated)
+
+. gen double fhhl = fhh * inlist(essround, 10, 11)
+(18,669 missing values generated)
+
+. olsfe y fhh fhh9 fhhl if young, fe(crb crf) cluster(cid) wild(fhhl) reps(`B')
+
+. t3_post, post(`R') model("c4 hours online (per hour)") coef("fhh")
+
+. t3_post, post(`R') model("c4 hours online (per hour)") coef("fhhl") wp(`e(wild_p)')
+
+. * (c5) ages 35-64
+. olsfe y fh fh9 fhl if older, fe(crh crf) cluster(cid) wild(fhl) reps(`B')
+
+. t3_post, post(`R') model("c5 ages 35-64") coef("fh")
+
+. t3_post, post(`R') model("c5 ages 35-64") coef("fhl") wp(`e(wild_p)')
+
+. postclose `R'
+
+. preserve
+
+. use "$SO/ess_t3.dta", clear
+
+. export delimited using "$SO/ess_t3.csv", replace
+file <package>/results/b2000/output/ess_t3.csv saved
+
+. list, noobs abbreviate(12)
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                    main, ages 18-29 |   fh | 19144 | 22 | -.03749276 | .12502249 | -.29749126 | .22250574 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .76721077                      |                      .77517752                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                    main, ages 18-29 |  fh9 | 19144 | 22 | -.15345557 | .15891763 | -.48394287 | .17703173 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .34521905                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                    main, ages 18-29 |  fhl | 19144 | 22 |  .05725458 | .16260213 | -.28089506 | .39540422 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .72826131                      |                      .73527353                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                  c1 late = round 11 |   fh | 13624 | 22 | -.03749276 | .12502514 | -.29749676 | .22251124 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .76721554                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                  c1 late = round 11 |  fhl | 13624 | 22 |  .01799904 | .21088212 | -.42055434 | .45655242 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .93279072                      |                      .93509351                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  | c2 without round-10 self-completion |   fh | 16569 | 22 | -.03749276 |  .1250235 | -.29749337 | .22250785 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                       .7672126                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  | c2 without round-10 self-completion |  fhl | 16569 | 22 |  .05214338 |  .1729571 | -.30754061 | .41182736 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .76601244                      |                      .77567757                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                 c3 analysis weights |   fh | 19144 | 22 |  .17901254 | .24906529 | -.33894709 | .69697216 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .48022436                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                 c3 analysis weights |  fhl | 19144 | 22 |  -.1895928 | .25685361 | -.72374912 | .34456352 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .46860126                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |          c4 hours online (per hour) |  fhh | 19121 | 22 |  .01440296 | .01692328 | -.02079092 | .04959683 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                       .4043289                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |          c4 hours online (per hour) | fhhl | 19121 | 22 | -.00503885 | .01974995 | -.04611111 | .03603342 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                       .8011031                      |                      .80248025                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                       c5 ages 35-64 |   fh | 62722 | 22 | -.07534211 | .07608768 | -.23357511 | .08289089 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .33334878                      |                              .                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------+
+  |                               model | coef |     N |  G |          b |        se |         lo |        hi |
+  |                       c5 ages 35-64 |  fhl | 62722 | 22 |  .01583282 | .08998407 |  -.1712993 | .20296495 |
+  |-----------------------------------------------------------------------------------------------------------|
+  |                              p                      |                         wild_p                      |
+  |                      .86201779                      |                      .86028603                      |
+  +-----------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. * the gradient round by round (for the figure)
+. tempname E
+
+. postfile `E' int round double(b se lo hi) using "$SO/ess_round_gradient.dta", replace
+
+. olsfe y fhr8 fhr9 fhr10 fhr11 if young, fe(crh crf) cluster(cid)
+
+. local t = invttail(e(N_clust) - 1, 0.025)
+
+. forvalues r = 8/11 {
+  2.     post `E' (`r') (_b[fhr`r']) (_se[fhr`r']) (_b[fhr`r'] - `t' * _se[fhr`r']) (_b[fhr`r'] + `t' * _se[fhr`r'])
+  3. }
+
+. postclose `E'
+
+. preserve
+
+. use "$SO/ess_round_gradient.dta", clear
+
+. export delimited using "$SO/ess_round_gradient.csv", replace
+file <package>/results/b2000/output/ess_round_gradient.csv saved
+
+. list, noobs
+
+  +---------------------------------------------------------+
+  | round            b          se           lo          hi |
+  |---------------------------------------------------------|
+  |     8   -.03749276   .12502575   -.29749805   .22251253 |
+  |     9   -.19094833   .15383609     -.510868   .12897133 |
+  |    10    .04865547   .12472508   -.21072453   .30803547 |
+  |    11   -.01949373   .13695751   -.30431247   .26532501 |
+  +---------------------------------------------------------+
+
+. restore
+
+. 
+. * (c6) Spain, descriptive
+. preserve
+
+. keep if cntry == "ES" & young & ok & !missing(pspwght)
+(158,223 observations deleted)
+
+. collapse (mean) y (count) n = y [aw = pspwght], by(essround heavy female)
+(note: aweights not used to compute counts)
+
+. reshape wide y n, i(essround heavy) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               16   ->   8           
+Number of variables                   5   ->   6           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      y   ->   y0 y1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen double gap = y1 - y0
+
+. list, noobs
+
+  +-------------------------------------------------------------------+
+  | essround   heavy          y0    n0          y1    n1          gap |
+  |-------------------------------------------------------------------|
+  |        8       0   4.5008192    42   3.9683294    43   -.53248978 |
+  |        8       1   4.3393354    68   4.1434212    76   -.19591427 |
+  |        9       0   4.1705494    36    3.674407    34   -.49614239 |
+  |        9       1    4.111999    74   4.0192852    74   -.09271383 |
+  |       10       0   4.4940186    28   5.1130877    17     .6190691 |
+  |-------------------------------------------------------------------|
+  |       10       1   4.5618916   123   3.8110878   167   -.75080371 |
+  |       11       0   5.6234059    24   4.4200749    23    -1.203331 |
+  |       11       1    5.194171   110   4.2479544   102   -.94621658 |
+  +-------------------------------------------------------------------+
+
+. export delimited using "$SO/ess_spain.csv", replace
+file <package>/results/b2000/output/ess_spain.csv saved
+
+. restore
+
+. 
+. *------------------------------------------------------------------ C. (ii) country x round panel
+. preserve
+
+. keep if ok & (young | older) & !missing(pspwght)
+(77,398 observations deleted)
+
+. gen byte grp = young
+
+. collapse (mean) y [aw = pspwght], by(cid cntry essround grp female)
+
+. reshape wide y, i(cid cntry essround grp) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              344   ->   172         
+Number of variables                   6   ->   6           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      y   ->   y0 y1
+-----------------------------------------------------------------------------
+
+. gen double gap = y1 - y0
+
+. keep cid cntry essround grp gap
+
+. reshape wide gap, i(cid cntry essround) j(grp)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              172   ->   86          
+Number of variables                   5   ->   5           
+j variable (2 values)               grp   ->   (dropped)
+xij variables:
+                                    gap   ->   gap0 gap1
+-----------------------------------------------------------------------------
+
+. gen double D = gap1 - gap0
+
+. tempfile GAPS
+
+. save `GAPS'
+file <tempdir>\ST_36b4_fh6k_000007.tmp saved as .dta format
+
+. restore
+
+. preserve
+
+. keep if ok & young & !missing(pspwght)
+(140,120 observations deleted)
+
+. collapse (mean) H = hours [aw = pspwght], by(cid cntry essround)
+
+. merge 1:1 cid essround using `GAPS', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                86  
+    -----------------------------------------
+
+. label variable D "Young (18-29) minus older (35-64) gender gap, women minus men"
+
+. label variable H "Mean daily hours online at 18-29"
+
+. save "$SO/ess_cells.dta", replace
+file <package>/results/b2000/output/ess_cells.dta saved
+
+. export delimited using "$SO/ess_cells.csv", replace
+file <package>/results/b2000/output/ess_cells.csv saved
+
+. olsfe D H, fe(cid essround) cluster(cid) wild(H) reps(`B')
+
+. local dl = _b[H]
+
+. local dl_se = _se[H]
+
+. local dl_wp = e(wild_p)
+
+. restore
+
+. 
+. *------------------------------------------------------------------ D. decision
+. local t = invttail(`G_th' - 1, 0.025)
+
+. local q2 "inconclusive"
+
+. if `g8' < 0 & `wp_g8' < 0.05 {
+.     local q2 "rejected: the use gradient was already there in round 8"
+. }
+
+. else if `th' < 0 & `wp_th' < 0.05 {
+.     local q2 "supported"
+. }
+
+. else if `th' > -0.2 & `wp_bench' < 0.05 {
+.     local q2 "rejected: the widening among heavy users is smaller than 0.2 points"
+. }
+
+. tempname D
+
+. postfile `D' str48 item double value using "$SO/ess_decision.dta", replace
+
+. post `D' ("heavy-user threshold, minutes a day") (`thr')
+
+. post `D' ("g8 (round 8 gradient)") (`g8')
+
+. post `D' ("g8 wild p") (`wp_g8')
+
+. post `D' ("theta (rounds 10-11 minus round 8)") (`th')
+
+. post `D' ("theta 95% low") (`th' - `t' * `se_th')
+
+. post `D' ("theta 95% high") (`th' + `t' * `se_th')
+
+. post `D' ("theta wild p") (`wp_th')
+
+. post `D' ("wild p of theta = -0.2") (`wp_bench')
+
+. post `D' ("Q2 supported (1 = yes)") ("`q2'" == "supported")
+
+. post `D' ("Q2 rejected (1 = yes)") (substr("`q2'", 1, 8) == "rejected")
+
+. post `D' ("panel delta (per daily hour at 18-29)") (`dl')
+
+. post `D' ("panel delta se") (`dl_se')
+
+. post `D' ("panel delta wild p") (`dl_wp')
+
+. postclose `D'
+
+. preserve
+
+. use "$SO/ess_decision.dta", clear
+
+. export delimited using "$SO/ess_decision.csv", replace
+file <package>/results/b2000/output/ess_decision.csv saved
+
+. list, noobs
+
+  +----------------------------------------------------+
+  |                                  item        value |
+  |----------------------------------------------------|
+  |   heavy-user threshold, minutes a day          210 |
+  |                 g8 (round 8 gradient)   -.03749276 |
+  |                             g8 wild p    .77517752 |
+  |    theta (rounds 10-11 minus round 8)    .05725458 |
+  |                         theta 95% low   -.28089506 |
+  |----------------------------------------------------|
+  |                        theta 95% high    .39540422 |
+  |                          theta wild p    .73527353 |
+  |                wild p of theta = -0.2    .14241424 |
+  |                Q2 supported (1 = yes)            0 |
+  |                 Q2 rejected (1 = yes)            0 |
+  |----------------------------------------------------|
+  | panel delta (per daily hour at 18-29)    .01701707 |
+  |                        panel delta se    .07083073 |
+  |                    panel delta wild p    .80988099 |
+  +----------------------------------------------------+
+
+. restore
+
+. display as result "Q2 (amplifier): `q2'"
+Q2 (amplifier): inconclusive
+
+. 
+. *------------------------------------------------------------------ E. figure
+. use "$SO/ess_round_gradient.dta", clear
+
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE "42 120 214"
+
+. local INK  "11 11 11"
+
+. local INK2 "82 81 78"
+
+. local GRID "230 229 225"
+
+. twoway (rcap lo hi round, lcolor("`BLUE'")) ///
+>        (connected b round, lcolor("`BLUE'") mcolor("`BLUE'") msymbol(O) msize(3pt) lwidth(1pt)), ///
+>        yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid)) ///
+>        xscale(range(7.6 11.4) lcolor("`INK2'") lwidth(0.5pt)) ///
+>        xlabel(8 "2016-17" 9 "2018-19" 10 "2020-22" 11 "2023-24", labsize(8.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.1f) grid glcolor("`GRID'") glwidth(0.4pt) glpat
+> tern(solid)) ///
+>        yscale(lcolor("`INK2'") lwidth(0.5pt)) ///
+>        xtitle("") ytitle("Left-right points (0-10)", size(9pt) color("`INK'")) ///
+>        title("Extra gender gap among heavy internet users, ages 18-29", size(10pt) color("`INK'") position(11)) ///
+>        legend(off) graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none)) ///
+>        xsize(6) ysize(3.4) note("Source: European Social Survey, rounds 8-11.", size(7.5pt) color("`INK2'") position
+> (7))
+
+. graph export "$FIG/fig_ess_t3.png", width(1800) replace
+file <package>/results/b2000/figures/fig_ess_t3.png saved as PNG format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file

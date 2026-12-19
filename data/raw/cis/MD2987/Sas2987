@@ -1,0 +1,707 @@
+FILENAME DATUS "da2987" lrecl=2000;
+PROC FORMAT;
+value f1f 1='Española' 2='Española_y_otra' 3='Otra_nacionalidad';
+value f2f 101='Albanesa' 102='Austriaca' 103='Belga' 104='Bulgara' 106='Chipriota'
+ 107='Danesa' 108='Española' 109='Finlandesa' 110='Francesa' 111='Griega' 112
+='Húngara' 113='Irlandesa' 114='Islandesa' 115='Italiana' 116='Liechtensteiniana'
+ 117='Luxemburguesa' 118='Maltesa' 119='Monagesca' 120='Noruega' 121='Neerlandesa'
+ 122='Poloca' 123='Portuguesa' 124='Andorrana' 125='Británica' 126='Alemana' 128
+='Rumana' 129='Sanmarinense' 130='De_la_Santa_Sede' 131='Sueca' 132='Suiza' 135
+='Ucraniana' 136='Letona' 137='Moldava' 138='Bielorrusa' 139='Georgiana' 141
+='Estonia' 142='Lituana' 143='Checa' 144='Eslovaca' 145='Bosnia' 146='Croata' 147
+='Esloveca' 148='Armenia' 154='Rusa' 156='Macedonia' 157='Serbomontenegrina' 158
+='Montenegrina' 180='Turca' 199='Otros_territorios_de_Europa' 201='Burkinés' 202
+='Angoleña' 203='Argelina' 204='Beninesa' 205='Botsuana' 206='Burundés' 207
+='Caboverdiana' 208='Camerunesa' 209='Comorense' 210='Congoleña' 211='Marfileña' 212
+='Yibutiana' 213='Egipcia' 214='Etíope' 215='Gabonesa' 216='Gambiana' 217='Ghanesa'
+ 218='Guineana' 219='Guineana' 220='Ecuatoguineana' 221='Keniata' 222='Lesotense'
+ 223='Liberiana' 224='Libia' 225='Malgache' 226='Malauí' 227='Maliense' 228
+='Marroquí' 229='Mauriciana' 230='Mauritana' 231='Mozambiqueña' 232='Namibia' 233
+='Nigerina' 234='Nigeriana' 235='Centroafricana' 236='Sudafricana' 237='Ruandesa'
+ 238='Santotomense' 239='Senegalesa' 240='Seychellense' 241='Sierraleonesa' 242
+='Somalí' 243='Sudenasa' 244='Suazi' 245='Tanzana' 246='Chadiana' 247='Togolesa' 248
+='Tunecina' 249='Ugandasa' 250='Congoleña' 251='Zambiana' 252='Zimbabuense' 253
+='Eritrea' 299='Otros_territorios_de_África' 301='Canadiense' 302='Estadounidense'
+ 303='Mexicana' 310='Antiguana' 311='Bahameña' 312='Barbadense' 313='Beliceña' 314
+='Costarricense' 315='Cubana' 316='Dominiqués' 317='Salvadoreña' 318='Granadina' 319
+='Guatemalteca' 320='Haitiana' 321='Hondureña' 322='Jamaicana' 323='Nicaragüense'
+ 324='Panameña' 325='Sanvicentino' 326='Dominicana' 327='Trinitense' 328
+='Santalucense' 329='Sancristobaleña' 340='Argentina' 341='Boliviana' 342
+='Brasileña' 343='Colombiana' 344='Chilena' 345='Ecuatoriana' 346='Guyanesa' 347
+='Paraguaya' 348='Peruana' 349='Surinamesa' 350='Uruguaya' 351='Venezolana' 399
+='Otros_territorios_de_América' 401='Afgana' 402='Saudita' 403='Bahreiní' 404
+='Bangladesí' 405='Birmana' 407='China' 408='Emiratense' 409='Filipina' 410='India'
+ 411='Indonesia' 412='Iraquí' 413='Iraní' 414='Israelí' 415='Japonesa' 416='Jordana'
+ 417='Camboyana' 418='Kuwaití' 419='Laosiana' 420='Libanesa' 421='Malasia' 422
+='Maldiva' 423='Mongola' 424='Nepalí' 425='Omaní' 426='Pakistaní' 427='Qatarí' 430
+='Surcoreana' 431='Norcoreana' 432='Singapurense' 433='Siria' 434='Esrilanquesa' 435
+='Tailandesa' 437='Vietnamita' 439='Bruneana' 440='Marshalesa' 441='Yemení' 442
+='Azerbaiyana' 443='Kazaja' 444='Kirguisa' 445='Tayika' 446='Turcomana' 447='Uzbeka'
+ 499='Otros_territorios_de_Asia' 501='Australiana' 502='Fiyiana' 504='Neozelandesa'
+ 505='Papú' 506='Salomonense' 507='Samoana' 508='Tongana' 509='Vanuatense' 511
+='Micronesia' 512='Tuvaluana' 513='De_las_Islas_Cook' 515='Nauruana' 516='Paluana'
+ 517='Timorense' 555='Apátrida' 599='Otros_territorios_de_Oceanía';
+value f3f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f4f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f5f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f6f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f7f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f8f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f9f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f10f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f11f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f12f;
+value f17f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f18f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f19f 1='El_paro' 2='Las_drogas' 3='La_inseguridad_ciudadana' 4
+='El_terrorismo;_ETA' 5='Las_infraestructuras' 6='La_sanidad' 7='La_vivienda' 8
+='Los_problemas_de_índole_económica' 9
+='Los_problemas_relacionados_con_la_calidad_del_empleo' 10
+='Los_problemas_de_la_agricultura;_ganadería_y_pesca' 11='La_corrupción_y_el_fraude'
+ 12='Las_pensiones' 13
+='Los_políticos_en_general;_los_partidos_políticos_y_la_política' 14
+='Las_guerras_en_general' 15='La_Administración_de_Justicia' 16
+='Los_problemas_de_índole_social' 17='El_racismo' 18='La_inmigración' 19
+='La_violencia_contra_la_mujer' 20='Los_problemas_relacionados_con_la_juventud' 21
+='La_crisis_de_valores' 22='La_educación' 23='Los_problemas_medioambientales' 24
+='El_Gobierno;_los_políticos_y_los_partidos_concretos' 25
+='El_funcionamiento_de_los_servicios_públicos' 26='Los_nacionalismos' 27
+='Los_problemas_relacionados_con_la_mujer' 28='El_terrorismo_internacional' 29
+='Las_preocupaciones_y_situaciones_personales' 30='Estatutos_de_autonomía' 31
+='Las_negociaciones_con_ETA' 32='La_reforma_laboral' 33='Los_recortes' 34='Bancos'
+ 35='Subida_del_IVA' 36='Desahucios' 37='Fraude_fiscal' 38='Hipotecas' 39
+='Monarquía' 96='Otras_respuestas' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f20f;
+value f25f 1='Mucho' 2='Bastante' 3='Poco' 4='Nada' 8='N.S.' 9='N.C.';
+value f26f 1='Mucho' 2='Bastante' 3='Poco' 4='Nada' 8='N.S.' 9='N.C.';
+value f27f 1='Mucho' 2='Bastante' 3='Poco' 4='Nada' 8='N.S.' 9='N.C.';
+value f28f;
+value f29f 0-1='Máximo_acceso_a_la_información_aun_perdiendo_seguridad_(0-1)' 2-3
+='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Máxima_seguridad_aun_perdiendo_accesibilidad_a_la_información_(9-10)' 98='N.S.' 99
+='N.C.';
+value f30f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f31f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f32f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f33f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f34f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f35f 1='Mucha' 2='Bastante' 3='Poca' 4='Ninguna' 8='N.S.' 9='N.C.';
+value f36f;
+value f37f 1='Muy_alta' 2='Alta' 3='Ni_alta_ni_baja' 4='Baja' 5='Muy_baja' 8='N.S.'
+ 9='N.C.';
+value f38f 1='Muy_alta' 2='Alta' 3='Ni_alta_ni_baja' 4='Baja' 5='Muy_baja' 8='N.S.'
+ 9='N.C.';
+value f39f 1='Muy_alta' 2='Alta' 3='Ni_alta_ni_baja' 4='Baja' 5='Muy_baja' 8='N.S.'
+ 9='N.C.';
+value f40f 1='Muy_alta' 2='Alta' 3='Ni_alta_ni_baja' 4='Baja' 5='Muy_baja' 8='N.S.'
+ 9='N.C.';
+value f41f 1='Muy_alta' 2='Alta' 3='Ni_alta_ni_baja' 4='Baja' 5='Muy_baja' 8='N.S.'
+ 9='N.C.';
+value f42f;
+value f43f 1='Sí' 2='No' 8='No_lo_recuerda' 9='N.C.';
+value f44f 1='Siempre_da_su_consentimiento' 2='Casi_siempre_da_su_consentimiento' 3
+='Sólo_a_veces_da_su_consentimiento' 4='Nunca_da_su_consentimiento' 5='Depende' 6
+='No_recuerdo_que_me_lo_hayan_solicitado' 9='N.C.';
+value f45f 1='Sí' 2='No' 8='No_lo_recuerda' 9='N.C.';
+value f46f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f47f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f48f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f49f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f50f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f51f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f52f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f53f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f54f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f55f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f56f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f57f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f58f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f59f 1='Los_daría_fácilmente' 2='Me_costaría_darlos' 3
+='No_los_daría;_salvo_que_fuera_imprescindible' 8='N.S.' 9='N.C.';
+value f60f;
+value f61f 1='Muy_informado/a' 2='Bastante_informado/a' 3='Poco_informado/a' 4
+='Nada_informado/a' 8='N.S.' 9='N.C.';
+value f62f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f63f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f64f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f65f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f66f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f67f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f68f 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable' 4
+='Nada_probable' 8='N.S.' 9='N.C.';
+value f69f;
+value f70f 1='Sí' 2='No' 8='No_lo_recuerda' 9='N.C.';
+value f71f 1='Acudir_a_la_propia_institución_o_empresa_infractora' 2
+='Lo_denunciaría_a_través_de_un_medio_de_comunicación_(radio;_prensa;_televisión)' 3
+='Lo_denunciaría_en_el_Ayuntamiento' 4
+='Lo_denunciaría_a_la_policía;_guardia_civil;_etc.' 5
+='Acudiría_directamente_al_juzgado' 6
+='Acudiría_a_la_Agencia_Española_de_Protección_de_Datos' 7
+='Acudiría_a_una_asociación_de_consumidores_y_usuarios' 8='Nada' 9='Otros' 98='N.S.'
+ 99='N.C.';
+value f72f 1='Acudir_a_la_propia_institución_o_empresa_infractora' 2
+='Lo_denunciaría_a_través_de_un_medio_de_comunicación_(radio;_prensa;_televisión)' 3
+='Lo_denunciaría_en_el_Ayuntamiento' 4
+='Lo_denunciaría_a_la_policía;_guardia_civil;_etc.' 5
+='Acudiría_directamente_al_juzgado' 6
+='Acudiría_a_la_Agencia_Española_de_Protección_de_Datos' 7
+='Acudiría_a_una_asociación_de_consumidores_y_usuarios' 8='Nada' 9='Otros' 98='N.S.'
+ 99='N.C.';
+value f73f;
+value f74f 1='Imponer_multas_a_esas_entidades;_compañías;_etc.' 2
+='Proporcionar_apoyo_y_soporte_legal_para_las_víctimas_del_uso_indebido_de_sus_datos
+_personales' 3
+='Prohibir_en_el_futuro_la_recopilación_y_uso_de_datos_personales_a_esas_entidades;_
+compañías;_etc.' 4
+='Exigir_indemnizaciones_para_las_víctimas_por_los_daños_personales_causados' 5
+='Dedicar_más_recursos_y_forzar_la_regulación_en_materia_de_protección_de_datos_exis
+tente' 6
+='Reforzar_la_educación_en_materia_de_protección_de_datos_y_seguridad_de_la_informac
+ión_personal' 7='Otras' 98='N.S.' 99='N.C.';
+value f75f 1='Imponer_multas_a_esas_entidades;_compañías;_etc.' 2
+='Proporcionar_apoyo_y_soporte_legal_para_las_víctimas_del_uso_indebido_de_sus_datos
+_personales' 3
+='Prohibir_en_el_futuro_la_recopilación_y_uso_de_datos_personales_a_esas_entidades;_
+compañías;_etc.' 4
+='Exigir_indemnizaciones_para_las_víctimas_por_los_daños_personales_causados' 5
+='Dedicar_más_recursos_y_forzar_la_regulación_en_materia_de_protección_de_datos_exis
+tente' 6
+='Reforzar_la_educación_en_materia_de_protección_de_datos_y_seguridad_de_la_informac
+ión_personal' 7='Otras' 98='N.S.' 99='N.C.';
+value f76f;
+value f77f 1
+='No_deberían_tener_ninguna_restricción_o_control_en_el_acceso_a_Internet' 2
+='Deberían_tener_pocas_restricciones_o_controles' 3
+='Deberían_tener_bastantes_restricciones_o_controles' 4
+='Deberían_tener_completamente_restringido_el_acceso_a_Internet' 8='N.S.' 9='N.C.';
+value f78f 0='No_procede' 1='Los/as_padres/madres' 2
+='Los/as_proveedores/as_de_servicios_de_Internet' 3
+='El_gobierno;_las_autoridades_públicas' 4='La_escuela;_los/as_profesores/as' 5
+='Otros' 8='N.S.' 9='N.C.';
+value f79f 0='No_procede' 1='Los/as_padres/madres' 2
+='Los/as_proveedores/as_de_servicios_de_Internet' 3
+='El_gobierno;_las_autoridades_públicas' 4='La_escuela;_los/as_profesores/as' 5
+='Otros' 8='N.S.' 9='N.C.';
+value f80f;
+value f81f 1='La_difusión_de_fotos_o_vídeos_comprometidos' 2
+='Dar_demasiada_información_sobre_ellos/as_mismos/as_a_gente_que_no_conocen' 3
+='Ser_perseguido/a_por_sus_opiniones;_actitudes_o_comportamientos_(ciberacoso)' 4
+='Ser_acosado/a_u_hostigado/a_con_el_fin_de_obtener_concesiones_sexuales' 5
+='La_suplantación_de_su_identidad' 6
+='Que_los_datos_que_suben_a_la_red_les_perjudiquen_en_el_futuro' 8='N.S.' 9='N.C.';
+value f82f 1='La_difusión_de_fotos_o_vídeos_comprometidos' 2
+='Dar_demasiada_información_sobre_ellos/as_mismos/as_a_gente_que_no_conocen' 3
+='Ser_perseguido/a_por_sus_opiniones;_actitudes_o_comportamientos_(ciberacoso)' 4
+='Ser_acosado/a_u_hostigado/a_con_el_fin_de_obtener_concesiones_sexuales' 5
+='La_suplantación_de_su_identidad' 6
+='Que_los_datos_que_suben_a_la_red_les_perjudiquen_en_el_futuro' 8='N.S.' 9='N.C.';
+value f83f;
+value f84f 1='Sí' 2='No' 9='N.C.';
+value f85f 0='No_procede' 1='Todos_los_días' 2='De_tres_a_cinco_días_por_semana' 3
+='Uno_o_dos_días_por_semana' 4='Algunas_veces_al_mes' 5
+='Con_menor_frecuencia_o_de_manera_ocasional' 9='N.C.';
+value f86f 0='No_procede' 1='Sí';
+value f87f 0='No_procede' 1='Sí';
+value f88f 0='No_procede' 1='Sí';
+value f89f 0='No_procede' 1='Sí';
+value f90f 0='No_procede' 1='Sí';
+value f91f 0='No_procede' 1='Sí';
+value f92f 0='No_procede' 1='Sí';
+value f93f 0='No_procede' 1='Sí';
+value f94f 0='No_procede' 1='Sí';
+value f95f 0='No_procede' 1='Sí';
+value f96f 0='No_procede' 1='Sí';
+value f97f 0='No_procede' 1='Sí';
+value f98f 0='No_procede' 1='Sí';
+value f99f;
+value f100f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f101f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f102f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f103f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f104f;
+value f105f 0='No_procede' 1='Sí' 2='No' 9='N.C.';
+value f106f 0='No_procede' 1='Sí' 2='No' 8='No_lo_recuerda' 9='N.C.';
+value f107f 0='No_procede' 1='Sí' 2='No' 8='No_lo_recuerda' 9='N.C.';
+value f108f 0='No_procede' 1='Siempre' 2='Casi_siempre' 3='Algunas_veces' 4
+='Raramente' 5='Nunca' 6='No_sé_cómo_hacerlo' 9='N.C.';
+value f109f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f110f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f111f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f112f 0='No_procede' 1='Muy_de_acuerdo' 2='Bastante_de_acuerdo' 3
+='Poco_de_acuerdo' 4='Nada_de_acuerdo' 8='N.S.' 9='N.C.';
+value f113f;
+value f114f 0='No_procede' 1='Debería_estar_prohibido' 2
+='Deberían_informar_claramente_de_que_recogen_esa_información_y_solicitar_la_autoriz
+ación_del/la_usuario/a' 3
+='No_me_importa_si_obtuviera_descuentos_o_incentivos_económicos' 4
+='No_me_preocupa_que_recojan_y_usen_esa_información' 5
+='Ninguna_de_las_anteriores_define_mi_postura' 8='N.S.' 9='N.C.';
+value f115f 0='No_procede' 1='Sí';
+value f116f 0='No_procede' 1='Sí';
+value f117f 0='No_procede' 1='Sí';
+value f118f 0='No_procede' 1='Sí';
+value f119f 0='No_procede' 1='Sí';
+value f120f 0='No_procede' 1='Sí';
+value f121f 0='No_procede' 1='Sí';
+value f122f 0='No_procede' 1='Sí';
+value f123f 0='No_procede' 1='Sí';
+value f124f 0='No_procede' 1='Sí';
+value f125f 0='No_procede' 1='Sí';
+value f126f 0='No_procede' 1='Sí';
+value f127f;
+value f128f 0='No_procede' 1='No_le_gusta_ni_le_interesa' 2='No_dispone_de_tiempo' 3
+='No_confía_en_las_nuevas_tecnologías' 4='No_sabe_utilizarlo' 5
+='No_tiene_fácil_acceso' 6='Es_caro' 8='N.S.' 9='N.C.';
+value f129f 0='No_procede' 1='No_le_gusta_ni_le_interesa' 2='No_dispone_de_tiempo' 3
+='No_confía_en_las_nuevas_tecnologías' 4='No_sabe_utilizarlo' 5
+='No_tiene_fácil_acceso' 6='Es_caro' 8='N.S.' 9='N.C.';
+value f130f;
+value f131f 1='Sí' 2='No' 9='N.C.';
+value f132f 0='No_procede' 1='Sí';
+value f133f 0='No_procede' 1='Sí';
+value f134f 0='No_procede' 1='Sí';
+value f135f 0='No_procede' 1='Sí';
+value f136f 0='No_procede' 1='Sí';
+value f137f 0='No_procede' 1='Sí';
+value f138f 0='No_procede' 1='Sí';
+value f139f 0='No_procede' 1='Sí';
+value f140f 0='No_procede' 1='Sí';
+value f141f 0='No_procede' 1='Sí';
+value f142f 0='No_procede' 1='Sí';
+value f143f;
+value f144f 1='Un_Estado_con_un_único_Gobierno_Central_sin_autonomías' 2
+='Un_Estado_en_el_que_las_comunidades_autónomas_tengan_menor_autonomía_que_en_la_act
+ualidad' 3='Un_Estado_con_comunidades_autónomas_como_en_la_actualidad' 4
+='Un_Estado_en_el_que_las_comunidades_autónomas_tenga_mayor_autonomía_que_en_la_actu
+alidad' 5
+='Un_Estado_en_el_que_se_reconociese_a_las_comunidades_autónomas_la_posibilidad_de_c
+onvertirse_en_estados_independientes' 8='N.S.' 9='N.C.';
+value f145f 1='Me_siento_únicamente_español/a' 2='Me_siento_más_español/a_que_CCAA'
+ 3='Me_siento_tan_español/a_como_CCAA' 4='Me_siento_más_CCAA_que_español/a' 5
+='Me_siento_únicamente_CCAA' 7='Ninguna_de_las_anteriores' 8='N.S.' 9='N.C.';
+value f146f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f147f 1='Fue_a_votar_y_votó' 2='No_tenía_edad_para_votar' 3
+='Fue_a_votar_pero_no_pudo_hacerlo' 4='No_fue_a_votar_porque_no_pudo' 5
+='Prefirió_no_votar' 8='No_recuerda' 9='N.C.';
+value f148f 0='No_procede' 1='PP' 2='PSOE' 3='IU_(ICV_en_Cataluña)' 4='UPyD' 5='CiU'
+ 6='Amaiur' 7='PNV' 8='ERC' 9='BNG' 10='CC' 11='Compromís_Equo' 12='FAC' 13
+='Geroa_Bai' 14='Otros_partidos' 15='En_blanco' 77='Voto_nulo' 98='No_recuerda' 99
+='N.C.';
+value f149f 1='PP' 2='PSOE' 3='IU_(ICV_en_Cataluña)' 4='UPyD' 5='CiU' 6
+='Otros_partidos' 7='Voto_nulo' 8='No_tenía_edad_para_votar' 9='En_blanco' 10
+='No_votó' 98='No_recuerda' 99='N.C.';
+value f150f 1='Hombre' 2='Mujer';
+value f151f 18-24='De_18_a_24_años' 25-34='De_25_a_34_años' 35-44='De_35_a_44_años'
+ 45-54='De_45_a_54_años' 55-64='De_55_a_64_años' 65-98='65_y_más_años';
+value f152f 1='No;_es_analfabeto/a' 2='No;_pero_sabe_leer_y_escribir' 3
+='Sí;_ha_ido_a_la_escuela' 9='N.C.';
+value f153f 0='No_procede' 1='Menos_de_5_años_de_escolarización' 2
+='Educación_primaria' 3='Formación_Profesional_grado_inicial' 4
+='Educación_secundaria' 5='Formación_Profesional_de_grado_medio' 6='Bachillerato' 7
+='Formación_Profesional_de_grado_superior' 8='Arquitectura_o_ingeniería_técnica' 9
+='Diplomatura' 10='Estudios_de_grado' 11='Estudios_de_licenciatura' 12
+='Arquitectura_o_ingeniería_superior' 13='Máster_oficial_universitario' 14
+='Doctorado' 15='Títulos_propios_de_posgrado' 16='Otros' 98='N.S.' 99='N.C.';
+value f154f 1='Sin_estudios' 2='Primaria' 3='Secundaria_1ª_etapa' 4
+='Secundaria_2ª_etapa' 5='F.P.' 6='Superiores' 7='Otros_estudios' 9='N.C.';
+value f155f 1='Católico/a' 2='Creyente_de_otra_religión' 3='No_creyente' 4='Ateo/a'
+ 9='N.C.';
+value f156f 0='No_procede' 1='Casi_nunca' 2='Varias_veces_al_año' 3
+='Alguna_vez_al_mes' 4='Casi_todos_los_domingos_y_festivos' 5
+='Varias_veces_a_la_semana' 9='N.C.';
+value f157f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f158f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f159f 1='Casado/a' 2='Soltero/a' 3='Viudo/a' 4='Separado/a' 5='Divorciado/a' 9
+='N.C.';
+value f160f 1='La_persona_entrevistada' 2='Otra_persona' 3
+='La_persona_entrevistada_y_otra_casi_a_partes_iguales' 9='N.C.';
+value f161f 1='Trabaja' 2='Jubilado/a_o_pensionista_(ha_trabajado_antes)' 3
+='Pensionista_(no_ha_trabajado)' 4='Parado/a_y_ha_trabajado_antes' 5
+='Parado/a_y_busca_su_primer_empleo' 6='Estudiante' 7
+='Trabajo_doméstico_no_remunerado' 8='Otra_situación' 9='N.C.';
+value f162f 0='No_procede' 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable'
+ 4='Nada_probable' 8='N.S.' 9='N.C.';
+value f163f 0='No_procede' 1='Muy_probable' 2='Bastante_probable' 3='Poco_probable'
+ 4='Nada_probable' 8='N.S.' 9='N.C.';
+value f164f 1='Directores/as_y_gerentes' 2
+='Técnicos/as_y_profesionales_científicos_e_intelectuales' 3
+='Técnicos/as_y_profesionales_de_apoyo' 4='Empleados/as_de_tipo_administrativo' 5
+='Trabajadores/as_de_servicios_de_restauración_y_personales' 6
+='Trabajadores/as_cualificados/as_en_agricultura;_ganadería_y_pesca' 7
+='Artesanos/as_y_trabajadores/as_cualificados/as_de_la_industria' 8
+='Operadores/as_de_maquinaria_y_montadores' 9='Ocupaciones_elementales' 10
+='Ocupaciones_militares' 98='Inclasificable' 99='N.C.';
+value f165f 1='Asalariado/a_fijo/a' 2='Asalariado/a_eventual_o_interino/a' 3
+='Empresario/a_o_profesional_con_asalariados/as' 4
+='Profesional_o_trabajador/a_autónomo/a' 5='Ayuda_familiar' 6
+='Miembro_de_una_cooperativa' 7='Otra_situación' 9='N.C.';
+value f166f 0='No_procede' 1='Administración_Pública' 2='Empresa_pública' 3
+='Empresa_privada' 4='Organización_sin_fines_de_lucro' 5='Servicio_doméstico' 6
+='Otras_respuestas' 9='N.C.';
+value f167f 1='Agricultura' 2='Industria' 3='Construcción' 4='Servicios' 8='N.S.' 9
+='N.C.';
+value f168f 1='Directores_y_gerentes' 2
+='Técnicos_y_profesionales_científicos_e_intelectuales' 3
+='Técnicos_y_profesionales_de_apoyo' 4='Empleados_de_tipo_administrativo' 5
+='Trabajadores_de_servicios_de_restauración_y_personales' 6
+='Trabajadores_cualificados_en_agricultura;_ganadería_y_pesca' 7
+='Artesanos_y_trabajadores_cualificados_de_la_industria' 8
+='Operadores_de_maquinaria_y_montadores' 9='Ocupaciones_elementales' 10
+='Ocupaciones_militares' 95='Parado' 96
+='Inactivo_(ni_ocupado;_ni_parado;_o_trabajo_doméstico_no_remunerado;_etc.)' 97
+='No_procede_(no_estaba_presente;_había_fallecido;_etc.)' 98
+='N.S./No_recuerda/Ocupación_mal_especificada' 99='N.C.';
+value f169f 0='No_procede' 1='Agricultura' 2='Industria' 3='Construcción' 4
+='Servicios' 8='N.S./No_recuerda/Actividad_económica_mal_especificada' 9='N.C.';
+value f170f 1='Directoras_y_gerentes' 2
+='Técnicas_y_profesionales_científicos_e_intelectuales' 3
+='Técnicas_y_profesionales_de_apoyo' 4='Empleadas_de_tipo_administrativo' 5
+='Trabajadoras_de_servicios_de_restauración_y_personales' 6
+='Trabajadoras_cualificadas_en_agricultura;_ganadería_y_pesca' 7
+='Artesanas_y_trabajadoras_cualificadas_de_la_industria' 8
+='Operadoras_de_maquinaria_y_montadores' 9='Ocupaciones_elementales' 10
+='Ocupaciones_militares' 95='Parada' 96
+='Inactiva_(trabajo_doméstico_no_remunerado;_ni_ocupada;_ni_parada;_etc.)' 97
+='No_procede_(no_estaba_presente;_había_fallecido;_etc.)' 98
+='N.S./No_recuerda/Ocupación_mal_especificada' 99='N.C.';
+value f171f 0='No_procede' 1='Agricultura' 2='Industria' 3='Construcción' 4
+='Servicios' 8='N.S./No_recuerda/Actividad_económica_mal_especificada' 9='N.C.';
+value f172f 1='Desde_que_nació' 2='La_ha_adquirido_con_posterioridad' 9='N.C.';
+value f173f 0='No_procede' 2='Lo_habla_un_poco' 3='Lo_habla_más_o_menos_bien' 4
+='Lo_habla_con_fluidez' 5='Lo_habla_como_si_fuera_nativo' 6='Es_su_idioma_materno' 8
+='N.S.' 9='N.C.';
+value f174f 0='No_procede' 2='Lo_habla_un_poco' 3='Lo_habla_más_o_menos_bien' 4
+='Lo_habla_con_fluidez' 5='Lo_habla_como_si_fuera_nativo' 6='Es_su_idioma_materno' 8
+='N.S.' 9='N.C.';
+value f175f 1='Directores/as_y_profesionales' 2='Técnicos/as_y_cuadros_medios' 3
+='Pequeños/as_empresarios/as' 4='Agricultores/as' 5
+='Empleados/as_de_oficinas_y_servicios' 6='Obreros/as_cualificados/as' 7
+='Obreros/as_no_cualificados/as' 8='Jubilados/as_y_pensionistas' 9='Parados/as' 10
+='Estudiantes' 11='Trabajo_doméstico_no_remunerado' 12='No_clasificables';
+value f176f 1='Clase_alta/media-alta' 2='Nuevas_clases_medias' 3
+='Viejas_clases_medias' 4='Obreros_cualificados' 5='Obreros_no_cualificados' 9
+='No_consta';
+DATA DATOS; INFILE DATUS;
+LABEL P0='Nacionalidad del entrevistado' P0A='
+Nacionalidad del entrevistado (extranjeros)' P1='
+Valoración de la situación económica general de España' P2='
+Valoración retrospectiva de la situación económica de España (1 año)' P3='
+Valoración prospectiva de la situación económica de España (1 año)' P4='
+Valoración de la situación política general de España' P5='
+Valoración retrospectiva de la situación política de España (1 año)' P6='
+Valoración prospectiva de la situación política de España (1 año)' P701='
+Primer problema' P702='Segundo problema' P703='Tercer problema' P7MV='
+Problemas principales que existen actualmente en España (3) (ordinal)' 
+P801='Primer problema' P802='Segundo problema' P803='Tercer problema' P8MV='
+Problemas sociales que personalmente afectan más (3) (ordinal)'
+P901='El avance de la ciencia y la tecnología' P902='
+La protección de datos personales y el posible uso de información personal por otras
+ personas' P903='El desarrollo de la comunicación e información a través de Internet
+' P9MV='Grado de preocupación sobre distintos temas' P10='
+Escala de acceso/seguridad de la información (0-10)' P1101='
+Pagar en un establecimiento con tarjeta de crédito' P1102='
+Dar el número de su tarjeta por Internet para realizar alguna compra' P1103='
+Dar datos personales para participar en un concurso' P1104='
+Realizar operaciones bancarias por Internet' P1105='
+Hacer la declaración de la renta por Internet' P1106='
+Colgar fotos o vídeos suyos o de sus amigos/as o familiares en Internet' P11MV='
+Grado de seguridad en la protección de datos personales de determinadas actividades'
+ P1201='Los bancos' P1202='Los comercios, las tiendas, etc.' P1203='
+Las compañías de teléfono, agua, gas, etc.' P1204='
+La Administración Pública (Hacienda, Seguridad social, Servicios sanitarios)' P1205
+='Internet' P12MV='
+Grado de seguridad en la protección de datos personales que manejan determinadas ent
+idades' P13='
+Recepción de publicidad por teléfono sin haber proporcionado los datos personales'
+ P14='
+Frecuencia con la que se da el consentimiento para disponer de datos personales en f
+ormularios' P15='Solicitud de cancelación de datos personales de algún registro'
+ P1601='Su historial médico (dolencias, alergias, enfermedades, etc.)' P1602='
+Sus huellas dactilares' P1603='
+Su información financiera (salario, detalles de sus cuentas bancarias, créditos soli
+citados, etc.)' P1604='Su historial laboral' P1605='
+Su DNI, NIF o número de pasaporte' P1606='Su nombre y apellidos' P1607='Su dirección
+' P1608='Su nacionalidad' P1609='
+Las cosas que suele hacer o practicar: hobbies, deportes, lugares a los que va, etc.
+' P1610='Sus gustos y opiniones' P1611='Fotos y vídeos suyos' P1612='
+Relaciones personales: si tiene pareja, de quién es amigo/a, etc.' P1613='
+Las páginas o sitios web que visita' P1614='Su número de teléfono móvil' P16MV='
+Facilidad de dar distintos tipos de datos personales' P17='
+Grado de información acerca de los riesgos de proporcionar datos personales' P1801='
+Sus datos puedan ser utilizados sin su conocimiento' P1802='
+Su información o datos personales puedan ser compartidos con terceros sin su consent
+imiento' P1803='
+Su información pueda ser utilizada para enviarle ofertas de carácter comercial o sim
+ilares' P1804='Puedan suplantar su identidad' P1805='
+Su seguridad personal pueda estar en peligro' P1806='Pueda ser víctima de un fraude'
+ P1807='Su reputación pueda quedar dañada' P18MV='
+Grado de probabilidad de sufrir distintos usos indebidos de los datos personales'
+ P19='
+Víctima de contacto fraudulento para adquirir información confidencial (últimos 12 m
+eses)' P2001='Primer lugar' P2002='Segundo lugar' P20MV='
+Acciones que se realizarían si se produjera una utilización de datos personales sin 
+consentimiento (2) (ordinal)' P2101='Primer lugar' P2102='Segundo lugar' P21MV='
+Medidas prioritarias para las autoridades en la lucha contra el uso fraudulento de d
+atos personales (2) (ordinal)' P22='
+Grado de restricción que debería haber en el acceso a internet de los menores de eda
+d' P22A01='Primer lugar' P22A02='Segundo lugar' P22AMV='
+Entidades que deberían tener la responsabilidad principal en el control del uso de i
+nternet por menores de edad (2) (ordinal)' P2301='Más habitual' P2302='Segundo'
+ P23MV='
+Riesgos más habituales a los que están expuestos los menores en Internet (2) (ordina
+l)' P24='Uso de Internet en los últimos doce meses' P24A='
+Frecuencia de acceso a internet (últimos 12 meses)' P24B01='
+Realizar gestiones bancarias' P24B02='Comprar algún producto o servicio 'on line''
+ P24B03='Búsqueda de información o documentación' P24B04='
+Compra o reserva de entradas para cines, espectáculos, etc.' P24B05='
+Descarga de música, vídeos, películas, libros, etc.' P24B06='
+Gestiones con organismos de la Administración (Padrón, Seguridad social, certificado
+s)' P24B07='Llamadas telefónicas por Internet (telefonía IP)' P24B08='
+Foros, chats, sistemas de mensajería instantánea (Messenger, Wassap, Line, etc.)'
+ P24B09='Mantener su propio blog o web (colgando fotos, vídeos, noticias, etc.)'
+ P24B10='Correo electrónico' P24B11='
+Redes sociales (Facebook, Tuenti, Myspace, etc.)' P24B12='Otros' P24B13='No_contesta
+' P24BMD='Usos principales que se le da a internet' P24C01='
+Es difícil controlar quién ve la información que introduzco en mi perfil' P24C02='
+Las redes sociales cuidan de la seguridad de los datos personales de sus usuarios'
+ P24C03='
+Las redes sociales no deberían cambiar sus políticas de privacidad sin el consentimi
+ento de los' P24C04='
+Las redes sociales no deberían comunicar datos personales a terceros' P24CMV='
+Grado de acuerdo con distintas afirmaciones sobre las redes sociales' P24D='
+Arrepentimiento de haber colgado contenidos en las redes sociales' P24E='
+Padecimieto de problemas por contenidos colgados en las redes sociales por otras per
+sonas' P24F='
+Recepción de publicidad por correo electrónico sin haber proporcionado los datos per
+sonales' P24G='
+Frecuencia de lectura de las políticas de privacidad de las páginas de internet'
+ P24H01='
+Los sitios web intentan que no sepamos qué van a hacer con nuestros datos personales
+' P24H02='
+Las políticas de privacidad que publican los sitios web buscan evitar problemas lega
+les más que informar correctamente' P24H03='
+En realidad, me importa más acceder a los servicios que me prestan los sitios web qu
+e la privacidad de mis datos' P24H04='
+Las políticas de privacidad y la información que se ofrece en los sitios de Internet
+ sobre el tratamiento de datos son claras y sencillas de entender' P24HMV='
+Grado de acuerdo con distintas frases sobre la privacidad de los datos en internet'
+ P24I='
+Posición acerca de la utilización del conocimiento de la navegación personal por int
+ernet para personalizar campañas publicitarias' P24J01='
+Instalar un programa antivirus' P24J02='
+No abrir correos electrónicos de desconocidos' P24J03='
+No dar información personal en sitios web' P24J04='
+Sólo visitar páginas de Internet que conoce o en las que confía' P24J05='
+Usar sólo su propio ordenador' P24J06='
+Utilizar diferentes contraseñas para sitios web diferentes' P24J07='
+Adaptar la configuración de seguridad de su navegador' P24J08='
+No hacer gestiones online de banca' P24J09='No comprar por Internet' P24J10='Otras'
+ P24J11='Ninguna' P24J12='No_contesta' P24JMD='
+Precauciones tomadas en Internet para seguridad de los datos personales' P24K01='
+Primer lugar' P24K02='Segundo lugar' P24KMV='
+Razones para no utilizar internet (2) (ordinal)' P25='
+Tenencia de hijos menores de edad' P2601='Más de un televisor' P2602='Videocámara'
+ P2603='Cámara de fotos' P2604='Ordenador personal' P2605='Teléfono fijo' P2606='
+Teléfono móvil' P2607='Conexión a Internet' P2608='DVD' P2609='Grabadora de CD'
+ P2610='Equipo de música' P2611='No_contesta' P26MD='
+Equipamiento doméstico tecnológico' P27='
+Preferencia entre diferentes alternativas de organización territorial del Estado en 
+España' P28='Sentimiento nacionalista' P29='
+Escala de autoubicación ideológica (1-10)' P30='
+Participación electoral en las elecciones generales de 2011' P30A='
+Recuerdo de voto en las elecciones generales de 2011 de los votantes' RECUERDO='
+Recuerdo de voto en las elecciones generales de 2011 [recodificada]' P31='
+Sexo del entrevistado' P32='Edad del entrevistado' P33='
+Escolarización del entrevistado' P33A='
+Nivel de estudios alcanzado por el entrevistado' ESTUDIOS='
+Estudios del entrevistado [recodificada]' P34='Religiosidad del entrevistado' P34A='
+Frecuencia de asistencia a oficios religiosos' P35='
+Valoración de la situación económica personal actual' P36='
+Valoración prospectiva de la situación económica personal (1 año)' P37='
+Estado civil del entrevistado' P38='Cabeza de familia' P39='
+Situación laboral del entrevistado' P39A='
+Probabilidad de perder el empleo actual en los próximos 12 meses' P39B='
+Probabilidad de encontrar empleo en los próximos 12 meses' OCUPA='
+Ocupación del entrevistado' P41='Situación profesional del entrevistado' P41A='
+Tipo de empresa u organización del entrevistado' RAMA='
+Rama de actividad del entrevistado' OCUPAPAD='
+Ocupación del padre a los 16 años del entrevistado' RAMAPAD='
+Rama de actividad del padre a los 16 años del entrevistado' OCUPAMAD='
+Ocupación de la madre a los 16 años del entrevistado' RAMAMAD='
+Rama de actividad de la madre a los 16 años del entrevistado' P45='
+Momento de la adquisición de la nacionalidad española' P45A='
+Nivel de conocimiento de la lengua castellana' P45B='
+Nivel de conocimiento de la lengua castellana atribuido (entrevistador)' CONDICION='
+Condición socioeconómica del entrevistado [recodificada]' ESTATUS='
+Estatus socioeconómico del entrevistado [recodificada]';
+input P0 28-28  P0A 29-31  P1 32-32  P2 33-33  P3 34-34  P4 35-35  P5 36-36 
+ P6 37-37  P701 38-39  P702 40-41  P703 42-43  P801 44-45  P802 46-47  P803 48-49 
+ P901 50-50  P902 51-51  P903 52-52  P10 53-54  P1101 55-55  P1102 56-56 
+ P1103 57-57  P1104 58-58  P1105 59-59  P1106 60-60  P1201 61-61  P1202 62-62 
+ P1203 63-63  P1204 64-64  P1205 65-65  P13 66-66  P14 67-67  P15 68-68 
+ P1601 69-69  P1602 70-70  P1603 71-71  P1604 72-72  P1605 73-73  P1606 74-74 
+ P1607 75-75  P1608 76-76  P1609 77-77  P1610 78-78  P1611 79-79  P1612 80-80 
+ P1613 81-81  P1614 82-82  P17 83-83  P1801 84-84  P1802 85-85  P1803 86-86 
+ P1804 87-87  P1805 88-88  P1806 89-89  P1807 90-90  P19 91-91  P2001 92-93 
+ P2002 94-95  P2101 96-97  P2102 98-99  P22 100-100  P22A01 101-101  P22A02 102-102 
+ P2301 103-103  P2302 104-104  P24 105-105  P24A 106-106  P24B01 107-107 
+ P24B02 108-108  P24B03 109-109  P24B04 110-110  P24B05 111-111  P24B06 112-112 
+ P24B07 113-113  P24B08 114-114  P24B09 115-115  P24B10 116-116  P24B11 117-117 
+ P24B12 118-118  P24B13 119-119  P24C01 120-120  P24C02 121-121  P24C03 122-122 
+ P24C04 123-123  P24D 124-124  P24E 125-125  P24F 126-126  P24G 127-127 
+ P24H01 128-128  P24H02 129-129  P24H03 130-130  P24H04 131-131  P24I 132-132 
+ P24J01 133-133  P24J02 134-134  P24J03 135-135  P24J04 136-136  P24J05 137-137 
+ P24J06 138-138  P24J07 139-139  P24J08 140-140  P24J09 141-141  P24J10 142-142 
+ P24J11 143-143  P24J12 144-144  P24K01 145-145  P24K02 146-146  P25 147-147 
+ P2601 148-148  P2602 149-149  P2603 150-150  P2604 151-151  P2605 152-152 
+ P2606 153-153  P2607 154-154  P2608 155-155  P2609 156-156  P2610 157-157 
+ P2611 158-158  P27 159-159  P28 160-160  P29 161-162  P30 163-163  P30A 164-165 
+ P31 166-166  P32 167-168  P33 169-169  P33A 170-171  P34 172-172  P34A 173-173 
+ P35 176-176  P36 177-177  P37 178-178  P38 179-179  P39 180-180  P39A 181-181 
+ P39B 182-182  P41 186-186  P41A 187-187  P45 203-203  P45A 204-204  P45B 205-205 
+ RECUERDO 293-294  ESTUDIOS 295-295  OCUPA 296-297  RAMA 298-298  CONDICION 299-300 
+ ESTATUS 301-301  OCUPAPAD 302-303  OCUPAMAD 304-305  RAMAPAD 306-306 
+ RAMAMAD 307-307 ;
+format P0 f1f.  P0A f2f.  P1 f3f.  P2 f4f.  P3 f5f.  P4 f6f.  P5 f7f.  P6 f8f. 
+ P701 f9f.  P702 f10f.  P703 f11f.  P801 f17f.  P802 f18f.  P803 f19f.  P901 f25f. 
+ P902 f26f.  P903 f27f.  P10 f29f.  P1101 f30f.  P1102 f31f.  P1103 f32f. 
+ P1104 f33f.  P1105 f34f.  P1106 f35f.  P1201 f37f.  P1202 f38f.  P1203 f39f. 
+ P1204 f40f.  P1205 f41f.  P13 f43f.  P14 f44f.  P15 f45f.  P1601 f46f. 
+ P1602 f47f.  P1603 f48f.  P1604 f49f.  P1605 f50f.  P1606 f51f.  P1607 f52f. 
+ P1608 f53f.  P1609 f54f.  P1610 f55f.  P1611 f56f.  P1612 f57f.  P1613 f58f. 
+ P1614 f59f.  P17 f61f.  P1801 f62f.  P1802 f63f.  P1803 f64f.  P1804 f65f. 
+ P1805 f66f.  P1806 f67f.  P1807 f68f.  P19 f70f.  P2001 f71f.  P2002 f72f. 
+ P2101 f74f.  P2102 f75f.  P22 f77f.  P22A01 f78f.  P22A02 f79f.  P2301 f81f. 
+ P2302 f82f.  P24 f84f.  P24A f85f.  P24B01 f86f.  P24B02 f87f.  P24B03 f88f. 
+ P24B04 f89f.  P24B05 f90f.  P24B06 f91f.  P24B07 f92f.  P24B08 f93f.  P24B09 f94f. 
+ P24B10 f95f.  P24B11 f96f.  P24B12 f97f.  P24B13 f98f.  P24C01 f100f. 
+ P24C02 f101f.  P24C03 f102f.  P24C04 f103f.  P24D f105f.  P24E f106f.  P24F f107f. 
+ P24G f108f.  P24H01 f109f.  P24H02 f110f.  P24H03 f111f.  P24H04 f112f. 
+ P24I f114f.  P24J01 f115f.  P24J02 f116f.  P24J03 f117f.  P24J04 f118f. 
+ P24J05 f119f.  P24J06 f120f.  P24J07 f121f.  P24J08 f122f.  P24J09 f123f. 
+ P24J10 f124f.  P24J11 f125f.  P24J12 f126f.  P24K01 f128f.  P24K02 f129f. 
+ P25 f131f.  P2601 f132f.  P2602 f133f.  P2603 f134f.  P2604 f135f.  P2605 f136f. 
+ P2606 f137f.  P2607 f138f.  P2608 f139f.  P2609 f140f.  P2610 f141f.  P2611 f142f. 
+ P27 f144f.  P28 f145f.  P29 f146f.  P30 f147f.  P30A f148f.  P31 f150f. 
+ P32 f151f.  P33 f152f.  P33A f153f.  P34 f155f.  P34A f156f.  P35 f157f. 
+ P36 f158f.  P37 f159f.  P38 f160f.  P39 f161f.  P39A f162f.  P39B f163f. 
+ P41 f165f.  P41A f166f.  P45 f172f.  P45A f173f.  P45B f174f.  RECUERDO f149f. 
+ ESTUDIOS f154f.  OCUPA f164f.  RAMA f167f.  CONDICION f175f.  ESTATUS f176f. 
+ OCUPAPAD f168f.  OCUPAMAD f170f.  RAMAPAD f169f.  RAMAMAD f171f. ;
+PROC FREQ;
+RUN;

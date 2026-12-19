@@ -1,0 +1,52 @@
+spec,item,value
+main,respondents,26051
+main,"respondents, source 1",5856
+main,"surveys, source 1",7
+main,"respondents, source 2",20195
+main,"surveys, source 2",155
+main,women,12009
+main,first birth year,1992
+main,last birth year,2003
+main,first interview year,2011
+main,last interview year,2026
+main,province x cohort cells,600
+main,province x cohort cells with women and men,599
+main,respondents per cell: mean,43.41833333333334
+main,respondents per cell: median,30
+main,respondents per cell: minimum,2
+main,respondents per cell: maximum,395
+main,interview years,16
+b25,respondents,22946
+b25,"respondents, source 1",5720
+b25,"surveys, source 1",4
+b25,"respondents, source 2",17226
+b25,"surveys, source 2",90
+b25,women,10538
+b25,first birth year,1992
+b25,last birth year,2001
+b25,first interview year,2017
+b25,last interview year,2026
+b25,province x cohort cells,499
+b25,province x cohort cells with women and men,494
+b25,respondents per cell: mean,45.98396793587175
+b25,respondents per cell: median,28
+b25,respondents per cell: minimum,2
+b25,respondents per cell: maximum,518
+b25,interview years,10
+ext,respondents,49010
+ext,"respondents, source 1",11577
+ext,"surveys, source 1",7
+ext,"respondents, source 2",37433
+ext,"surveys, source 2",155
+ext,women,22554
+ext,first birth year,1992
+ext,last birth year,2003
+ext,first interview year,2011
+ext,last interview year,2026
+ext,province x cohort cells,600
+ext,province x cohort cells with women and men,600
+ext,respondents per cell: mean,81.68333333333334
+ext,respondents per cell: median,54
+ext,respondents per cell: minimum,7
+ext,respondents per cell: maximum,757
+ext,interview years,16

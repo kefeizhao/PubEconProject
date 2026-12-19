@@ -1,0 +1,22 @@
+item,value
+75%: pre-event wild p,.3393393393393394
+75%: mean of k = 0-5,.0456427465241987
+"75%: mean, 95% low",-.3200477733049536
+"75%: mean, 95% high",.411333266353351
+75%: mean p,.8030020003550329
+75%: p of mean = -0.25,.1106547990485563
+"75%: decision (1 supported, -1 rejected, 0 inconclusive, 9 uninformative)",0
+90%: pre-event wild p,.2332332332332332
+90%: mean of k = 0-5,.0415869158763768
+"90%: mean, 95% low",-.2524482151507385
+"90%: mean, 95% high",.3356220469034921
+90%: mean p,.7774358832515577
+90%: p of mean = -0.25,.0518634051402684
+"90%: decision (1 supported, -1 rejected, 0 inconclusive, 9 uninformative)",0
+IW 75%: mean of identified k >= 0,-.2652493396298808
+IW 75%: se,.1868403576346241
+IW 75%: p,.1620383808310489
+IW 75%: significant with the opposite sign to TWFE (1 = yes),0
+"c1 dose: b (gap change, full coverage at 13-18 vs none)",.1429475385500808
+c1 dose: se,.401994867330425
+c1 dose: p,.72366986823682

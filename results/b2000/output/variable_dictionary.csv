@@ -1,0 +1,218 @@
+file,name,type,label,nonmiss,min,max
+preelection,study,int,CIS study number,176329,2750,3584
+preelection,source,byte,"Data source: 1 pre-election survey, 2 FID barometer",176329,1,1
+preelection,year,int,Interview year,176329,2008,2026
+preelection,month,byte,Interview month,176329,1,11
+preelection,day,byte,Interview day (15 if unknown; fieldwork midpoint for 2008 and 2011),176329,1,31
+preelection,mode,str4,"Interview mode: F2F face to face, CATI telephone",176329,,
+preelection,prov,byte,"Province, INE code",176329,1,50
+preelection,province,str22,Province name (CNMC spelling),176329,,
+preelection,region,str27,Autonomous community,176329,,
+preelection,ccaa,byte,Autonomous community (CIS code),176329,1,17
+preelection,female,byte,Woman (1) / man (0),176329,0,1
+preelection,age,byte,Age in years,176329,18,98
+preelection,cohort_naive,int,Birth cohort = interview year - age,176329,1910,2008
+preelection,cohort_modal,int,"Birth cohort, modal given the interview date",176329,1909,2008
+preelection,pr_older,double,P(born in year - age - 1) given the interview date,176329,.1238877481177276,.9233401779603012
+preelection,ideol,byte,"Left-right self-placement, 1 (left) to 10 (right)",157679,1,10
+preelection,ideol_dk,byte,Left-right: don't know / no answer,176329,0,1
+preelection,vote_family,str9,"Vote intention + sympathy, party family",176329,,
+preelection,tamuni,byte,Municipality size (1-7),176329,1,7
+preelection,row_in_study,long,Row number in the study's raw file,176329,1,44893
+preelection,interest_high,byte,High interest in politics (2015-19 surveys),67563,0,1
+preelection,feminist,byte,Defines self as feminist (2015-19 surveys),64088,0,1
+preelection,internet,byte,Uses the internet (2015-16 surveys),34151,0,1
+preelection,edu,byte,"Education, harmonised ESTUDIOS code (34 = secondary, stage unknown)",176329,1,34
+preelection,univ,byte,University degree,175811,0,1
+preelection,student,byte,Student,176329,0,1
+preelection,urban,byte,"Municipality over 100,000",176329,0,1
+preelection,catholic,byte,Catholic (2019-26 surveys),106257,0,1
+preelection,born_spain,byte,Born in Spain (where asked),124760,0,1
+preelection,stayer_region,byte,"Lives in region of birth (2011, 2015, 2016)",48374,0,1
+preelection,birth_prov,byte,Province of birth (2023),27545,1,50
+preelection,stayer_prov,byte,Lives in province of birth (2023),27545,0,1
+preelection,medio_social,byte,Social networks are main political news source (2023-26),73712,0,1
+preelection,redes,byte,"Social network used for political news (2026, raw code)",44892,0,99
+preelection,weight,double,National weight PESO,176329,.0857,14.61548
+preelection,E_modal,double,E_pc at the modal cohort: teen-average fast lines per 100 (2010-16 window),176329,0,15.276
+preelection,W_modal,byte,"W_c: teen years (13-18) inside 2010-16, modal cohort",176329,0,6
+preelection,E_naive,double,E_pc at cohort = year - age,176329,0,15.276
+preelection,W_naive,byte,W_c at cohort = year - age,176329,0,6
+preelection,E_prob,double,"E_pc, probability-weighted over the two possible birth years",176329,0,14.95148117727584
+preelection,W_prob,double,"W_c, probability-weighted",176329,0,6
+preelection,C,double,"C_p: rivals' share of fixed broadband, 2007",176329,.1945,.6371
+preelection,Cz,double,"C_p standardised: rivals' share of fixed broadband, 2007",176329,-2.19463265670679,1.835273555107416
+preelection,cablez,double,"Cable share of fixed broadband 2007, standardised",176329,-1.694000388873027,2.179325153522784
+barometers,study,int,CIS study number (barometer),801003,2381,3582
+barometers,source,byte,"Data source: 1 pre-election survey, 2 FID barometer",801003,2,2
+barometers,yyyymm,long,Barometer year and month (yyyymm),801003,200001,202610
+barometers,year,int,Barometer year,801003,2000,2026
+barometers,month,byte,Barometer month,801003,1,12
+barometers,day,byte,Interview day (not in the extract; 15 assumed),801003,15,15
+barometers,mode,str4,"Interview mode: F2F until Mar 2020, CATI from Apr 2020",801003,,
+barometers,prov,byte,"Province, INE code (FID A.5)",801003,1,50
+barometers,province,str22,Province name (CNMC spelling),801003,,
+barometers,region,str27,Autonomous community,801003,,
+barometers,ccaa,byte,Autonomous community (FID A.1),0,,
+barometers,female,byte,Woman (FID A.3 = 2),801003,0,1
+barometers,age,byte,Age in years (FID A.4),801003,18,98
+barometers,cohort_naive,int,Birth cohort = year - age,801003,1903,2008
+barometers,cohort_modal,int,"Birth cohort, modal given a mid-month interview",801003,1902,2008
+barometers,pr_older,double,"P(born in year - age - 1), mid-month interview",801003,.0417522245037646,.9589322381930185
+barometers,ideol,byte,Left-right self-placement 1-10 (FID C.3.1),663744,1,10
+barometers,ideol_dk,byte,"Left-right: don't know / no answer (FID C.3.1 = 98, 99)",798532,0,1
+barometers,resp_id,long,FID unique respondent number,801003,238100001,358204986
+barometers,muni_raw,int,FID A.6 municipality code as delivered (FID4553 only; not used),801003,0,911
+barometers,nat_raw,byte,FID A.9.1 nationality as delivered,577379,1,9
+barometers,ideol_raw,byte,"FID C.3.1 left-right scale as delivered (1-10; 98 don't know, 99 no answer)",798532,1,99
+barometers,turnout_ge2008,byte,"Turnout recall, general election 2008 (FID C.3.2.1; not used)",96574,1,9
+barometers,turnout_ge2011,byte,"Turnout recall, general election 2011 (FID C.3.2.2; not used)",111276,1,9
+barometers,turnout_ge2015,byte,"Turnout recall, general election 2015 (FID C.3.2.3; not used)",14851,1,9
+barometers,turnout_ge2016,byte,"Turnout recall, general election 2016 (FID C.3.2.4; not used)",74734,1,9
+barometers,turnout_ge2019apr,byte,"Turnout recall, general election Apr 2019 (FID C.3.2.5; not used)",14766,1,9
+barometers,turnout_ge2019nov_v1,byte,"Turnout recall, general election Nov 2019, version I (FID C.3.2.6.1; not used)",78169,1,9
+barometers,turnout_ge2019nov_v2,byte,"Turnout recall, general election Nov 2019, version II (FID C.3.2.6.2; not used)",50432,1,9
+barometers,turnout_ge2023,byte,"Turnout recall, general election 2023 (FID C.3.2.7; not used)",133719,1,9
+barometers,edu_fid5,int,"FID E.2.1 education, grouped codes as delivered (100-600)",801003,0,900
+barometers,edu_fid_detail,int,"FID E.2.1 education, detailed codes as delivered",800928,101,999
+barometers,weight_h1_int,byte,FID H.1 national weight as delivered (rounded to integers; not used),240843,0,26
+barometers,tamuni,byte,Municipality size 1-7 (FID A.2),0,,
+barometers,nat_acq_raw,byte,"FID A.9.3 when Spanish nationality was acquired, as delivered (Apr 2009 on)",0,,
+barometers,birth_country_raw,byte,"FID A.9.6 country of birth, as delivered (May 2024 on)",0,,
+barometers,edu5,int,"Education group (FID E.2.1, 100 none ... 500 university, 600 other)",799275,100,600
+barometers,univ,byte,University education (FID E.2.1 = 500),799275,0,1
+barometers,spanish,byte,Spanish nationality (FID A.9.1 = 1 or 2),577370,1,1
+barometers,nat_since_birth,byte,"Spanish since birth (FID A.9.3 = 1), Apr 2009 on",0,,
+barometers,born_spain,byte,"Born in Spain (FID A.9.6 = 1), May 2024 on",0,,
+barometers,urban,byte,"Municipality over 100,000 (FID A.2 >= 5)",0,,
+barometers,weight,byte,Weight (set to 1: FID H.1 is rounded to integers),801003,1,1
+barometers,E_modal,double,E_pc at the modal cohort: teen-average fast lines per 100 (2010-16 window),801003,0,15.276
+barometers,W_modal,byte,"W_c: teen years (13-18) inside 2010-16, modal cohort",801003,0,6
+barometers,E_naive,double,E_pc at cohort = year - age,801003,0,15.276
+barometers,W_naive,byte,W_c at cohort = year - age,801003,0,6
+barometers,E_prob,double,"E_pc, probability-weighted over the two possible birth years",801003,0,15.19775633127994
+barometers,W_prob,double,"W_c, probability-weighted",801003,0,6
+barometers,C,double,"C_p: rivals' share of fixed broadband, 2007",801003,.1945,.6371
+barometers,Cz,double,"C_p standardised: rivals' share of fixed broadband, 2007",801003,-2.19463265670679,1.835273555107416
+barometers,cablez,double,"Cable share of fixed broadband 2007, standardised",801003,-1.694000388873027,2.179325153522784
+youth,study,int,CIS study number (youth survey),36581,2449,2822
+youth,source,byte,Data source: 3 FID youth survey,36581,3,3
+youth,yyyymm,long,Survey year and month (yyyymm),36581,200203,200911
+youth,year,int,Survey year,36581,2002,2009
+youth,month,byte,Survey month,36581,1,12
+youth,prov,byte,"Province, INE code (FID A.5)",36581,1,50
+youth,province,str22,Province name (CNMC spelling),36581,,
+youth,region,str27,Autonomous community,36581,,
+youth,female,byte,Woman (FID A.3 = 2),36581,0,1
+youth,age,byte,Age in years (FID A.4),36581,15,34
+youth,cohort_modal,int,"Birth cohort, modal given a mid-month interview",36581,1971,1994
+youth,ideol,byte,"Left-right self-placement 1-10 (FID C.1.1 to Sep 2008, C.1.2 in 2009)",24388,1,10
+youth,ideol_dk,byte,Left-right: none / don't know / no answer,35115,0,1
+youth,resp_id,long,FID unique respondent number,36581,244900001,282201470
+youth,ccaa,byte,Autonomous community (FID A.1),36581,1,17
+youth,tamuni,byte,Municipality size 1-7 (FID A.2),36581,1,7
+youth,nat_v1_raw,byte,"FID A.8.1 nationality, version I, as delivered",11687,1,99
+youth,nat_v2_raw,byte,"FID A.8.2 nationality, version II, as delivered",4357,1,9
+youth,nat_foreign_raw,int,"FID A.8.3 foreign nationality, as delivered",4357,0,999
+youth,ideol_v1_raw,byte,"FID C.1.1 left-right scale, version I (to Sep 2008; 98 don't know, 99 no answer)",32199,1,99
+youth,ideol_v2_raw,byte,"FID C.1.2 left-right scale, version II (2009; 97 none, 98 don't know, 99 no answ",2916,1,99
+youth,edu_v1_raw,byte,"FID C.2.3.1 education, version I, as delivered",10302,1,99
+youth,edu_v2_raw,byte,"FID C.2.3.2 education, version II, as delivered",23301,1,99
+youth,mode,str3,Interview mode (all face to face),36581,,
+youth,day,byte,Interview day (not in the extract; 15 assumed),36581,15,15
+youth,pr_older,double,"P(born in year - age - 1), mid-month interview",36581,.0417522245037646,.9589322381930185
+youth,cohort_naive,int,Birth cohort = year - age,36581,1971,1994
+youth,univ,byte,University education (FID C.2.3.1 codes 7-13 or C.2.3.2 codes 7-11),33035,0,1
+youth,spanish,byte,"Spanish nationality (FID A.8.1 = 1 or A.8.2 = 1, 2)",16002,0,1
+youth,urban,byte,"Municipality over 100,000 (FID A.2 >= 5)",36581,0,1
+youth,weight,byte,Weight (set to 1),36581,1,1
+youth,E_modal,double,E_pc at the modal cohort: teen-average fast lines per 100 (2010-16 window),36581,0,5.945
+youth,W_modal,byte,Future teen years in 2010-16 (exposure had not yet happened at interview),36581,0,3
+youth,E_naive,double,E_pc at cohort = year - age,36581,0,5.945
+youth,W_naive,byte,W_c at cohort = year - age,36581,0,3
+youth,E_prob,double,"E_pc, probability-weighted over the two possible birth years",36581,0,5.687190280629705
+youth,W_prob,double,"W_c, probability-weighted",36581,0,2.87337440109514
+youth,C,double,"C_p: rivals' share of fixed broadband, 2007",36581,.1945,.6371
+youth,Cz,double,"C_p standardised: rivals' share of fixed broadband, 2007",36581,-2.19463265670679,1.835273555107416
+youth,cablez,double,"Cable share of fixed broadband 2007, standardised",36581,-1.694000388873027,2.179325153522784
+analysis,study,int,CIS study number,977332,2381,3584
+analysis,source,byte,"Data source: 1 pre-election survey, 2 FID barometer",977332,1,2
+analysis,year,int,Interview year,977332,2000,2026
+analysis,month,byte,Interview month,977332,1,12
+analysis,day,byte,Interview day (15 if unknown; fieldwork midpoint for 2008 and 2011),977332,1,31
+analysis,mode,str4,"Interview mode: F2F face to face, CATI telephone",977332,,
+analysis,prov,byte,"Province, INE code",977332,1,50
+analysis,province,str22,Province name (CNMC spelling),977332,,
+analysis,region,str27,Autonomous community,977332,,
+analysis,ccaa,byte,Autonomous community (CIS code),176329,1,17
+analysis,female,byte,Woman (1) / man (0),977332,0,1
+analysis,age,byte,Age in years,977332,18,98
+analysis,cohort_naive,int,Birth cohort = interview year - age,977332,1903,2008
+analysis,cohort_modal,int,"Birth cohort, modal given the interview date",977332,1902,2008
+analysis,pr_older,double,P(born in year - age - 1) given the interview date,977332,.0417522245037646,.9589322381930185
+analysis,ideol,byte,"Left-right self-placement, 1 (left) to 10 (right)",821423,1,10
+analysis,ideol_dk,byte,Left-right: don't know / no answer,974861,0,1
+analysis,vote_family,str9,"Vote intention + sympathy, party family",176329,,
+analysis,tamuni,byte,Municipality size (1-7),176329,1,7
+analysis,row_in_study,long,Row number in the study's raw file,176329,1,44893
+analysis,interest_high,byte,High interest in politics (2015-19 surveys),67563,0,1
+analysis,feminist,byte,Defines self as feminist (2015-19 surveys),64088,0,1
+analysis,internet,byte,Uses the internet (2015-16 surveys),34151,0,1
+analysis,edu,byte,"Education, harmonised ESTUDIOS code (34 = secondary, stage unknown)",176329,1,34
+analysis,univ,byte,University degree,975086,0,1
+analysis,student,byte,Student,176329,0,1
+analysis,urban,byte,"Municipality over 100,000",176329,0,1
+analysis,catholic,byte,Catholic (2019-26 surveys),106257,0,1
+analysis,born_spain,byte,Born in Spain (where asked),124760,0,1
+analysis,stayer_region,byte,"Lives in region of birth (2011, 2015, 2016)",48374,0,1
+analysis,birth_prov,byte,Province of birth (2023),27545,1,50
+analysis,stayer_prov,byte,Lives in province of birth (2023),27545,0,1
+analysis,medio_social,byte,Social networks are main political news source (2023-26),73712,0,1
+analysis,redes,byte,"Social network used for political news (2026, raw code)",44892,0,99
+analysis,weight,double,National weight PESO,977332,.0857,14.61548
+analysis,E_modal,double,E_pc at the modal cohort: teen-average fast lines per 100 (2010-16 window),977332,0,15.276
+analysis,W_modal,byte,"W_c: teen years (13-18) inside 2010-16, modal cohort",977332,0,6
+analysis,E_naive,double,E_pc at cohort = year - age,977332,0,15.276
+analysis,W_naive,byte,W_c at cohort = year - age,977332,0,6
+analysis,E_prob,double,"E_pc, probability-weighted over the two possible birth years",977332,0,15.19775633127994
+analysis,W_prob,double,"W_c, probability-weighted",977332,0,6
+analysis,C,double,"C_p: rivals' share of fixed broadband, 2007",977332,.1945,.6371
+analysis,Cz,double,"C_p standardised: rivals' share of fixed broadband, 2007",977332,-2.19463265670679,1.835273555107416
+analysis,cablez,double,"Cable share of fixed broadband 2007, standardised",977332,-1.694000388873027,2.179325153522784
+analysis,yyyymm,long,Barometer year and month (yyyymm),801003,200001,202610
+analysis,resp_id,long,FID unique respondent number,801003,238100001,358204986
+analysis,muni_raw,int,FID A.6 municipality code as delivered (FID4553 only; not used),801003,0,911
+analysis,nat_raw,byte,FID A.9.1 nationality as delivered,577379,1,9
+analysis,ideol_raw,byte,"FID C.3.1 left-right scale as delivered (1-10; 98 don't know, 99 no answer)",798532,1,99
+analysis,turnout_ge2008,byte,"Turnout recall, general election 2008 (FID C.3.2.1; not used)",96574,1,9
+analysis,turnout_ge2011,byte,"Turnout recall, general election 2011 (FID C.3.2.2; not used)",111276,1,9
+analysis,turnout_ge2015,byte,"Turnout recall, general election 2015 (FID C.3.2.3; not used)",14851,1,9
+analysis,turnout_ge2016,byte,"Turnout recall, general election 2016 (FID C.3.2.4; not used)",74734,1,9
+analysis,turnout_ge2019apr,byte,"Turnout recall, general election Apr 2019 (FID C.3.2.5; not used)",14766,1,9
+analysis,turnout_ge2019nov_v1,byte,"Turnout recall, general election Nov 2019, version I (FID C.3.2.6.1; not used)",78169,1,9
+analysis,turnout_ge2019nov_v2,byte,"Turnout recall, general election Nov 2019, version II (FID C.3.2.6.2; not used)",50432,1,9
+analysis,turnout_ge2023,byte,"Turnout recall, general election 2023 (FID C.3.2.7; not used)",133719,1,9
+analysis,edu_fid5,int,"FID E.2.1 education, grouped codes as delivered (100-600)",801003,0,900
+analysis,edu_fid_detail,int,"FID E.2.1 education, detailed codes as delivered",800928,101,999
+analysis,weight_h1_int,byte,FID H.1 national weight as delivered (rounded to integers; not used),240843,0,26
+analysis,nat_acq_raw,byte,"FID A.9.3 when Spanish nationality was acquired, as delivered (Apr 2009 on)",0,,
+analysis,birth_country_raw,byte,"FID A.9.6 country of birth, as delivered (May 2024 on)",0,,
+analysis,edu5,int,"Education group (FID E.2.1, 100 none ... 500 university, 600 other)",799275,100,600
+analysis,spanish,byte,Spanish nationality (FID A.9.1 = 1 or 2),577370,1,1
+analysis,nat_since_birth,byte,"Spanish since birth (FID A.9.3 = 1), Apr 2009 on",0,,
+analysis,D_modal,double,Female x E_pc (endogenous regressor),977332,0,15.276
+analysis,Z_modal,double,Female x C_p x W_c (instrument),977332,-13.16779594024074,11.0116413306445
+analysis,D_prob,double,"Female x E_prob (endogenous, probability-weighted cohort)",977332,0,15.19775633127994
+analysis,Z_prob,double,"Female x C_p x W_prob (instrument, probability-weighted cohort)",977332,-13.16779594024074,11.0116413306445
+analysis,D_naive,double,"Female x E_naive (endogenous, cohort = year - age)",977332,0,15.276
+analysis,Z_naive,double,"Female x C_p x W_naive (instrument, cohort = year - age)",977332,-13.16779594024074,11.0116413306445
+analysis,Zlev,double,C_p x W_c (instrument for E within one sex),977332,-13.16779594024074,11.0116413306445
+analysis,right_ideol,byte,Left-right 6-10,821423,0,1
+analysis,left_ideol,byte,Left-right 1-3,821423,0,1
+analysis,fe_pc,int,FE: province x cohort,977332,1,4974
+analysis,fe_pf,byte,FE: province x sex,977332,1,100
+analysis,fe_cf,int,FE: cohort x sex,977332,1,213
+analysis,fe_py,int,FE: province x year,977332,1,1350
+analysis,fe_sf,int,FE: survey x sex,977332,1,580
+analysis,fe_c,int,group(cohort_modal),977332,1,107
+analysis,fe_s,int,group(study),977332,1,290

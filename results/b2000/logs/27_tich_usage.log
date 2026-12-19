@@ -1,0 +1,1440 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/27_tich_usage.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:02:42
+==== 27_tich_usage ====  19 Dec 2026 07:02:42
+
+. *==============================================================================
+. * 27_tich_usage.do -- T1, first part: did the fast-broadband rollout move young people's
+. *                     internet use?  INE TIC-H microdata, 2006-2026
+. *
+. * Question. The main design moves fast lines per 100 people with the 2007 market structure.
+. * Did it also move young people's internet use? The data are the individual records of INE's
+. * household ICT survey (Encuesta TIC-H; one selected person aged 16+ per household, plus a
+. * module on every child aged 10-15 answered by the adult informant).
+. *
+. * Data      INE TIC-H microdata, one zip a year from https://www.ine.es/ftp/microdatos/tich/,
+. *           in data/raw/tich, unzipped by code/build/unzip.do to data/derived/tich/extracted.
+. *           2006-2018: fixed-width files read with the positions of INE's record layouts;
+. *           2019-2026: INE's Stata files. The public files identify the autonomous community,
+. *           not the province, so the instrument is the community-level one of step 25.
+. * Units     17 autonomous communities (Ceuta and Melilla dropped).
+. * Instrument Z_rt = C_r x 1[t >= 2010]; C_r = population-weighted mean of the provinces' 2007
+. *           rival share, standardised across the 17 communities (as in step 25).
+. * Model     y_irt = a_r + d_t + b Z_rt + e_irt, OLS (linear probability, outcomes in percent),
+. *           unweighted as in the main design; community clusters (17): t(16) intervals and wild
+. *           cluster bootstrap p (Rademacher, null imposed, 9,999 draws). By sex and pooled.
+. *
+. * Primary outcome and sample (the decision rule)
+. *   Daily internet use: used the internet in the last 3 months and the frequency is daily
+. *   ("at least 5 days a week" to 2022; "several times a day" or "daily or almost daily" from
+. *   2023); people who did not use it in the last 3 months count as 0.
+. *   Selected respondents aged 16-24, interview years 2006-2016 (the main design's window
+. *   2010-16 plus four earlier years).
+. *
+. * Decision rule, applied to the TIC-H half of T1 (the PISA half is step 28):
+. *   P1 if the daily-use coefficient is positive with two-sided wild p < 0.05 for women or men.
+. *   P0 if both wild p >= 0.05 and, for each sex, the wild test of H0: b = Delta_s rejects at 5%
+. *      with b < Delta_s, where Delta_s is the national change in the share of daily users aged
+. *      16-24 of that sex between 2010 and 2016 (TIC-H, person weights).
+. *   Otherwise inconclusive, with the interval reported.
+. *   Under P1 the next step would be a two-sample IV; it is not part of this package.
+. *
+. * Predictions: P1, the rollout raised young people's use (the broadband null then bounds
+. *   the effect of use); P0, the rollout changed connection quality, not use (the broadband
+. *   null is then silent on use).
+. *
+. * Secondary results, all reported (none enters the decision rule)
+. *   (i)   internet use in the last 3 months, and weekly use, ages 16-24, 2006-16;
+. *   (ii)  daily use at ages 16-18, 2006-16;
+. *   (iii) children 10-15 (household module), 2007-16 (the 2006 module covers ages 10-14 only):
+. *         internet use in the last 3 months, internet use at home, own mobile phone;
+. *   (iv)  the household's internet connection by cable or fibre, all households, 2007-16 (the
+. *         2006 layout does not name the connection types): does the instrument move fast home
+. *         connections in this survey, as it moves CNMC fast lines?
+. *   (v)   women minus men in the daily-use coefficient (fully interacted model);
+. *   (vi)  the main model with person weights.
+. *   Event studies (base 2009): daily use 16-24, 2006-2026; cable or fibre 2007-2018 and
+. *   children 2007-2018 (both items change in 2019).
+. *   Not in the design: social-network participation and online video or games, first asked in
+. *   2011 or with changing wording, so they have no pre-2010 years.
+. * Check     TIC-H national shares (ages 16-74, person weights) against Eurostat's published
+. *           values for Spain (which come from this survey), to confirm the coding by year.
+. *
+. * Inputs    $DER/tich/extracted/<year>/..., $DER/cnmc/province_market_structure_2007.csv,
+. *           $DER/eurostat/eurostat_regional_ict_ES.csv
+. * Output    $SD/tich_persons.dta, $SD/tich_children.dta, $SO/tich_validation.csv,
+. *           $SO/tich_samples.csv, $SO/tich_t1.csv, $SO/tich_t1_es.csv, $SO/tich_decision.csv,
+. *           $FIG/fig_tich_t1.png
+. * Option    global T1_STAGE "data": build and check the data, then stop (no estimates).
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "27_tich_usage runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 9999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. local TICH "$DER/tich/extracted"
+
+. 
+. *------------------------------------------------------------------ A. read 2006-2018 (fixed width)
+. tempfile P
+
+. local first 1
+
+. forvalues y = 2006/2018 {
+  2.     * record layout: name (column A), length (C), first position (D)
+.     local fx : dir "`TICH'/`y'" files "*.xls*"
+  3.     local nf : word count `fx'
+  4.     assert `nf' == 1
+  5.     local f : word 1 of `fx'
+  6.     quietly import excel using "`TICH'/`y'/`f'", sheet("Cuestionario") clear allstring
+  7.     keep A C D
+  8.     rename (A C D) (name len start)
+  9.     quietly replace name = upper(subinstr(subinstr(strtrim(name), " ", "_", .), ".", "_", .))
+ 10.     quietly destring len start, replace force
+ 11.     quietly drop if missing(len) | missing(start) | name == ""
+ 12.     * Stata name = name in the layout (spaces and dots read as underscores)
+.     local T "ccaa=CCAA sexo=SEXO edad=EDAD fp=FACTOR_P vivint=VIV_INTER ultint=ULT_INT frecint=FREC_INT"
+ 13.     if inrange(`y', 2007, 2008) local T "`T' cable=INTEFOR3"
+ 14.     if inrange(`y', 2009, 2010) local T "`T' cable=FORINT2"
+ 15.     if `y' >= 2011              local T "`T' cable=INTEFOR2"
+ 16.     * children's module from 2007 (in 2006 it covers ages 10-14 and its layout gives every
+.     * child's at-home item the same name)
+.     if `y' >= 2007 {
+ 17.         forvalues k = 1/5 {
+ 18.             local T "`T' cnp`k'=NPERN`k' csx`k'=SEXO_N`k' cag`k'=EDAD_N`k' cin`k'=INTN`k'"
+ 19.             local T "`T' chm`k'=LUGARINTN`k'_1 cmv`k'=MOVILN`k' cfw`k'=FACTOR_M`k'"
+ 20.         }
+ 21.     }
+ 22.     local dict ""
+ 23.     foreach t of local T {
+ 24.         gettoken v ln : t, parse("=")
+ 25.         local ln = substr("`ln'", 2, .)
+ 26.         quietly count if name == "`ln'"
+ 27.         if r(N) != 1 {
+ 28.             display as error "TIC-H `y': `ln' appears " r(N) " times in the layout"
+ 29.             exit 459
+ 30.         }
+ 31.         quietly summarize start if name == "`ln'", meanonly
+ 32.         local s0 = r(mean)
+ 33.         quietly summarize len if name == "`ln'", meanonly
+ 34.         local e0 = `s0' + r(mean) - 1
+ 35.         local tp "int"
+ 36.         if "`v'" == "ccaa" local tp "str2"
+ 37.         if "`v'" == "fp" | substr("`v'", 1, 3) == "cfw" local tp "double"
+ 38.         local dict "`dict' `tp' `v' `s0'-`e0'"
+ 39.     }
+ 40.     display as text "TIC-H `y':`dict'"
+ 41.     local txt "`TICH'/`y'/datos_tich`y'/Fichero Cuestionario `y'.txt"
+ 42.     capture confirm file "`txt'"
+ 43.     if _rc local txt "`TICH'/`y'/datos_tich`y'/datos_tich`y'/Fichero Cuestionario `y'.txt"
+ 44.     confirm file "`txt'"
+ 45.     quietly infix `dict' using "`txt'", clear
+ 46.     quietly gen int year = `y'
+ 47.     if !`first' quietly append using `P'
+ 48.     quietly save `P', replace
+ 49.     local first 0
+ 50. }
+TIC-H 2006: str2 ccaa 1-2 int sexo 15-15 int edad 16-17 double fp 43-55 int vivint 246-246 int ultint 2448-2448 int fr
+> ecint 2559-2559
+TIC-H 2007: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 249-261 int vivint 345-345 int ultint 2911-2911 int 
+> frecint 2912-2912 int cable 555-555 int cnp1 564-565 int csx1 566-566 int cag1 567-568 int cin1 779-779 int chm1 883
+> -883 int cmv1 989-989 double cfw1 262-274 int cnp2 990-991 int csx2 992-992 int cag2 993-994 int cin2 1205-1205 int 
+> chm2 1309-1309 int cmv2 1415-1415 double cfw2 275-287 int cnp3 1416-1417 int csx3 1418-1418 int cag3 1419-1420 int c
+> in3 1631-1631 int chm3 1735-1735 int cmv3 1841-1841 double cfw3 288-300 int cnp4 1842-1843 int csx4 1844-1844 int ca
+> g4 1845-1846 int cin4 2057-2057 int chm4 2161-2161 int cmv4 2267-2267 double cfw4 301-313 int cnp5 2268-2269 int csx
+> 5 2270-2270 int cag5 2271-2272 int cin5 2483-2483 int chm5 2587-2587 int cmv5 2693-2693 double cfw5 314-326
+TIC-H 2008: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 250-262 int vivint 351-351 int ultint 617-617 int fr
+> ecint 618-618 int cable 461-461 int cnp1 474-475 int csx1 476-476 int cag1 477-478 int cin1 489-489 int chm1 493-493
+>  int cmv1 499-499 double cfw1 263-275 int cnp2 500-501 int csx2 502-502 int cag2 503-504 int cin2 515-515 int chm2 5
+> 19-519 int cmv2 525-525 double cfw2 276-288 int cnp3 526-527 int csx3 528-528 int cag3 529-530 int cin3 541-541 int 
+> chm3 545-545 int cmv3 551-551 double cfw3 289-301 int cnp4 552-553 int csx4 554-554 int cag4 555-556 int cin4 567-56
+> 7 int chm4 571-571 int cmv4 577-577 double cfw4 302-314 int cnp5 578-579 int csx5 580-580 int cag5 581-582 int cin5 
+> 593-593 int chm5 597-597 int cmv5 603-603 double cfw5 315-327
+TIC-H 2009: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 51-63 int vivint 152-152 int ultint 320-320 int frec
+> int 321-321 int cable 161-161 int cnp1 171-172 int csx1 173-173 int cag1 174-175 int cin1 186-186 int chm1 190-190 i
+> nt cmv1 196-196 double cfw1 64-76 int cnp2 197-198 int csx2 199-199 int cag2 200-201 int cin2 212-212 int chm2 216-2
+> 16 int cmv2 222-222 double cfw2 77-89 int cnp3 223-224 int csx3 225-225 int cag3 226-227 int cin3 238-238 int chm3 2
+> 42-242 int cmv3 248-248 double cfw3 90-102 int cnp4 249-250 int csx4 251-251 int cag4 252-253 int cin4 264-264 int c
+> hm4 268-268 int cmv4 274-274 double cfw4 103-115 int cnp5 275-276 int csx5 277-277 int cag5 278-279 int cin5 290-290
+>  int chm5 294-294 int cmv5 300-300 double cfw5 116-128
+TIC-H 2010: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 49-61 int vivint 150-150 int ultint 314-314 int frec
+> int 315-315 int cable 159-159 int cnp1 172-173 int csx1 174-174 int cag1 175-176 int cin1 187-187 int chm1 191-191 i
+> nt cmv1 197-197 double cfw1 62-74 int cnp2 198-199 int csx2 200-200 int cag2 201-202 int cin2 213-213 int chm2 217-2
+> 17 int cmv2 223-223 double cfw2 75-87 int cnp3 224-225 int csx3 226-226 int cag3 227-228 int cin3 239-239 int chm3 2
+> 43-243 int cmv3 249-249 double cfw3 88-100 int cnp4 250-251 int csx4 252-252 int cag4 253-254 int cin4 265-265 int c
+> hm4 269-269 int cmv4 275-275 double cfw4 101-113 int cnp5 276-277 int csx5 278-278 int cag5 279-280 int cin5 291-291
+>  int chm5 295-295 int cmv5 301-301 double cfw5 114-126
+TIC-H 2011: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 49-61 int vivint 140-140 int ultint 304-304 int frec
+> int 305-305 int cable 149-149 int cnp1 162-163 int csx1 164-164 int cag1 165-166 int cin1 177-177 int chm1 181-181 i
+> nt cmv1 187-187 double cfw1 62-74 int cnp2 188-189 int csx2 190-190 int cag2 191-192 int cin2 203-203 int chm2 207-2
+> 07 int cmv2 213-213 double cfw2 75-87 int cnp3 214-215 int csx3 216-216 int cag3 217-218 int cin3 229-229 int chm3 2
+> 33-233 int cmv3 239-239 double cfw3 88-100 int cnp4 240-241 int csx4 242-242 int cag4 243-244 int cin4 255-255 int c
+> hm4 259-259 int cmv4 265-265 double cfw4 101-113 int cnp5 266-267 int csx5 268-268 int cag5 269-270 int cin5 281-281
+>  int chm5 285-285 int cmv5 291-291 double cfw5 114-126
+TIC-H 2012: str2 ccaa 1-2 int sexo 15-15 int edad 16-18 double fp 49-61 int vivint 140-140 int ultint 249-249 int frec
+> int 250-250 int cable 142-142 int cnp1 156-157 int csx1 158-158 int cag1 159-160 int cin1 162-162 int chm1 163-163 i
+> nt cmv1 169-169 double cfw1 62-74 int cnp2 170-171 int csx2 172-172 int cag2 173-174 int cin2 176-176 int chm2 177-1
+> 77 int cmv2 183-183 double cfw2 75-87 int cnp3 184-185 int csx3 186-186 int cag3 187-188 int cin3 190-190 int chm3 1
+> 91-191 int cmv3 197-197 double cfw3 88-100 int cnp4 198-199 int csx4 200-200 int cag4 201-202 int cin4 204-204 int c
+> hm4 205-205 int cmv4 211-211 double cfw4 101-113 int cnp5 212-213 int csx5 214-214 int cag5 215-216 int cin5 218-218
+>  int chm5 219-219 int cmv5 225-225 double cfw5 114-126
+TIC-H 2013: str2 ccaa 1-2 int sexo 17-17 int edad 18-20 double fp 60-72 int vivint 152-152 int ultint 243-243 int frec
+> int 244-244 int cable 154-154 int cnp1 168-169 int csx1 170-170 int cag1 171-172 int cin1 174-174 int chm1 175-175 i
+> nt cmv1 181-181 double cfw1 73-85 int cnp2 182-183 int csx2 184-184 int cag2 185-186 int cin2 188-188 int chm2 189-1
+> 89 int cmv2 195-195 double cfw2 86-98 int cnp3 196-197 int csx3 198-198 int cag3 199-200 int cin3 202-202 int chm3 2
+> 03-203 int cmv3 209-209 double cfw3 99-111 int cnp4 210-211 int csx4 212-212 int cag4 213-214 int cin4 216-216 int c
+> hm4 217-217 int cmv4 223-223 double cfw4 112-124 int cnp5 224-225 int csx5 226-226 int cag5 227-228 int cin5 230-230
+>  int chm5 231-231 int cmv5 237-237 double cfw5 125-137
+TIC-H 2014: str2 ccaa 1-2 int sexo 19-19 int edad 20-22 double fp 62-74 int vivint 150-150 int ultint 257-257 int frec
+> int 258-258 int cable 157-157 int cnp1 171-172 int csx1 173-173 int cag1 174-175 int cin1 177-177 int chm1 178-178 i
+> nt cmv1 184-184 double cfw1 75-87 int cnp2 185-186 int csx2 187-187 int cag2 188-189 int cin2 191-191 int chm2 192-1
+> 92 int cmv2 198-198 double cfw2 88-100 int cnp3 199-200 int csx3 201-201 int cag3 202-203 int cin3 205-205 int chm3 
+> 206-206 int cmv3 212-212 double cfw3 101-113 int cnp4 213-214 int csx4 215-215 int cag4 216-217 int cin4 219-219 int
+>  chm4 220-220 int cmv4 226-226 double cfw4 114-126 int cnp5 227-228 int csx5 229-229 int cag5 230-231 int cin5 233-2
+> 33 int chm5 234-234 int cmv5 240-240 double cfw5 127-139
+TIC-H 2015: str2 ccaa 1-2 int sexo 19-19 int edad 20-22 double fp 59-71 int vivint 147-147 int ultint 238-238 int frec
+> int 239-239 int cable 149-149 int cnp1 163-164 int csx1 165-165 int cag1 166-167 int cin1 169-169 int chm1 170-170 i
+> nt cmv1 176-176 double cfw1 72-84 int cnp2 177-178 int csx2 179-179 int cag2 180-181 int cin2 183-183 int chm2 184-1
+> 84 int cmv2 190-190 double cfw2 85-97 int cnp3 191-192 int csx3 193-193 int cag3 194-195 int cin3 197-197 int chm3 1
+> 98-198 int cmv3 204-204 double cfw3 98-110 int cnp4 205-206 int csx4 207-207 int cag4 208-209 int cin4 211-211 int c
+> hm4 212-212 int cmv4 218-218 double cfw4 111-123 int cnp5 219-220 int csx5 221-221 int cag5 222-223 int cin5 225-225
+>  int chm5 226-226 int cmv5 232-232 double cfw5 124-136
+TIC-H 2016: str2 ccaa 1-2 int sexo 19-19 int edad 20-22 double fp 62-74 int vivint 150-150 int ultint 237-237 int frec
+> int 238-238 int cable 152-152 int cnp1 166-167 int csx1 168-168 int cag1 169-170 int cin1 172-172 int chm1 173-173 i
+> nt cmv1 179-179 double cfw1 75-87 int cnp2 180-181 int csx2 182-182 int cag2 183-184 int cin2 186-186 int chm2 187-1
+> 87 int cmv2 193-193 double cfw2 88-100 int cnp3 194-195 int csx3 196-196 int cag3 197-198 int cin3 200-200 int chm3 
+> 201-201 int cmv3 207-207 double cfw3 101-113 int cnp4 208-209 int csx4 210-210 int cag4 211-212 int cin4 214-214 int
+>  chm4 215-215 int cmv4 221-221 double cfw4 114-126 int cnp5 222-223 int csx5 224-224 int cag5 225-226 int cin5 228-2
+> 28 int chm5 229-229 int cmv5 235-235 double cfw5 127-139
+TIC-H 2017: str2 ccaa 1-2 int sexo 19-19 int edad 20-22 double fp 62-74 int vivint 151-151 int ultint 242-242 int frec
+> int 243-243 int cable 153-153 int cnp1 167-168 int csx1 169-169 int cag1 170-171 int cin1 173-173 int chm1 174-174 i
+> nt cmv1 180-180 double cfw1 75-87 int cnp2 181-182 int csx2 183-183 int cag2 184-185 int cin2 187-187 int chm2 188-1
+> 88 int cmv2 194-194 double cfw2 88-100 int cnp3 195-196 int csx3 197-197 int cag3 198-199 int cin3 201-201 int chm3 
+> 202-202 int cmv3 208-208 double cfw3 101-113 int cnp4 209-210 int csx4 211-211 int cag4 212-213 int cin4 215-215 int
+>  chm4 216-216 int cmv4 222-222 double cfw4 114-126 int cnp5 223-224 int csx5 225-225 int cag5 226-227 int cin5 229-2
+> 29 int chm5 230-230 int cmv5 236-236 double cfw5 127-139
+TIC-H 2018: str2 ccaa 1-2 int sexo 19-19 int edad 20-22 double fp 65-77 int vivint 154-154 int ultint 233-233 int frec
+> int 234-234 int cable 156-156 int cnp1 162-163 int csx1 164-164 int cag1 165-166 int cin1 168-168 int chm1 169-169 i
+> nt cmv1 175-175 double cfw1 78-90 int cnp2 176-177 int csx2 178-178 int cag2 179-180 int cin2 182-182 int chm2 183-1
+> 83 int cmv2 189-189 double cfw2 91-103 int cnp3 190-191 int csx3 192-192 int cag3 193-194 int cin3 196-196 int chm3 
+> 197-197 int cmv3 203-203 double cfw3 104-116 int cnp4 204-205 int csx4 206-206 int cag4 207-208 int cin4 210-210 int
+>  chm4 211-211 int cmv4 217-217 double cfw4 117-129 int cnp5 218-219 int csx5 220-220 int cag5 221-222 int cin5 224-2
+> 24 int chm5 225-225 int cmv5 231-231 double cfw5 130-142
+
+. 
+. *------------------------------------------------------------------ A. read 2019-2026 (INE Stata files)
+. forvalues y = 2019/2026 {
+  2.     quietly use "`TICH'/`y'/FicheroCuestionario/STATA/TICHcuestionario_`y'.dta", clear
+  3.     quietly rename *, upper
+  4.     keep CCAA SEXO EDAD FACTOR_P VIV_INTER ULT_INT FREC_INT
+  5.     rename (CCAA SEXO EDAD FACTOR_P VIV_INTER ULT_INT FREC_INT) (ccaa sexo edad fp vivint ultint frecint)
+  6.     foreach v in sexo edad fp vivint ultint frecint {
+  7.         capture confirm string variable `v'
+  8.         if !_rc quietly destring `v', replace
+  9.     }
+ 10.     capture confirm string variable ccaa
+ 11.     if _rc quietly tostring ccaa, replace format(%02.0f)
+ 12.     quietly gen int year = `y'
+ 13.     quietly append using `P'
+ 14.     quietly save `P', replace
+ 15. }
+
+. 
+. *------------------------------------------------------------------ A. harmonise
+. use `P', clear
+
+. gen byte cc = real(ccaa)
+
+. assert inrange(cc, 1, 19)
+
+. * 1 = man, 6 = woman in every year (the 2006 layout says 1/2, but its file holds 1 and 6)
+. assert inlist(sexo, 1, 6)
+
+. gen byte female = sexo == 6
+
+. assert !missing(edad, fp)
+
+. tab year ultint, missing
+
+           |                         ultint
+      year |         1          2          3          4          . |     Total
+-----------+-------------------------------------------------------+----------
+      2006 |     7,986        489        475        457     13,333 |    22,740 
+      2007 |     8,393        444        566        433     12,362 |    22,198 
+      2008 |     8,354        396        495        426     10,831 |    20,502 
+      2009 |     8,514        353        448        344      9,985 |    19,644 
+      2010 |     8,948        276        390        398      9,372 |    19,384 
+      2011 |     9,176        287        331        327      8,713 |    18,834 
+      2012 |     8,352        223        266        221      6,903 |    15,965 
+      2013 |     8,616        278        248        309      6,369 |    15,820 
+      2014 |     9,183        232        175        202      5,782 |    15,574 
+      2015 |     9,651        174        143        221      5,318 |    15,507 
+      2016 |    10,410        144        131        302      5,222 |    16,209 
+      2017 |    12,010        146         98        178      4,905 |    17,337 
+      2018 |    12,591        144        115        202      4,768 |    17,820 
+      2019 |    13,106         84         65        133      3,808 |    17,196 
+      2020 |    12,083         53        140          0      3,067 |    15,343 
+      2021 |    12,279        123        141          0      2,484 |    15,027 
+      2022 |    12,343         95        204      2,197          0 |    14,839 
+      2023 |    13,500        115        222      1,945          0 |    15,782 
+      2024 |    14,161        137        251      1,929          0 |    16,478 
+      2025 |    14,727        112        185      1,914          0 |    16,938 
+      2026 |    14,880         67        295      1,493          0 |    16,735 
+-----------+-------------------------------------------------------+----------
+     Total |   229,263      4,372      5,384     13,631    113,222 |   365,872 
+
+. * outcomes in percent. Last use of the internet (INE codes): to 2019 1 in the last month,
+. * 2 one to three months ago, 3 three months to a year ago, 4 over a year ago; from 2020
+. * 1 in the last 3 months, 2 three months to a year ago, 3 over a year ago, 4 never (from 2022).
+. * The question is blank for people the questionnaire routes past the internet block (non-users;
+. * to 2021, when "never" became an answer), so a blank counts as not having used it.
+. * To 2019 codes 1 and 2 count as use in the last 3 months (the frequency question is asked
+. * of codes 1 and 2 to 2019); Part B asserts that the coding reproduces Eurostat's shares.
+. gen byte in3m = (inlist(ultint, 1, 2) & year <= 2019) | (ultint == 1 & year >= 2020)
+
+. tab year frecint if in3m, missing
+
+           |                        frecint
+      year |         1          2          3          4          9 |     Total
+-----------+-------------------------------------------------------+----------
+      2006 |     4,141      2,731      1,098        497          8 |     8,475 
+      2007 |     4,895      2,544      1,029        369          0 |     8,837 
+      2008 |     5,190      2,302        857        401          0 |     8,750 
+      2009 |     5,576      2,227        761        303          0 |     8,867 
+      2010 |     6,128      2,129        702        265          0 |     9,224 
+      2011 |     6,578      2,057        565        263          0 |     9,463 
+      2012 |     6,051      1,847        452        225          0 |     8,575 
+      2013 |     6,551      1,593        750          0          0 |     8,894 
+      2014 |     7,239      1,503        673          0          0 |     9,415 
+      2015 |     7,850      1,430        545          0          0 |     9,825 
+      2016 |     8,657      1,315        582          0          0 |    10,554 
+      2017 |     9,545      1,805        806          0          0 |    12,156 
+      2018 |    10,263      1,731        741          0          0 |    12,735 
+      2019 |    10,769      1,719        702          0          0 |    13,190 
+      2020 |    10,260      1,367        456          0          0 |    12,083 
+      2021 |    10,740      1,082        457          0          0 |    12,279 
+      2022 |    10,917      1,093        333          0          0 |    12,343 
+      2023 |    11,353        942        968        237          0 |    13,500 
+      2024 |    11,828      1,318        775        240          0 |    14,161 
+      2025 |    12,306      1,533        678        210          0 |    14,727 
+      2026 |    12,303      1,643        702        232          0 |    14,880 
+-----------+-------------------------------------------------------+----------
+     Total |   179,140     35,911     14,632      3,242          8 |   232,933 
+
+. gen double use3m = 100 * in3m
+
+. gen double daily = .
+(365,872 missing values generated)
+
+. replace daily = 0 if !in3m
+(132,939 real changes made)
+
+. * frequency: 1 daily, 2 weekly, 3-4 less often to 2022 (INE codes); from 2023 1 several times
+. * a day, 2 daily or almost, 3 weekly, 4 less often
+. replace daily = 100 * (frecint == 1) if in3m & year <= 2022 & inrange(frecint, 1, 4)
+(175,657 real changes made)
+
+. replace daily = 100 * inlist(frecint, 1, 2) if in3m & year >= 2023 & inrange(frecint, 1, 4)
+(57,268 real changes made)
+
+. gen double weekly = .
+(365,872 missing values generated)
+
+. replace weekly = 0 if !in3m
+(132,939 real changes made)
+
+. replace weekly = 100 * inlist(frecint, 1, 2) if in3m & year <= 2022 & inrange(frecint, 1, 4)
+(175,657 real changes made)
+
+. replace weekly = 100 * inlist(frecint, 1, 2, 3) if in3m & year >= 2023 & inrange(frecint, 1, 4)
+(57,268 real changes made)
+
+. drop in3m
+
+. gen double cablefib = .
+(365,872 missing values generated)
+
+. replace cablefib = 100 if cable == 1 & inrange(year, 2007, 2018)
+(35,898 real changes made)
+
+. replace cablefib = 0 if inrange(year, 2007, 2018) & (cable == 6 | (missing(cable) & vivint == 6))
+(175,751 real changes made)
+
+. label variable use3m    "Used the internet in the last 3 months (%)"
+
+. label variable daily    "Uses the internet daily (%)"
+
+. label variable weekly   "Uses the internet at least weekly (%)"
+
+. label variable cablefib "Household connected by cable or fibre (%)"
+
+. gen long hid = _n
+
+. 
+. * children 10-15 (household module), 2007-2018
+. preserve
+
+. keep if inrange(year, 2007, 2018)
+(151,078 observations deleted)
+
+. keep hid year cc cnp* csx* cag* cin* chm* cmv* cfw*
+
+. quietly reshape long cnp csx cag cin chm cmv cfw, i(hid) j(k)
+
+. keep if !missing(cnp) & inrange(cag, 10, 15)
+(1,039,240 observations deleted)
+
+. gen byte female = (csx == 6) if inlist(csx, 1, 6)
+
+. gen double c_int = 100 * (cin == 1) if inlist(cin, 1, 6)
+(415 missing values generated)
+
+. gen double c_home = .
+(34,730 missing values generated)
+
+. replace c_home = 100 * (chm == 1) if cin == 1 & inlist(chm, 1, 6)
+(30,618 real changes made)
+
+. replace c_home = 0 if cin == 6
+(3,672 real changes made)
+
+. gen double c_mob = 100 * (cmv == 1) if inlist(cmv, 1, 6)
+(59 missing values generated)
+
+. label variable c_int  "Child used the internet in the last 3 months (%)"
+
+. label variable c_home "Child used the internet at home (%)"
+
+. label variable c_mob  "Child has a mobile phone (%)"
+
+. save "$SD/tich_children.dta", replace
+file <package>/data/derived/b2000/tich_children.dta saved
+
+. restore
+
+. drop cnp* csx* cag* cin* chm* cmv* cfw*
+
+. save "$SD/tich_persons.dta", replace
+file <package>/data/derived/b2000/tich_persons.dta saved
+
+. 
+. *------------------------------------------------------------------ B. coding check against Eurostat (Spain)
+. preserve
+
+. keep if inrange(edad, 16, 74)
+(57,406 observations deleted)
+
+. collapse (mean) daily weekly use3m [aw = fp], by(year)
+
+. tempfile tv
+
+. save `tv'
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. import delimited using "$DER/eurostat/eurostat_regional_ict_ES.csv", varnames(1) encoding("utf-8") clear
+(7 vars, 2,339 obs)
+
+. keep if geo == "ES" & table == "isoc_r_iuse_i" & unit == "PC_IND" & inlist(indicator, "I_IDAY", "I_IUSE", "I_IU3")
+(2,279 observations deleted)
+
+. keep indicator year value
+
+. quietly reshape wide value, i(year) j(indicator) string
+
+. rename (valueI_IDAY valueI_IUSE valueI_IU3) (eu_daily eu_weekly eu_use3m)
+
+. merge 1:1 year using `tv', nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             1
+        from master                         0  
+        from using                          1  
+
+    Matched                                20  
+    -----------------------------------------
+
+. foreach v in daily weekly use3m {
+  2.     gen double diff_`v' = `v' - eu_`v'
+  3. }
+(1 missing value generated)
+(1 missing value generated)
+(1 missing value generated)
+
+. order year daily eu_daily diff_daily weekly eu_weekly diff_weekly use3m eu_use3m diff_use3m
+
+. sort year
+
+. list, noobs abbreviate(12)
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2006 | 24.043675 |    24.04 |  .00367457 | 38.897455 |     38.89 |   .00745523 | 47.303896 |     47.3 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                               .00389698                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2007 |  29.14202 |    29.14 |  .00202019 | 43.697307 |      43.7 |  -.00269385 | 51.481514 |    51.48 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                               .00151422                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2008 |   33.5498 |    33.55 | -.00019969 |  48.17559 |     48.18 |  -.00441051 | 55.938219 |    55.94 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00177981                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2009 | 38.134935 |    38.13 |  .00493406 | 52.604864 |      52.6 |    .0048657 | 59.025562 |    59.03 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00443665                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2010 | 43.612331 |    43.61 |  .00233028 |  57.69481 |     57.69 |    .0048117 | 63.526859 |    63.53 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00313957                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2011 | 46.978455 |    46.98 | -.00154413 | 60.995296 |        61 |  -.00470406 | 66.469195 |    66.47 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00080609                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2012 | 49.779097 |    49.78 | -.00090161 |   64.5598 |     64.56 |  -.00019722 | 69.476427 |    69.48 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00357626                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2013 | 53.850626 |    53.85 |  .00062785 |  65.91095 |     65.91 |   .00094655 | 71.635025 |    71.64 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00497442                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2014 | 59.959892 |    59.96 | -.00010712 | 71.215371 |     71.22 |  -.00463041 | 76.186709 |    76.19 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                               -.0032932                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2015 | 64.251402 |    64.25 |  .00140238 | 74.740683 |     74.74 |   .00068557 | 78.689633 |    78.69 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00036955                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2016 | 66.791007 |    66.79 |  .00100624 | 76.450459 |     76.45 |   .00046214 | 80.561334 |    80.56 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                               .00133635                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2017 | 68.981366 |    68.98 |  .00136304 | 80.011869 |     80.01 |   .00186709 | 84.602244 |     84.6 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                               .00224568                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2018 | 72.075525 |    72.08 | -.00447693 | 82.507972 |     82.51 |  -.00202965 | 86.107234 |    86.11 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00276644                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2019 |   77.6081 |    77.61 | -.00190022 | 87.708577 |     87.71 |  -.00142185 | 90.718664 |    90.72 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00133692                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2020 | 83.071948 |    83.07 |  .00194825 | 91.254395 |     91.25 |    .0043949 | 93.205648 |    93.21 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00435106                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2021 | 85.831863 |    85.83 |  .00186151 | 91.790321 |     91.79 |   .00032037 | 93.897522 |     93.9 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00247938                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2022 | 87.114606 |    87.11 |  .00460554 | 92.937674 |     92.94 |  -.00232799 | 94.485542 |    94.49 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00445544                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2023 | 89.984475 |    89.98 |  .00447186 | 94.479321 |     94.48 |  -.00068216 | 95.445646 |    95.45 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.00435125                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2024 | 91.518114 |    91.54 | -.02188678 | 94.955322 |     94.98 |  -.02468155 | 95.757452 |    95.78 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.02254698                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2025 | 92.457223 |    92.49 | -.03277505 | 95.413303 |     95.44 |  -.02669936 | 96.306187 |    96.34 |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                              -.03380948                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------+
+  | year |     daily | eu_daily | diff_daily |    weekly | eu_weekly | diff_weekly |     use3m | eu_use3m |
+  | 2026 |  93.38397 |        . |          . | 96.549419 |         . |           . | 97.566692 |        . |
+  |-------------------------------------------------------------------------------------------------------|
+  |                                              diff_use3m                                               |
+  |                                                       .                                               |
+  +-------------------------------------------------------------------------------------------------------+
+
+. * the coding must reproduce Eurostat's published shares, which come from this survey
+. foreach v in daily weekly use3m {
+  2.     assert abs(diff_`v') < 0.1 if !missing(eu_`v')
+  3. }
+
+. export delimited using "$SO/tich_validation.csv", replace
+file <package>/results/b2000/output/tich_validation.csv saved
+
+. restore
+
+. 
+. *------------------------------------------------------------------ B. samples
+. preserve
+
+. gen byte s1624 = inrange(edad, 16, 24) & cc <= 17
+
+. gen byte s1624f = s1624 & female
+
+. gen byte hh = !missing(cablefib) & cc <= 17
+
+. collapse (sum) n_all = s1624 n_women = s1624f n_households = hh (count) n_records = edad, by(year)
+
+. tempfile ns
+
+. save `ns'
+file <tempdir>\ST_36b4_fh6k_000006.tmp saved as .dta format
+
+. use "$SD/tich_children.dta", clear
+
+. gen byte one = cc <= 17
+
+. collapse (sum) n_children = one, by(year)
+
+. merge 1:1 year using `ns', nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             9
+        from master                         0  
+        from using                          9  
+
+    Matched                                12  
+    -----------------------------------------
+
+. sort year
+
+. list, noobs
+
+  +---------------------------------------------------------+
+  | year   n_chil~n   n_all   n_women   n_hous~s   n_reco~s |
+  |---------------------------------------------------------|
+  | 2006          .    2123      1064          0      22740 |
+  | 2007       3790    1870       949      21809      22198 |
+  | 2008       3458    1673       843      19982      20502 |
+  | 2009       3133    1598       753      19334      19644 |
+  | 2010       3075    1500       702      19006      19384 |
+  |---------------------------------------------------------|
+  | 2011       2788    1329       664      18396      18834 |
+  | 2012       2484    1110       543      15493      15965 |
+  | 2013       2405    1099       530      15470      15820 |
+  | 2014       2482    1057       540      15155      15574 |
+  | 2015       2422    1004       490      15094      15507 |
+  |---------------------------------------------------------|
+  | 2016       2585    1074       515      15766      16209 |
+  | 2017       2738    1159       549      16784      17337 |
+  | 2018       2793    1185       576      17288      17820 |
+  | 2019          .    1126       582          0      17196 |
+  | 2020          .    1037       525          0      15343 |
+  |---------------------------------------------------------|
+  | 2021          .    1039       514          0      15027 |
+  | 2022          .     970       470          0      14839 |
+  | 2023          .    1121       559          0      15782 |
+  | 2024          .    1212       588          0      16478 |
+  | 2025          .    1216       575          0      16938 |
+  |---------------------------------------------------------|
+  | 2026          .    1239       584          0      16735 |
+  +---------------------------------------------------------+
+
+. export delimited using "$SO/tich_samples.csv", replace
+file <package>/results/b2000/output/tich_samples.csv saved
+
+. restore
+
+. * descriptive levels by year, for the log (children: child weights; connection: unweighted)
+. preserve
+
+. use "$SD/tich_children.dta", clear
+
+. drop if missing(cfw) | cfw <= 0
+(0 observations deleted)
+
+. collapse (mean) c_int c_home c_mob [aw = cfw], by(year)
+
+. list, noobs
+
+  +------------------------------------------+
+  | year       c_int      c_home       c_mob |
+  |------------------------------------------|
+  | 2007   78.617316   55.944032   64.676842 |
+  | 2008   83.777382    63.62451   65.862899 |
+  | 2009   86.019385   69.101422   68.379504 |
+  | 2010   88.627714   73.387263    67.20768 |
+  | 2011   88.392659   76.790932   66.242989 |
+  |------------------------------------------|
+  | 2012   91.852078   80.589903   66.322833 |
+  | 2013    92.45789   81.593377   63.362333 |
+  | 2014   92.703092   83.459242   63.623579 |
+  | 2015   94.110815    87.05465   67.062238 |
+  | 2016    95.49916    89.57815   69.905474 |
+  |------------------------------------------|
+  | 2017   95.383398   89.356202   69.083755 |
+  | 2018   93.348847   88.813783   69.897708 |
+  +------------------------------------------+
+
+. restore
+
+. tabstat cablefib if cc <= 17, by(year) statistics(mean n)
+
+Summary for variables: cablefib
+Group variable: year 
+
+    year |      Mean         N
+---------+--------------------
+    2006 |         .         0
+    2007 |  6.763263     21809
+    2008 |  7.957161     19982
+    2009 |  9.108307     19334
+    2010 |  10.17047     19006
+    2011 |  9.540117     18396
+    2012 |  11.00497     15493
+    2013 |  12.40465     15470
+    2014 |  14.20653     15155
+    2015 |  19.74957     15094
+    2016 |  27.34365     15766
+    2017 |  37.19018     16784
+    2018 |   44.6379     17288
+    2019 |         .         0
+    2020 |         .         0
+    2021 |         .         0
+    2022 |         .         0
+    2023 |         .         0
+    2024 |         .         0
+    2025 |         .         0
+    2026 |         .         0
+---------+--------------------
+   Total |  16.95892    209577
+------------------------------
+
+. if "$T1_STAGE" == "data" {
+.     display as text "T1_STAGE = data: stopping before the estimates"
+.     exit
+. }
+
+. 
+. *------------------------------------------------------------------ C. instrument C_r (as in step 25)
+. import delimited using "$DER/cnmc/province_market_structure_2007.csv", varnames(1) encoding("utf-8") clear
+(6 vars, 50 obs)
+
+. keep province region rivals_share_2007 population_2007
+
+. collapse (mean) C = rivals_share_2007 [aw = population_2007], by(region)
+
+. assert _N == 17
+
+. quietly summarize C
+
+. gen double Cz = (C - r(mean)) / r(sd)
+
+. tempfile creg
+
+. save `creg'
+file <tempdir>\ST_36b4_fh6k_000008.tmp saved as .dta format
+
+. clear
+
+. input byte cc str40 region
+
+           cc                                    region
+  1.  1 "Andalucía"
+  2.  2 "Aragón"
+  3.  3 "Asturias, Principado de"
+  4.  4 "Balears, Illes"
+  5.  5 "Canarias"
+  6.  6 "Cantabria"
+  7.  7 "Castilla y León"
+  8.  8 "Castilla - La Mancha"
+  9.  9 "Cataluña"
+ 10. 10 "Comunitat Valenciana"
+ 11. 11 "Extremadura"
+ 12. 12 "Galicia"
+ 13. 13 "Madrid, Comunidad de"
+ 14. 14 "Murcia, Región de"
+ 15. 15 "Navarra, Comunidad Foral de"
+ 16. 16 "País Vasco"
+ 17. 17 "Rioja, La"
+ 18. end
+
+. merge 1:1 region using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                17  
+    -----------------------------------------
+
+. keep cc C Cz
+
+. save `creg', replace
+file <tempdir>\ST_36b4_fh6k_000008.tmp saved as .dta format
+
+. 
+. *------------------------------------------------------------------ C. national change 2010-16 (Delta_s)
+. use "$SD/tich_persons.dta", clear
+
+. tempname D
+
+. postfile `D' str40 item double value using "$SO/tich_decision.dta", replace
+
+. foreach s in 0 1 {
+  2.     local lab = cond(`s', "women", "men")
+  3.     quietly summarize daily [aw = fp] if year == 2010 & inrange(edad, 16, 24) & female == `s'
+  4.     local m10 = r(mean)
+  5.     quietly summarize daily [aw = fp] if year == 2016 & inrange(edad, 16, 24) & female == `s'
+  6.     local m16 = r(mean)
+  7.     local Delta`s' = `m16' - `m10'
+  8.     post `D' ("daily 2010, `lab'") (`m10')
+  9.     post `D' ("daily 2016, `lab'") (`m16')
+ 10.     post `D' ("Delta, `lab'") (`Delta`s'')
+ 11. }
+
+. 
+. *------------------------------------------------------------------ C. first stage on use
+. capture program drop t1_fit
+
+. program define t1_fit
+  1.     * t1_fit y [if], post() outcome() sample() sex() years() reps() [delta()]
+.     syntax varname [if], post(string) outcome(string) sample(string) sex(string) years(string) ///
+>         reps(integer) [delta(real -999)]
+  2.     olsfe `varlist' Z `if', fe(rid year) cluster(rid) wild(Z) reps(`reps')
+  3.     local b  = _b[Z]
+  4.     local se = _se[Z]
+  5.     local N  = e(N)
+  6.     local G  = e(N_clust)
+  7.     local wp = e(wild_p)
+  8.     tempvar s yt
+  9.     quietly gen byte `s' = e(sample)
+ 10.     quietly summarize `varlist' if `s'
+ 11.     local ym = r(mean)
+ 12.     local t = invttail(`G' - 1, 0.025)
+ 13.     local dl = .
+ 14.     local pd = .
+ 15.     if `delta' != -999 {
+ 16.         local dl = `delta'
+ 17.         quietly gen double `yt' = `varlist' - `delta' * Z
+ 18.         olsfe `yt' Z if `s', fe(rid year) cluster(rid) wild(Z) reps(`reps')
+ 19.         local pd = e(wild_p)
+ 20.     }
+ 21.     post `post' ("`outcome'") ("`sample'") ("`sex'") ("`years'") (`N') (`G') (`ym') (`b') (`se') ///
+>         (`b' - `t' * `se') (`b' + `t' * `se') (2 * ttail(`G' - 1, abs(`b' / `se'))) (`wp') (`dl') (`pd')
+ 22. end
+
+. 
+. keep if cc <= 17
+(3,518 observations deleted)
+
+. merge m:1 cc using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           362,354  
+    -----------------------------------------
+
+. gen int rid = cc
+
+. gen double Z = Cz * (year >= 2010)
+
+. tempname R
+
+. postfile `R' str40 outcome str24 sample str6 sex str9 years double(N G ymean b se lo hi p wild_p delta wild_p_delta)
+>  ///
+>     using "$SO/tich_t1.dta", replace
+
+. local W "inrange(year, 2006, 2016)"
+
+. * primary: daily use, 16-24
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "women", "men")
+  3.     t1_fit daily if `W' & inrange(edad, 16, 24) & female == `s', post(`R') outcome("daily") ///
+>         sample("16-24") sex("`lab'") years("2006-16") reps(`B') delta(`Delta`s'')
+  4. }
+
+. t1_fit daily if `W' & inrange(edad, 16, 24), post(`R') outcome("daily") sample("16-24") sex("all") ///
+>     years("2006-16") reps(`B')
+
+. * (v) women minus men
+. preserve
+
+. keep if `W' & inrange(edad, 16, 24)
+(346,917 observations deleted)
+
+. gen double ZF = Z * female
+
+. egen int rid_f = group(rid female)
+
+. egen int yr_f  = group(year female)
+
+. olsfe daily Z ZF, fe(rid_f yr_f) cluster(rid) wild(ZF) reps(`B')
+
+. local b  = _b[ZF]
+
+. local se = _se[ZF]
+
+. local t  = invttail(e(N_clust) - 1, 0.025)
+
+. post `R' ("daily: women minus men") ("16-24") ("diff") ("2006-16") (e(N)) (e(N_clust)) (.) (`b') (`se') ///
+>     (`b' - `t' * `se') (`b' + `t' * `se') (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (e(wild_p)) (.) (.)
+
+. restore
+
+. * (vi) person weights
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "women", "men")
+  3.     quietly regress daily Z i.rid i.year [pw = fp] if `W' & inrange(edad, 16, 24) & female == `s', vce(cluster ri
+> d)
+  4.     local b  = _b[Z]
+  5.     local se = _se[Z]
+  6.     local t  = invttail(e(N_clust) - 1, 0.025)
+  7.     post `R' ("daily (person weights)") ("16-24") ("`lab'") ("2006-16") (e(N)) (e(N_clust)) (.) (`b') (`se') ///
+>         (`b' - `t' * `se') (`b' + `t' * `se') (2 * ttail(e(N_clust) - 1, abs(`b' / `se'))) (.) (.) (.)
+  8. }
+
+. * (i) and (ii)
+. foreach y in use3m weekly {
+  2.     foreach s in 1 0 {
+  3.         local lab = cond(`s', "women", "men")
+  4.         t1_fit `y' if `W' & inrange(edad, 16, 24) & female == `s', post(`R') outcome("`y'") ///
+>             sample("16-24") sex("`lab'") years("2006-16") reps(`B')
+  5.     }
+  6. }
+
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "women", "men")
+  3.     t1_fit daily if `W' & inrange(edad, 16, 18) & female == `s', post(`R') outcome("daily") ///
+>         sample("16-18") sex("`lab'") years("2006-16") reps(`B')
+  4. }
+
+. * (iv) cable or fibre at home, all households
+. t1_fit cablefib if inrange(year, 2007, 2016), post(`R') outcome("cablefib") sample("all households") ///
+>     sex("all") years("2007-16") reps(`B')
+
+. save "$SD/tich_persons_t1.dta", replace
+file <package>/data/derived/b2000/tich_persons_t1.dta saved
+
+. 
+. * (iii) children 10-15
+. use "$SD/tich_children.dta", clear
+
+. keep if cc <= 17
+(577 observations deleted)
+
+. merge m:1 cc using `creg', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            34,153  
+    -----------------------------------------
+
+. gen int rid = cc
+
+. gen double Z = Cz * (year >= 2010)
+
+. foreach y in c_int c_home c_mob {
+  2.     foreach s in 1 0 {
+  3.         local lab = cond(`s', "girls", "boys")
+  4.         t1_fit `y' if inrange(year, 2007, 2016) & female == `s', post(`R') outcome("`y'") ///
+>             sample("children 10-15") sex("`lab'") years("2007-16") reps(`B')
+  5.     }
+  6.     t1_fit `y' if inrange(year, 2007, 2016), post(`R') outcome("`y'") sample("children 10-15") ///
+>         sex("all") years("2007-16") reps(`B')
+  7. }
+
+. postclose `R'
+
+. save "$SD/tich_children_t1.dta", replace
+file <package>/data/derived/b2000/tich_children_t1.dta saved
+
+. preserve
+
+. use "$SO/tich_t1.dta", clear
+
+. export delimited using "$SO/tich_t1.csv", replace
+file <package>/results/b2000/output/tich_t1.csv saved
+
+. list outcome sample sex years N b se lo hi wild_p delta wild_p_delta, noobs abbreviate(12)
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  daily |          16-24 | women | 2006-16 |   7593 |  .86887356 | 1.3530991 | -1.9995684 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.7373155        |        .53635364        |        14.238286        |           .00150015        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  daily |          16-24 |   men | 2006-16 |   7842 |  .44574865 | 1.8572709 | -3.4914898 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        4.3829871        |        .81588159        |        26.163184        |           .00020002        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  daily |          16-24 |   all | 2006-16 |  15435 |   .5792177 | 1.4946245 | -2.5892446 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |          3.74768        |        .70337034        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  | daily: women minus men |          16-24 |  diff | 2006-16 |  15435 |  .42312491 | 1.3195589 | -2.3742149 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.2204647        |        .76667667        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  | daily (person weights) |          16-24 | women | 2006-16 |   7593 |  1.8204423 | 1.3986025 | -1.1444625 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        4.7853471        |                .        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  | daily (person weights) |          16-24 |   men | 2006-16 |   7842 |  2.5469152 |  2.094856 |  -1.893981 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        6.9878114        |                .        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  use3m |          16-24 | women | 2006-16 |   7593 |  .43243588 | .93834942 |  -1.556776 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        2.4216478        |        .64856486        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  use3m |          16-24 |   men | 2006-16 |   7844 | -1.3806276 | 1.2917643 | -4.1190457 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        1.3577905        |        .34433443        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                 weekly |          16-24 | women | 2006-16 |   7593 | -.64367485 | 1.4420122 | -3.7006041 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        2.4132544        |        .64666467        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                 weekly |          16-24 |   men | 2006-16 |   7842 | -.44790228 | 1.4313657 |  -3.482262 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        2.5864574        |        .76027603        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  daily |          16-18 | women | 2006-16 |   2571 | -.08085499 | 1.8130913 | -3.9244368 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.7627268        |        .96439644        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  daily |          16-18 |   men | 2006-16 |   2854 |  3.7384438 | 1.6786978 |  .17976339 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        7.2971242        |        .06930693        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |               cablefib | all households |   all | 2007-16 | 175505 |  .12912445 | .69037319 | -1.3344013 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        1.5926502        |        .85958596        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_int | children 10-15 | girls | 2007-16 |  13683 |  .26148451 | 1.1190282 | -2.1107494 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        2.6337184        |        .82428243        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_int | children 10-15 |  boys | 2007-16 |  14560 |  .55831323 | .67609623 | -.87494674 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        1.9915732        |        .40784078        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_int | children 10-15 |   all | 2007-16 |  28243 |  .44043971 | .80417761 | -1.2643407 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        2.1452201        |        .58035804        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                 c_home | children 10-15 | girls | 2007-16 |  13675 | -.23134491 |  1.978497 | -4.4255711 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.9628813        |        .90719072        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                 c_home | children 10-15 |  boys | 2007-16 |  14553 |  1.4093217 | 1.4539031 | -1.6728152 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        4.4914586        |        .33193319        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                 c_home | children 10-15 |   all | 2007-16 |  28228 |  .69139305 | 1.6038851 | -2.7086914 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        4.0914775        |        .66416642        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_mob | children 10-15 | girls | 2007-16 |  13811 |  1.7741153 | .82219873 |  .03113186 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.5170988        |        .06150615        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_mob | children 10-15 |  boys | 2007-16 |  14755 |  .60363153 | 1.3917023 | -2.3466455 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.5539085        |        .67206721        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------+
+  |                outcome |         sample |   sex |   years |      N |          b |        se |         lo |
+  |                  c_mob | children 10-15 |   all | 2007-16 |  28566 |  1.2591649 | .94205195 | -.73789607 |
+  |----------------------------------------------------------------------------------------------------------|
+  |               hi        |           wild_p        |            delta        |        wild_p_delta        |
+  |        3.2562258        |        .21582158        |                .        |                   .        |
+  +----------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *------------------------------------------------------------------ D. event studies (base 2009)
+. tempname E
+
+. postfile `E' str12 outcome str16 sample str6 sex int year double(b se pre_wild_p) using "$SO/tich_t1_es.dta", replac
+> e
+
+. forvalues y = 2007/2018 {
+  2.     gen double cz`y' = Cz * (year == `y')
+  3. }
+
+. local ESc "cz2007 cz2008 cz2010 cz2011 cz2012 cz2013 cz2014 cz2015 cz2016 cz2017 cz2018"
+
+. foreach y in c_int c_home {
+  2.     olsfe `y' `ESc' if inrange(year, 2007, 2018), fe(rid year) cluster(rid) wild(cz2007 cz2008) reps(`B')
+  3.     local pp = e(wild_p)
+  4.     foreach v of local ESc {
+  5.         post `E' ("`y'") ("children 10-15") ("all") (real(substr("`v'", 3, 4))) (_b[`v']) (_se[`v']) (`pp')
+  6.     }
+  7.     post `E' ("`y'") ("children 10-15") ("all") (2009) (0) (0) (`pp')
+  8. }
+
+. use "$SD/tich_persons_t1.dta", clear
+
+. forvalues y = 2006/2026 {
+  2.     gen double cz`y' = Cz * (year == `y')
+  3. }
+
+. olsfe cablefib `ESc' if inrange(year, 2007, 2018), fe(rid year) cluster(rid) wild(cz2007 cz2008) reps(`B')
+
+. local pp = e(wild_p)
+
+. foreach v of local ESc {
+  2.     post `E' ("cablefib") ("all households") ("all") (real(substr("`v'", 3, 4))) (_b[`v']) (_se[`v']) (`pp')
+  3. }
+
+. post `E' ("cablefib") ("all households") ("all") (2009) (0) (0) (`pp')
+
+. local ESd ""
+
+. forvalues y = 2006/2026 {
+  2.     if `y' != 2009 local ESd "`ESd' cz`y'"
+  3. }
+
+. foreach s in 1 0 {
+  2.     local lab = cond(`s', "women", "men")
+  3.     olsfe daily `ESd' if inrange(edad, 16, 24) & female == `s', fe(rid year) cluster(rid) ///
+>         wild(cz2006 cz2007 cz2008) reps(`B')
+  4.     local pp = e(wild_p)
+  5.     foreach v of local ESd {
+  6.         post `E' ("daily") ("16-24") ("`lab'") (real(substr("`v'", 3, 4))) (_b[`v']) (_se[`v']) (`pp')
+  7.     }
+  8.     post `E' ("daily") ("16-24") ("`lab'") (2009) (0) (0) (`pp')
+  9. }
+
+. postclose `E'
+
+. preserve
+
+. use "$SO/tich_t1_es.dta", clear
+
+. sort outcome sex year
+
+. export delimited using "$SO/tich_t1_es.csv", replace
+file <package>/results/b2000/output/tich_t1_es.csv saved
+
+. restore
+
+. 
+. *------------------------------------------------------------------ E. decision (TIC-H half of T1)
+. use "$SO/tich_t1.dta", clear
+
+. keep if outcome == "daily" & sample == "16-24" & inlist(sex, "women", "men")
+(20 observations deleted)
+
+. foreach s in women men {
+  2.     foreach k in b wild_p lo hi delta wild_p_delta {
+  3.         quietly summarize `k' if sex == "`s'", meanonly
+  4.         local `k'_`s' = r(mean)
+  5.     }
+  6. }
+
+. local p1 = (`b_women' > 0 & `wild_p_women' < 0.05) | (`b_men' > 0 & `wild_p_men' < 0.05)
+
+. local p0 = (`wild_p_women' >= 0.05 & `wild_p_men' >= 0.05) & ///
+>     (`wild_p_delta_women' < 0.05 & `b_women' < `delta_women') & ///
+>     (`wild_p_delta_men' < 0.05 & `b_men' < `delta_men')
+
+. local verdict = cond(`p1', 1, cond(`p0', 0, .))
+
+. foreach s in women men {
+  2.     post `D' ("b, `s'") (`b_`s'')
+  3.     post `D' ("wild p, `s'") (`wild_p_`s'')
+  4.     post `D' ("95% low, `s'") (`lo_`s'')
+  5.     post `D' ("95% high, `s'") (`hi_`s'')
+  6.     post `D' ("wild p of b = Delta, `s'") (`wild_p_delta_`s'')
+  7. }
+
+. post `D' ("P1 (1 = yes)") (`p1')
+
+. post `D' ("P0 (1 = yes)") (`p0')
+
+. postclose `D'
+
+. use "$SO/tich_decision.dta", clear
+
+. export delimited using "$SO/tich_decision.csv", replace
+file <package>/results/b2000/output/tich_decision.csv saved
+
+. list, noobs
+
+  +-----------------------------------------+
+  |                       item        value |
+  |-----------------------------------------|
+  |            daily 2010, men    66.829098 |
+  |            daily 2016, men    92.992282 |
+  |                 Delta, men    26.163184 |
+  |          daily 2010, women    75.397192 |
+  |          daily 2016, women    89.635478 |
+  |-----------------------------------------|
+  |               Delta, women    14.238286 |
+  |                   b, women    .86887356 |
+  |              wild p, women    .53635364 |
+  |             95% low, women   -1.9995684 |
+  |            95% high, women    3.7373155 |
+  |-----------------------------------------|
+  | wild p of b = Delta, women    .00150015 |
+  |                     b, men    .44574865 |
+  |                wild p, men    .81588159 |
+  |               95% low, men   -3.4914898 |
+  |              95% high, men    4.3829871 |
+  |-----------------------------------------|
+  |   wild p of b = Delta, men    .00020002 |
+  |               P1 (1 = yes)            0 |
+  |               P0 (1 = yes)            1 |
+  +-----------------------------------------+
+
+. display as result "TIC-H half of T1: " cond(`p1', "P1 (use rose with the rollout)", cond(`p0', "P0 (use did not rise
+> )", "inconclusive"))
+TIC-H half of T1: P0 (use did not rise)
+
+. if !`p1' display as text "Not P1: the two-sample IV is not run."
+Not P1: the two-sample IV is not run.
+
+. 
+. *------------------------------------------------------------------ F. figure
+. use "$SO/tich_t1_es.dta", clear
+
+. sort outcome sex year
+
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE   "42 120 214"
+
+. local ORANGE "235 104 52"
+
+. local AQUA   "27 175 122"
+
+. local INK    "11 11 11"
+
+. local INK2   "82 81 78"
+
+. local GRID   "230 229 225"
+
+. local AX   lcolor("`INK2'") lwidth(0.5pt)
+
+. local GOPT graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none) margin(1 1 1 1))
+
+. local ZERO yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid))
+
+. local GRD  grid glcolor("`GRID'") glwidth(0.4pt) glpattern(solid)
+
+. local LEG  region(lstyle(none) fcolor(none)) symxsize(8pt) rowgap(0.3pt)
+
+. local NOTE size(7.5pt) color("`INK2'") position(7)
+
+. local T16 = invttail(16, 0.025)
+
+. gen double lo = b - `T16' * se
+
+. gen double hi = b + `T16' * se
+
+. gen double yr = year + cond(sex == "women", -0.15, cond(sex == "men", 0.15, 0))
+
+. twoway (rcap lo hi year if outcome == "cablefib", lcolor("`BLUE'")) ///
+>        (connected b year if outcome == "cablefib", lcolor("`BLUE'") mcolor("`BLUE'") msymbol(O) msize(3pt) lwidth(1p
+> t)), ///
+>        `ZERO' xline(2009.5, lcolor("`INK2'") lpattern(dash)) xscale(range(2006.4 2018.6) `AX') ///
+>        xlabel(2007(2)2017, labsize(8.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.0f) `GRD') yscale(`AX') ///
+>        xtitle("") ytitle("Percentage points", size(9pt) color("`INK'")) ///
+>        title("Households connected by cable or fibre", size(10pt) color("`INK'") position(11)) legend(off) ///
+>        `GOPT' name(pA, replace) nodraw
+
+. twoway (rcap lo hi yr if outcome == "daily" & sex == "women", lcolor("`ORANGE'")) ///
+>        (connected b yr if outcome == "daily" & sex == "women", lcolor("`ORANGE'") mcolor("`ORANGE'") msymbol(O) msiz
+> e(3pt) lwidth(1pt)) ///
+>        (rcap lo hi yr if outcome == "daily" & sex == "men", lcolor("`AQUA'")) ///
+>        (connected b yr if outcome == "daily" & sex == "men", lcolor("`AQUA'") mcolor("`AQUA'") msymbol(D) msize(3pt)
+>  lwidth(1pt)), ///
+>        `ZERO' xline(2009.5, lcolor("`INK2'") lpattern(dash)) xscale(range(2005.4 2026.6) `AX') ///
+>        xlabel(2006(4)2026, labsize(8.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.0f) `GRD') yscale(`AX') ///
+>        xtitle("") ytitle("Percentage points", size(9pt) color("`INK'")) ///
+>        title("Daily internet use, ages 16-24", size(10pt) color("`INK'") position(11)) ///
+>        legend(order(2 "Women" 4 "Men") rows(1) position(6) size(8pt) `LEG') ///
+>        `GOPT' name(pB, replace) nodraw
+
+. graph combine pA pB, cols(2) iscale(1) imargin(0 0 0 0) graphregion(color(white)) xsize(7.6) ysize(3.0) ///
+>     note("Source: INE, Encuesta TIC-H microdata 2006-2026; CNMC.", `NOTE')
+
+. graph export "$FIG/fig_tich_t1.png", width(2280) replace
+file <package>/results/b2000/figures/fig_tich_t1.png saved as PNG format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file

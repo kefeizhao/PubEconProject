@@ -1,0 +1,1909 @@
+[{"COD":"DPOP36680", "Nombre":"Total Nacional. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.5200737E7, "Secreto":false}
+]
+}
+,{"COD":"DPOP36679", "Nombre":"Total Nacional. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":59638.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36678", "Nombre":"Total Nacional. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":697081.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36677", "Nombre":"Total Nacional. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":766160.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36676", "Nombre":"Total Nacional. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1336394.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36675", "Nombre":"Total Nacional. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3207931.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36674", "Nombre":"Total Nacional. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3792020.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36673", "Nombre":"Total Nacional. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4963221.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36672", "Nombre":"Total Nacional. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7005876.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36670", "Nombre":"Total Nacional. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5444955.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36671", "Nombre":"Total Nacional. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1.0487449E7, "Secreto":false}
+]
+}
+,{"COD":"DPOP36669", "Nombre":"Total Nacional. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7440012.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36668", "Nombre":"Albacete. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":392110.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36667", "Nombre":"Albacete. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36666", "Nombre":"Albacete. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6789.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36665", "Nombre":"Albacete. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":13637.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36664", "Nombre":"Albacete. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":32596.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36663", "Nombre":"Albacete. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":53115.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36662", "Nombre":"Albacete. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14515.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36661", "Nombre":"Albacete. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25562.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36660", "Nombre":"Albacete. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":81055.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36658", "Nombre":"Albacete. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36659", "Nombre":"Albacete. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":164771.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36657", "Nombre":"Albacete. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36656", "Nombre":"Alicante/Alacant. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1825264.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36655", "Nombre":"Alicante/Alacant. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":118.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36654", "Nombre":"Alicante/Alacant. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8393.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36653", "Nombre":"Alicante/Alacant. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12829.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36652", "Nombre":"Alicante/Alacant. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24554.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36651", "Nombre":"Alicante/Alacant. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":64458.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36650", "Nombre":"Alicante/Alacant. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":139685.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36649", "Nombre":"Alicante/Alacant. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":205387.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36648", "Nombre":"Alicante/Alacant. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":465224.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36646", "Nombre":"Alicante/Alacant. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":359521.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36647", "Nombre":"Alicante/Alacant. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":545095.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36645", "Nombre":"Alicante/Alacant. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36644", "Nombre":"Almería. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":646633.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36643", "Nombre":"Almería. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":98.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36642", "Nombre":"Almería. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":10053.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36641", "Nombre":"Almería. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12086.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36640", "Nombre":"Almería. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17559.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36639", "Nombre":"Almería. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":64897.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36638", "Nombre":"Almería. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":57437.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36637", "Nombre":"Almería. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":78696.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36636", "Nombre":"Almería. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":69772.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36634", "Nombre":"Almería. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":149384.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36635", "Nombre":"Almería. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":186651.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36633", "Nombre":"Almería. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36632", "Nombre":"Araba/Álava. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":305459.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36631", "Nombre":"Araba/Álava. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36630", "Nombre":"Araba/Álava. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5512.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36629", "Nombre":"Araba/Álava. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7481.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36628", "Nombre":"Araba/Álava. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17386.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36627", "Nombre":"Araba/Álava. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17320.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36626", "Nombre":"Araba/Álava. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":9879.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36625", "Nombre":"Araba/Álava. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18397.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36624", "Nombre":"Araba/Álava. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36622", "Nombre":"Araba/Álava. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36623", "Nombre":"Araba/Álava. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":229484.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36621", "Nombre":"Araba/Álava. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36620", "Nombre":"Asturias. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1074862.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36619", "Nombre":"Asturias. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36618", "Nombre":"Asturias. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1569.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36617", "Nombre":"Asturias. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7673.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36616", "Nombre":"Asturias. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27151.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36615", "Nombre":"Asturias. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":44038.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36614", "Nombre":"Asturias. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":67660.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36613", "Nombre":"Asturias. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":189884.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36612", "Nombre":"Asturias. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":162923.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36610", "Nombre":"Asturias. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":83320.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36611", "Nombre":"Asturias. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":490644.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36609", "Nombre":"Asturias. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36608", "Nombre":"Ávila. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":168638.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36607", "Nombre":"Ávila. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4072.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36606", "Nombre":"Ávila. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":30368.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36605", "Nombre":"Ávila. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18100.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36604", "Nombre":"Ávila. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8970.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36603", "Nombre":"Ávila. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28199.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36602", "Nombre":"Ávila. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25135.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36601", "Nombre":"Ávila. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36600", "Nombre":"Ávila. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36598", "Nombre":"Ávila. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":53794.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36599", "Nombre":"Ávila. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36597", "Nombre":"Ávila. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36596", "Nombre":"Badajoz. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":678459.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36595", "Nombre":"Badajoz. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36594", "Nombre":"Badajoz. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5774.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36593", "Nombre":"Badajoz. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24005.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36592", "Nombre":"Badajoz. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":63526.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36591", "Nombre":"Badajoz. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":117748.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36590", "Nombre":"Badajoz. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":119787.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36589", "Nombre":"Badajoz. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":56461.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36588", "Nombre":"Badajoz. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":90930.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36586", "Nombre":"Badajoz. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":54894.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36587", "Nombre":"Badajoz. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":145257.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36585", "Nombre":"Badajoz. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36584", "Nombre":"Balears, Illes. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1030650.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36583", "Nombre":"Balears, Illes. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36582", "Nombre":"Balears, Illes. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":672.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36581", "Nombre":"Balears, Illes. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3797.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36580", "Nombre":"Balears, Illes. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":11869.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36579", "Nombre":"Balears, Illes. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":50855.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36578", "Nombre":"Balears, Illes. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":100677.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36577", "Nombre":"Balears, Illes. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":152216.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36576", "Nombre":"Balears, Illes. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":327457.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36574", "Nombre":"Balears, Illes. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36575", "Nombre":"Balears, Illes. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":383107.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36573", "Nombre":"Balears, Illes. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36572", "Nombre":"Barcelona. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5332513.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36571", "Nombre":"Barcelona. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":684.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36570", "Nombre":"Barcelona. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14938.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36569", "Nombre":"Barcelona. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23138.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36568", "Nombre":"Barcelona. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":36715.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36567", "Nombre":"Barcelona. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":180705.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36566", "Nombre":"Barcelona. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":357550.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36565", "Nombre":"Barcelona. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":471640.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36564", "Nombre":"Barcelona. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":746644.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36562", "Nombre":"Barcelona. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":797692.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36563", "Nombre":"Barcelona. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1107697.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36561", "Nombre":"Barcelona. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1595110.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36560", "Nombre":"Bizkaia. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1141457.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36559", "Nombre":"Bizkaia. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":97.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36558", "Nombre":"Bizkaia. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7516.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36557", "Nombre":"Bizkaia. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14543.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36556", "Nombre":"Bizkaia. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25186.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36555", "Nombre":"Bizkaia. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":63519.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36554", "Nombre":"Bizkaia. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":102009.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36553", "Nombre":"Bizkaia. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":118977.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36552", "Nombre":"Bizkaia. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":278284.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36550", "Nombre":"Bizkaia. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":178158.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36551", "Nombre":"Bizkaia. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":353168.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36549", "Nombre":"Bizkaia. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36548", "Nombre":"Burgos. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":365972.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36547", "Nombre":"Burgos. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7895.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36546", "Nombre":"Burgos. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":38187.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36545", "Nombre":"Burgos. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22663.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36544", "Nombre":"Burgos. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18162.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36543", "Nombre":"Burgos. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21629.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36542", "Nombre":"Burgos. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":13004.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36541", "Nombre":"Burgos. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36540", "Nombre":"Burgos. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70357.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36538", "Nombre":"Burgos. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36539", "Nombre":"Burgos. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":174075.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36537", "Nombre":"Burgos. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36536", "Nombre":"Cáceres. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":411531.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36535", "Nombre":"Cáceres. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":373.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36534", "Nombre":"Cáceres. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23705.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36533", "Nombre":"Cáceres. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":43995.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36532", "Nombre":"Cáceres. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":57337.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36531", "Nombre":"Cáceres. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":63388.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36530", "Nombre":"Cáceres. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":52100.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36529", "Nombre":"Cáceres. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":39849.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36528", "Nombre":"Cáceres. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":39982.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36526", "Nombre":"Cáceres. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":90802.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36527", "Nombre":"Cáceres. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36525", "Nombre":"Cáceres. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36524", "Nombre":"Cádiz. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1207343.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36523", "Nombre":"Cádiz. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36522", "Nombre":"Cádiz. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":476.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36521", "Nombre":"Cádiz. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1576.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36520", "Nombre":"Cádiz. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5018.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36519", "Nombre":"Cádiz. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18542.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36518", "Nombre":"Cádiz. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":66016.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36517", "Nombre":"Cádiz. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":99498.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36516", "Nombre":"Cádiz. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":188929.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36514", "Nombre":"Cádiz. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":382035.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36515", "Nombre":"Cádiz. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":445253.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36513", "Nombre":"Cádiz. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36512", "Nombre":"Cantabria. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":572824.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36511", "Nombre":"Cantabria. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":160.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36510", "Nombre":"Cantabria. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4708.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36509", "Nombre":"Cantabria. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":10124.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36508", "Nombre":"Cantabria. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":39909.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36507", "Nombre":"Cantabria. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":78697.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36506", "Nombre":"Cantabria. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":51294.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36505", "Nombre":"Cantabria. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":90389.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36504", "Nombre":"Cantabria. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":60323.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36502", "Nombre":"Cantabria. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":55418.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36503", "Nombre":"Cantabria. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":181802.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36501", "Nombre":"Cantabria. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36500", "Nombre":"Castellón/Castelló. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":573282.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36499", "Nombre":"Castellón/Castelló. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1123.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36498", "Nombre":"Castellón/Castelló. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":10689.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36497", "Nombre":"Castellón/Castelló. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20309.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36496", "Nombre":"Castellón/Castelló. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23657.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36495", "Nombre":"Castellón/Castelló. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":36122.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36494", "Nombre":"Castellón/Castelló. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":55304.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36493", "Nombre":"Castellón/Castelló. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":41039.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36492", "Nombre":"Castellón/Castelló. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":212415.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36490", "Nombre":"Castellón/Castelló. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36491", "Nombre":"Castellón/Castelló. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":172624.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36489", "Nombre":"Castellón/Castelló. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36476", "Nombre":"Ciudad Real. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":510122.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36475", "Nombre":"Ciudad Real. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36474", "Nombre":"Ciudad Real. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5065.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36473", "Nombre":"Ciudad Real. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16638.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36472", "Nombre":"Ciudad Real. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29993.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36471", "Nombre":"Ciudad Real. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":50494.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36470", "Nombre":"Ciudad Real. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76857.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36469", "Nombre":"Ciudad Real. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":115332.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36468", "Nombre":"Ciudad Real. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":93900.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36466", "Nombre":"Ciudad Real. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":121843.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36467", "Nombre":"Ciudad Real. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36465", "Nombre":"Ciudad Real. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36464", "Nombre":"Córdoba. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":792182.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36463", "Nombre":"Córdoba. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36462", "Nombre":"Córdoba. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1729.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36461", "Nombre":"Córdoba. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5366.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36460", "Nombre":"Córdoba. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22013.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36459", "Nombre":"Córdoba. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":74528.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36458", "Nombre":"Córdoba. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":109398.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36457", "Nombre":"Córdoba. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":75980.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36456", "Nombre":"Córdoba. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":179568.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36454", "Nombre":"Córdoba. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36455", "Nombre":"Córdoba. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":323600.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36453", "Nombre":"Córdoba. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36452", "Nombre":"Coruña, A. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1132792.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36451", "Nombre":"Coruña, A. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36450", "Nombre":"Coruña, A. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36449", "Nombre":"Coruña, A. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36448", "Nombre":"Coruña, A. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16730.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36447", "Nombre":"Coruña, A. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":90735.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36446", "Nombre":"Coruña, A. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":236494.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36445", "Nombre":"Coruña, A. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":148855.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36444", "Nombre":"Coruña, A. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":226697.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36442", "Nombre":"Coruña, A. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":168893.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36443", "Nombre":"Coruña, A. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":244388.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36441", "Nombre":"Coruña, A. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36440", "Nombre":"Cuenca. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":211375.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36439", "Nombre":"Cuenca. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2520.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36438", "Nombre":"Cuenca. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28067.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36437", "Nombre":"Cuenca. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25598.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36436", "Nombre":"Cuenca. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26313.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36435", "Nombre":"Cuenca. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28429.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36434", "Nombre":"Cuenca. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":33254.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36433", "Nombre":"Cuenca. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14214.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36432", "Nombre":"Cuenca. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36430", "Nombre":"Cuenca. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":52980.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36431", "Nombre":"Cuenca. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36429", "Nombre":"Cuenca. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36428", "Nombre":"Gipuzkoa. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":694944.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36427", "Nombre":"Gipuzkoa. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":91.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36426", "Nombre":"Gipuzkoa. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6342.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36425", "Nombre":"Gipuzkoa. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5538.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36424", "Nombre":"Gipuzkoa. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20331.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36423", "Nombre":"Gipuzkoa. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":39466.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36422", "Nombre":"Gipuzkoa. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":84064.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36421", "Nombre":"Gipuzkoa. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":185435.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36420", "Nombre":"Gipuzkoa. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":110171.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36418", "Nombre":"Gipuzkoa. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":60416.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36419", "Nombre":"Gipuzkoa. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":183090.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36417", "Nombre":"Gipuzkoa. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36416", "Nombre":"Girona. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":706185.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36415", "Nombre":"Girona. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":182.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36414", "Nombre":"Girona. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23254.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36413", "Nombre":"Girona. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29088.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36412", "Nombre":"Girona. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":43799.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36411", "Nombre":"Girona. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":92900.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36410", "Nombre":"Girona. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":101210.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36409", "Nombre":"Girona. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":106509.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36408", "Nombre":"Girona. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":217057.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36406", "Nombre":"Girona. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":92186.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36407", "Nombre":"Girona. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36405", "Nombre":"Girona. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36404", "Nombre":"Granada. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":884099.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36403", "Nombre":"Granada. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36402", "Nombre":"Granada. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8403.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36401", "Nombre":"Granada. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22493.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36400", "Nombre":"Granada. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":48877.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36399", "Nombre":"Granada. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":115017.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36398", "Nombre":"Granada. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":106878.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36397", "Nombre":"Granada. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":176166.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36396", "Nombre":"Granada. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":111557.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36394", "Nombre":"Granada. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":58501.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36395", "Nombre":"Granada. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":236207.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36393", "Nombre":"Granada. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36392", "Nombre":"Guadalajara. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":224076.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36391", "Nombre":"Guadalajara. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7558.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36390", "Nombre":"Guadalajara. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19106.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36389", "Nombre":"Guadalajara. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8147.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36388", "Nombre":"Guadalajara. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18201.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36387", "Nombre":"Guadalajara. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":33482.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36386", "Nombre":"Guadalajara. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":31502.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36385", "Nombre":"Guadalajara. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36384", "Nombre":"Guadalajara. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28155.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36382", "Nombre":"Guadalajara. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77925.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36383", "Nombre":"Guadalajara. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36381", "Nombre":"Guadalajara. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36380", "Nombre":"Huelva. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":497671.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36379", "Nombre":"Huelva. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":50.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36378", "Nombre":"Huelva. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5144.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36377", "Nombre":"Huelva. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6898.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36376", "Nombre":"Huelva. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15051.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36375", "Nombre":"Huelva. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76737.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36374", "Nombre":"Huelva. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":49409.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36373", "Nombre":"Huelva. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":133336.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36372", "Nombre":"Huelva. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":64873.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36370", "Nombre":"Huelva. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36371", "Nombre":"Huelva. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":146173.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36369", "Nombre":"Huelva. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36368", "Nombre":"Huesca. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":220107.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36367", "Nombre":"Huesca. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":949.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36366", "Nombre":"Huesca. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29624.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36365", "Nombre":"Huesca. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20501.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36364", "Nombre":"Huesca. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26050.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36363", "Nombre":"Huesca. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15850.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36362", "Nombre":"Huesca. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18721.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36361", "Nombre":"Huesca. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":58593.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36360", "Nombre":"Huesca. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":49819.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36358", "Nombre":"Huesca. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36359", "Nombre":"Huesca. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36357", "Nombre":"Huesca. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36356", "Nombre":"Jaén. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":664742.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36355", "Nombre":"Jaén. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36354", "Nombre":"Jaén. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":925.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36353", "Nombre":"Jaén. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":9599.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36352", "Nombre":"Jaén. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27928.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36351", "Nombre":"Jaén. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":107487.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36350", "Nombre":"Jaén. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":97810.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36349", "Nombre":"Jaén. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":123757.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36348", "Nombre":"Jaén. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":119581.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36346", "Nombre":"Jaén. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":61262.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36347", "Nombre":"Jaén. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":116393.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36345", "Nombre":"Jaén. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36344", "Nombre":"León. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":497387.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36343", "Nombre":"León. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":246.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36342", "Nombre":"León. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23203.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36341", "Nombre":"León. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":42593.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36340", "Nombre":"León. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":53672.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36339", "Nombre":"León. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":71230.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36338", "Nombre":"León. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16461.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36337", "Nombre":"León. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":59205.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36336", "Nombre":"León. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28894.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36334", "Nombre":"León. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":66824.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36335", "Nombre":"León. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":135059.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36333", "Nombre":"León. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36332", "Nombre":"Lleida. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":414015.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36331", "Nombre":"Lleida. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":500.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36330", "Nombre":"Lleida. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28328.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36329", "Nombre":"Lleida. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":34055.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36328", "Nombre":"Lleida. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":43862.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36327", "Nombre":"Lleida. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":58661.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36326", "Nombre":"Lleida. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":64210.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36325", "Nombre":"Lleida. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":57085.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36324", "Nombre":"Lleida. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36322", "Nombre":"Lleida. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36323", "Nombre":"Lleida. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":127314.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36321", "Nombre":"Lleida. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36320", "Nombre":"Lugo. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":355176.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36319", "Nombre":"Lugo. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36318", "Nombre":"Lugo. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":222.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36317", "Nombre":"Lugo. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2444.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36316", "Nombre":"Lugo. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27231.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36315", "Nombre":"Lugo. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":112994.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36314", "Nombre":"Lugo. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":54635.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36313", "Nombre":"Lugo. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":63797.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36312", "Nombre":"Lugo. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36310", "Nombre":"Lugo. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":93853.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36311", "Nombre":"Lugo. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36309", "Nombre":"Lugo. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36308", "Nombre":"Madrid. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6081689.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36307", "Nombre":"Madrid. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":248.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36306", "Nombre":"Madrid. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7396.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36305", "Nombre":"Madrid. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15513.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36304", "Nombre":"Madrid. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":31390.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36303", "Nombre":"Madrid. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":93878.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36302", "Nombre":"Madrid. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":217253.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36301", "Nombre":"Madrid. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":200016.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36300", "Nombre":"Madrid. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":416128.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36298", "Nombre":"Madrid. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":642593.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36299", "Nombre":"Madrid. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1324811.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36297", "Nombre":"Madrid. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3132463.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36296", "Nombre":"Málaga. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1517523.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36295", "Nombre":"Málaga. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36294", "Nombre":"Málaga. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4602.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36293", "Nombre":"Málaga. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8505.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36292", "Nombre":"Málaga. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24488.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36291", "Nombre":"Málaga. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":106867.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36290", "Nombre":"Málaga. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":41775.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36289", "Nombre":"Málaga. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":60037.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36288", "Nombre":"Málaga. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":211709.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36286", "Nombre":"Málaga. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":371868.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36287", "Nombre":"Málaga. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":126422.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36285", "Nombre":"Málaga. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":561250.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36272", "Nombre":"Murcia. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1392117.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36271", "Nombre":"Murcia. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36270", "Nombre":"Murcia. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36269", "Nombre":"Murcia. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1617.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36268", "Nombre":"Murcia. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3990.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36267", "Nombre":"Murcia. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12466.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36266", "Nombre":"Murcia. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":54476.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36265", "Nombre":"Murcia. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":206408.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36264", "Nombre":"Murcia. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":334042.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36262", "Nombre":"Murcia. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":148971.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36263", "Nombre":"Murcia. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":630147.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36261", "Nombre":"Murcia. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36260", "Nombre":"Navarra. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":605876.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36259", "Nombre":"Navarra. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2043.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36258", "Nombre":"Navarra. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28108.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36257", "Nombre":"Navarra. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24874.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36256", "Nombre":"Navarra. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":37047.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36255", "Nombre":"Navarra. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":107995.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36254", "Nombre":"Navarra. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":79425.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36253", "Nombre":"Navarra. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76886.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36252", "Nombre":"Navarra. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":54604.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36250", "Nombre":"Navarra. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36251", "Nombre":"Navarra. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":194894.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36249", "Nombre":"Navarra. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36248", "Nombre":"Ourense. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":336926.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36247", "Nombre":"Ourense. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36246", "Nombre":"Ourense. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36245", "Nombre":"Ourense. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7139.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36244", "Nombre":"Ourense. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":67225.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36243", "Nombre":"Ourense. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":71963.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36242", "Nombre":"Ourense. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":31619.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36241", "Nombre":"Ourense. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":51794.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36240", "Nombre":"Ourense. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36238", "Nombre":"Ourense. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36239", "Nombre":"Ourense. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":107186.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36237", "Nombre":"Ourense. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36236", "Nombre":"Palencia. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":173281.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36235", "Nombre":"Palencia. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3364.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36234", "Nombre":"Palencia. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20925.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36233", "Nombre":"Palencia. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":11172.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36232", "Nombre":"Palencia. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":13016.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36231", "Nombre":"Palencia. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15556.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36230", "Nombre":"Palencia. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26962.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36229", "Nombre":"Palencia. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36228", "Nombre":"Palencia. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36226", "Nombre":"Palencia. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82286.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36227", "Nombre":"Palencia. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36225", "Nombre":"Palencia. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36224", "Nombre":"Palmas, Las. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1042131.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36223", "Nombre":"Palmas, Las. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36222", "Nombre":"Palmas, Las. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36221", "Nombre":"Palmas, Las. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":742.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36220", "Nombre":"Palmas, Las. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1300.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36219", "Nombre":"Palmas, Las. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6258.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36218", "Nombre":"Palmas, Las. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":65789.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36217", "Nombre":"Palmas, Las. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":161280.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36216", "Nombre":"Palmas, Las. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":215991.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36214", "Nombre":"Palmas, Las. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":213568.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36215", "Nombre":"Palmas, Las. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":377203.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36213", "Nombre":"Palmas, Las. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36212", "Nombre":"Pontevedra. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":947639.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36211", "Nombre":"Pontevedra. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36210", "Nombre":"Pontevedra. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36209", "Nombre":"Pontevedra. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":755.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36208", "Nombre":"Pontevedra. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1923.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36207", "Nombre":"Pontevedra. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77915.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36206", "Nombre":"Pontevedra. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":95805.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36205", "Nombre":"Pontevedra. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":213064.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36204", "Nombre":"Pontevedra. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":183203.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36202", "Nombre":"Pontevedra. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":80202.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36203", "Nombre":"Pontevedra. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":294772.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36201", "Nombre":"Pontevedra. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36200", "Nombre":"Rioja, La. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":308968.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36199", "Nombre":"Rioja, La. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2375.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36198", "Nombre":"Rioja, La. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20097.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36197", "Nombre":"Rioja, La. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8123.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36196", "Nombre":"Rioja, La. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":13719.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36195", "Nombre":"Rioja, La. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":32376.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36194", "Nombre":"Rioja, La. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":37099.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36193", "Nombre":"Rioja, La. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25545.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36192", "Nombre":"Rioja, La. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23768.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36190", "Nombre":"Rioja, La. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36191", "Nombre":"Rioja, La. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":145866.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36189", "Nombre":"Rioja, La. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36188", "Nombre":"Salamanca. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":351326.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36187", "Nombre":"Salamanca. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3322.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36186", "Nombre":"Salamanca. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":57744.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36185", "Nombre":"Salamanca. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29427.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36184", "Nombre":"Salamanca. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17514.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36183", "Nombre":"Salamanca. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21405.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36182", "Nombre":"Salamanca. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23045.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36181", "Nombre":"Salamanca. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":42948.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36180", "Nombre":"Salamanca. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36178", "Nombre":"Salamanca. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36179", "Nombre":"Salamanca. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":155921.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36177", "Nombre":"Salamanca. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36176", "Nombre":"Santa Cruz de Tenerife. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":983820.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36175", "Nombre":"Santa Cruz de Tenerife. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36174", "Nombre":"Santa Cruz de Tenerife. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36173", "Nombre":"Santa Cruz de Tenerife. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36172", "Nombre":"Santa Cruz de Tenerife. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8861.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36171", "Nombre":"Santa Cruz de Tenerife. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":40218.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36170", "Nombre":"Santa Cruz de Tenerife. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":104682.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36169", "Nombre":"Santa Cruz de Tenerife. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":119333.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36168", "Nombre":"Santa Cruz de Tenerife. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":273149.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36166", "Nombre":"Santa Cruz de Tenerife. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":72328.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36167", "Nombre":"Santa Cruz de Tenerife. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":365249.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36165", "Nombre":"Santa Cruz de Tenerife. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36164", "Nombre":"Segovia. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":159322.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36163", "Nombre":"Segovia. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3273.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36162", "Nombre":"Segovia. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23564.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36161", "Nombre":"Segovia. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17440.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36160", "Nombre":"Segovia. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12655.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36159", "Nombre":"Segovia. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22658.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36158", "Nombre":"Segovia. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23685.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36157", "Nombre":"Segovia. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36156", "Nombre":"Segovia. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36154", "Nombre":"Segovia. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":56047.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36155", "Nombre":"Segovia. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36153", "Nombre":"Segovia. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36152", "Nombre":"Sevilla. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1849268.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36151", "Nombre":"Sevilla. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36150", "Nombre":"Sevilla. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":353.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36149", "Nombre":"Sevilla. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2927.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36148", "Nombre":"Sevilla. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14064.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36147", "Nombre":"Sevilla. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":96522.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36146", "Nombre":"Sevilla. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":208565.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36145", "Nombre":"Sevilla. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":291038.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36144", "Nombre":"Sevilla. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":353001.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36142", "Nombre":"Sevilla. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":66089.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36143", "Nombre":"Sevilla. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":117564.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36141", "Nombre":"Sevilla. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":699145.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36140", "Nombre":"Soria. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":93593.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36139", "Nombre":"Soria. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5324.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36138", "Nombre":"Soria. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12563.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36137", "Nombre":"Soria. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5405.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36136", "Nombre":"Soria. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8876.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36135", "Nombre":"Soria. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12343.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36134", "Nombre":"Soria. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":10877.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36133", "Nombre":"Soria. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36132", "Nombre":"Soria. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":38205.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36130", "Nombre":"Soria. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36131", "Nombre":"Soria. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36129", "Nombre":"Soria. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36128", "Nombre":"Tarragona. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":757795.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36127", "Nombre":"Tarragona. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":324.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36126", "Nombre":"Tarragona. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15942.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36125", "Nombre":"Tarragona. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25987.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36124", "Nombre":"Tarragona. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":40550.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36123", "Nombre":"Tarragona. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":86816.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36122", "Nombre":"Tarragona. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82951.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36121", "Nombre":"Tarragona. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":99726.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36120", "Nombre":"Tarragona. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":166501.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36118", "Nombre":"Tarragona. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36119", "Nombre":"Tarragona. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":238998.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36117", "Nombre":"Tarragona. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36116", "Nombre":"Teruel. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":144046.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36115", "Nombre":"Teruel. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4234.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36114", "Nombre":"Teruel. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24633.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36113", "Nombre":"Teruel. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17776.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36112", "Nombre":"Teruel. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":14047.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36111", "Nombre":"Teruel. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25377.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36110", "Nombre":"Teruel. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8156.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36109", "Nombre":"Teruel. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":15587.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36108", "Nombre":"Teruel. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":34236.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36106", "Nombre":"Teruel. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36107", "Nombre":"Teruel. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36105", "Nombre":"Teruel. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36104", "Nombre":"Toledo. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":639621.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36103", "Nombre":"Toledo. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":152.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36102", "Nombre":"Toledo. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":13573.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36101", "Nombre":"Toledo. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":30795.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36100", "Nombre":"Toledo. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":40103.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36099", "Nombre":"Toledo. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":203037.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36098", "Nombre":"Toledo. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":81641.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36097", "Nombre":"Toledo. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":106153.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36096", "Nombre":"Toledo. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36094", "Nombre":"Toledo. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":164167.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36095", "Nombre":"Toledo. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36093", "Nombre":"Toledo. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36092", "Nombre":"Valencia/València. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2486483.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36091", "Nombre":"Valencia/València. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":132.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36090", "Nombre":"Valencia/València. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12638.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36089", "Nombre":"Valencia/València. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28256.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36088", "Nombre":"Valencia/València. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70107.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36087", "Nombre":"Valencia/València. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":176213.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36086", "Nombre":"Valencia/València. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":188278.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36085", "Nombre":"Valencia/València. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":324565.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36084", "Nombre":"Valencia/València. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":613686.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36082", "Nombre":"Valencia/València. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":274954.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36083", "Nombre":"Valencia/València. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36081", "Nombre":"Valencia/València. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":797654.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36080", "Nombre":"Valladolid. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":521661.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36079", "Nombre":"Valladolid. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2678.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36078", "Nombre":"Valladolid. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28096.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36077", "Nombre":"Valladolid. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":12269.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36076", "Nombre":"Valladolid. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27117.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36075", "Nombre":"Valladolid. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":42107.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36074", "Nombre":"Valladolid. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":50784.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36073", "Nombre":"Valladolid. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36072", "Nombre":"Valladolid. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":42046.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36070", "Nombre":"Valladolid. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36071", "Nombre":"Valladolid. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":316564.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36069", "Nombre":"Valladolid. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36068", "Nombre":"Zamora. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":197237.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36067", "Nombre":"Zamora. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":1281.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36066", "Nombre":"Zamora. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":45882.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36065", "Nombre":"Zamora. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28134.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36064", "Nombre":"Zamora. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24975.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36063", "Nombre":"Zamora. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2345.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36062", "Nombre":"Zamora. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":9738.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36061", "Nombre":"Zamora. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18744.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36060", "Nombre":"Zamora. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36058", "Nombre":"Zamora. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":66138.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36059", "Nombre":"Zamora. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36057", "Nombre":"Zamora. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36056", "Nombre":"Zaragoza. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":932502.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36055", "Nombre":"Zaragoza. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4025.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36054", "Nombre":"Zaragoza. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":32204.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36053", "Nombre":"Zaragoza. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24390.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36052", "Nombre":"Zaragoza. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":33781.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36051", "Nombre":"Zaragoza. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82374.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36050", "Nombre":"Zaragoza. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":36460.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36049", "Nombre":"Zaragoza. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":43838.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36048", "Nombre":"Zaragoza. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21040.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36046", "Nombre":"Zaragoza. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36047", "Nombre":"Zaragoza. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36045", "Nombre":"Zaragoza. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":654390.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36488", "Nombre":"Ceuta. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76603.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36487", "Nombre":"Ceuta. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36486", "Nombre":"Ceuta. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36485", "Nombre":"Ceuta. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36484", "Nombre":"Ceuta. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36483", "Nombre":"Ceuta. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36482", "Nombre":"Ceuta. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36481", "Nombre":"Ceuta. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36480", "Nombre":"Ceuta. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36478", "Nombre":"Ceuta. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76603.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36479", "Nombre":"Ceuta. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36477", "Nombre":"Ceuta. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36284", "Nombre":"Melilla. Total. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":69440.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36283", "Nombre":"Melilla. Menos de 101. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36282", "Nombre":"Melilla. De 101 a 500. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36281", "Nombre":"Melilla. De 501 a 1.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36280", "Nombre":"Melilla. De 1.001 a 2.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36279", "Nombre":"Melilla. De 2.001 a 5.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36278", "Nombre":"Melilla. De 5.001 a 10.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36277", "Nombre":"Melilla. De 10.001 a 20.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36276", "Nombre":"Melilla. De 20.001 a 50.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36274", "Nombre":"Melilla. De 50.001 a 100.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":69440.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36275", "Nombre":"Melilla. De 100.001 a 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+,{"COD":"DPOP36273", "Nombre":"Melilla. Más de 500.000. Personas. Total. ", "FK_Unidad":3, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":0.0, "Secreto":false}
+]
+}
+]

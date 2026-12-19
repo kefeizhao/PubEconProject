@@ -1,0 +1,568 @@
+[{"COD":"CRE47377", "Nombre":"Total Nacional. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23820.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47441", "Nombre":"Total Nacional. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":100.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47505", "Nombre":"Total Nacional. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47376", "Nombre":"Andalucía. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18504.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47440", "Nombre":"Andalucía. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47504", "Nombre":"Andalucía. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47357", "Nombre":"Almería. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21034.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47421", "Nombre":"Almería. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":88.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47485", "Nombre":"Almería. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47356", "Nombre":"Cádiz. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18149.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47420", "Nombre":"Cádiz. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47484", "Nombre":"Cádiz. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47355", "Nombre":"Córdoba. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17401.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47419", "Nombre":"Córdoba. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":73.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47483", "Nombre":"Córdoba. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47354", "Nombre":"Granada. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17286.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47418", "Nombre":"Granada. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":72.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47482", "Nombre":"Granada. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47353", "Nombre":"Huelva. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18331.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47417", "Nombre":"Huelva. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47481", "Nombre":"Huelva. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47352", "Nombre":"Jaén. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16530.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47416", "Nombre":"Jaén. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":69.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47480", "Nombre":"Jaén. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47351", "Nombre":"Málaga. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18316.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47415", "Nombre":"Málaga. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47479", "Nombre":"Málaga. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47350", "Nombre":"Sevilla. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19814.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47414", "Nombre":"Sevilla. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":83.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47478", "Nombre":"Sevilla. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47375", "Nombre":"Aragón. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26080.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47439", "Nombre":"Aragón. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":109.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47503", "Nombre":"Aragón. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47349", "Nombre":"Huesca. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25828.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47413", "Nombre":"Huesca. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":108.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47477", "Nombre":"Huesca. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":9.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47348", "Nombre":"Teruel. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24955.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47412", "Nombre":"Teruel. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":104.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47476", "Nombre":"Teruel. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47347", "Nombre":"Zaragoza. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26312.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47411", "Nombre":"Zaragoza. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":110.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47475", "Nombre":"Zaragoza. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47374", "Nombre":"Asturias, Principado de. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21416.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47438", "Nombre":"Asturias, Principado de. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":89.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47502", "Nombre":"Asturias, Principado de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47373", "Nombre":"Balears, Illes. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":26092.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47437", "Nombre":"Balears, Illes. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":109.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47501", "Nombre":"Balears, Illes. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47372", "Nombre":"Canarias. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20276.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47436", "Nombre":"Canarias. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":85.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47500", "Nombre":"Canarias. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47346", "Nombre":"Palmas, Las. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20021.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47410", "Nombre":"Palmas, Las. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":84.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47474", "Nombre":"Palmas, Las. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47345", "Nombre":"Santa Cruz de Tenerife. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20554.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47409", "Nombre":"Santa Cruz de Tenerife. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":86.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47473", "Nombre":"Santa Cruz de Tenerife. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47371", "Nombre":"Cantabria. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22423.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47435", "Nombre":"Cantabria. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":94.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47499", "Nombre":"Cantabria. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47370", "Nombre":"Castilla y León. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21805.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47434", "Nombre":"Castilla y León. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":91.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47498", "Nombre":"Castilla y León. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47344", "Nombre":"Ávila. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18203.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47408", "Nombre":"Ávila. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47472", "Nombre":"Ávila. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47343", "Nombre":"Burgos. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25952.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47407", "Nombre":"Burgos. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":109.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47471", "Nombre":"Burgos. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47342", "Nombre":"León. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20032.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47406", "Nombre":"León. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":84.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47470", "Nombre":"León. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47341", "Nombre":"Palencia. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":24196.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47405", "Nombre":"Palencia. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":101.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47469", "Nombre":"Palencia. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":9.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47340", "Nombre":"Salamanca. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19022.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47404", "Nombre":"Salamanca. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":79.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47468", "Nombre":"Salamanca. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47339", "Nombre":"Segovia. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22808.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47403", "Nombre":"Segovia. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":95.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47467", "Nombre":"Segovia. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47338", "Nombre":"Soria. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22897.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47402", "Nombre":"Soria. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":96.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47466", "Nombre":"Soria. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47337", "Nombre":"Valladolid. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23792.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47401", "Nombre":"Valladolid. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":99.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47465", "Nombre":"Valladolid. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47336", "Nombre":"Zamora. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17805.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47400", "Nombre":"Zamora. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":74.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47464", "Nombre":"Zamora. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47369", "Nombre":"Castilla - La Mancha. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19578.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47433", "Nombre":"Castilla - La Mancha. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47497", "Nombre":"Castilla - La Mancha. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47335", "Nombre":"Albacete. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18122.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47399", "Nombre":"Albacete. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":76.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47463", "Nombre":"Albacete. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47334", "Nombre":"Ciudad Real. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19950.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47398", "Nombre":"Ciudad Real. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":83.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47462", "Nombre":"Ciudad Real. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47333", "Nombre":"Cuenca. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19812.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47397", "Nombre":"Cuenca. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":83.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47461", "Nombre":"Cuenca. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47332", "Nombre":"Guadalajara. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20539.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47396", "Nombre":"Guadalajara. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":86.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47460", "Nombre":"Guadalajara. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47331", "Nombre":"Toledo. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19742.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47395", "Nombre":"Toledo. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47459", "Nombre":"Toledo. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47368", "Nombre":"Cataluña. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28033.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47432", "Nombre":"Cataluña. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":117.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47496", "Nombre":"Cataluña. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47330", "Nombre":"Barcelona. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28112.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47394", "Nombre":"Barcelona. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":118.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47458", "Nombre":"Barcelona. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47329", "Nombre":"Girona. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":28130.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47393", "Nombre":"Girona. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":118.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47457", "Nombre":"Girona. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47328", "Nombre":"Lleida. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27890.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47392", "Nombre":"Lleida. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":117.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47456", "Nombre":"Lleida. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47327", "Nombre":"Tarragona. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27469.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47391", "Nombre":"Tarragona. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":115.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47455", "Nombre":"Tarragona. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":3.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47367", "Nombre":"Comunitat Valenciana. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21537.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47431", "Nombre":"Comunitat Valenciana. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":90.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47495", "Nombre":"Comunitat Valenciana. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47326", "Nombre":"Alicante/Alacant. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19313.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47390", "Nombre":"Alicante/Alacant. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":81.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47454", "Nombre":"Alicante/Alacant. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47325", "Nombre":"Castellón/Castelló. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":23807.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47389", "Nombre":"Castellón/Castelló. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":99.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47453", "Nombre":"Castellón/Castelló. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":-0.8, "Secreto":false}
+]
+}
+,{"COD":"CRE47324", "Nombre":"Valencia/València. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":22610.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47388", "Nombre":"Valencia/València. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":94.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47452", "Nombre":"Valencia/València. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47366", "Nombre":"Extremadura. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16704.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47430", "Nombre":"Extremadura. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70.1, "Secreto":false}
+]
+}
+,{"COD":"CRE47494", "Nombre":"Extremadura. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47323", "Nombre":"Badajoz. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16723.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47387", "Nombre":"Badajoz. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47451", "Nombre":"Badajoz. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47322", "Nombre":"Cáceres. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":16673.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47386", "Nombre":"Cáceres. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":70.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47450", "Nombre":"Cáceres. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47365", "Nombre":"Galicia. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20387.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47429", "Nombre":"Galicia. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":85.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47493", "Nombre":"Galicia. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47321", "Nombre":"Coruña, A. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":21260.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47385", "Nombre":"Coruña, A. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":89.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47449", "Nombre":"Coruña, A. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":8.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47320", "Nombre":"Lugo. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19592.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47384", "Nombre":"Lugo. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":82.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47448", "Nombre":"Lugo. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47319", "Nombre":"Ourense. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":17981.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47383", "Nombre":"Ourense. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":75.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47447", "Nombre":"Ourense. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47318", "Nombre":"Pontevedra. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20494.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47382", "Nombre":"Pontevedra. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":86.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47446", "Nombre":"Pontevedra. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47364", "Nombre":"Madrid, Comunidad de. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":31555.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47428", "Nombre":"Madrid, Comunidad de. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":132.5, "Secreto":false}
+]
+}
+,{"COD":"CRE47492", "Nombre":"Madrid, Comunidad de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47363", "Nombre":"Murcia, Región de. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":20228.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47427", "Nombre":"Murcia, Región de. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":84.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47491", "Nombre":"Murcia, Región de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47362", "Nombre":"Navarra, Comunidad Foral de. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29307.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47426", "Nombre":"Navarra, Comunidad Foral de. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":123.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47490", "Nombre":"Navarra, Comunidad Foral de. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47361", "Nombre":"País Vasco. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":29700.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47425", "Nombre":"País Vasco. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":124.7, "Secreto":false}
+]
+}
+,{"COD":"CRE47489", "Nombre":"País Vasco. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.9, "Secreto":false}
+]
+}
+,{"COD":"CRE47317", "Nombre":"Araba/Álava. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":35813.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47381", "Nombre":"Araba/Álava. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":150.3, "Secreto":false}
+]
+}
+,{"COD":"CRE47445", "Nombre":"Araba/Álava. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":7.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47316", "Nombre":"Bizkaia. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":27546.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47380", "Nombre":"Bizkaia. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":115.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47444", "Nombre":"Bizkaia. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.4, "Secreto":false}
+]
+}
+,{"COD":"CRE47315", "Nombre":"Gipuzkoa. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":30538.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47379", "Nombre":"Gipuzkoa. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":128.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47443", "Nombre":"Gipuzkoa. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":6.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47360", "Nombre":"Rioja, La. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":25488.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47424", "Nombre":"Rioja, La. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":107.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47488", "Nombre":"Rioja, La. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":4.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47359", "Nombre":"Ceuta. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":19051.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47423", "Nombre":"Ceuta. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":80.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47487", "Nombre":"Ceuta. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":5.2, "Secreto":false}
+]
+}
+,{"COD":"CRE47358", "Nombre":"Melilla. Dato base. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":7, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":18495.0, "Secreto":false}
+]
+}
+,{"COD":"CRE47422", "Nombre":"Melilla. Índice. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":133, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":77.6, "Secreto":false}
+]
+}
+,{"COD":"CRE47486", "Nombre":"Melilla. Tasa de Variación Interanual. Producto interior bruto a precios de mercado per capita. Precios corrientes. ", "FK_Unidad":101, "FK_Escala":1, "Data":[{"Fecha":1167606000000, "FK_TipoDato":1, "FK_Periodo":28, "Anyo":2007, "Valor":2.4, "Secreto":false}
+]
+}
+]

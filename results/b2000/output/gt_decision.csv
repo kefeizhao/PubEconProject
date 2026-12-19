@@ -1,0 +1,32 @@
+item,value
+feminismo: communities with a usable series,11
+feminismo: analysed (1 = at least 12 usable),0
+feminismo: share of half-rise months in Jul 2018 - Jun 2019,
+feminismo: median half-rise month (none),
+"feminismo: rose around the end of 2018 (1 yes, 0 no)",
+Vox: communities with a usable series,16
+Vox: analysed (1 = at least 12 usable),1
+Vox: share of half-rise months in Jul 2018 - Jun 2019,1
+Vox: median half-rise month (2018m10),705
+"Vox: rose around the end of 2018 (1 yes, 0 no)",1
+violencia de género: communities with a usable series,6
+violencia de género: analysed (1 = at least 12 usable),0
+violencia de género: share of half-rise months in Jul 2018 - Jun 2019,
+violencia de género: median half-rise month (none),
+"violencia de género: rose around the end of 2018 (1 yes, 0 no)",
+denuncias falsas: communities with a usable series,0
+denuncias falsas: analysed (1 = at least 12 usable),0
+denuncias falsas: share of half-rise months in Jul 2018 - Jun 2019,
+denuncias falsas: median half-rise month (none),
+"denuncias falsas: rose around the end of 2018 (1 yes, 0 no)",
+order: communities usable for feminismo and Vox,0
+order: median of feminismo minus Vox half-rise month (months),
+order: share with feminismo earlier,
+order: share with Vox earlier,
+"order (1 feminismo first, -1 Vox first, 0 no clear order)",
+"B main (feminismo, w1): communities",0
+B main: Spearman rho,
+"B main: permutation p, two-sided",
+B main: reliability of the change in the gap,
+B main: WLS slope (not used in the reading),
+"B main reading (1 link, -1 opposite, 0 none detected, 9 uninformative)",

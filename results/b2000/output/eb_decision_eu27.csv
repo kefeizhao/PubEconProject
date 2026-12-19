@@ -1,0 +1,16 @@
+item,value
+young respondents in the main model,36772
+countries (clusters),27
+g0 (2010-16 gradient),.1791139068819335
+g0 wild p,.0514051405140514
+theta (2021-25 minus 2010-16),-.2562096410707753
+theta 95% low,-.5277781692871574
+theta 95% high,.0153588871456067
+theta wild p,.073007300730073
+wild p of theta = -0.2,.6700670067006701
+Q2 supported (1 = yes),0
+Q2 rejected (1 = yes),0
+panel delta (per 10 pp daily use at 18-29),-.0214497967418562
+panel delta se,.0359796564476034
+panel delta wild p,.5518551855185518
+panel cells,351

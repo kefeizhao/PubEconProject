@@ -1,0 +1,102 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2009/logs/20_ext_cohort_rule.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:38:46
+==== 20_ext_cohort_rule ====  19 Dec 2026 05:38:46
+
+. *==============================================================================
+. * 20_ext_cohort_rule.do -- the 19-30 sample without the cohorts whose teen years fell
+. *                          entirely after 2016
+. *
+. * Cohorts whose teen years fell entirely after 2016 are not used as unexposed controls.
+. * The 19-30 sample of 10_main keeps them (born 2004-07, W_c = 0, interviewed 2023-26).
+. * Here they are dropped; everything else is as in 10_main and 15_describe (same model,
+. * fixed effects, clusters, AR sets, whole-gap benchmark).
+. * Output: $SO/ext_cohort_rule.csv (one row per sample: pre, bar, pool)
+. *==============================================================================
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 19, 30) & cohort_modal <= 2003
+(629,920 observations deleted)
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. 
+. tempname H
+
+. postfile `H' str6 sample N F b se p ar_lo ar_hi rf_b rf_se ols_b ols_se gap Ebar bstar mde80 power bound ///
+>     using "$SO/ext_cohort_rule.dta", replace
+
+. foreach smp in pre bar pool {
+  2.     if "`smp'" == "pre"  local cond "source == 1"
+  3.     if "`smp'" == "bar"  local cond "source == 2"
+  4.     if "`smp'" == "pool" local cond "inlist(source, 1, 2)"
+  5.     ivfe ideol D_modal Z_modal if `cond', fe(`FE') cluster(prov) ar arlo(-1.5) arhi(1.5) arstep(0.001)
+  6.     local N = r(N)
+  7.     local F = r(F)
+  8.     local b = r(b)
+  9.     local se = r(se)
+ 10.     local p = r(p)
+ 11.     local lo = r(ar_lo)
+ 12.     local up = r(ar_hi)
+ 13.     local rfb = r(rf_b)
+ 14.     local rfse = r(rf_se)
+ 15.     local olsb = r(ols_b)
+ 16.     local olsse = r(ols_se)
+ 17.     local ok "`cond' & !missing(ideol, D_modal, Z_modal, prov)"
+ 18.     quietly summarize ideol if `ok' & female == 1
+ 19.     local mf = r(mean)
+ 20.     quietly summarize ideol if `ok' & female == 0
+ 21.     local mm = r(mean)
+ 22.     quietly summarize E_modal if `ok'
+ 23.     local Eb = r(mean)
+ 24.     local bs = (`mf' - `mm') / `Eb'
+ 25.     local mde = (invnormal(0.975) + invnormal(0.80)) * `se'
+ 26.     local pw = normal(abs(`bs') / `se' - invnormal(0.975)) + normal(-abs(`bs') / `se' - invnormal(0.975))
+ 27.     local bd = abs(`lo') / abs(`bs')
+ 28.     post `H' ("`smp'") (`N') (`F') (`b') (`se') (`p') (`lo') (`up') (`rfb') (`rfse') (`olsb') (`olsse') ///
+>         (`mf' - `mm') (`Eb') (`bs') (`mde') (`pw') (`bd')
+ 29.     display as result "`smp' 19-30, cohorts <= 2003: N=`N'  2SLS " %7.4f `b' " (" %6.4f `se' ")  F=" %5.1f `F' //
+> /
+>         "  AR [" %6.3f `lo' ", " %6.3f `up' "]  beta*=" %7.4f `bs' "  bound=" %5.3f `bd'
+ 30. }
+pre 19-30, cohorts <= 2003: N=20619  2SLS -0.0043 (0.0456)  F= 44.0  AR [-0.103,  0.088]  beta*=-0.1643  bound=0.627
+bar 19-30, cohorts <= 2003: N=68240  2SLS  0.0013 (0.0259)  F= 36.5  AR [-0.050,  0.059]  beta*=-0.1317  bound=0.380
+pool 19-30, cohorts <= 2003: N=88883  2SLS -0.0037 (0.0232)  F= 39.5  AR [-0.052,  0.046]  beta*=-0.1391  bound=0.374
+
+. postclose `H'
+
+. use "$SO/ext_cohort_rule.dta", clear
+
+. export delimited using "$SO/ext_cohort_rule.csv", replace
+file <package>/results/b2009/output/ext_cohort_rule.csv saved
+
+. list, noobs abbreviate(8)
+
+  +----------------------------------------------------------------------------------------------------------------+
+  | sample |     N |        F |         b |       se |        p | ar_lo | ar_hi |      rf_b |    rf_se |     ols_b |
+  |    pre | 20619 | 43.96798 | -.0043444 |  .045574 | .9244447 | -.103 |  .088 | -.0016013 | .0167732 | -.0083735 |
+  |----------------------------------------------------------------------------------------------------------------|
+  |     ols_se   |         gap    |       Ebar    |       bstar    |      mde80    |      power    |      bound    |
+  |   .0238993   |   -.4042995    |    2.46079    |   -.1642966    |   .1276796    |   .9500239    |   .6269148    |
+  +----------------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------------+
+  | sample |     N |        F |         b |       se |        p | ar_lo | ar_hi |      rf_b |    rf_se |     ols_b |
+  |    bar | 68240 | 36.52399 |  .0013169 | .0258823 | .9596273 |  -.05 |  .059 |  .0004538 | .0089071 |  .0181858 |
+  |----------------------------------------------------------------------------------------------------------------|
+  |     ols_se   |         gap    |       Ebar    |       bstar    |      mde80    |      power    |      bound    |
+  |   .0133816   |   -.3391578    |   2.574692    |   -.1317275    |   .0725114    |   .9991245    |   .3795714    |
+  +----------------------------------------------------------------------------------------------------------------+
+
+  +----------------------------------------------------------------------------------------------------------------+
+  | sample |     N |        F |         b |       se |        p | ar_lo | ar_hi |      rf_b |    rf_se |     ols_b |
+  |   pool | 88883 | 39.48114 | -.0037143 | .0231582 | .8732338 | -.052 |  .046 | -.0013066 | .0081582 |  .0099163 |
+  |----------------------------------------------------------------------------------------------------------------|
+  |     ols_se   |         gap    |       Ebar    |       bstar    |      mde80    |      power    |      bound    |
+  |    .010287   |   -.3543907    |   2.548256    |   -.1390719    |   .0648798    |   .9999739    |   .3739074    |
+  +----------------------------------------------------------------------------------------------------------------+
+
+. 
+end of do-file

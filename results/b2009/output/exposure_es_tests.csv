@@ -1,0 +1,17 @@
+thr,est,name,b,se,p,n
+5,twfe,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.0570417582652116,88540
+5,twfe,"pre-event k <= -2 jointly zero, wild cluster bootstrap",,,.1621621621621622,88540
+5,twfe,mean of k = 0-5 (1-6 teen years),-.1373802938594646,.1065548973194032,.2033499268144135,88540
+5,twfe,"slope across k = 0-5, per teen year",-.0184100055262552,.0253289153592414,.470783801735379,88540
+5,twfe,k >= 6 (arrived before 13),-.2371188270930646,.198562068649914,.238156636738698,88540
+10,twfe,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.0193727170005356,88540
+10,twfe,"pre-event k <= -2 jointly zero, wild cluster bootstrap",,,.1031031031031031,88540
+10,twfe,mean of k = 0-5 (1-6 teen years),-.0220661997034584,.1033094298603441,.8317505117669783,88540
+10,twfe,"slope across k = 0-5, per teen year",-.0282097544600693,.0319658812610093,.3818177580617947,88540
+10,twfe,k >= 6 (arrived before 13),.0729260965221086,.2296365972165026,.7521591678496427,88540
+5,iw,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.8039810270252143,68743
+5,iw,mean of k = 0-5 (1-6 teen years),.1338047619527599,.1669519754615665,.4267368954604668,68743
+5,iw,control: arrival in 2016 or later; cohorts up to 1997,,,,68743
+10,iw,"pre-event k <= -2 jointly zero, cluster-robust Wald",,,.0063814745568719,77098
+10,iw,mean of k = 0-5 (1-6 teen years),-.497402305988526,.1632335638115086,.0037154459746529,77098
+10,iw,control: arrival in 2018 or later; cohorts up to 1999,,,,77098

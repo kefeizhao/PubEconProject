@@ -1,0 +1,90 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/10_main.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:42:22
+==== 10_main ====  19 Dec 2026 05:42:22
+
+. *==============================================================================
+. * 10_main.do -- first stage, reduced form, 2SLS, OLS and Anderson-Rubin sets
+. *
+. * Y = left-right self-placement (1-10); D = Female x E_pc; Z = Female x C_p x W_c
+. * Fixed effects: province x cohort, province x sex, cohort x sex, province x year,
+. * survey x sex. Clusters: 50 provinces.
+. * Samples:  pre  = 8 CIS pre-election surveys (2008-2026)
+. *           bar  = 185 FID barometers (2009-2026)
+. *           pool = both
+. * Specs:    main = ages 19-24, cohorts with W_c > 0
+. *           Population: cohorts exposed as teenagers (W_c > 0, born 1992-2003). No unexposed
+. *           comparison group: identification is within the exposed population.
+. *           main = ages 19-24, W_c > 0
+. *           b25  = ages 25-30, W_c > 0 (the same population later in life)
+. *           ext  = ages 19-30, W_c > 0 (both)
+. * Output: $SO/main_results.csv
+. *==============================================================================
+. use "$SD/analysis.dta", clear
+
+. keep if inlist(source, 1, 2) & inrange(age, 19, 30) & cohort_modal <= 2003
+(818,515 observations deleted)
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. 
+. tempname H
+
+. postfile `H' str6 sample str6 spec N G kfe b se p fs_b fs_se F rf_b rf_se rf_p ols_b ols_se ymean ar_lo ar_hi ar_clo
+> sed ///
+>     using "$SO/main_results.dta", replace
+
+. foreach smp in pre bar pool {
+  2.     if "`smp'" == "pre"  local cond "source == 1"
+  3.     if "`smp'" == "bar"  local cond "source == 2"
+  4.     if "`smp'" == "pool" local cond "inlist(source, 1, 2)"
+  5.     foreach spec in main b25 ext {
+  6.         if "`spec'" == "main" local s2 "inrange(age, 19, 24) & W_modal > 0"
+  7.         if "`spec'" == "b25"  local s2 "inrange(age, 25, 30) & W_modal > 0"
+  8.         if "`spec'" == "ext"  local s2 "inrange(age, 19, 30) & W_modal > 0"
+  9.         ivfe ideol D_modal Z_modal if `cond' & `s2', fe(`FE') cluster(prov) ar arlo(-1.5) arhi(1.5) arstep(0.001)
+ 10.         post `H' ("`smp'") ("`spec'") (r(N)) (r(G)) (r(kfe)) (r(b)) (r(se)) (r(p)) (r(fs_b)) (r(fs_se)) (r(F)) //
+> /
+>             (r(rf_b)) (r(rf_se)) (r(rf_p)) (r(ols_b)) (r(ols_se)) (r(ymean)) (r(ar_lo)) (r(ar_hi)) (r(ar_closed))
+ 11.         display as result "`smp' `spec': N=" r(N) "  2SLS " %7.4f r(b) " (" %6.4f r(se) ")  F=" %5.1f r(F) ///
+>             "  RF " %7.4f r(rf_b) " (" %6.4f r(rf_se) ")  AR [" %6.3f r(ar_lo) ", " %6.3f r(ar_hi) "]"
+ 12.     }
+ 13. }
+pre main: N=5838  2SLS -0.0563 (0.0974)  F= 52.6  RF -0.0213 (0.0363)  AR [-0.273,  0.134]
+pre b25: N=5713  2SLS -0.0713 (0.1217)  F= 32.9  RF -0.0257 (0.0436)  AR [-0.344,  0.177]
+pre ext: N=11570  2SLS -0.0459 (0.0732)  F= 43.2  RF -0.0170 (0.0268)  AR [-0.209,  0.099]
+bar main: N=20172  2SLS  0.0675 (0.0624)  F= 42.3  RF  0.0241 (0.0219)  AR [-0.056,  0.207]
+bar b25: N=17210  2SLS -0.0388 (0.0667)  F= 26.9  RF -0.0128 (0.0217)  AR [-0.196,  0.095]
+bar ext: N=37419  2SLS  0.0182 (0.0396)  F= 37.5  RF  0.0064 (0.0140)  AR [-0.066,  0.101]
+pool main: N=26051  2SLS  0.0494 (0.0442)  F= 45.3  RF  0.0179 (0.0159)  AR [-0.040,  0.145]
+pool b25: N=22946  2SLS -0.0579 (0.0524)  F= 30.6  RF -0.0198 (0.0172)  AR [-0.183,  0.043]
+pool ext: N=49010  2SLS -0.0009 (0.0329)  F= 40.0  RF -0.0003 (0.0118)  AR [-0.074,  0.065]
+
+. postclose `H'
+
+. use "$SO/main_results.dta", clear
+
+. export delimited using "$SO/main_results.csv", replace
+file <package>/results/b2000/output/main_results.csv saved
+
+. list sample spec N b se F ar_lo ar_hi, noobs abbreviate(12)
+
+  +-------------------------------------------------------------------------+
+  | sample   spec       N           b         se          F   ar_lo   ar_hi |
+  |-------------------------------------------------------------------------|
+  |    pre   main    5838    -.056319   .0973818   52.61303   -.273    .134 |
+  |    pre    b25    5713   -.0713031   .1216563   32.94407   -.344    .177 |
+  |    pre    ext   11570    -.045931   .0732308   43.23944   -.209    .099 |
+  |    bar   main   20172    .0674735   .0624273   42.33619   -.056    .207 |
+  |    bar    b25   17210   -.0387881   .0667383   26.94731   -.196    .095 |
+  |-------------------------------------------------------------------------|
+  |    bar    ext   37419     .018235   .0395607   37.45482   -.066    .101 |
+  |   pool   main   26051    .0494213   .0441979   45.30561    -.04    .145 |
+  |   pool    b25   22946   -.0579439   .0524355   30.55433   -.183    .043 |
+  |   pool    ext   49010   -.0009239   .0329492   40.04148   -.074    .065 |
+  +-------------------------------------------------------------------------+
+
+. 
+end of do-file

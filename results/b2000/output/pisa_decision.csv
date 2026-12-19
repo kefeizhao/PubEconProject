@@ -1,0 +1,23 @@
+item,value
+"minutes 2015, girls",238.1686836101182
+"minutes 2018, girls",251.76039343361
+"Delta, girls",13.59170982349181
+"minutes 2015, boys",216.908783475441
+"minutes 2018, boys",239.4142233694017
+"Delta, boys",22.5054398939607
+"b per teen year, girls",-1.001806667163331
+"wild p, girls",.0101010101010101
+"3b, girls",-3.005420001489993
+"3b 95% low, girls",-5.600400944265664
+"3b 95% high, girls",-.410439058714322
+"wild p of 3b = Delta, girls",.0002000200020002
+"b per teen year, boys",-.8075134434915261
+"wild p, boys",.2751275127512751
+"3b, boys",-2.422540330474578
+"3b 95% low, boys",-6.419757810286659
+"3b 95% high, boys",1.574677149337502
+"wild p of 3b = Delta, boys",.0002000200020002
+PISA P1 (1 = yes),0
+PISA P0 (1 = yes),0
+T1 P1 (1 = yes),0
+T1 P0 (1 = yes),0

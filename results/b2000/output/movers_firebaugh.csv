@@ -1,0 +1,7 @@
+item,b,se,p
+actual change in the 19-30 gap (women minus men),-.7476194074777128,.047696519035712,5.10861496704e-38
+within-cohort change (b_T x change in mean date),-.3873657942268792,.066029413324808,1.56183641351e-08
+cohort replacement (b_C x change in mean birth year),-.1768372425784523,.0651173012397538,.0071230155266654
+linear model total (within + replacement),-.5642030368053315,,
+"change in mean interview date, women / men (years)",16.99563763659694,17.07264805859904,
+"change in mean birth year, women / men",16.75499122540396,16.94940055109896,

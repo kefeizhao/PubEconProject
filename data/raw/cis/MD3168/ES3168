@@ -1,0 +1,1277 @@
+DATA LIST FILE= 'DA3168'
+/ESTU 1-4 CUES 5-9 CCAA 10-11 PROV 12-13 MUN 14-16 TAMUNI 17 CAPITAL 18 DISTR 19-20 SECCION 21-23
+ENTREV 24-27 P0 28 P0A 29-31 P1 32 P2 33 P3 34 P4 35 P5 36 P6 37 P701 38-39 P702 40-41 P703 42-43
+P801 44-45 P802 46-47 P803 48-49 P901 50 P902 51 P903 52 P1001 53 P1002 54 P1003 55 P1004 56
+P1005 57 P1006 58 P11 59 P1201 60 P1202 61 P1203 62 P1204 63 P1205 64 P1206 65 P13 66 P14 67
+P15 68 P1601 69 P1602 70 P1603 71 P1604 72 P1605 73 P1606 74 P1607 75 P1608 76 P1609 77 P1610 78
+P1611 79 P1612 80 P1613 81 P1614 82 P17 83 P17A01 84 P17A02 85 P17A03 86 P17A04 87 P17A05 88
+P17A06 89 P17A07 90 P17A08 91 P1801 92-93 P1802 94-95 P19 96 P2001 97 P2002 98 P21 99 P21A 100
+P21B01 101 P21B02 102 P21B03 103 P21B04 104 P21B05 105 P21B06 106 P21B07 107 P21C01 108 P21C02 109
+P21C03 110 P21C04 111 P21C05 112 P21C06 113 P21C07 114 P21C08 115 P21C09 116 P21C10 117 P21C11 118
+P21C12 119 P21C13 120 P21C14 121 P21C15 122 P21C16 123 P21C17 124 P21C18 125 P21C19 126 P21C20 127
+P21D 128 P21E01 129 P21E02 130 P21E03 131 P21F01 132 P21F02 133 P21F03 134 P21F04 135 P21F05 136
+P21F06 137 P21F07 138 P21F08 139 P21F09 140 P21F10 141 P21F11 142 P21F12 143 P21G01 144 P21G02 145
+P21G03 146 P21G04 147 P21H 148 P21I 149 P21J01 150 P21J02 151 P22 152 P22A01 153-154 P22A02 155-156
+P22A03 157-158 P22A04 159-160 P22A05 161-162 P2301 163 P2302 164 P2303 165 P2304 166 P2305 167
+P2306 168 P2307 169 P2308 170 P2309 171 P2310 172 P2311 173 P2312 174 P2313 175 P2314 176 P24 177-178
+P25 179 P26 180 P27 181-182 P28 183 P28A 184-185 P29 186 P30 187-188 P31 189 P31A 190-191 P32 192
+P32A 193 P33 194 P34 195 P35 196 P35A 197 P36 198 P37 199 P37A 200 P37B 201 P38 202-204 P39 205
+P39A 206 P40 207-209 P41 210-212 P41A 213-215 P42 216-218 P42A 219-221 P43 222-223 P44 224-225
+P45 226 P45A 227 P45B 228 P46 229 I1 230-232 I2 233-235 I3 236-238 I4 239-241 I5 242-244 I6 245-247
+I7 248-250 I8 251-253 I9 254-256 E101 257-258 E102 259-260 E103 261-262 E2 263 E3 264-266 E4 267
+C1 268 C1A 269-270 C2 271 C2A 272 C2B 273-274 C3 275 C4 276-277 P28AR 278-279 RECUERDO 280-281
+ESTUDIOS 282 OCUMAR11 283-284 RAMA09 285 OCUPAPAD 286-287 RAMAPAD 288 OCUPAMAD 289-290 RAMAMAD 291
+CONDICION11 292-293 ESTATUS 294 .
+
+VARIABLE LABELS
+CCAA 'Comunidad autónoma'
+/PROV 'Provincia'
+/MUN 'Municipio'
+/TAMUNI 'Tamaño de municipio'
+/CAPITAL 'Capital'
+/P0 'Nacionalidad de la persona entrevistada'
+/P0A 'Nacionalidad de la persona entrevistada (extranjeros)'
+/P1 'Valoración de la situación económica general de España'
+/P2 'Valoración retrospectiva de la situación económica de España (1 año)'
+/P3 'Valoración prospectiva de la situación económica de España (1 año)'
+/P4 'Valoración de la situación política general de España'
+/P5 'Valoración retrospectiva de la situación política de España (1 año)'
+/P6 'Valoración prospectiva de la situación política de España (1 año)'
+/P701 'Primer problema'
+/P702 'Segundo problema'
+/P703 'Tercer problema'
+/P801 'Primer problema'
+/P802 'Segundo problema'
+/P803 'Tercer problema'
+/P901 'El avance de la ciencia y la tecnología'
+/P902 'La protección de datos personales y el posible uso de información personal por otras personas'
+/P903 'El desarrollo de la comunicación e información a través de Internet'
+/P1001 'Pagar en un establecimiento con tarjeta de crédito'
+/P1002 'Dar el número de su tarjeta por Internet para realizar alguna compra'
+/P1003 'Dar datos personales para participar en un concurso'
+/P1004 'Realizar operaciones bancarias por Internet'
+/P1005 'Hacer la declaración de la renta por Internet'
+/P1006 'Colgar fotos o vídeos suyos o de sus amigos/as o familiares en Internet'
+/P11 'Grado de información acerca de los riesgos de proporcionar datos personales'
+/P1201 'Sus datos puedan ser utilizados sin su conocimiento'
+/P1202 'Su información pueda ser utilizada para enviarle ofertas de carácter comercial o similares'
+/P1203 'Puedan suplantar su identidad'
+/P1204 'Su seguridad personal pueda estar en peligro'
+/P1205 'Pueda ser víctima de un fraude'
+/P1206 'Su reputación pueda quedar dañada'
+/P13 'Recepción de publicidad por teléfono sin haber proporcionado los datos personales'
+/P14 'Frecuencia con la que se da el consentimiento para disponer de datos personales en formularios'
+/P15 'Solicitud de cancelación de datos personales de algún registro'
+/P1601 'Su historial médico (dolencias, enfermedades, etc.)'
+/P1602 'Sus huellas dactilares'
+/P1603 'Su información financiera (salario, detalles de sus cuentas bancarias, créditos solicitados, etc.)'
+/P1604 'Su historia laboral'
+/P1605 'Su DNI, NIF o número de pasaporte'
+/P1606 'Su nombre y apellidos'
+/P1607 'Su dirección'
+/P1608 'Su nacionalidad'
+/P1609 'Las cosas que suele hacer o practicar: hobbies, deportes, lugares a los que va, etc.'
+/P1610 'Sus gustos y opiniones'
+/P1611 'Fotos y vídeos suyos'
+/P1612 'Sus relaciones personales: si tiene pareja, de quién es amigo/a, etc.'
+/P1613 'Las páginas y sitios web que visita'
+/P1614 'Su número de teléfono móvil'
+/P17 'Víctima de contacto fraudulento para adquirir información confidencial (últimos 12 meses)'
+/P17A01 'Se puso en contacto con su banco'
+/P17A02 'Lo puso en conocimiento de la empresa gestora de su tarjeta de crédito'
+/P17A03 'Lo denunció a la Policía, Guardia Civil'
+/P17A04 'Se puso en contacto con una oficina del consumidor'
+/P17A05 'No hizo nada'
+/P17A06 'Otra respuesta'
+/P17A07 'No recuerda'
+/P17A08 'N.C.'
+/P1801 'Primer lugar'
+/P1802 'Segundo lugar'
+/P19 'Grado de restricción que debería haber en el acceso a internet de los menores de edad'
+/P2001 'Más habitual'
+/P2002 'Segundo más habitual'
+/P21 'Uso de Internet (últimos 3 meses)'
+/P21A 'Frecuencia de conexión a Internet'
+/P21B01 'Ordenador de sobremesa'
+/P21B02 'Ordenador portátil'
+/P21B03 'Tablet'
+/P21B04 'Teléfono móvil'
+/P21B05 'Otros dispositivos móviles (ej. consola de videojuegos, lector de libros electrónicos, reloj inteligente...)'
+/P21B06 'Smart TV (equipada directamente con Internet, por ejemplo vía wifi)'
+/P21B07 'N.C.'
+/P21C01 'Buscar información o documentación'
+/P21C02 'Realizar gestiones bancarias'
+/P21C03 'Comprar algún producto o servicio'
+/P21C04 'Vender bienes o servicios (venta directa, subastas)'
+/P21C05 'Comprar o reservar entradas para cines, espectáculos, etc.'
+/P21C06 'Escuchar o descargar música (radio en Internet, plataforma de música, etc.)'
+/P21C07 'Ver o descargar vídeos, películas, series (en plataformas de pago, YouTube, etc.)'
+/P21C08 'Ver programas emitidos (en directo o en diferido) por canales de televisión'
+/P21C09 'Jugar o descargar juegos'
+/P21C10 'Leer o descargar libros, periódicos, revistas'
+/P21C11 'Realizar gestiones con organismos de la Administración (Padrón, Seguridad Social, Hacienda, certificados)'
+/P21C12 'Hacer llamadas telefónicas o vídeo conferencias (telefonía IP, Skype, llamada de WhatsApp)'
+/P21C13 'Participar en foros, chats, sistemas de mensajería instantánea (Messenger, WhatsApp, Line, etc.)'
+/P21C14 'Mantener su propio blog o página web (colgando fotos, vídeos, noticias, etc.)'
+/P21C15 'Utilizar algún espacio de almacenamiento en Internet para guardar ficheros, fotos, etc. con fines privados (servicios en la nube)'
+/P21C16 'Enviar y recibir mensajes de correo electrónico'
+/P21C17 'Realizar algún curso/formación on line'
+/P21C18 'Participar en redes sociales (Facebook, Twitter, Instagram, linkedIn, Myspace, etc.)'
+/P21C19 'Otros'
+/P21C20 'N.C.'
+/P21D 'Frecuencia de lectura de las políticas de privacidad de las páginas de Internet'
+/P21E01 'Los sitios web intentan que no sepamos qué van a hacer con nuestros datos personales'
+/P21E02 'En realidad, le importa más acceder a los servicios que le prestan los sitios web que la privacidad de sus datos'
+/P21E03 'Las políticas de privacidad y la información que se ofrece en los sitios de Internet sobre el tratamiento de datos son claras y sencillas de entender'
+/P21F01 'Instalar un programa antivirus'
+/P21F02 'Eliminar/ignorar correos electrónicos de desconocidos'
+/P21F03 'No dar información personal en sitios web'
+/P21F04 'Sólo visitar páginas de Internet que conoce o en las que confía'
+/P21F05 'Usar sólo su propio ordenador'
+/P21F06 'Utilizar diferentes contraseñas para sitios web diferentes'
+/P21F07 'Adaptar la configuración de seguridad de su navegador'
+/P21F08 'No hacer gestiones on line de banca'
+/P21F09 'No comprar por Internet'
+/P21F10 'Otras'
+/P21F11 '(NO LEER) Ninguna'
+/P21F12 'N.C.'
+/P21G01 'Es difícil controlar quién ve la información que se introduce en el perfil'
+/P21G02 'Las redes sociales cuidan de la seguridad de los datos personales de sus usuarios/as'
+/P21G03 'Las redes sociales no deberían cambiar sus políticas de privacidad sin el consentimiento de los/as usuarios/as'
+/P21G04 'Las redes sociales no deberían comunicar datos personales a terceros/as sin autorización previa'
+/P21H 'Arrepentimiento de haber colgado contenidos en las redes sociales'
+/P21I 'Padecimiento de problemas por contenidos colgados en las redes sociales por otras personas'
+/P21J01 'Primer lugar'
+/P21J02 'Segundo lugar'
+/P22 'Tenencia de hijos menores de edad'
+/P22A01 'Hijo/a'
+/P22A02 'Hijo/a'
+/P22A03 'Hijo/a'
+/P22A04 'Hijo/a'
+/P22A05 'Hijo/a'
+/P2301 'Smart TV'
+/P2302 'Videocámara'
+/P2303 'Cámara de fotos'
+/P2304 'Ordenador personal'
+/P2305 'Teléfono fijo'
+/P2306 'Teléfono móvil'
+/P2307 'Conexión a Internet'
+/P2308 'DVD o similar'
+/P2309 'MP3 o MP4'
+/P2310 'Equipo de música'
+/P2311 'Lector de libros electrónicos'
+/P2312 'Tablet'
+/P2313 'Consola de videojuegos'
+/P2314 'N.C.'
+/P24 'Escala de felicidad personal (0-10)'
+/P25 'Preferencia entre diferentes alternativas de organización territorial del Estado en España'
+/P26 'Sentimiento nacionalista'
+/P27 'Escala de autoubicación ideológica (1-10)'
+/P28 'Participación electoral en las elecciones generales de 2016'
+/P28A 'Recuerdo de voto en las elecciones generales de 2016 de los votantes'
+/P29 'Sexo de la persona entrevistada'
+/P30 'Edad de la persona entrevistada'
+/P31 'Escolarización de la persona entrevistada'
+/P31A 'Nivel de estudios alcanzado por la persona entrevistada'
+/P32 'Religiosidad de la persona entrevistada'
+/P32A 'Frecuencia de asistencia a oficios religiosos'
+/P33 'Valoración de la situación económica personal actual'
+/P34 'Valoración prospectiva de la situación económica personal (1 año)'
+/P35 'Estado civil de la persona entrevistada'
+/P35A 'Situación personal de convivencia en pareja de las personas no casadas'
+/P36 'Cabeza de familia'
+/P37 'Situación laboral de la persona entrevistada'
+/P37A 'Probabilidad de perder el empleo actual en los próximos 12 meses'
+/P37B 'Probabilidad de encontrar empleo en los próximos 12 meses'
+/P38 'Ocupación de la persona entrevistada (CNO11)'
+/P39 'Situación profesional de la persona entrevistada'
+/P39A 'Tipo de empresa u organización de la persona entrevistada'
+/P40 'Rama de actividad de la persona entrevistada (CNAE09)'
+/P41 'Ocupación del padre a los 16 años de la persona entrevistada (CNO11)'
+/P41A 'Rama de actividad del padre a los 16 años de la persona entrevistada (CNAE09)'
+/P42 'Ocupación de la madre a los 16 años de la persona entrevistada (CNO11)'
+/P42A 'Rama de actividad de la madre a los 16 años de la persona entrevistada (CNAE09)'
+/P43 'Ingresos del hogar'
+/P44 'Ingresos personales'
+/P45 'Momento de la adquisición de la nacionalidad española'
+/P45A 'Nivel de conocimiento personal de la lengua castellana'
+/P45B 'Nivel de conocimiento de la lengua castellana atribuido (entrevistador)'
+/P46 'Número de teléfono'
+/I1 'Número de orden de entrevista (por muestra)'
+/I2 'Dificultad de acceso al edificio, casa, urbanización, etc.'
+/I3 'Viviendas en las que no hay nadie'
+/I4 'Viviendas en las que se niegan a recibir ninguna explicación'
+/I5 'Negativas de hombres a realizar la entrevista'
+/I6 'Negativa de mujeres a realizar la entrevista'
+/I7 'Contactos fallidos por no cumplir cuotas'
+/I8 'Contactos fallidos por no ser una vivienda'
+/I9 'Viviendas de inmigrantes'
+/E101 'Fecha de realización (día)'
+/E102 'Fecha de realización (mes)'
+/E103 'Fecha de realización (año)'
+/E2 'Día de la semana que se realiza la entrevista'
+/E3 'Duración de la entrevista (en minutos)'
+/E4 'Hora de realización'
+/C1 'Cuestionario cumplimentado'
+/C1A 'Motivo del cuestionario incorrecto'
+/C2 'Valoración de la inspección'
+/C2A 'Resultado de la inspección'
+/C2B 'Motivo de la entrevista incorrecta'
+/C3 'Resultado final de la entrevista'
+/C4 'Codificador/a nº'
+/P28AR 'Recuerdo de voto en las elecciones generales de 2016 de los votantes'
+/RECUERDO 'Recuerdo de voto en las elecciones generales de 2016'
+/ESTUDIOS 'Estudios de la persona entrevistada'
+/OCUMAR11 'Ocupación de la persona entrevistada (CNO11)'
+/RAMA09 'Rama de actividad de la persona entrevistada (CNAE09)'
+/OCUPAPAD 'Ocupación del padre a los 16 años de la persona entrevistada (CNO11)'
+/RAMAPAD 'Rama de actividad del padre a los 16 años de la persona entrevistada (CNAE09)'
+/OCUPAMAD 'Ocupación de la madre a los 16 años de la persona entrevistada (CNO11)'
+/RAMAMAD 'Rama de actividad de la madre a los 16 años de la persona entrevistada (CNAE09)'
+/CONDICION11 'Condición socioeconómica de la persona entrevistada [recodificada]'
+/ESTATUS 'Estatus socioeconómico de la persona entrevistada'
+.
+
+VALUE LABELS
+ESTU
+/CUES
+/CCAA
+1 'Andalucía' 2 'Aragón' 3 'Asturias (Principado de)' 4 'Balears (Illes)' 5 'Canarias' 6 'Cantabria'
+7 'Castilla-La Mancha' 8 'Castilla y León' 9 'Cataluña' 10 'Comunitat Valenciana' 11 'Extremadura'
+12 'Galicia' 13 'Madrid (Comunidad de)' 14 'Murcia (Región de)' 15 'Navarra (Comunidad Foral de)'
+16 'País Vasco' 17 'Rioja (La)' 18 'Ceuta (Ciudad Autónoma de)' 19 'Melilla (Ciudad Autónoma de)'
+/PROV
+1 'Araba/Álava' 2 'Albacete' 3 'Alicante/Alacant' 4 'Almería' 5 'Ávila' 6 'Badajoz' 7 'Balears (Illes)'
+8 'Barcelona' 9 'Burgos' 10 'Cáceres' 11 'Cádiz' 12 'Castellón/Castelló' 13 'Ciudad Real' 14 'Córdoba'
+15 'Coruña (A)' 16 'Cuenca' 17 'Girona' 18 'Granada' 19 'Guadalajara' 20 'Gipuzkoa' 21 'Huelva'
+22 'Huesca' 23 'Jaén' 24 'León' 25 'Lleida' 26 'Rioja (La)' 27 'Lugo' 28 'Madrid' 29 'Málaga'
+30 'Murcia' 31 'Navarra' 32 'Ourense' 33 'Asturias' 34 'Palencia' 35 'Palmas (Las)' 36 'Pontevedra'
+37 'Salamanca' 38 'Santa Cruz de Tenerife' 39 'Cantabria' 40 'Segovia' 41 'Sevilla' 42 'Soria'
+43 'Tarragona' 44 'Teruel' 45 'Toledo' 46 'Valencia/València' 47 'Valladolid' 48 'Bizkaia' 49 'Zamora'
+50 'Zaragoza' 51 'Ceuta' 52 'Melilla'
+/MUN
+0 'Mun.<=100.000 hab. no capitales de CA o provincia' 1 'Ceuta / Melilla' 3 'Albacete' 4 'Algeciras'
+5 'Alcalá de Henares' 6 'Alcobendas' 7 'Alcorcón' 12 'Cádiz' 13 'Almería / Barakaldo' 14 'Alicante/Alacant'
+15 'Badalona / Badajoz' 16 'Cartagena / Palmas de Gran Canaria (Las)' 19 'Ávila / Barcelona'
+20 'Bilbao / Jerez de la Frontera' 21 'Córdoba' 23 'La Laguna' 24 'Gijón' 26 'Telde' 28 'Lugo'
+30 'Coruña (A) / Murcia' 34 'Ciudad Real' 37 'Cáceres' 38 'Pontevedra / Santa Cruz de Tenerife / Dos Hermanas'
+40 'Castellón de la Plana/Castelló de la Plana / Palma de Mallorca' 41 'Huelva' 44 'Oviedo'
+50 'Jaén' 54 'Ourense' 57 'Vigo' 58 'Fuenlabrada' 59 'Burgos / Vitoria-Gasteiz' 65 'Elche/Elx / Getafe'
+67 'Málaga' 69 'Donostia/San Sebastián / Marbella' 74 'Leganés' 75 'Santander' 78 'Cuenca / Santiago de Compostela'
+79 'Girona / Madrid' 83 'Mérida' 87 'Granada' 89 'León / Logroño' 91 'Sevilla' 92 'Móstoles'
+101 'Hospitalet de Llobregat' 106 'Parla' 120 'Lleida / Palencia' 121 'Mataró' 123 'Reus' 125 'Huesca'
+130 'Guadalajara' 148 'Tarragona / Torrejón de Ardoz' 168 'Toledo' 173 'Soria' 186 'Valladolid'
+187 'Sabadell' 194 'Segovia' 201 'Pamplona/Iruña' 216 'Teruel' 245 'Santa Coloma de Gramenet'
+250 'Valencia' 274 'Salamanca' 275 'Zamora' 279 'Terrassa' 297 'Zaragoza'
+/TAMUNI
+1 'Menos o igual a 2.000 habitantes' 2 '2.001 a 10.000 habitantes' 3 '10.001 a 50.000 habitantes'
+4 '50.001 a 100.000 habitantes' 5 '100.001 a 400.000 habitantes' 6 '400.001 a 1.000.000 habitantes'
+7 'Más de 1.000.000 habitantes'
+/CAPITAL
+1 'Capital de CC.AA.' 2 'Capital de provincia' 3 'Otros municipios'
+/DISTR
+0 'Anonimizado'
+/SECCION
+0 'Anonimizado'
+/ENTREV
+0 'Anonimizado'
+/P0
+1 'Española' 2 'Española y otra' 3 'Otra nacionalidad'
+/P0A
+0 'N.P.' 101 'Albanesa' 102 'Austriaca' 103 'Belga' 104 'Búlgara' 106 'Chipriota' 107 'Danesa'
+108 'Española' 109 'Finlandesa' 110 'Francesa' 111 'Griega' 112 'Húngara' 113 'Irlandesa' 114 'Islandesa'
+115 'Italiana' 116 'Liechtensteiniana' 117 'Luxemburguesa' 118 'Maltesa' 119 'Monegasca' 120 'Noruega'
+121 'Neerlandesa' 122 'Polaca' 123 'Portuguesa' 124 'Andorrana' 125 'Británica' 126 'Alemana'
+128 'Rumana' 129 'Sanmarinense' 130 'De la Santa Sede' 131 'Sueca' 132 'Suiza' 135 'Ucraniana'
+136 'Letona' 137 'Moldava' 138 'Bielorrusa' 139 'Georgiana' 141 'Estonia' 142 'Lituana' 143 'Checa'
+144 'Eslovaca' 145 'Bosnia' 146 'Croata' 147 'Eslovena' 148 'Armenia' 154 'Rusa' 156 'Macedonia'
+157 'Serbia' 158 'Montenegrina' 199 'De otros territorios de Europa' 201 'Burkinesa' 202 'Angoleña'
+203 'Argelina' 204 'Beninesa' 205 'Botsuana' 206 'Burundesa' 207 'Caboverdiana' 208 'Camerunesa'
+209 'Comorense' 210 'Congoleña' 211 'Marfileña' 212 'Yibutiana' 213 'Egipcia' 214 'Etíope' 215 'Gabonesa'
+216 'Gambiana' 217 'Ghanesa' 218 'Guineana' 219 'Guineana (Guinea-Bissau)' 220 'Ecuatoguineana'
+221 'Keniata' 222 'Lesotense' 223 'Liberiana' 224 'Libia' 225 'Malgache' 226 'Malauí' 227 'Maliense'
+228 'Marroquí' 229 'Mauriciana' 230 'Mauritana' 231 'Mozambiqueña' 232 'Namibia' 233 'Nigerina'
+234 'Nigeriana' 235 'Centroafricana' 236 'Sudafricana' 237 'Ruandesa' 238 'Santotomense' 239 'Senegalesa'
+240 'Seychellense' 241 'Sierraleonesa' 242 'Somalí' 243 'Sudanesa' 244 'Suazi' 245 'Tanzana'
+246 'Chadiana' 247 'Togolesa' 248 'Tunecina' 249 'Ugandesa' 250 'Congoleña' 251 'Zambiana' 252 'Zimbabuense'
+253 'Eritrea' 299 'De otros territorios de África' 301 'Canadiense' 302 'Estadounidense' 303 'Mexicana'
+310 'Antiguana' 311 'Bahameña' 312 'Barbadense' 313 'Beliceña' 314 'Costarricense' 315 'Cubana'
+316 'Dominiquesa' 317 'Salvadoreña' 318 'Granadina' 319 'Guatemalteca' 320 'Haitiana' 321 'Hondureña'
+322 'Jamaicana' 323 'Nicaragüense' 324 'Panameña' 325 'Sanvicentina' 326 'Dominicana' 327 'Trinitense'
+328 'Santalucense' 329 'Sancristobaleña' 340 'Argentina' 341 'Boliviana' 342 'Brasileña' 343 'Colombiana'
+344 'Chilena' 345 'Ecuatoriana' 346 'Guyanesa' 347 'Paraguaya' 348 'Peruana' 349 'Surinamesa'
+350 'Uruguaya' 351 'Venezolana' 399 'De otros territorios de América' 401 'Afgana' 402 'Saudita'
+403 'Bahreiní' 404 'Bangladesí' 405 'Birmana' 407 'China' 408 'Emiratense' 409 'Filipina' 410 'India'
+411 'Indonesia' 412 'Iraquí' 413 'Iraní' 414 'Israelí' 415 'Japonesa' 416 'Jordana' 417 'Camboyana'
+418 'Kuwaití' 419 'Laosiana' 420 'Libanesa' 421 'Malasia' 422 'Maldiva' 423 'Mongola' 424 'Nepalí'
+425 'Omaní' 426 'Pakistaní' 427 'Qatarí' 430 'Surcoreana' 431 'Norcoreana' 432 'Singapurense'
+433 'Siria' 434 'Esrilanquesa' 435 'Tailandesa' 436 'Turca' 437 'Vietnamita' 439 'Bruneana'
+440 'Marshalesa' 441 'Yemení' 442 'Azerbaiyana' 443 'Kazaja' 444 'Kirguisa' 445 'Tayika' 446 'Turcomana'
+447 'Uzbeka' 499 'De otros territorios de Asia' 501 'Australiana' 502 'Fiyiana' 504 'Neozelandesa'
+505 'Papú' 506 'Salomonense' 507 'Samoana' 508 'Tongana' 509 'Vanuatuense' 511 'Micronesia'
+512 'Tuvaluana' 513 'De las Islas Cook' 515 'Nauruana' 516 'Paluana' 517 'Timorense' 555 'Apátrida'
+599 'De otros territorios de Oceanía' 999 'N.C.'
+/P1
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P2
+1 'Mejor' 2 'Igual' 3 'Peor' 8 'N.S.' 9 'N.C.'
+/P3
+1 'Mejor' 2 'Igual' 3 'Peor' 8 'N.S.' 9 'N.C.'
+/P4
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P5
+1 'Mejor' 2 'Igual' 3 'Peor' 8 'N.S.' 9 'N.C.'
+/P6
+1 'Mejor' 2 'Igual' 3 'Peor' 8 'N.S.' 9 'N.C.'
+/P701
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P702
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P703
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P801
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P802
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P803
+1 'El paro' 2 'Las drogas' 3 'La inseguridad ciudadana' 4 'El terrorismo, ETA' 5 'Las infraestructuras'
+6 'La sanidad' 7 'La vivienda' 8 'Los problemas de índole económica' 9 'Los problemas relacionados con la calidad del empleo'
+10 'Los problemas de la agricultura, ganadería y pesca' 11 'La corrupción y el fraude' 12 'Las pensiones'
+13 'Los/as políticos/as en general, los partidos y la política' 14 'Las guerras en general'
+15 'La Administración de Justicia' 16 'Los problemas de índole social' 17 'El racismo' 18 'La inmigración'
+19 'La violencia contra la mujer' 20 'Los problemas relacionados con la juventud' 21 'La crisis de valores'
+22 'La educación' 23 'Los problemas medioambientales' 24 'El Gobierno y partidos o políticos/as concretos/as'
+25 'El funcionamiento de los servicios públicos' 26 'Los nacionalismos' 27 'Los problemas relacionados con la mujer'
+28 'El terrorismo internacional' 29 'Las preocupaciones y situaciones personales' 30 'Estatutos de autonomía'
+31 'Las negociaciones con ETA' 32 'Reforma Laboral' 33 '"Los recortes"' 34 'Los bancos' 35 'La subida del IVA'
+36 'Los desahucios' 37 'El fraude fiscal' 38 'Las hipotecas' 39 'La Monarquía' 40 'Las excarcelaciones'
+41 'La Ley del aborto' 42 'Subida de tarifas energéticas' 43 'Ébola' 44 'Refugiados/as' 45 'Independencia de Cataluña'
+46 'La falta de acuerdos. Situación política. Inestabilidad política' 47 'Emigración' 48 'Problemas relacionados con autónomos/as'
+49 'Falta de inversión en industrias e I+D' 96 'Otras respuestas' 97 'Ninguno' 98 'N.S.' 99 'N.C.'
+/P901
+1 'Mucho' 2 'Bastante' 3 'Poco' 4 'Nada' 8 'N.S.' 9 'N.C.'
+/P902
+1 'Mucho' 2 'Bastante' 3 'Poco' 4 'Nada' 8 'N.S.' 9 'N.C.'
+/P903
+1 'Mucho' 2 'Bastante' 3 'Poco' 4 'Nada' 8 'N.S.' 9 'N.C.'
+/P1001
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P1002
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P1003
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P1004
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P1005
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P1006
+1 'Mucha' 2 'Bastante' 3 'Poca' 4 'Ninguna' 8 'N.S.' 9 'N.C.'
+/P11
+1 'Muy informado/a' 2 'Bastante informado/a' 3 'Poco informado/a' 4 'Nada informado/a' 8 'N.S.'
+9 'N.C.'
+/P1201
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P1202
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P1203
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P1204
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P1205
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P1206
+1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.' 9 'N.C.'
+/P13
+1 'Sí' 2 'No' 8 'No recuerda' 9 'N.C.'
+/P14
+1 'Siempre da su consentimiento' 2 'Casi siempre da su consentimiento' 3 'Sólo a veces da su consentimiento'
+4 'Nunca da su consentimiento' 5 '(NO LEER) Depende' 8 '(NO LEER) No recuerda que se lo hayan solicitado'
+9 'N.C.'
+/P15
+1 'Sí' 2 'No' 8 'No recuerda' 9 'N.C.'
+/P1601
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1602
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1603
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1604
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1605
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1606
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1607
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1608
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1609
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1610
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1611
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1612
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1613
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P1614
+1 'Los daría fácilmente' 2 'Le costaría darlos' 3 'No los daría, salvo que fuera imprescindible'
+7 'No procede' 8 'N.S.' 9 'N.C.'
+/P17
+1 'Sí' 2 'No' 8 'No recuerda' 9 'N.C.'
+/P17A01
+1 'Menciona' 0 'No procede'
+/P17A02
+1 'Menciona' 0 'No procede'
+/P17A03
+1 'Menciona' 0 'No procede'
+/P17A04
+1 'Menciona' 0 'No procede'
+/P17A05
+1 'Menciona' 0 'No procede'
+/P17A06
+1 'Menciona' 0 'No procede'
+/P17A07
+8 'Menciona' 0 'No procede'
+/P17A08
+9 'Menciona' 0 'No procede'
+/P1801
+1 'Acudiría a la propia institución o empresa infractora' 2 'Lo denunciaría a través de un medio de comunicación (radio, prensa, televisión)'
+3 'Lo denunciaría en el Ayuntamiento' 4 'Lo denunciaría a la Policía, la Guardia Civil, etc.'
+5 'Acudiría directamente al juzgado' 6 'Acudiría a la Agencia Española de Protección de Datos'
+7 'Acudiría a una asociación de consumidores/as y usuarios/as' 8 '(NO LEER) Nada' 9 'Otros'
+98 'N.S.' 99 'N.C.'
+/P1802
+1 'Acudiría a la propia institución o empresa infractora' 2 'Lo denunciaría a través de un medio de comunicación (radio, prensa, televisión)'
+3 'Lo denunciaría en el Ayuntamiento' 4 'Lo denunciaría a la Policía, la Guardia Civil, etc.'
+5 'Acudiría directamente al juzgado' 6 'Acudiría a la Agencia Española de Protección de Datos'
+7 'Acudiría a una asociación de consumidores/as y usuarios/as' 8 '(NO LEER) Nada' 9 'Otros'
+98 'N.S.' 99 'N.C.'
+/P19
+1 'No deberían tener ninguna restricción o control en el acceso a Internet' 2 'Deberían tener pocas restricciones o controles'
+3 'Deberían tener bastantes restricciones o controles' 4 'Deberían tener completamente restringido el acceso a Internet'
+5 '(NO LEER) Depende de la edad del/la menor' 8 'N.S.' 9 'N.C.'
+/P2001
+1 'La difusión de fotos o vídeos comprometidos' 2 'Dar demasiada información sobre ellos/as mismos/as a gente que no conocen'
+3 'Ser perseguido/a por sus opiniones, actitudes o comportamientos (ciberacoso)' 4 'Ser acosado/a u hostigado/a con el fin de obtener concesiones sexuales'
+5 'La suplantación de su identidad' 6 'Que los datos que suben a la red les perjudiquen en el futuro'
+8 'N.S.' 9 'N.C.'
+/P2002
+1 'La difusión de fotos o vídeos comprometidos' 2 'Dar demasiada información sobre ellos/as mismos/as a gente que no conocen'
+3 'Ser perseguido/a por sus opiniones, actitudes o comportamientos (ciberacoso)' 4 'Ser acosado/a u hostigado/a con el fin de obtener concesiones sexuales'
+5 'La suplantación de su identidad' 6 'Que los datos que suben a la red les perjudiquen en el futuro'
+8 'N.S.' 9 'N.C.'
+/P21
+1 'Sí' 2 'No' 9 'N.C.'
+/P21A
+0 'N.P.' 1 'Todos los días' 2 'De tres a cinco días por semana' 3 'Uno o dos días por semana'
+4 'Algunas veces al mes' 5 'Con menor frecuencia o de manera ocasional' 9 'N.C.'
+/P21B01
+1 'Menciona' 0 'No procede'
+/P21B02
+1 'Menciona' 0 'No procede'
+/P21B03
+1 'Menciona' 0 'No procede'
+/P21B04
+1 'Menciona' 0 'No procede'
+/P21B05
+1 'Menciona' 0 'No procede'
+/P21B06
+1 'Menciona' 0 'No procede'
+/P21B07
+9 'Menciona' 0 'No procede'
+/P21C01
+1 'Menciona' 0 'No procede'
+/P21C02
+1 'Menciona' 0 'No procede'
+/P21C03
+1 'Menciona' 0 'No procede'
+/P21C04
+1 'Menciona' 0 'No procede'
+/P21C05
+1 'Menciona' 0 'No procede'
+/P21C06
+1 'Menciona' 0 'No procede'
+/P21C07
+1 'Menciona' 0 'No procede'
+/P21C08
+1 'Menciona' 0 'No procede'
+/P21C09
+1 'Menciona' 0 'No procede'
+/P21C10
+1 'Menciona' 0 'No procede'
+/P21C11
+1 'Menciona' 0 'No procede'
+/P21C12
+1 'Menciona' 0 'No procede'
+/P21C13
+1 'Menciona' 0 'No procede'
+/P21C14
+1 'Menciona' 0 'No procede'
+/P21C15
+1 'Menciona' 0 'No procede'
+/P21C16
+1 'Menciona' 0 'No procede'
+/P21C17
+1 'Menciona' 0 'No procede'
+/P21C18
+1 'Menciona' 0 'No procede'
+/P21C19
+1 'Menciona' 0 'No procede'
+/P21C20
+9 'Menciona' 0 'No procede'
+/P21D
+0 'N.P.' 1 'Siempre' 2 'Casi siempre' 3 'Algunas veces' 4 'Raramente' 5 'Nunca' 6 'No sabe cómo hacerlo'
+9 'N.C.'
+/P21E01
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21E02
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21E03
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21F01
+1 'Menciona' 0 'No procede'
+/P21F02
+1 'Menciona' 0 'No procede'
+/P21F03
+1 'Menciona' 0 'No procede'
+/P21F04
+1 'Menciona' 0 'No procede'
+/P21F05
+1 'Menciona' 0 'No procede'
+/P21F06
+1 'Menciona' 0 'No procede'
+/P21F07
+1 'Menciona' 0 'No procede'
+/P21F08
+1 'Menciona' 0 'No procede'
+/P21F09
+1 'Menciona' 0 'No procede'
+/P21F10
+1 'Menciona' 0 'No procede'
+/P21F11
+7 'Menciona' 0 'No procede'
+/P21F12
+9 'Menciona' 0 'No procede'
+/P21G01
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21G02
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21G03
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21G04
+0 'N.P.' 1 'Muy de acuerdo' 2 'Bastante de acuerdo' 3 'Poco de acuerdo' 4 'Nada de acuerdo'
+8 'N.S.' 9 'N.C.'
+/P21H
+0 'N.P.' 1 'Sí' 2 'No' 9 'N.C.'
+/P21I
+0 'N.P.' 1 'Sí' 2 'No' 8 'No recuerda' 9 'N.C.'
+/P21J01
+0 'N.P.' 1 'No le gusta ni le interesa' 2 'No dispone de tiempo' 3 'No confía en las nuevas tecnologías'
+4 'No sabe utilizarlo' 5 'No se siente seguro/a, no es un espacio seguro' 6 'No tiene fácil acceso'
+7 'Es caro' 8 'N.S.' 9 'N.C.'
+/P21J02
+0 'N.P.' 1 'No le gusta ni le interesa' 2 'No dispone de tiempo' 3 'No confía en las nuevas tecnologías'
+4 'No sabe utilizarlo' 5 'No se siente seguro/a, no es un espacio seguro' 6 'No tiene fácil acceso'
+7 'Es caro' 8 'N.S.' 9 'N.C.'
+/P22
+1 'Sí' 2 'No' 9 'N.C.'
+/P22A01
+96 'N.P.' 0 'Menores de 1 año' 99 'N.C./No tiene más hijos/as menores de edad'
+/P22A02
+96 'N.P.' 0 'Menores de 1 año' 99 'N.C./No tiene más hijos/as menores de edad'
+/P22A03
+96 'N.P.' 0 'Menores de 1 año' 99 'N.C./No tiene más hijos/as menores de edad'
+/P22A04
+96 'N.P.' 0 'Menores de 1 año' 99 'N.C./No tiene más hijos/as menores de edad'
+/P22A05
+96 'N.P.' 0 'Menores de 1 año' 99 'N.C./No tiene más hijos/as menores de edad'
+/P2301
+1 'Menciona'
+/P2302
+1 'Menciona'
+/P2303
+1 'Menciona'
+/P2304
+1 'Menciona'
+/P2305
+1 'Menciona'
+/P2306
+1 'Menciona'
+/P2307
+1 'Menciona'
+/P2308
+1 'Menciona'
+/P2309
+1 'Menciona'
+/P2310
+1 'Menciona'
+/P2311
+1 'Menciona'
+/P2312
+1 'Menciona'
+/P2313
+1 'Menciona'
+/P2314
+9 'Menciona'
+/P24
+0 '0 Completamente infeliz' 10 '10 Completamente feliz' 98 'N.S.' 99 'N.C.'
+/P25
+1 'Un Estado con un único Gobierno central sin autonomías' 2 'Un Estado en el que las comunidades autónomas tengan menor autonomía que en la actualidad'
+3 'Un Estado con comunidades autónomas como en la actualidad' 4 'Un Estado en el que las comunidades autónomas tengan mayor autonomía que en la actualidad'
+5 'Un Estado en el que se reconociese a las comunidades autónomas la posibilidad de convertirse en Estados independientes'
+8 'N.S.' 9 'N.C.'
+/P26
+1 'Se siente únicamente español/a' 2 'Se siente más español/a que (gentilicio C. A.)' 3 'Se siente tan español/a como (gentilicio C. A.)'
+4 'Se siente más (gentilicio C. A.) que español/a' 5 'Se siente únicamente (gentilicio C. A.)'
+7 '(NO LEER) Ninguna de las anteriores' 8 'N.S.' 9 'N.C.'
+/P27
+1 '1 Izquierda' 10 '10 Derecha' 98 'N.S.' 99 'N.C.'
+/P28
+1 'Fue a votar y votó' 2 'No tenía edad para votar' 3 'Fue a votar pero no pudo hacerlo' 4 'No fue a votar porque no pudo'
+5 'Prefirió no votar' 6 'No tenía derecho a voto' 8 'No recuerda' 9 'N.C.'
+/P28A
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Unidos Podemos' 4 'Ciudadanos' 5 'En Comú Podem' 6 'Compromís-Podemos-EUPV'
+7 'ERC' 8 'Convergència (CDC)' 9 'En Marea' 10 'EAJ-PNV' 11 'EH Bildu' 12 'CC-PNC' 13 'Otros partidos'
+14 'En blanco' 77 'Voto nulo' 98 'No recuerda' 99 'N.C.'
+/P29
+1 'Hombre' 2 'Mujer'
+/P30
+99 'N.C.'
+/P31
+1 'No, es analfabeto/a' 2 'No, pero sabe leer y escribir' 3 'Sí, ha ido a la escuela' 9 'N.C.'
+/P31A
+0 'N.P.' 1 'Menos de 5 años de escolarización' 2 'Educación primaria' 3 'FP grado inicial' 4 'Educación secundaria'
+5 'FP de grado medio' 6 'Bachillerato' 7 'FP de grado superior' 8 'Arquitectura o ingeniería técnicas'
+9 'Diplomatura' 10 'Estudios de grado' 11 'Estudios de licenciatura' 12 'Arquitectura o ingeniería superiores'
+13 'Máster oficial universitario' 14 'Doctorado' 15 'Títulos propios de posgrado' 16 'Otros'
+98 'N.S.' 99 'N.C.'
+/P32
+1 'Católico/a' 2 'Creyente de otra religión' 3 'No creyente' 4 'Ateo/a' 9 'N.C.'
+/P32A
+0 'N.P.' 1 'Casi nunca' 2 'Varias veces al año' 3 'Alguna vez al mes' 4 'Casi todos los domingos y festivos'
+5 'Varias veces a la semana' 9 'N.C.'
+/P33
+1 'Muy buena' 2 'Buena' 3 'Regular' 4 'Mala' 5 'Muy mala' 8 'N.S.' 9 'N.C.'
+/P34
+1 'Mejor' 2 'Igual' 3 'Peor' 8 'N.S.' 9 'N.C.'
+/P35
+1 'Casado/a' 2 'Soltero/a' 3 'Viudo/a' 4 'Separado/a' 5 'Divorciado/a' 9 'N.C.'
+/P35A
+0 'N.P.' 1 'No tiene pareja' 2 'Tiene pareja pero no comparten la misma vivienda' 3 'Tiene pareja y comparten la misma vivienda'
+9 'N.C.'
+/P36
+1 'La persona entrevistada' 2 'Otra persona' 3 '(NO LEER) La persona entrevistada y otra casi a partes iguales'
+9 'N.C.'
+/P37
+1 'Trabaja' 2 'Jubilado/a o pensionista (anteriormente ha trabajado)' 3 'Pensionista (anteriormente no ha trabajado)'
+4 'Parado/a y ha trabajado antes' 5 'Parado/a y busca su primer empleo' 6 'Estudiante' 7 'Trabajo doméstico no remunerado'
+8 'Otra situación' 9 'N.C.'
+/P37A
+0 'N.P.' 1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.'
+9 'N.C.'
+/P37B
+0 'N.P.' 1 'Muy probable' 2 'Bastante probable' 3 'Poco probable' 4 'Nada probable' 8 'N.S.'
+9 'N.C.'
+/P38
+1 'Oficiales y suboficiales de las fuerzas armadas' 2 'Tropa y marinería de las fuerzas armadas'
+111 'Miembros poder ejecutivo y cuerpos legislativos; directivos Administración Pública y organizaciones de interés social'
+112 'Directores generales y presidentes ejecutivos' 121 'Directores de departamentos administrativos'
+122 'Directores comerciales, de publicidad, relaciones públicas y de investigación y desarrollo'
+131 'Directores producción explotación agropec., forestal, pesquera, ind. manufacturera, minería, construcción, distribución'
+132 'Directores servicios de tecnologías de la información y las comunicaciones (TIC) y empresas de servicios profesionales'
+141 'Directores y gerentes de empresas de alojamiento' 142 'Directores y gerentes de empresas de restauración'
+143 'Directores y gerentes de empresas de comercio al por mayor y al por menor' 150 'Directores y gerentes de otras empresas de servicios no clasificados bajo otros epígrafes'
+211 'Médicos' 212 'Profesionales de enfermería y partería' 213 'Veterinarios' 214 'Farmacéuticos'
+215 'Otros profesionales de la salud' 221 'Profesores de universidades y otra enseñanza superior (excepto formación profesional)'
+222 'Profesores de formación profesional (materias específicas)' 223 'Profesores de enseñanza secundaria (excepto materias específicas de formación profesional)'
+224 'Profesores de enseñanza primaria' 225 'Maestros y educadores de enseñanza infantil' 231 'Profesores y técnicos de educación especial'
+232 'Otros profesores y profesionales de la enseñanza' 241 'Físicos, químicos, matemáticos y afines'
+242 'Profesionales en ciencias naturales' 243 'Ingenieros (excepto ingenieros agrónomos, de montes, eléctricos, electrónicos y TIC)'
+244 'Ingenieros eléctricos, electrónicos y de telecomunicaciones' 245 'Arquitectos, urbanistas e ingenieros geógrafos'
+246 'Ingenieros técnicos (excepto agrícolas, forestales, eléctricos, electrónicos y TIC)' 247 'Ingenieros técnicos en electricidad, electrónica y telecomunicaciones'
+248 'Arquitectos técnicos, topógrafos y diseñadores' 251 'Jueces, magistrados, abogados y fiscales'
+259 'Otros profesionales del derecho' 261 'Especialistas en finanzas' 262 'Especialistas en organización y administración'
+263 'Técnicos de empresas y actividades turísticas' 264 'Profesionales de ventas técnicas y médicas (excepto las TIC)'
+265 'Otros profesionales de las ventas, la comercialización, la publicidad y las relaciones públicas'
+271 'Analistas y diseñadores de software y multimedia' 272 'Especialistas en bases de datos y en redes informáticas'
+281 'Economistas' 282 'Sociólogos, historiadores, psicólogos y otros profesionales en ciencias sociales'
+283 'Sacerdotes de las distintas religiones' 291 'Archivistas, bibliotecarios, conservadores y afines'
+292 'Escritores, periodistas y lingüistas' 293 'Artistas creativos e interpretativos' 311 'Delineantes y dibujantes técnicos'
+312 'Técnicos de las ciencias físicas, químicas, medioambientales y de las ingenierías' 313 'Técnicos en control de procesos'
+314 'Técnicos de las ciencias naturales y profesionales auxiliares afines' 315 'Profesionales en navegación marítima y aeronáutica'
+316 'Técnicos de control de calidad de las ciencias físicas, químicas y de las ingenierías'
+320 'Supervisores en ingeniería de minas, de industrias manufactureras y de la construcción'
+331 'Técnicos sanitarios de laboratorio, pruebas diagnósticas y prótesis' 332 'Otros técnicos sanitarios'
+333 'Profesionales de las terapias alternativas' 340 'Profesionales de apoyo en finanzas y matemáticas'
+351 'Agentes y representantes comerciales' 352 'Otros agentes comerciales' 353 'Agentes inmobiliarios y otros agentes'
+361 'Asistentes administrativos y especializados' 362 'Agentes de aduanas, tributos y afines que trabajan en tareas propias de la Administración Pública'
+363 'Técnicos de las fuerzas y cuerpos de seguridad' 371 'Profesionales de apoyo de servicios jurídicos y sociales'
+372 'Deportistas, entrenadores, instructores de actividades deportivas; monitores de actividades recreativas'
+373 'Técnicos y profesionales de apoyo de actividades culturales, artísticas y culinarias' 381 'Técnicos en operaciones de tecnologías de la información y asistencia al usuario'
+382 'Programadores informáticos' 383 'Técnicos en grabación audiovisual, radiodifusión y telecomunicaciones'
+411 'Empleados contables y financieros' 412 'Empleados de registro de materiales, de servicios de apoyo a la producción y al transporte'
+421 'Empleados de bibliotecas y archivos' 422 'Empleados de servicios de correos, codificadores, correctores y servicios de personal'
+430 'Otros empleados administrativos sin tareas de atención al público' 441 'Empleados de información y recepcionistas (excepto de hoteles)'
+442 'Empleados de agencias de viajes, recepcionistas de hoteles y telefonistas' 443 'Agentes de encuestas'
+444 'Empleados de ventanilla y afines (excepto taquilleros)' 450 'Empleados administrativos con tareas de atención al público no clasificados bajo otros epígrafes'
+500 'Camareros y cocineros propietarios' 511 'Cocineros asalariados' 512 'Camareros asalariados'
+521 'Jefes de sección de tiendas y almacenes' 522 'Vendedores en tiendas y almacenes' 530 'Comerciantes propietarios de tiendas'
+541 'Vendedores en quioscos o en mercadillos' 542 'Operadores de telemarketing' 543 'Expendedores de gasolineras'
+549 'Otros vendedores' 550 'Cajeros y taquilleros (excepto bancos)' 561 'Auxiliares de enfermería'
+562 'Técnicos auxiliares farmacia y emergencias sanitarias y otros trabajadores de cuidados a personas en servicios de salud'
+571 'Trabajadores de los cuidados personales a domicilio (excepto cuidadores de niños)' 572 'Cuidadores de niños'
+581 'Peluqueros y especialistas en tratamientos de estética, bienestar y afines' 582 'Trabajadores que atienden a viajeros, guías turísticos y afines'
+583 'Supervisores de mantenimiento y limpieza de edificios, conserjes y mayordomos domésticos'
+584 'Trabajadores propietarios de pequeños alojamientos' 589 'Otros trabajadores de servicios personales'
+591 'Guardias civiles' 592 'Policías' 593 'Bomberos' 594 'Personal de seguridad privado' 599 'Otros trabajadores de los servicios de protección y seguridad'
+611 'Trabajadores cualificados en actividades agrícolas (excepto en huertas, invernaderos, viveros y jardines)'
+612 'Trabajadores cualificados en huertas, invernaderos, viveros y jardines' 620 'Trabajadores cualificados en actividades ganaderas (incluidas avícolas, apícolas y similares)'
+630 'Trabajadores cualificados en actividades agropecuarias mixtas' 641 'Trabajadores cualificados en actividades forestales y del medio natural'
+642 'Trabajadores cualificados en actividades pesqueras y acuicultura' 643 'Trabajadores cualificados en actividades cinegéticas'
+711 'Trabajadores en hormigón, encofradores, ferrallistas y afines' 712 'Albañiles, canteros, tronzadores, labrantes y grabadores de piedras'
+713 'Carpinteros (excepto ebanistas y montadores de estructuras metálicas)' 719 'Otros trabajadores de las obras estructurales de construcción'
+721 'Escayolistas y aplicadores de revestimientos de pasta y mortero' 722 'Fontaneros e instaladores de tuberías'
+723 'Pintores, empapeladores y afines' 724 'Soladores, colocadores de parquet y afines' 725 'Mecánicos-instaladores de refrigeración y climatización'
+729 'Otros trabajadores de acabado en la construcción, instalaciones (excepto electricistas) y afines'
+731 'Moldeadores, soldadores, chapistas, montadores de estructuras metálicas y trabajadores afines'
+732 'Herreros y trabajadores de la fabricación de herramientas y afines' 740 'Mecánicos y ajustadores de maquinaria'
+751 'Electricistas de la construcción y afines' 752 'Otros instaladores y reparadores de equipos eléctricos'
+753 'Instaladores y reparadores de equipos electrónicos y de telecomunicaciones' 761 'Mecánicos de precisión en metales, ceramistas, vidrieros y artesanos'
+762 'Oficiales y operarios de las artes gráficas' 770 'Trabajadores de la industria de la alimentación, bebidas y tabaco'
+781 'Trabajadores que tratan la madera y afines' 782 'Ebanistas y trabajadores afines' 783 'Trabajadores del textil, confección, piel, cuero y calzado'
+789 'Pegadores, buceadores, probadores de productos y otros operarios y artesanos diversos'
+811 'Operadores en instalaciones de la extracción y explotación de minerales' 812 'Operadores en instalaciones para el tratamiento de metales'
+813 'Operadores de instalaciones y máquinas de productos químicos, farmacéuticos y materiales fotosensibles'
+814 'Operadores en instalac. para la transfor. de la madera, fabric. de papel, productos de papel, caucho, materias plásticas'
+815 'Operadores de máquinas para fabricar productos textiles y artículos de piel y de cuero'
+816 'Operadores de máquinas para elaborar productos alimenticios, bebidas y tabaco' 817 'Operadores de máquinas de lavandería y tintorería'
+819 'Otros operadores de instalaciones y maquinaria fijas' 820 'Montadores y ensambladores en fábricas'
+831 'Maquinistas de locomotoras y afines' 832 'Operadores de maquinaria agrícola y forestal móvil'
+833 'Operadores de otras máquinas móviles' 834 'Marineros de puente, marineros de máquinas y afines'
+841 'Conductores de automóviles, taxis y furgonetas' 842 'Conductores de autobuses y tranvías'
+843 'Conductores de camiones' 844 'Conductores de motocicletas y ciclomotores' 910 'Empleados domésticos'
+921 'Personal de limpieza de oficinas, hoteles y otros establecimientos similares' 922 'Limpiadores de vehículos, ventanas y personal de limpieza a mano'
+931 'Ayudantes de cocina' 932 'Preparadores de comidas rápidas' 941 'Vendedores callejeros'
+942 'Repartidores de publicidad, limpiabotas y otros trabajadores de oficios callejeros' 943 'Ordenanzas, mozos de equipaje, repartidores a pie y afines'
+944 'Recogedores de residuos, clasificadores de desechos, barrenderos y afines' 949 'Otras ocupaciones elementales'
+951 'Peones agrícolas' 952 'Peones ganaderos' 953 'Peones agropecuarios' 954 'Peones de la pesca, la acuicultura, forestales y de la caza'
+960 'Peones de la construcción y de la minería' 970 'Peones de las industrias manufactureras'
+981 'Peones del transporte, descargadores y afines' 982 'Reponedores' 994 'Sin ocupación, vive (o vivía) de las rentas'
+998 'NS/No recuerda/Ocupación mal especificada' 999 'N.C.'
+/P39
+1 'Asalariado/a fijo/a (a sueldo, comisión, jornal, etc. con carácter fijo)' 2 'Asalariado/a eventual o interino/a (a sueldo, comisión, jornal, etc. con carácter temporal o interino)'
+3 'Empresario/a o profesional con asalariados/as' 4 'Profesional o trabajador/a autónomo/a (sin asalariados/as)'
+5 'Ayuda familiar (sin remuneración reglamentada en la empresa o negocio de un familiar)' 6 'Miembro de una cooperativa'
+7 'Otra situación' 9 'N.C.'
+/P39A
+0 'N.P.' 1 'Administración Pública' 2 'Empresa pública' 3 'Empresa privada' 4 'Organización sin fines de lucro'
+5 'Servicio doméstico' 6 'Otros' 9 'N.C.'
+/P40
+1 'Agricultura, ganadería, caza y servicios relacionados' 2 'Silvicultura y explotación forestal'
+3 'Pesca y acuicultura' 5 'Extracción de antracita, hulla y lignito' 6 'Extracción de crudo de petróleo y gas natural'
+7 'Extracción de minerales metálicos' 8 'Otras industrias extractivas' 9 'Actividades de apoyo a las industrias extractivas'
+10 'Industria de la alimentación' 11 'Fabricación de bebidas' 12 'Industria del tabaco' 13 'Industria textil y de la confección'
+14 'Confección de prendas de vestir' 15 'Industria del cuero y del calzado' 16 'Industria de la madera y del corcho, excepto muebles. Cestería y espartería'
+17 'Industria del papel' 18 'Artes gráficas y reproducción de soportes grabados' 19 'Coquerías y refino de petróleo'
+20 'Industria química' 21 'Fabricación productos farmacéuticos' 22 'Fabricación de productos de caucho y plásticos'
+23 'Fabricación de otros productos minerales no metálicos' 24 'Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones'
+25 'Fabricación de productos metálicos, excepto maquinaria y equipos' 26 'Fabricación productos informáticos, electrónicos y ópticos'
+27 'Fabricación de material y equipo eléctrico' 28 'Fabricación de maquinaria y equipo n.c.o.p.'
+29 'Fabricación de vehículos de motor, remolques y semiremolques' 30 'Fabricación de otro tipo de material de transporte'
+31 'Fabricación de muebles' 32 'Otras industrias manufactureras' 33 'Reparación e instalación de maquinaria y equipo'
+35 'Suministro de energía eléctrica, gas, vapor y aire acondicionado' 36 'Captación, depuración y distribución de agua'
+37 'Recogida y tratamiento de aguas residuales' 38 'Recogida tratamiento y eliminación de residuos; valorización'
+39 'Actividades de descontaminación y otros servicios de gestión de residuos' 41 'Construcción de edificios'
+42 'Ingeniería civil' 43 'Actividades de construcción especializada' 45 'Venta y reparación de vehículos de motor y motocicletas'
+46 'Comercio al por mayor e intermediarios del comercio, excepto vehículos de motor y motocicletas'
+47 'Comercio al por menor, farmacias' 49 'Transporte terrestre y por tubería' 50 'Transporte marítimo y por vías navegables interiores'
+51 'Transporte aéreo' 52 'Almacenamiento y actividades anexas al transporte' 53 'Actividades postales y de correos'
+55 'Servicios de alojamiento' 56 'Servicios de comidas y bebidas' 58 'Edición' 59 'Actividades cinematográficas, de vídeo y de programas de Tv, grabación de sonido y edición musical'
+60 'Actividades de emisión y programación de radio y televisión' 61 'Telecomunicaciones' 62 'Programación, consultoría y otras actividades relacionadas con la informática'
+63 'Servicios de información' 64 'Servicios financieros, excepto seguros y fondos de pensiones'
+65 'Seguros, reaseguros y planes de pensiones, excepto seguridad social obligatoria' 66 'Actividades auxiliares a los servicios financieros y a los seguros'
+68 'Actividades inmobiliarias' 69 'Actividades jurídicas y de contabilidad' 70 'Actividades de las sedes centrales; consultoría de gestión empresarial'
+71 'Servicios técnicos de arquitectura e ingeniería' 72 'Investigación y desarrollo' 73 'Publicidad y estudios de mercado'
+74 'Otras actividades profesionales, científicas y técnicas' 75 'Actividades veterinarias' 77 'Actividades de alquiler'
+78 'Actividades relacionadas con el empleo' 79 'Agencias de viajes, operadores turísticos, reservas y actividades afines'
+80 'Actividades de seguridad e investigación' 81 'Servicios a edificios y actividades de jardinería'
+82 'Actividades administrativas de oficina y auxiliares a las empresas, org. de convenciones y ferias, agencias de cobros'
+84 'Administración pública y defensa; seguridad social obligatoria' 85 'Educación' 86 'Actividades sanitarias y de servicios sociales'
+87 'Asistencia en establecimientos residenciales' 88 'Actividades de servicios sociales sin alojamiento'
+90 'Creación artística y espectáculos, gestión de salas' 91 'Bibliotecas, archivos, museos y demás actividades culturales'
+92 'Actividades de juegos de azar y apuestas' 93 'Actividades deportivas, recreativas y de entretenimiento, gimnasios'
+94 'Actividades asociativas' 95 'Reparación de ordenadores, de efectos personales y artículos de uso doméstico'
+96 'Otros servicios personales' 97 'Hogares como empleadores de personal doméstico' 98 'Hogares como productores de bienes y servicios para uso propio'
+99 'Actividades de organizaciones y organismos extraterritoriales' 998 'N.S./No recuerda/Actividad económica mal especificada'
+999 'N.C.'
+/P41
+1 'Oficiales y suboficiales de las fuerzas armadas' 2 'Tropa y marinería de las fuerzas armadas'
+111 'Miembros poder ejecutivo y cuerpos legislativos; directivos de Administración Pública y organizaciones de interés social'
+112 'Directores generales y presidentes ejecutivos' 121 'Directores de departamentos administrativos'
+122 'Directores comerciales, de publicidad, relaciones públicas y de investigación y desarrollo'
+131 'Directores producción explotación agropec., forestal, pesquera, ind. manufacturera, minería, construcción, distribución'
+132 'Directores servicios de tecnologías de la información y las comunicaciones (TIC) y empresas de servicios profesionales'
+141 'Directores y gerentes de empresas de alojamiento' 142 'Directores y gerentes de empresas de restauración'
+143 'Directores y gerentes de empresas de comercio al por mayor y al por menor' 150 'Directores y gerentes de otras empresas de servicios no clasificados bajo otros epígrafes'
+211 'Médicos' 212 'Profesionales de enfermería y partería' 213 'Veterinarios' 214 'Farmacéuticos'
+215 'Otros profesionales de la salud' 221 'Profesores de universidades y otra enseñanza superior (excepto formación profesional)'
+222 'Profesores de formación profesional (materias específicas)' 223 'Profesores de enseñanza secundaria (excepto materias específicas de formación profesional)'
+224 'Profesores de enseñanza primaria' 225 'Maestros y educadores de enseñanza infantil' 231 'Profesores y técnicos de educación especial'
+232 'Otros profesores y profesionales de la enseñanza' 241 'Físicos, químicos, matemáticos y afines'
+242 'Profesionales en ciencias naturales' 243 'Ingenieros (excepto ingenieros agrónomos, de montes, eléctricos, electrónicos y TIC)'
+244 'Ingenieros eléctricos, electrónicos y de telecomunicaciones' 245 'Arquitectos, urbanistas e ingenieros geógrafos'
+246 'Ingenieros técnicos (excepto agrícolas, forestales, eléctricos, electrónicos y TIC)' 247 'Ingenieros técnicos en electricidad, electrónica y telecomunicaciones'
+248 'Arquitectos técnicos, topógrafos y diseñadores' 251 'Jueces, magistrados, abogados y fiscales'
+259 'Otros profesionales del derecho' 261 'Especialistas en finanzas' 262 'Especialistas en organización y administración'
+263 'Técnicos de empresas y actividades turísticas' 264 'Profesionales de ventas técnicas y médicas (excepto las TIC)'
+265 'Otros profesionales de las ventas, la comercialización, la publicidad y las relaciones públicas'
+271 'Analistas y diseñadores de software y multimedia' 272 'Especialistas en bases de datos y en redes informáticas'
+281 'Economistas' 282 'Sociólogos, historiadores, psicólogos y otros profesionales en ciencias sociales'
+283 'Sacerdotes de las distintas religiones' 291 'Archivistas, bibliotecarios, conservadores y afines'
+292 'Escritores, periodistas y lingüistas' 293 'Artistas creativos e interpretativos' 311 'Delineantes y dibujantes técnicos'
+312 'Técnicos de las ciencias físicas, químicas, medioambientales y de las ingenierías' 313 'Técnicos en control de procesos'
+314 'Técnicos de las ciencias naturales y profesionales auxiliares afines' 315 'Profesionales en navegación marítima y aeronáutica'
+316 'Técnicos de control de calidad de las ciencias físicas, químicas y de las ingenierías'
+320 'Supervisores en ingeniería de minas, de industrias manufactureras y de la construcción'
+331 'Técnicos sanitarios de laboratorio, pruebas diagnósticas y prótesis' 332 'Otros técnicos sanitarios'
+333 'Profesionales de las terapias alternativas' 340 'Profesionales de apoyo en finanzas y matemáticas'
+351 'Agentes y representantes comerciales' 352 'Otros agentes comerciales' 353 'Agentes inmobiliarios y otros agentes'
+361 'Asistentes administrativos y especializados' 362 'Agentes de aduanas, tributos y afines que trabajan en tareas propias de la Administración Pública'
+363 'Técnicos de las fuerzas y cuerpos de seguridad' 371 'Profesionales de apoyo de servicios jurídicos y sociales'
+372 'Deportistas, entrenadores, instructores de actividades deportivas; monitores de actividades recreativas'
+373 'Técnicos y profesionales de apoyo de actividades culturales, artísticas y culinarias' 381 'Técnicos en operaciones de tecnologías de la información y asistencia al usuario'
+382 'Programadores informáticos' 383 'Técnicos en grabación audiovisual, radiodifusión y telecomunicaciones'
+411 'Empleados contables y financieros' 412 'Empleados de registro de materiales, de servicios de apoyo a la producción y al transporte'
+421 'Empleados de bibliotecas y archivos' 422 'Empleados de servicios de correos, codificadores, correctores y servicios de personal'
+430 'Otros empleados administrativos sin tareas de atención al público' 441 'Empleados de información y recepcionistas (excepto de hoteles)'
+442 'Empleados de agencias de viajes, recepcionistas de hoteles y telefonistas' 443 'Agentes de encuestas'
+444 'Empleados de ventanilla y afines (excepto taquilleros)' 450 'Empleados administrativos con tareas de atención al público no clasificados bajo otros epígrafes'
+500 'Camareros y cocineros propietarios' 511 'Cocineros asalariados' 512 'Camareros asalariados'
+521 'Jefes de sección de tiendas y almacenes' 522 'Vendedores en tiendas y almacenes' 530 'Comerciantes propietarios de tiendas'
+541 'Vendedores en quioscos o en mercadillos' 542 'Operadores de telemarketing' 543 'Expendedores de gasolineras'
+549 'Otros vendedores' 550 'Cajeros y taquilleros (excepto bancos)' 561 'Auxiliares de enfermería'
+562 'Técnicos auxiliares farmacia y emergencias sanitarias y otros trabajadores de cuidados a personas en servicios de salud'
+571 'Trabajadores de los cuidados personales a domicilio (excepto cuidadores de niños)' 572 'Cuidadores de niños'
+581 'Peluqueros y especialistas en tratamientos de estética, bienestar y afines' 582 'Trabajadores que atienden a viajeros, guías turísticos y afines'
+583 'Supervisores de mantenimiento y limpieza de edificios, conserjes y mayordomos domésticos'
+584 'Trabajadores propietarios de pequeños alojamientos' 589 'Otros trabajadores de servicios personales'
+591 'Guardias civiles' 592 'Policías' 593 'Bomberos' 594 'Personal de seguridad privado' 599 'Otros trabajadores de los servicios de protección y seguridad'
+611 'Trabajadores cualificados en actividades agrícolas (excepto en huertas, invernaderos, viveros y jardines)'
+612 'Trabajadores cualificados en huertas, invernaderos, viveros y jardines' 620 'Trabajadores cualificados en actividades ganaderas (incluidas avícolas, apícolas y similares)'
+630 'Trabajadores cualificados en actividades agropecuarias mixtas' 641 'Trabajadores cualificados en actividades forestales y del medio natural'
+642 'Trabajadores cualificados en actividades pesqueras y acuicultura' 643 'Trabajadores cualificados en actividades cinegéticas'
+711 'Trabajadores en hormigón, encofradores, ferrallistas y afines' 712 'Albañiles, canteros, tronzadores, labrantes y grabadores de piedras'
+713 'Carpinteros (excepto ebanistas y montadores de estructuras metálicas)' 719 'Otros trabajadores de las obras estructurales de construcción'
+721 'Escayolistas y aplicadores de revestimientos de pasta y mortero' 722 'Fontaneros e instaladores de tuberías'
+723 'Pintores, empapeladores y afines' 724 'Soladores, colocadores de parquet y afines' 725 'Mecánicos-instaladores de refrigeración y climatización'
+729 'Otros trabajadores de acabado en la construcción, instalaciones (excepto electricistas) y afines'
+731 'Moldeadores, soldadores, chapistas, montadores de estructuras metálicas y trabajadores afines'
+732 'Herreros y trabajadores de la fabricación de herramientas y afines' 740 'Mecánicos y ajustadores de maquinaria'
+751 'Electricistas de la construcción y afines' 752 'Otros instaladores y reparadores de equipos eléctricos'
+753 'Instaladores y reparadores de equipos electrónicos y de telecomunicaciones' 761 'Mecánicos de precisión en metales, ceramistas, vidrieros y artesanos'
+762 'Oficiales y operarios de las artes gráficas' 770 'Trabajadores de la industria de la alimentación, bebidas y tabaco'
+781 'Trabajadores que tratan la madera y afines' 782 'Ebanistas y trabajadores afines' 783 'Trabajadores del textil, confección, piel, cuero y calzado'
+789 'Pegadores, buceadores, probadores de productos y otros operarios y artesanos diversos'
+811 'Operadores en instalaciones de la extracción y explotación de minerales' 812 'Operadores en instalaciones para el tratamiento de metales'
+813 'Operadores de instalaciones y máquinas de productos químicos, farmacéuticos y materiales fotosensibles'
+814 'Operadores en instalac. para la transfor. de la madera, fabric. de papel, productos de papel, caucho, materias plásticas'
+815 'Operadores de máquinas para fabricar productos textiles y artículos de piel y de cuero'
+816 'Operadores de máquinas para elaborar productos alimenticios, bebidas y tabaco' 817 'Operadores de máquinas de lavandería y tintorería'
+819 'Otros operadores de instalaciones y maquinaria fijas' 820 'Montadores y ensambladores en fábricas'
+831 'Maquinistas de locomotoras y afines' 832 'Operadores de maquinaria agrícola y forestal móvil'
+833 'Operadores de otras máquinas móviles' 834 'Marineros de puente, marineros de máquinas y afines'
+841 'Conductores de automóviles, taxis y furgonetas' 842 'Conductores de autobuses y tranvías'
+843 'Conductores de camiones' 844 'Conductores de motocicletas y ciclomotores' 910 'Empleados domésticos'
+921 'Personal de limpieza de oficinas, hoteles y otros establecimientos similares' 922 'Limpiadores de vehículos, ventanas y personal de limpieza a mano'
+931 'Ayudantes de cocina' 932 'Preparadores de comidas rápidas' 941 'Vendedores callejeros'
+942 'Repartidores de publicidad, limpiabotas y otros trabajadores de oficios callejeros' 943 'Ordenanzas, mozos de equipaje, repartidores a pie y afines'
+944 'Recogedores de residuos, clasificadores de desechos, barrenderos y afines' 949 'Otras ocupaciones elementales'
+951 'Peones agrícolas' 952 'Peones ganaderos' 953 'Peones agropecuarios' 954 'Peones de la pesca, la acuicultura, forestales y de la caza'
+960 'Peones de la construcción y de la minería' 970 'Peones de las industrias manufactureras'
+981 'Peones del transporte, descargadores y afines' 982 'Reponedores' 994 'Sin ocupación, vive (o vivía) de las rentas'
+995 'Parado' 996 'Inactivo (ni ocupado, ni parado, o trabajo doméstico no remunerado, etc.)'
+997 'No procede (no estaba presente, había fallecido, etc.)' 998 'N.S./No recuerda/Ocupación mal especificada'
+999 'N.C.'
+/P41A
+0 'N.P.' 1 'Agricultura, ganadería, caza y servicios relacionados' 2 'Silvicultura y explotación forestal'
+3 'Pesca y acuicultura' 5 'Extracción de antracita, hulla y lignito' 6 'Extracción de crudo de petróleo y gas natural'
+7 'Extracción de minerales metálicos' 8 'Otras industrias extractivas' 9 'Actividades de apoyo a las industrias extractivas'
+10 'Industria de la alimentación' 11 'Fabricación de bebidas' 12 'Industria del tabaco' 13 'Industria textil y de la confección'
+14 'Confección de prendas de vestir' 15 'Industria del cuero y del calzado' 16 'Industria de la madera y del corcho, excepto muebles. Cestería y espartería'
+17 'Industria del papel' 18 'Artes gráficas y reproducción de soportes grabados' 19 'Coquerías y refino de petróleo'
+20 'Industria química' 21 'Fabricación productos farmacéuticos' 22 'Fabricación de productos de caucho y plásticos'
+23 'Fabricación de otros productos minerales no metálicos' 24 'Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones'
+25 'Fabricación de productos metálicos, excepto maquinaria y equipos' 26 'Fabricación productos informáticos, electrónicos y ópticos'
+27 'Fabricación de material y equipo eléctrico' 28 'Fabricación de maquinaria y equipo n.c.o.p.'
+29 'Fabricación de vehículos de motor, remolques y semiremolques' 30 'Fabricación de otro tipo de material de transporte'
+31 'Fabricación de muebles' 32 'Otras industrias manufactureras' 33 'Reparación e instalación de maquinaria y equipo'
+35 'Suministro de energía eléctrica, gas, vapor y aire acondicionado' 36 'Captación, depuración y distribución de agua'
+37 'Recogida y tratamiento de aguas residuales' 38 'Recogida tratamiento y eliminación de residuos; valorización'
+39 'Actividades de descontaminación y otros servicios de gestión de residuos' 41 'Construcción de edificios'
+42 'Ingeniería civil' 43 'Actividades de construcción especializada' 45 'Venta y reparación de vehículos de motor y motocicletas'
+46 'Comercio al por mayor e intermediarios del comercio, excepto vehículos de motor y motocicletas'
+47 'Comercio al por menor, farmacias' 49 'Transporte terrestre y por tubería' 50 'Transporte marítimo y por vías navegables interiores'
+51 'Transporte aéreo' 52 'Almacenamiento y actividades anexas al transporte' 53 'Actividades postales y de correos'
+55 'Servicios de alojamiento' 56 'Servicios de comidas y bebidas' 58 'Edición' 59 'Actividades cinematográficas, de vídeo y de programas de Tv, grabación de sonido y edición musical'
+60 'Actividades de emisión y programación de radio y televisión' 61 'Telecomunicaciones' 62 'Programación, consultoría y otras actividades relacionadas con la informática'
+63 'Servicios de información' 64 'Servicios financieros, excepto seguros y fondos de pensiones'
+65 'Seguros, reaseguros y fondos de pensiones, excepto seguridad social obligatoria' 66 'Actividades auxiliares a los servicios financieros y a los seguros'
+68 'Actividades inmobiliarias' 69 'Actividades jurídicas y de contabilidad' 70 'Actividades de las sedes centrales; consultoría de gestión empresarial'
+71 'Servicios técnicos de arquitectura e ingeniería' 72 'Investigación y desarrollo' 73 'Publicidad y estudios de mercado'
+74 'Otras actividades profesionales, científicas y técnicas' 75 'Actividades veterinarias' 77 'Actividades de alquiler'
+78 'Actividades relacionadas con el empleo' 79 'Agencias de viajes, operadores turísticos, reservas y actividades afines'
+80 'Actividades de seguridad e investigación' 81 'Servicios a edificios y actividades de jardinería'
+82 'Actividades administrativas de oficina y auxiliares a las empresas, org. de convenciones y ferias, agencias de cobros'
+84 'Administración pública y defensa; seguridad social obligatoria' 85 'Educación' 86 'Actividades sanitarias'
+87 'Asistencia en establecimientos residenciales' 88 'Actividades de servicios sociales sin alojamiento'
+90 'Creación artística y espectáculos, gestión de salas' 91 'Bibliotecas, archivos, museos y demás actividades culturales'
+92 'Actividades de juegos de azar y apuestas' 93 'Actividades deportivas, recreativas y de entretenimiento, gimnasios'
+94 'Actividades asociativas' 95 'Reparación de ordenadores, de efectos personales y artículos de uso doméstico'
+96 'Otros servicios personales' 97 'Hogares como empleadores de personal doméstico' 98 'Hogares como productores de bienes y servicios para uso propio'
+99 'Actividades de organizaciones y organismos extraterritoriales' 998 'N.S./No recuerda/Actividad económica mal especificada'
+999 'N.C.'
+/P42
+1 'Oficiales y suboficiales de las fuerzas armadas' 2 'Tropa y marinería de las fuerzas armadas'
+111 'Miembros poder ejecutivo y cuerpos legislativos; directivos de Administración Pública y organizaciones de interés social'
+112 'Directores generales y presidentes ejecutivos' 121 'Directores de departamentos administrativos'
+122 'Directores comerciales, de publicidad, relaciones públicas y de investigación y desarrollo'
+131 'Directores producción explotación agropec., forestal, pesquera, ind. manufacturera, minería, construcción, distribución'
+132 'Directores servicios de tecnologías de la información y las comunicaciones (TIC) y empresas de servicios profesionales'
+141 'Directores y gerentes de empresas de alojamiento' 142 'Directores y gerentes de empresas de restauración'
+143 'Directores y gerentes de empresas de comercio al por mayor y al por menor' 150 'Directores y gerentes de otras empresas de servicios no clasificados bajo otros epígrafes'
+211 'Médicos' 212 'Profesionales de enfermería y partería' 213 'Veterinarios' 214 'Farmacéuticos'
+215 'Otros profesionales de la salud' 221 'Profesores de universidades y otra enseñanza superior (excepto formación profesional)'
+222 'Profesores de formación profesional (materias específicas)' 223 'Profesores de enseñanza secundaria (excepto materias específicas de formación profesional)'
+224 'Profesores de enseñanza primaria' 225 'Maestros y educadores de enseñanza infantil' 231 'Profesores y técnicos de educación especial'
+232 'Otros profesores y profesionales de la enseñanza' 241 'Físicos, químicos, matemáticos y afines'
+242 'Profesionales en ciencias naturales' 243 'Ingenieros (excepto ingenieros agrónomos, de montes, eléctricos, electrónicos y TIC)'
+244 'Ingenieros eléctricos, electrónicos y de telecomunicaciones' 245 'Arquitectos, urbanistas e ingenieros geógrafos'
+246 'Ingenieros técnicos (excepto agrícolas, forestales, eléctricos, electrónicos y TIC)' 247 'Ingenieros técnicos en electricidad, electrónica y telecomunicaciones'
+248 'Arquitectos técnicos, topógrafos y diseñadores' 251 'Jueces, magistrados, abogados y fiscales'
+259 'Otros profesionales del derecho' 261 'Especialistas en finanzas' 262 'Especialistas en organización y administración'
+263 'Técnicos de empresas y actividades turísticas' 264 'Profesionales de ventas técnicas y médicas (excepto las TIC)'
+265 'Otros profesionales de las ventas, la comercialización, la publicidad y las relaciones públicas'
+271 'Analistas y diseñadores de software y multimedia' 272 'Especialistas en bases de datos y en redes informáticas'
+281 'Economistas' 282 'Sociólogos, historiadores, psicólogos y otros profesionales en ciencias sociales'
+283 'Sacerdotes de las distintas religiones' 291 'Archivistas, bibliotecarios, conservadores y afines'
+292 'Escritores, periodistas y lingüistas' 293 'Artistas creativos e interpretativos' 311 'Delineantes y dibujantes técnicos'
+312 'Técnicos de las ciencias físicas, químicas, medioambientales y de las ingenierías' 313 'Técnicos en control de procesos'
+314 'Técnicos de las ciencias naturales y profesionales auxiliares afines' 315 'Profesionales en navegación marítima y aeronáutica'
+316 'Técnicos de control de calidad de las ciencias físicas, químicas y de las ingenierías'
+320 'Supervisores en ingeniería de minas, de industrias manufactureras y de la construcción'
+331 'Técnicos sanitarios de laboratorio, pruebas diagnósticas y prótesis' 332 'Otros técnicos sanitarios'
+333 'Profesionales de las terapias alternativas' 340 'Profesionales de apoyo en finanzas y matemáticas'
+351 'Agentes y representantes comerciales' 352 'Otros agentes comerciales' 353 'Agentes inmobiliarios y otros agentes'
+361 'Asistentes administrativos y especializados' 362 'Agentes de aduanas, tributos y afines que trabajan en tareas propias de la Administración Pública'
+363 'Técnicos de las fuerzas y cuerpos de seguridad' 371 'Profesionales de apoyo de servicios jurídicos y sociales'
+372 'Deportistas, entrenadores, instructores de actividades deportivas; monitores de actividades recreativas'
+373 'Técnicos y profesionales de apoyo de actividades culturales, artísticas y culinarias' 381 'Técnicos en operaciones de tecnologías de la información y asistencia al usuario'
+382 'Programadores informáticos' 383 'Técnicos en grabación audiovisual, radiodifusión y telecomunicaciones'
+411 'Empleados contables y financieros' 412 'Empleados de registro de materiales, de servicios de apoyo a la producción y al transporte'
+421 'Empleados de bibliotecas y archivos' 422 'Empleados de servicios de correos, codificadores, correctores y servicios de personal'
+430 'Otros empleados administrativos sin tareas de atención al público' 441 'Empleados de información y recepcionistas (excepto de hoteles)'
+442 'Empleados de agencias de viajes, recepcionistas de hoteles y telefonistas' 443 'Agentes de encuestas'
+444 'Empleados de ventanilla y afines (excepto taquilleros)' 450 'Empleados administrativos con tareas de atención al público no clasificados bajo otros epígrafes'
+500 'Camareros y cocineros propietarios' 511 'Cocineros asalariados' 512 'Camareros asalariados'
+521 'Jefes de sección de tiendas y almacenes' 522 'Vendedores en tiendas y almacenes' 530 'Comerciantes propietarios de tiendas'
+541 'Vendedores en quioscos o en mercadillos' 542 'Operadores de telemarketing' 543 'Expendedores de gasolineras'
+549 'Otros vendedores' 550 'Cajeros y taquilleros (excepto bancos)' 561 'Auxiliares de enfermería'
+562 'Técnicos auxiliares farmacia y emergencias sanitarias y otros trabajadores de cuidados a personas en servicios de salud'
+571 'Trabajadores de los cuidados personales a domicilio (excepto cuidadores de niños)' 572 'Cuidadores de niños'
+581 'Peluqueros y especialistas en tratamientos de estética, bienestar y afines' 582 'Trabajadores que atienden a viajeros, guías turísticos y afines'
+583 'Supervisores de mantenimiento y limpieza de edificios, conserjes y mayordomos domésticos'
+584 'Trabajadores propietarios de pequeños alojamientos' 589 'Otros trabajadores de servicios personales'
+591 'Guardias civiles' 592 'Policías' 593 'Bomberos' 594 'Personal de seguridad privado' 599 'Otros trabajadores de los servicios de protección y seguridad'
+611 'Trabajadores cualificados en actividades agrícolas (excepto en huertas, invernaderos, viveros y jardines)'
+612 'Trabajadores cualificados en huertas, invernaderos, viveros y jardines' 620 'Trabajadores cualificados en actividades ganaderas (incluidas avícolas, apícolas y similares)'
+630 'Trabajadores cualificados en actividades agropecuarias mixtas' 641 'Trabajadores cualificados en actividades forestales y del medio natural'
+642 'Trabajadores cualificados en actividades pesqueras y acuicultura' 643 'Trabajadores cualificados en actividades cinegéticas'
+711 'Trabajadores en hormigón, encofradores, ferrallistas y afines' 712 'Albañiles, canteros, tronzadores, labrantes y grabadores de piedras'
+713 'Carpinteros (excepto ebanistas y montadores de estructuras metálicas)' 719 'Otros trabajadores de las obras estructurales de construcción'
+721 'Escayolistas y aplicadores de revestimientos de pasta y mortero' 722 'Fontaneros e instaladores de tuberías'
+723 'Pintores, empapeladores y afines' 724 'Soladores, colocadores de parquet y afines' 725 'Mecánicos-instaladores de refrigeración y climatización'
+729 'Otros trabajadores de acabado en la construcción, instalaciones (excepto electricistas) y afines'
+731 'Moldeadores, soldadores, chapistas, montadores de estructuras metálicas y trabajadores afines'
+732 'Herreros y trabajadores de la fabricación de herramientas y afines' 740 'Mecánicos y ajustadores de maquinaria'
+751 'Electricistas de la construcción y afines' 752 'Otros instaladores y reparadores de equipos eléctricos'
+753 'Instaladores y reparadores de equipos electrónicos y de telecomunicaciones' 761 'Mecánicos de precisión en metales, ceramistas, vidrieros y artesanos'
+762 'Oficiales y operarios de las artes gráficas' 770 'Trabajadores de la industria de la alimentación, bebidas y tabaco'
+781 'Trabajadores que tratan la madera y afines' 782 'Ebanistas y trabajadores afines' 783 'Trabajadores del textil, confección, piel, cuero y calzado'
+789 'Pegadores, buceadores, probadores de productos y otros operarios y artesanos diversos'
+811 'Operadores en instalaciones de la extracción y explotación de minerales' 812 'Operadores en instalaciones para el tratamiento de metales'
+813 'Operadores de instalaciones y máquinas de productos químicos, farmacéuticos y materiales fotosensibles'
+814 'Operadores en instalac. para la transfor. de la madera, fabric. de papel, productos de papel, caucho, materias plásticas'
+815 'Operadores de máquinas para fabricar productos textiles y artículos de piel y de cuero'
+816 'Operadores de máquinas para elaborar productos alimenticios, bebidas y tabaco' 817 'Operadores de máquinas de lavandería y tintorería'
+819 'Otros operadores de instalaciones y maquinaria fijas' 820 'Montadores y ensambladores en fábricas'
+831 'Maquinistas de locomotoras y afines' 832 'Operadores de maquinaria agrícola y forestal móvil'
+833 'Operadores de otras máquinas móviles' 834 'Marineros de puente, marineros de máquinas y afines'
+841 'Conductores de automóviles, taxis y furgonetas' 842 'Conductores de autobuses y tranvías'
+843 'Conductores de camiones' 844 'Conductores de motocicletas y ciclomotores' 910 'Empleados domésticos'
+921 'Personal de limpieza de oficinas, hoteles y otros establecimientos similares' 922 'Limpiadores de vehículos, ventanas y personal de limpieza a mano'
+931 'Ayudantes de cocina' 932 'Preparadores de comidas rápidas' 941 'Vendedores callejeros'
+942 'Repartidores de publicidad, limpiabotas y otros trabajadores de oficios callejeros' 943 'Ordenanzas, mozos de equipaje, repartidores a pie y afines'
+944 'Recogedores de residuos, clasificadores de desechos, barrenderos y afines' 949 'Otras ocupaciones elementales'
+951 'Peones agrícolas' 952 'Peones ganaderos' 953 'Peones agropecuarios' 954 'Peones de la pesca, la acuicultura, forestales y de la caza'
+960 'Peones de la construcción y de la minería' 970 'Peones de las industrias manufactureras'
+981 'Peones del transporte, descargadores y afines' 982 'Reponedores' 994 'Sin ocupación, vive (o vivía) de las rentas'
+995 'Parado' 996 'Inactivo (ni ocupado, ni parado, o trabajo doméstico no remunerado, etc.)'
+997 'No procede (no estaba presente, había fallecido, etc.)' 998 'N.S./No recuerda/Ocupación mal especificada'
+999 'N.C.'
+/P42A
+0 'N.P.' 1 'Agricultura, ganadería, caza y servicios relacionados' 2 'Silvicultura y explotación forestal'
+3 'Pesca y acuicultura' 5 'Extracción de antracita, hulla y lignito' 6 'Extracción de crudo de petróleo y gas natural'
+7 'Extracción de minerales metálicos' 8 'Otras industrias extractivas' 9 'Actividades de apoyo a las industrias extractivas'
+10 'Industria de la alimentación' 11 'Fabricación de bebidas' 12 'Industria del tabaco' 13 'Industria textil y de la confección'
+14 'Confección de prendas de vestir' 15 'Industria del cuero y del calzado' 16 'Industria de la madera y del corcho, excepto muebles. Cestería y espartería'
+17 'Industria del papel' 18 'Artes gráficas y reproducción de soportes grabados' 19 'Coquerías y refino de petróleo'
+20 'Industria química' 21 'Fabricación productos farmacéuticos' 22 'Fabricación de productos de caucho y plásticos'
+23 'Fabricación de otros productos minerales no metálicos' 24 'Metalurgia; fabricación de productos de hierro, acero y ferroaleaciones'
+25 'Fabricación de productos metálicos, excepto maquinaria y equipos' 26 'Fabricación productos informáticos, electrónicos y ópticos'
+27 'Fabricación de material y equipo eléctrico' 28 'Fabricación de maquinaria y equipo n.c.o.p.'
+29 'Fabricación de vehículos de motor, remolques y semiremolques' 30 'Fabricación de otro tipo de material de transporte'
+31 'Fabricación de muebles' 32 'Otras industrias manufactureras' 33 'Reparación e instalación de maquinaria y equipo'
+35 'Suministro de energía eléctrica, gas, vapor y aire acondicionado' 36 'Captación, depuración y distribución de agua'
+37 'Recogida y tratamiento de aguas residuales' 38 'Recogida tratamiento y eliminación de residuos; valorización'
+39 'Actividades de descontaminación y otros servicios de gestión de residuos' 41 'Construcción de edificios'
+42 'Ingeniería civil' 43 'Actividades de construcción especializada' 45 'Venta y reparación de vehículos de motor y motocicletas'
+46 'Comercio al por mayor e intermediarios del comercio, excepto vehículos de motor y motocicletas'
+47 'Comercio al por menor, farmacias' 49 'Transporte terrestre y por tubería' 50 'Transporte marítimo y por vías navegables interiores'
+51 'Transporte aéreo' 52 'Almacenamiento y actividades anexas al transporte' 53 'Actividades postales y de correos'
+55 'Servicios de alojamiento' 56 'Servicios de comidas y bebidas' 58 'Edición' 59 'Actividades cinematográficas, de vídeo y de programas de Tv, grabación de sonido y edición musical'
+60 'Actividades de emisión y programación de radio y televisión' 61 'Telecomunicaciones' 62 'Programación, consultoría y otras actividades relacionadas con la informática'
+63 'Servicios de información' 64 'Servicios financieros, excepto seguros y fondos de pensiones'
+65 'Seguros, reaseguros y fondos de pensiones, excepto seguridad social obligatoria' 66 'Actividades auxiliares a los servicios financieros y a los seguros'
+68 'Actividades inmobiliarias' 69 'Actividades jurídicas y de contabilidad' 70 'Actividades de las sedes centrales; consultoría de gestión empresarial'
+71 'Servicios técnicos de arquitectura e ingeniería' 72 'Investigación y desarrollo' 73 'Publicidad y estudios de mercado'
+74 'Otras actividades profesionales, científicas y técnicas' 75 'Actividades veterinarias' 77 'Actividades de alquiler'
+78 'Actividades relacionadas con el empleo' 79 'Agencias de viajes, operadores turísticos, reservas y actividades afines'
+80 'Actividades de seguridad e investigación' 81 'Servicios a edificios y actividades de jardinería'
+82 'Actividades administrativas de oficina y auxiliares a las empresas, org. de convenciones y ferias, agencias de cobros'
+84 'Administración pública y defensa; seguridad social obligatoria' 85 'Educación' 86 'Actividades sanitarias'
+87 'Asistencia en establecimientos residenciales' 88 'Actividades de servicios sociales sin alojamiento'
+90 'Creación artística y espectáculos, gestión de salas' 91 'Bibliotecas, archivos, museos y demás actividades culturales'
+92 'Actividades de juegos de azar y apuestas' 93 'Actividades deportivas, recreativas y de entretenimiento, gimnasios'
+94 'Actividades asociativas' 95 'Reparación de ordenadores, de efectos personales y artículos de uso doméstico'
+96 'Otros servicios personales' 97 'Hogares como empleadores de personal doméstico' 98 'Hogares como productores de bienes y servicios para uso propio'
+99 'Actividades de organizaciones y organismos extraterritoriales' 998 'N.S./No recuerda/Actividad económica mal especificada'
+999 'N.C.'
+/P43
+1 'No tienen ingresos de ningún tipo' 2 'Menos o igual a 300 €' 3 'De 301 a 600 €' 4 'De 601 a 900 €'
+5 'De 901 a 1.200 €' 6 'De 1.201 a 1.800 €' 7 'De 1.801 a 2.400 €' 8 'De 2.401 a 3.000 €' 9 'De 3.001 a 4.500 €'
+10 'De 4.501 a 6.000 €' 11 'Más de 6.000 €' 98 'N.S.' 99 'N.C.'
+/P44
+1 'No tiene ingresos de ningún tipo' 2 'Menos o igual a 300 €' 3 'De 301 a 600 €' 4 'De 601 a 900 €'
+5 'De 901 a 1.200 €' 6 'De 1.201 a 1.800 €' 7 'De 1.801 a 2.400 €' 8 'De 2.401 a 3.000 €' 9 'De 3.001 a 4.500 €'
+10 'De 4.501 a 6.000 €' 11 'Más de 6.000 €' 99 'N.C.'
+/P45
+1 'Desde que nació' 2 'La ha adquirido con posterioridad' 9 'N.C.'
+/P45A
+0 'N.P.' 2 'Lo habla un poco' 3 'Lo habla más o menos bien' 4 'Lo habla con fluidez' 5 'Lo habla como si fuera nativo/a'
+6 'Es su idioma materno' 8 'N.S.' 9 'N.C.'
+/P45B
+0 'N.P.' 2 'Lo habla un poco' 3 'Lo habla más o menos bien' 4 'Lo habla con fluidez' 5 'Lo habla como si fuera nativo/a'
+6 'Es su idioma materno' 8 'N.S.' 9 'N.C.'
+/P46
+1 'Tiene teléfono y da número' 2 'No tiene teléfono' 3 'Tiene teléfono y no da número' 9 'N.C.'
+/I1
+99 'N.C.'
+/I2
+/I3
+/I4
+/I5
+/I6
+/I7
+/I8
+/I9
+/E101
+/E102
+1 'Enero' 2 'Febrero' 3 'Marzo' 4 'Abril' 5 'Mayo' 6 'Junio' 7 'Julio' 8 'Agosto' 9 'Septiembre'
+10 'Octubre' 11 'Noviembre' 12 'Diciembre'
+/E103
+17 '2017'
+/E2
+1 'Lunes' 2 'Martes' 3 'Miércoles' 4 'Jueves' 5 'Viernes' 6 'Sábado' 7 'Domingo'
+/E3
+999 'N.C.'
+/E4
+1 'La mañana (9-12)' 2 'Mediodía (12-4)' 3 'Tarde (4-8)' 4 'Noche (8-10)' 9 'N.C.'
+/C1
+1 'Correcto' 2 'Incorrecto' 9 'No consta'
+/C1A
+0 'N.P.' 1 'Alteración de edad (especificada)' 2 'Cabeceras incompletas' 3 'Letra ilegible'
+4 'No respeta filtros' 5 'Estudios, mal codificado' 6 'Profesión, poco especificada' 7 'Pregunta en blanco'
+8 'Preguntas en blanco' 9 'No pone nº de entrevistador' 10 'No recoge duración' 11 'No recoge fecha completa'
+12 'No recoge hora' 13 'No rellena notas' 14 'Dirección incompleta o ilegible' 15 'Contestación incorrecta de la pregunta'
+16 'Varios motivos' 17 'Cambio de edad sin especificar' 99 'No consta'
+/C2
+1 'Entrevista no inspeccionada' 2 'Inspección telefónica' 3 'Inspección personal' 4 'Inspección telefónica y personal'
+9 'No consta'
+/C2A
+0 'N.P.' 1 'Entrevista correcta' 2 'Entrevista incorrecta' 3 'No se ha establecido contacto'
+/C2B
+0 'N.P.' 1 'Dirección inexistente (no existe número en la calle, piso, etc.)' 2 'Dirección ilocalizable (faltan datos: número, piso, letra, etc.)'
+3 'Negativa. No coinciden datos personales y no ha sido realizada en la dirección que se hace constar (causa de anulación)'
+4 'Negativa que ofrece dudas. Coinciden datos personales, pero niegan haber realizado la entrevista (causa de anulación)'
+5 'Realizada a una persona, recogiendo los datos de otra (causa de anulación)' 6 'Realizada cambiando el género de la persona entrevistada (causa de anulación)'
+7 'Cambio de edad por otra de un tramo contiguo' 8 'Cambio de edad por otra de un tramo no contiguo'
+9 'Realizada fuera de la vivienda, pero vive en la sección electoral' 10 'Realizada fuera de la vivienda, y no vive en la sección electoral'
+11 'Realizada en dirección que no corresponde a la sección electoral' 12 'Realizada, pero no respeta las normas de ruta'
+13 'Se detecta que no ha hecho todas las preguntas' 14 'Negativa que ofrece dudas: no coincide la dirección ni datos personales. Posibilidad de error en el teléfono'
+/C3
+1 'Entrevista válida' 2 'Entrevista anulada' 9 'No consta'
+/C4
+0 'Anonimizado' 99 'No consta'
+/P28AR
+0 'N.P.' 1 'PP' 2 'PSOE' 3 'Unidos Podemos' 4 'Ciudadanos' 5 'En Comú Podem' 6 'Compromís-Podemos-EUPV'
+7 'ERC' 8 'Convergència (CDC)' 9 'En Marea' 10 'EAJ-PNV' 11 'EH Bildu' 12 'CC-PNC' 13 'Otros partidos'
+14 'En blanco' 77 'Voto nulo' 98 'No recuerda' 99 'N.C.'
+/RECUERDO
+1 'PP' 2 'PSOE' 3 'Unidos Podemos' 4 'C''s' 5 'En Comú Podem' 6 'Compromís-Podemos-EUPV' 7 'ERC'
+8 'CDC' 9 'En Marea' 10 'EAJ-PNV' 13 'Otros' 14 'En blanco' 77 'Voto nulo' 95 'No tenía edad'
+97 'No votó' 93 'No tenía derecho a voto' 98 'No recuerda' 99 'N.C.'
+/ESTUDIOS
+1 'Sin estudios' 2 'Primaria' 3 'Secundaria 1ª etapa' 4 'Secundaria 2ª etapa' 5 'F.P.' 6 'Superiores'
+7 'Otros' 9 'N.C.'
+/OCUMAR11
+1 'Directores/as y gerentes' 2 'Técnicos/as y profesionales científicos/as e intelectuales'
+3 'Técnicos/as; profesionales de apoyo' 4 'Empleados/as contables, administrativos/as y otros empleados/as de oficina'
+5 'Trabajadores/as de los servicios de restauración, personales, protección y vendedores/as'
+6 'Trabajadores/as cualificados/as en el sector agrícola, ganadero, forestal y pesquero' 7 'Artesanos/as y trabajadores/as cualificados/as de las industrias manufactureras y la construcción, excepto operadores/as'+' de instalaciones y maquinaria'
+8 'Operadores/as de instalaciones y maquinaria, y montadores/as' 9 'Ocupaciones elementales'
+10 'Ocupaciones militares' 94 'Sin ocupación/vive de las rentas' 98 'N.S./Ocupación mal especificada o insuficiente'
+99 'N.C.'
+/RAMA09
+1 'Agricultura' 2 'Industria' 3 'Construcción' 4 'Servicios' 8 'N.S.' 9 'N.C.'
+/OCUPAPAD
+1 'Directores y gerentes' 2 'Técnicos y profesionales científicos e intelectuales' 3 'Técnicos; profesionales de apoyo'
+4 'Empleados contables, administrativos y otros empleados de oficina' 5 'Trabajadores de los servicios de restauración, personales, protección y vendedores'
+6 'Trabajadores cualificados en el sector agrícola, ganadero, forestal y pesquero' 7 'Artesanos y trabajadores cualificados de ind. manufactureras y construcción, no operadores instalaciones y maquinaria'
+8 'Operadores de instalaciones y maquinaria, y montadores' 9 'Ocupaciones elementales' 10 'Ocupaciones militares'
+94 'Sin ocupación, vivía de las rentas' 95 'Parados' 96 'Inactivos (ni ocupado, ni parado, o trabajo doméstico no remunerado, etc.)'
+97 'No procede (no estaba presente, había fallecido, etc.)' 98 'N.S./No recuerda/Ocupación mal especificada'
+99 'N.C.'
+/RAMAPAD
+0 'N.P.' 1 'Agricultura' 2 'Industria' 3 'Construcción' 4 'Servicios' 8 'N.S./No recuerda/Actividad económica mal especificada'
+9 'N.C.'
+/OCUPAMAD
+1 'Directoras y gerentes' 2 'Técnicas y profesionales científicas e intelectuales' 3 'Técnicas; profesionales de apoyo'
+4 'Empleadas contables, administrativas y otras empleadas de oficina' 5 'Trabajadoras de los servicios de restauración, personales, protección y vendedoras'
+6 'Trabajadoras cualificadas en el sector agrícola, ganadero, forestal y pesquero' 7 'Artesanas y trabajadoras cualificadas de las industrias manufactureras y la construcción, excepto operadoras de instalac'+'iones y maquinaria'
+8 'Operadoras de instalaciones y maquinaria, y montadoras' 9 'Ocupaciones elementales' 10 'Ocupaciones militares'
+94 'Sin ocupación, vivía de las rentas' 95 'Paradas' 96 'Inactivas (ni ocupada, ni parada, o trabajo doméstico no remunerado, etc.)'
+97 'No procede (no estaba presente, había fallecido, etc.)' 98 'N.S./No recuerda/Ocupación mal especificada'
+99 'N.C.'
+/RAMAMAD
+0 'N.P.' 1 'Agricultura' 2 'Industria' 3 'Construcción' 4 'Servicios' 8 'N.S./No recuerda/Actividad económica mal especificada'
+9 'N.C.'
+/CONDICION11
+1 'Directores/as y profesionales' 2 'Técnicos/as y cuadros medios' 3 'Pequeños/as empresarios/as'
+4 'Agricultores/as' 5 'Empleados/as de oficinas y servicios' 6 'Obreros/as cualificados/as'
+7 'Obreros/as no cualificados/as' 8 'Jubilados/as y pensionistas' 9 'Parados/as' 10 'Estudiantes'
+11 'Trabajo doméstico no remunerado' 12 'No clasificables'
+/ESTATUS
+1 'Clase alta/media-alta' 2 'Nuevas clases medias' 3 'Viejas clases medias' 4 'Obreros/as cualificados/as'
+5 'Obreros/as no cualificados/as' 9 'No consta'
+.
+EXECUTE.
+
+MISSING VALUES
+ P0A (0) P17A01 (0) P17A02 (0) P17A03 (0) P17A04 (0) P17A05 (0) P17A06 (0) P17A07 (0) P17A08 (0)
+ P21A (0) P21B01 (0) P21B02 (0) P21B03 (0) P21B04 (0) P21B05 (0) P21B06 (0) P21B07 (0) P21C01 (0)
+ P21C02 (0) P21C03 (0) P21C04 (0) P21C05 (0) P21C06 (0) P21C07 (0) P21C08 (0) P21C09 (0) P21C10 (0)
+ P21C11 (0) P21C12 (0) P21C13 (0) P21C14 (0) P21C15 (0) P21C16 (0) P21C17 (0) P21C18 (0) P21C19 (0)
+ P21C20 (0) P21D (0) P21E01 (0) P21E02 (0) P21E03 (0) P21F01 (0) P21F02 (0) P21F03 (0) P21F04 (0)
+ P21F05 (0) P21F06 (0) P21F07 (0) P21F08 (0) P21F09 (0) P21F10 (0) P21F11 (0) P21F12 (0) P21G01 (0)
+ P21G02 (0) P21G03 (0) P21G04 (0) P21H (0) P21I (0) P21J01 (0) P21J02 (0) P22A01 (96) P22A02 (96)
+ P22A03 (96) P22A04 (96) P22A05 (96) P28A (0) P31A (0) P32A (0) P35A (0) P37A (0) P37B (0) P39A (0)
+ P41A (0) P42A (0) P45A (0) P45B (0) C1A (0) C2A (0) C2B (0) P28AR (0) RAMAPAD (0) RAMAMAD (0)
+.
+EXECUTE.
+FREQUENCIES VARIABLES ALL.

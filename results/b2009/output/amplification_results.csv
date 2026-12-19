@@ -1,0 +1,31 @@
+name,b,se,p,N,lo,hi
+"men: eight pre-election surveys, levels",2.8670607,,,8,2.1070354,3.2977648
+"men: eight pre-election surveys, changes",2.4995124,,,7,1.6070613,3.0436699
+"women: eight pre-election surveys, levels",.60433316,,,8,-.11963864,1.2013432
+"women: eight pre-election surveys, changes",.1826915,,,7,-.3822903,.72090101
+"men: young on older, levels",1.4298208,.12743032,1.6204392e-22,183,,
+"men: levels, Newey-West (6 lags)",1.4298208,.18600982,9.2578039e-13,183,,
+men: levels + telephone dummy,.94689661,.13886616,1.3423508e-10,183,,
+men: changes between barometers,.3811461,.1606148,.018702205,181,,
+"men: levels + telephone, H0 slope = 1",,,.70261079,183,,
+"men: split-sample IV, levels",1.7779145,.20565018,5.3648093e-18,183,,
+"men: split-sample IV, levels + telephone",1.2656616,.25911275,1.0364015e-06,183,,
+"men: split-sample IV + telephone, H0 slope = 1",,,.30523393,183,,
+"men: split-sample IV, changes",.30351713,.80614543,.70654207,181,,
+men: corr of the two half-sample older means,.68227708,,,183,,
+"men: OLS intercept, levels",-1.9003555,,,183,,
+"women: young on older, levels",.69645554,.11746381,1.5107894e-08,183,,
+"women: levels, Newey-West (6 lags)",.69645554,.15057701,7.1043405e-06,183,,
+women: levels + telephone dummy,.68484491,.11810484,2.9462505e-08,183,,
+women: changes between barometers,.057871379,.17905487,.74691749,181,,
+"women: levels + telephone, H0 slope = 1",,,.0083165625,183,,
+"women: split-sample IV, levels",1.0725406,.20587213,1.8910399e-07,183,,
+"women: split-sample IV, levels + telephone",1.0710003,.20924479,3.0812399e-07,183,,
+"women: split-sample IV + telephone, H0 slope = 1",,,.73437065,183,,
+"women: split-sample IV, changes",.68197715,.71828699,.34239212,181,,
+women: corr of the two half-sample older means,.59394217,,,183,,
+"women: OLS intercept, levels",1.1736417,,,183,,
+barometers: mean SE of one barometer's young gap,.31370416,,,183,,
+barometers: mean young respondents per sex,83.286888,,,183,,
+barometers: mean older (35-64) respondents per sex,735.76776,,,183,,
+young gap: Dec 2018-Mar 2020 minus Jun-Nov 2018,-.53603327,.17730497,.002874729,183,,

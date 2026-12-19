@@ -1,0 +1,360 @@
+FILENAME DATUS "W:\datos\da2750" lrecl=2000;
+PROC FORMAT;
+value f1f;
+value f2f;
+value f3f 1='Andalucía' 2='Aragón' 3='Asturias_(Principado_de)' 4='Baleares_(Islas)'
+ 5='Canarias' 6='Cantabria' 7='Castilla-La_Mancha' 8='Castilla_y_León' 9='Cataluña'
+ 10='Comunidad_Valenciana' 11='Extremadura' 12='Galicia' 13='Madrid_(Comunidad_de)'
+ 14='Murcia_(Región_de)' 15='Navarra_(Comunidad_Foral_de)' 16='País_Vasco' 17
+='Rioja_(La)' 18='Ceuta_(Ciudad_autónoma)' 19='Melilla_(Ciudad_autónoma)';
+value f4f 1='Álava' 2='Albacete' 3='Alicante' 4='Almería' 5='Ávila' 6='Badajoz' 7
+='Baleares' 8='Barcelona' 9='Burgos' 10='Cáceres' 11='Cádiz' 12
+='Castellón_de_la_Plana' 13='Ciudad_Real' 14='Córdoba' 15='Coruña_(A)' 16='Cuenca'
+ 17='Girona' 18='Granada' 19='Guadalajara' 20='Guipúzcoa' 21='Huelva' 22='Huesca' 23
+='Jaén' 24='León' 25='Lleida' 26='Logroño' 27='Lugo' 28='Madrid' 29='Málaga' 30
+='Murcia' 31='Navarra' 32='Ourense' 33='Oviedo' 34='Palencia' 35='Palmas_(Las)' 36
+='Pontevedra' 37='Salamanca' 38='Santa_Cruz_de_Tenerife' 39='Santander' 40='Segovia'
+ 41='Sevilla' 42='Soria' 43='Tarragona' 44='Teruel' 45='Toledo' 46='Valencia' 47
+='Valladolid' 48='Vizcaya' 49='Zamora' 50='Zaragoza' 51='Ceuta' 52='Melilla';
+value f5f 0='Mun._<=100.000_hab.' 1='Ceuta/Melilla' 3='Albacete' 4='Algeciras' 5
+='Alcalá_de_Henares' 6='Alcobendas' 7='Alcorcón' 12='Cádiz' 13='Almería/Baracaldo'
+ 14='Alicante' 15='Badalona/Badajoz' 16='Cartagena/Las_Palmas_de_Gran_Canaria' 19
+='Ávila/Barcelona' 20='Bilbao/Jerez_de_la_Frontera' 21='Córdoba' 23='La_Laguna' 24
+='Gijón' 28='Lugo' 30='A_Coruña/Murcia' 34='Ciudad_Real' 37='Cáceres' 38
+='Pontevedra/Santa_Cruz_de_Tenerife/Dos_Hermanas' 40
+='Castellón_de_la_Plana/Palma_de_Mallorca' 41='Huelva' 44='Oviedo' 50='Jaén' 54
+='Ourense' 57='Vigo' 58='Fuenlabrada' 59='Burgos/Vitoria' 65='Elche/Getafe' 67
+='Málaga' 69='San_Sebastián/Marbella' 74='Leganés' 75='Santander' 78='Cuenca' 79
+='Girona/Madrid' 87='Granada' 89='León/Logroño' 91='Sevilla' 92='Móstoles' 101
+='Hospitalet_de_Llobregat' 120='Lleida/Palencia' 121='Mataró' 125='Huesca' 130
+='Guadalajara' 148='Tarragona/Torrejón_de_Ardoz' 168='Toledo' 173='Soria' 186
+='Valladolid' 187='Sabadell' 194='Segovia' 201='Pamplona' 216='Teruel' 245
+='Santa_Coloma_de_Gramanet' 250='Valencia' 274='Salamanca' 275='Zamora' 279
+='Tarrasa' 297='Zaragoza';
+value f6f 1='Menos_o_igual_a_2.000_habitantes' 2='2.001_a_10.000_habitantes' 3
+='10.001_a_50.000_habitantes' 4='50.001_a_100.000_habitantes' 5
+='100.001_a_400.000_habitantes' 6='400.001_a_1.000.000_habitantes' 7
+='Más_de_1.000.000_habitantes';
+value f7f 0='No_pertenece_a_a.m.' 1='Pertenece_a_a.m.';
+value f8f;
+value f9f;
+value f10f;
+value f11f 1='Mucho' 2='Bastante' 3='Poco' 4='Nada' 9='N.C.';
+value f12f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f13f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f14f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f15f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f16f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f17f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f18f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f19f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f20f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f21f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f22f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f23f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f24f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f25f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f26f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f27f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f28f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f29f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f30f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f31f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f32f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f33f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f34f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f35f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f36f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f37f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f38f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f39f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f40f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f41f 1='Mejor' 2='Igual' 3='Peor' 8='N.S.' 9='N.C.';
+value f42f 1='Sí;_con_toda_seguridad' 2='Probablemente_sí' 3='Probablemente_no' 4
+='No;_con_toda_seguridad' 8='Aún_no_lo_tiene_decidido' 9='N.C.';
+value f43f 0='No_procede' 1='Sí;_lo_tiene_decidido' 2='No;_no_lo_ha_decidido_aún' 9
+='N.C.';
+value f44f 0='No_procede' 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6
+='PNV' 7='BNG' 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='Otro' 96='Votar_en_blanco' 97
+='Abstenerse' 98='N.S.' 99='N.C.';
+value f45f 0='No_procede' 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6
+='PNV' 7='BNG' 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='Otro' 96='Votar_en_blanco' 97
+='Abstenerse' 98='N.S.' 99='N.C.';
+value f46f 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6='PNV' 7='BNG'
+ 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='PA' 13='PAR' 14='PSM-EN' 15='UM' 16='PRC' 17
+='UPL' 18='Ciutadans-PC' 19='CDN' 21='Aralar' 22='PR' 23='CpM' 24='UPyD' 25='Bloc'
+ 26='Otro' 96='En_blanco' 97='No_votaría' 98='No_sabe_todavía' 99='N.C.';
+value f47f 0='No_procede' 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6
+='PNV' 7='BNG' 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='PA' 13='PAR' 14='PSM-EN' 15
+='UM' 16='PRC' 17='UPL' 18='Ciutadans-PC' 19='CDN' 21='Aralar' 22='PR' 23='CpM' 24
+='UPyD' 25='Bloc' 26='Otro' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f48f 1='PSOE' 2='PP' 3='Otras_respuestas' 8='N.S.' 9='N.C.';
+value f49f 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6='PNV' 7='BNG'
+ 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='Otro' 98='N.S.' 99='N.C.';
+value f50f 1='Sí' 2='No' 3='Le_es_indiferente' 8='N.S.' 9='N.C.';
+value f51f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f52f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f53f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f54f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f55f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f56f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f57f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f58f 1='Mucha_confianza' 2='Bastante_confianza' 3='Poca_confianza' 4
+='Ninguna_confianza' 8='N.S.' 9='N.C.';
+value f59f 1='Mucha_confianza' 2='Bastante_confianza' 3='Poca_confianza' 4
+='Ninguna_confianza' 8='N.S.' 9='N.C.';
+value f60f 1='José_Luis_Rodríguez_Zapatero' 2='Mariano_Rajoy' 3='Le_es_indiferente'
+ 4='Ninguno_de_los_dos' 8='N.S.' 9='N.C.';
+value f61f 0-1='Con_toda_seguridad_no_iré_a_votar_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8
+='(7-8)' 9-10='Con_toda_seguridad_iré_a_votar_(9-10)' 98='N.S.' 99='N.C.';
+value f62f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f63f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f64f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f65f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f66f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f67f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f68f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f69f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f70f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f71f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f72f 0-1='Con_toda_seguridad;_no_lo_votaría_nunca_(0-1)' 2-3='(2-3)' 4-6
+='(4-6)' 7-8='(7-8)' 9-10='Con_toda_seguridad;_lo_votaría_siempre_(9-10)' 98='N.S.'
+ 99='N.C.';
+value f73f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f74f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f75f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f76f 1='Muy_buena' 2='Buena' 3='Regular' 4='Mala' 5='Muy_mala' 8='N.S.' 9
+='N.C.';
+value f77f 1='Sí;_con_toda_seguridad' 2='Probablemente_sí' 3='Probablemente_no' 4
+='No;_con_toda_seguridad' 8='Aún_no_lo_tiene_decidido' 9='N.C.';
+value f78f 0='No_procede' 1='Sí;_lo_tiene_decidido' 2='No;_no_lo_ha_decidido_aún' 9
+='N.C.';
+value f79f 0='No_procede' 1='PSOE' 2='PP' 3='IULV-CA' 4
+='Coalición_Andalucista_(PA-PSA)' 5='Otro' 6='Votar_en_blanco' 7='Abstenerse' 8
+='N.S.' 9='N.C.';
+value f80f 0='No_procede' 1='PSOE' 2='PP' 3='IULV-CA' 4
+='Coalición_Andalucista_(PA-PSA)' 5='Otro' 6='Votar_en_blanco' 7='Abstenerse' 8
+='N.S.' 9='N.C.';
+value f81f 1='PSOE' 2='PP' 3='IULV-CA' 4='Coalición_Andalucista_(PA-PSA)' 5='Otro' 6
+='En_blanco' 7='No_votaría' 8='No_sabe_todavía' 9='N.C.';
+value f82f 0='No_procede' 1='PSOE' 2='PP' 3='IULV-CA' 4
+='Coalición_Andalucista_(PA-PSA)' 5='Otro' 7='Ninguno' 8='N.S.' 9='N.C.';
+value f83f 1='PSOE' 2='PP' 3='Otras_respuestas' 8='N.S.' 9='N.C.';
+value f84f 1='PSOE' 2='PP' 3='IULV-CA' 4='Coalición_Andalucista_(PA-PSA)' 5='Otro' 8
+='N.S.' 9='N.C.';
+value f85f 1='Sí' 2='No' 3='Le_es_indiferente' 8='N.S.' 9='N.C.';
+value f86f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f87f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f88f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f89f 0-1='Muy_mal_(0-1)' 2-3='(2-3)' 4-6='(4-6)' 7-8='(7-8)' 9-10
+='Muy_bien_(9-10)' 97='No_conoce' 98='N.S.' 99='N.C.';
+value f90f 1='Manuel_Chaves' 2='Javier_Arenas' 3='Diego_Valderas' 4='Julián_Álvarez'
+ 5='Otras_respuestas' 8='N.S.' 9='N.C.';
+value f91f 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6='PNV' 7='BNG'
+ 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='Otro_partido' 95='No_tenía_edad_para_votar'
+ 96='En_blanco' 97='No_votó' 98='No_recuerda' 99='N.C.';
+value f92f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f93f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f94f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f95f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f96f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f97f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f98f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f99f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f100f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f101f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f102f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f103f 1-2='Izquierda_(1-2)' 3-4='(3-4)' 5-6='(5-6)' 7-8='(7-8)' 9-10
+='Derecha_(9-10)' 98='N.S.' 99='N.C.';
+value f104f 1='PSOE' 2='PP_(UPN_en_Navarra)' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5
+='ERC' 6='PNV' 7='BNG' 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='PA' 13='PAR' 14
+='PSM-EN' 15='UM' 16='PRC' 17='UPL' 18='Ciutadans-PC' 19='CDN' 20='PCTV/EHAK' 21
+='Aralar' 22='PR' 23='CpM' 24='Otro' 95='No_tenía_edad_para_votar' 96='En_blanco' 97
+='No_votó' 98='No_recuerda' 99='N.C.';
+value f105f 1='Hombre' 2='Mujer';
+value f106f 18-24='De_18_a_24_años' 25-34='De_25_a_34_años' 35-44='De_35_a_44_años'
+ 45-54='De_45_a_54_años' 55-64='De_55_a_64_años' 65-98='65_y_más_años' 99='N.C.';
+value f107f 1='No;_es_analfabeto' 2='No;_pero_sabe_leer_y_escribir' 3
+='Sí;_ha_ido_a_la_escuela' 9='N.C.';
+value f108f 0='No_procede' 2='Primarios' 3='Secundarios' 4='Formación_Profesional' 5
+='Universitarios_de_grado_medio_o_asimilados' 6='Universitarios_de_grado_superior' 7
+='Otros_estudios_no_reglados' 9='N.C.';
+value f109f 1='Trabaja' 2='Jubilado/pensionista_(ha_trabajado)' 3
+='Pensionista_(no_ha_trabajado)' 4='Parado_y_ha_trabajado_antes' 5
+='Parado_y_busca_su_primer_empleo' 6='Estudiante' 7
+='Trabajo_doméstico_no_remunerado' 8='Otra_situación' 9='N.C.';
+value f110f 0='No_procede' 1='A_jornada_completa' 2='A_tiempo_parcial' 9='N.C.';
+value f111f 1='PSOE' 2='PP' 3='IU_(ICV_en_Cataluña)' 4='CiU' 5='ERC' 6='PNV' 7='BNG'
+ 8='CC' 9='EA' 10='CHA' 11='NaBai' 12='PA' 13='PAR' 14='PSM-EN' 15='UM' 16='PRC' 17
+='UPL' 18='Ciutadans-PC' 19='CDN' 21='Aralar' 22='PR' 23='CpM' 24='UPyD' 25='Bloc'
+ 26='Otro' 97='Ninguno' 98='N.S.' 99='N.C.';
+value f112f 1='PSOE' 2='PP' 3='IULV-CA' 4='Coalición_Andalucista_(PA-PSA)' 5='Otro'
+ 7='Ninguno' 8='N.S.' 9='N.C.';
+value f113f 1='Sin_estudios' 2='Primaria' 3='Secundaria' 4='FP' 5
+='Medios_universitarios' 6='Superiores' 7='Otros_no_reglados' 9='N.C.';
+value f114f;
+value f115f;
+DATA DATOS; INFILE DATUS;
+LABEL CCAA='Comunidad autónoma' PROV='Provincia' MUN='Municipio' TAMUNI='
+Tamaño de hábitat' AREA='Área metropolitana' P1='Grado de interés hacia la política'
+ P2='Valoración de la situación política general de España' P3='
+Valoración de la situación económica general de España' P4='
+Valoración retrospectiva de la gestión del gobierno nacional del PSOE (4 años)' P5='
+Valoración retrospectiva de la actuación política del PP (4 años)' P601='El empleo'
+ P602='La educación' P603='La sanidad' P604='La economía' P605='La Unión Europea'
+ P606='La política social' P607='El terrorismo' P608='La seguridad ciudadana' P609='
+La vivienda' P610='La inmigración' P611='El Estado de las Autonomías' P612='
+El medio ambiente' P613='La política exterior' P701='El empleo' P702='La educación'
+ P703='La sanidad' P704='La economía' P705='La Unión Europea' P706='
+La política social' P707='El terrorismo' P708='La seguridad ciudadana' P709='
+La vivienda' P710='La inmigración' P711='El Estado de las Autonomías' P712='
+El medio ambiente' P713='La política exterior' P8='
+Participación electoral en las elecciones generales de 2008' P8A='
+Decisión de votar a un partido en las elecciones generales de 2008' P8B01='
+Partidos entre los que dudan en las elecciones generales de 2008' P8B02='
+Partidos entre los que dudan en las elecciones generales de 2008' P9='
+Intención de voto en supuestas elecciones generales' P9A='
+Partido político por el que se siente más simpatía en las elecciones generales' P10
+='Partido que cree ganador en las elecciones generales de 2008' P11='
+Partido que gustaría que fuera ganador en las elecciones generales de 2008' P12='
+Preferencia por el gobierno de un partido distinto al actual' P1301='
+José Luis Rodríguez Zapatero' P1302='Mariano Rajoy' P1303='Gaspar Llamazares' P1304
+='Josep Lluis Carod-Rovira' P1305='Josep A. Durán i Lleida' P1306='Paulino Rivero'
+ P1307='Íñigo Urkullu' P14='
+Grado de confianza en el Presidente del Gobierno: José Luis Rodríguez Zapatero' P15
+='Grado de confianza en el Presidente del PP, Mariano Rajoy' P16='
+Preferencia personal para el próximo Presidente del Gobierno' P17='
+Escala de  probabilidad de voto en las elecciones generales de 2008 (0-10)' P1801='
+PSOE' P1802='PP' P1803='IU (ICV en Cataluña)' P1804='CiU' P1805='ERC' P1806='PNV'
+ P1807='EA' P1808='CC' P1809='BNG' P1810='CHA' P1811='NaBai' P19='
+Valoración de la situación política general de Andalucía' P20='
+Valoración de la situación económica general de Andalucía' P21='
+Valoración retrospectiva de la gestión del gobierno autonómico de Andalucía (4 años)
+' P22='
+Valoración retrospectiva de la gestión del presidente autonómico de Andalucía (4 año
+s): Manuel Chaves' P23='
+Participación electoral en las elecciones autonómicas de Andalucía de 2008' P23A='
+Decisión de voto en elecciones autonómicas de Andalucía de 2008' P23B01='
+Partidos entre los que dudan en las elecciones autonómicas de Andalucía de 2008'
+ P23B02='
+Partidos entre los que dudan en las elecciones autonómicas de Andalucía de 2008' P24
+='Intención de voto en supuestas elecciones autonómicas de Andalucía' P24A='
+Partido político por el que se siente más simpatía en las elecciones autonómicas de 
+Andalucía' P25='
+Partido que cree ganador en las elecciones autonómicas de Andalucía de 2008' P26='
+Partido que le gustaría que ganara en las próximas elecciones autonómicas de Andaluc
+ía de 2008' P27='Preferencia por el gobierno de un partido distinto al actual' P2801
+='Manuel Chaves' P2802='Javier Arenas' P2803='Diego Valderas' P2804='Julián Álvarez'
+ P29='Candidato que preferiría fuera el próximo presidente de la Junta de Andalucía'
+ P30='Recuerdo de voto en las elecciones generales de 2004' P31='
+Escala de autoubicación ideológica (1-10)' P3201='PSOE' P3202='PP' P3203='IU' P3204
+='CiU' P3205='ERC' P3206='PNV' P3207='EA' P3208='CC' P3209='BNG' P3210='CHA' P3211='
+Na-Bai' P33='Recuerdo de voto en las elecciones autonómicas' P34='
+Sexo del entrevistado' P35='Edad del entrevistado' P36='
+Escolarización del entrevistado' P36A='
+Nivel de estudios alcanzado por el entrevistado' P37='
+Situación laboral del entrevistado' P37A='
+Jornada laboral a tiempo completo o parcial' VOTOSIM='
+Voto+simpatía en las elecciones generales de 2008' VOTOSIM2='
+Voto+simpatía en las elecciones autonómicas de Andalucía de 2008' ESTUDIOS='
+Estudios del entrevistado' PESO='Ponderación' PESOA='Ponderación para Andalucía';
+input A1 1-9  CUES 5-9  CCAA 10-11  PROV 12-13  MUN 14-16  TAMUNI 17-17  AREA 18-18 
+ DISTR 19-20  SECCION 21-23  ENTREV 24-27  P1 28-28  P2 29-29  P3 30-30  P4 31-31 
+ P5 32-32  P601 33-33  P602 34-34  P603 35-35  P604 36-36  P605 37-37  P606 38-38 
+ P607 39-39  P608 40-40  P609 41-41  P610 42-42  P611 43-43  P612 44-44  P613 45-45 
+ P701 46-46  P702 47-47  P703 48-48  P704 49-49  P705 50-50  P706 51-51  P707 52-52 
+ P708 53-53  P709 54-54  P710 55-55  P711 56-56  P712 57-57  P713 58-58  P8 59-59 
+ P8A 60-60  P8B01 61-62  P8B02 63-64  P9 65-66  P9A 67-68  P10 69-69  P11 70-71 
+ P12 72-72  P1301 73-74  P1302 75-76  P1303 77-78  P1304 79-80  P1305 81-82 
+ P1306 83-84  P1307 85-86  P14 87-87  P15 88-88  P16 89-89  P17 90-91  P1801 92-93 
+ P1802 94-95  P1803 96-97  P1804 98-99  P1805 100-101  P1806 102-103  P1807 104-105 
+ P1808 106-107  P1809 108-109  P1810 110-111  P1811 112-113  P19 114-114 
+ P20 115-115  P21 116-116  P22 117-117  P23 118-118  P23A 119-119  P23B01 120-120 
+ P23B02 121-121  P24 122-122  P24A 123-123  P25 124-124  P26 125-125  P27 126-126 
+ P2801 127-128  P2802 129-130  P2803 131-132  P2804 133-134  P29 135-135 
+ P30 136-137  P31 138-139  P3201 140-141  P3202 142-143  P3203 144-145 
+ P3204 146-147  P3205 148-149  P3206 150-151  P3207 152-153  P3208 154-155 
+ P3209 156-157  P3210 158-159  P3211 160-161  P33 162-163  P34 164-164  P35 165-166 
+ P36 167-167  P36A 168-168  P37 169-169  P37A 170-170  VOTOSIM 191-192 
+ VOTOSIM2 193-194  ESTUDIOS 195-195  PESO 196-200  PESOA 201-205 ;
+format A1 f1f.  CUES f2f.  CCAA f3f.  PROV f4f.  MUN f5f.  TAMUNI f6f.  AREA f7f. 
+ DISTR f8f.  SECCION f9f.  ENTREV f10f.  P1 f11f.  P2 f12f.  P3 f13f.  P4 f14f. 
+ P5 f15f.  P601 f16f.  P602 f17f.  P603 f18f.  P604 f19f.  P605 f20f.  P606 f21f. 
+ P607 f22f.  P608 f23f.  P609 f24f.  P610 f25f.  P611 f26f.  P612 f27f.  P613 f28f. 
+ P701 f29f.  P702 f30f.  P703 f31f.  P704 f32f.  P705 f33f.  P706 f34f.  P707 f35f. 
+ P708 f36f.  P709 f37f.  P710 f38f.  P711 f39f.  P712 f40f.  P713 f41f.  P8 f42f. 
+ P8A f43f.  P8B01 f44f.  P8B02 f45f.  P9 f46f.  P9A f47f.  P10 f48f.  P11 f49f. 
+ P12 f50f.  P1301 f51f.  P1302 f52f.  P1303 f53f.  P1304 f54f.  P1305 f55f. 
+ P1306 f56f.  P1307 f57f.  P14 f58f.  P15 f59f.  P16 f60f.  P17 f61f.  P1801 f62f. 
+ P1802 f63f.  P1803 f64f.  P1804 f65f.  P1805 f66f.  P1806 f67f.  P1807 f68f. 
+ P1808 f69f.  P1809 f70f.  P1810 f71f.  P1811 f72f.  P19 f73f.  P20 f74f. 
+ P21 f75f.  P22 f76f.  P23 f77f.  P23A f78f.  P23B01 f79f.  P23B02 f80f.  P24 f81f. 
+ P24A f82f.  P25 f83f.  P26 f84f.  P27 f85f.  P2801 f86f.  P2802 f87f.  P2803 f88f. 
+ P2804 f89f.  P29 f90f.  P30 f91f.  P31 f92f.  P3201 f93f.  P3202 f94f. 
+ P3203 f95f.  P3204 f96f.  P3205 f97f.  P3206 f98f.  P3207 f99f.  P3208 f100f. 
+ P3209 f101f.  P3210 f102f.  P3211 f103f.  P33 f104f.  P34 f105f.  P35 f106f. 
+ P36 f107f.  P36A f108f.  P37 f109f.  P37A f110f.  VOTOSIM f111f.  VOTOSIM2 f112f. 
+ ESTUDIOS f113f.  PESO f114f.  PESOA f115f. ;
+PROC FREQ;
+RUN;

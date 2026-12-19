@@ -1,0 +1,1760 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/23_movers_newcomers.log
+  log type:  text
+ opened on:  19 Dec 2026, 06:04:29
+==== 23_movers_newcomers ====  19 Dec 2026 06:04:29
+
+. *==============================================================================
+. * 23_movers_newcomers.do -- movers or newcomers
+. *
+. * Did the post-2018 change in the young gender gap come from people who were already
+. * adults at the December 2018 break (a period shock) or from cohorts that entered
+. * adulthood after it (a cohort effect)?
+. * Long run only (FID4553, barometers Jan 2000 - Oct 2026).
+. *
+. * Sample   barometers with a left-right answer, ages 19-64, birth cohorts 1940-2007.
+. *          before = Jan 2000 - Feb 2018; after windows w1 = Dec 2018 - Mar 2020 (face to
+. *          face), w2 = Apr 2020 - Dec 2023, w3 = Jan 2024 - Oct 2026. Mar - Nov 2018 dropped.
+. * Groups   birth year (cohort_modal): reference 1940-79; k1 1980-89; k2 1990-94;
+. *          k3 1995-99 (observed before and after); newcomers 2000-07 (after only).
+. * Model    gap:   ideol = cohort x sex FE + age x sex FE + barometer FE
+. *                         + sum_k sum_w gamma_kw 1[c in k] After_w
+. *                         + sum_w theta_w female After_w
+. *                         + sum_k sum_w beta_kw female 1[c in k] After_w
+. *          by sex: ideol = cohort FE + age FE + barometer FE + sum_k sum_w beta_kw 1[c in k] After_w,
+. *                  i.e. each group's change relative to the reference cohorts of the same sex.
+. *          The gamma_kw terms let men's change differ by group, so beta_kw is the change in
+. *          the group's own gap; without them beta_kw would measure only women's change. The
+. *          equation without the gamma_kw terms is reported as check D0.
+. *          Newcomers are left out of these regressions (no before data); they enter the
+. *          birth-year figure. The age profile of the gap is pinned down by the assumption
+. *          of no female x period movement before March 2018 (tested in part D).
+. * Inference wild cluster bootstrap by barometer (999 Rademacher draws, null imposed);
+. *          cluster-robust SEs by barometer and, as a check, by province (t(G-1)).
+. *
+. * Outputs  $SO/movers_cells.csv         respondents per cohort group x window x sex and the
+. *                                       approximate minimum detectable beta (80% power)
+. *          $SO/movers_summary.csv       the change in the young (19-24) gap that the
+. *                                       decision rules refer to
+. *          $SO/movers_newcomers.csv     theta_w and beta_kw: gap, men, women
+. *          $SO/movers_age_profile.csv   the gap's age profile, before window
+. *          $SO/movers_cohort_gap.csv    age-adjusted gap by birth year and window
+. *          $SO/movers_firebaugh.csv     ages 19-30: within-cohort change vs replacement
+. *          $SO/movers_checks.csv        pre-trend test, age-profile variants, composition
+. *          $SO/movers_decision.csv      decision rule, share, theta + beta (part E)
+. *          $FIG/fig_movers_newcomers.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "23_movers_newcomers runs in the long run only (FID4553); skipped"
+.     exit
+. }
+
+. local B    999
+
+. if "$MN_REPS" != "" local B $MN_REPS      // a smaller number only for test runs
+
+. local SEED 20261203
+
+. * check D5 uses the short run's barometer file (FID4542), built by step 03 of that run
+. capture confirm file "$DER/b2009/barometers.dta"
+
+. if _rc {
+.     display as error "data/derived/b2009/barometers.dta not found: run the FID4542 run first (code/main.do runs it b
+> efore this one)"
+.     exit 601
+. }
+
+. 
+. *------------------------------------------------------------------ programs
+. capture program drop mn_sample
+
+. program define mn_sample
+  1.     * Build this step's sample from a barometer file in memory.
+.     keep if !missing(ideol) & inrange(age, 19, 64)
+  2.     gen int tm = ym(year, month)
+  3.     format tm %tm
+  4.     gen byte per = .
+  5.     replace per = 0 if tm <= tm(2018m2)
+  6.     replace per = 1 if inrange(tm, tm(2018m12), tm(2020m3))
+  7.     replace per = 2 if inrange(tm, tm(2020m4), tm(2023m12))
+  8.     replace per = 3 if inrange(tm, tm(2024m1), tm(2026m10))
+  9.     drop if missing(per)
+ 10.     label define per 0 "before (to Feb 2018)" 1 "w1 Dec 2018 - Mar 2020" 2 "w2 Apr 2020 - Dec 2023" ///
+>         3 "w3 Jan 2024 - Oct 2026", replace
+ 11.     label values per per
+ 12.     gen int c = cohort_modal
+ 13.     gen byte cg = .
+ 14.     replace cg = 0 if inrange(c, 1940, 1979)
+ 15.     replace cg = 1 if inrange(c, 1980, 1989)
+ 16.     replace cg = 2 if inrange(c, 1990, 1994)
+ 17.     replace cg = 3 if inrange(c, 1995, 1999)
+ 18.     replace cg = 4 if inrange(c, 2000, 2007)
+ 19.     drop if missing(cg)
+ 20.     label define cg 0 "reference 1940-79" 1 "k1 1980-89" 2 "k2 1990-94" 3 "k3 1995-99" 4 "newcomers 2000-07", rep
+> lace
+ 21.     label values cg cg
+ 22.     forvalues w = 1/3 {
+ 23.         gen byte f_a`w' = female * (per == `w')
+ 24.         forvalues k = 1/3 {
+ 25.             gen byte f_k`k'_a`w' = female * (cg == `k') * (per == `w')
+ 26.             gen byte k`k'_a`w' = (cg == `k') * (per == `w')
+ 27.         }
+ 28.     }
+ 29.     egen int fe_cs = group(c female)
+ 30.     egen int fe_as = group(age female)
+ 31.     egen int fe_c  = group(c)
+ 32.     egen int fe_a  = group(age)
+ 33. end
+
+. 
+. capture program drop mn_fit
+
+. program define mn_fit
+  1.     * mn_fit y x1 x2 ... [if], fe() model() post() [wild() joint() h0() h0var() reps() seed()]
+.     * OLS on variables demeaned by the fixed effects (programs.do). Cluster-robust SEs by
+.     * barometer (study) and by province, reghdfe-type small-sample factor, t(G-1).
+.     * Wild cluster bootstrap by barometer (Rademacher, null imposed) for each term in
+.     * wild(), for the joint test of the terms in joint(), and for H0: b[h0var] = h0.
+.     syntax varlist(min=2) [if], fe(varlist) model(string) post(name) [wild(varlist) joint(varlist) ///
+>         h0(real 0) h0var(varname) reps(integer 999) seed(integer 1)]
+  2.     gettoken y xs : varlist
+  3.     tempvar touse
+  4.     marksample touse, novarlist
+  5.     foreach v of varlist `varlist' `fe' study prov {
+  6.         quietly replace `touse' = 0 if missing(`v')
+  7.     }
+  8.     drop_singletons `touse', fe(`fe')
+  9.     count_kfe, fe(`fe') touse(`touse') cluster(study)
+ 10.     local kfe_b = r(kfe)
+ 11.     count_kfe, fe(`fe') touse(`touse') cluster(prov)
+ 12.     local kfe_p = r(kfe)
+ 13.     demean `varlist', fe(`fe') touse(`touse') prefix(dm_)
+ 14.     local dmx
+ 15.     foreach v of local xs {
+ 16.         local dmx `dmx' dm_`v'
+ 17.     }
+ 18.     local k : word count `xs'
+ 19.     tempname b Vb Vp
+ 20.     quietly regress dm_`y' `dmx' if `touse', noconstant vce(cluster prov)
+ 21.     local Gp = e(N_clust)
+ 22.     matrix `Vp' = e(V) * (e(N) - `k') / (e(N) - `k' - `kfe_p')
+ 23.     quietly regress dm_`y' `dmx' if `touse', noconstant vce(cluster study)
+ 24.     local N = e(N)
+ 25.     local Gb = e(N_clust)
+ 26.     matrix `b' = e(b)
+ 27.     matrix `Vb' = e(V) * (`N' - `k') / (`N' - `k' - `kfe_b')
+ 28.     local cr_joint_p = .
+ 29.     local dmj
+ 30.     if "`joint'" != "" {
+ 31.         foreach v of local joint {
+ 32.             local dmj `dmj' dm_`v'
+ 33.         }
+ 34.         quietly test `dmj'
+ 35.         local cr_joint_p = r(p)
+ 36.     }
+ 37.     quietly summarize `y' if `touse'
+ 38.     local ymean = r(mean)
+ 39.     local j 0
+ 40.     foreach v of local xs {
+ 41.         local ++j
+ 42.         local bb = `b'[1, `j']
+ 43.         local sb = sqrt(`Vb'[`j', `j'])
+ 44.         local sp = sqrt(`Vp'[`j', `j'])
+ 45.         local pb = 2 * ttail(`Gb' - 1, abs(`bb' / `sb'))
+ 46.         local pp = 2 * ttail(`Gp' - 1, abs(`bb' / `sp'))
+ 47.         local wp = .
+ 48.         if strpos(" `wild' ", " `v' ") {
+ 49.             mata: st_matrix("__w", wcb_wald("dm_`y'", "`dmx'", "dm_`v'", "study", "`touse'", `reps', `seed'))
+ 50.             local wp = __w[1, 2]
+ 51.         }
+ 52.         post `post' ("`model'") ("`v'") (`bb') (`sb') (`pb') (`wp') (`sp') (`pp') (`N') (`Gb') (`Gp') (`ymean')
+ 53.         display as text "`model'  `v'" _col(40) as result %8.4f `bb' " (" %6.4f `sb' ")  p " %5.3f `pb' ///
+>             "  wild p " %5.3f `wp' "  prov p " %5.3f `pp'
+ 54.     }
+ 55.     if "`joint'" != "" {
+ 56.         mata: st_matrix("__w", wcb_wald("dm_`y'", "`dmx'", "`dmj'", "study", "`touse'", `reps', `seed'))
+ 57.         local q : word count `joint'
+ 58.         post `post' ("`model'") ("joint: `q' terms = 0") (.) (.) (`cr_joint_p') (__w[1, 2]) (.) (.) (`N') (`Gb') 
+> (`Gp') (`ymean')
+ 59.         display as text "`model'  joint `q' terms" _col(40) as result "CR p " %5.3f `cr_joint_p' "  wild p " %5.3
+> f __w[1, 2]
+ 60.     }
+ 61.     if "`h0var'" != "" {
+ 62.         * H0: b[h0var] = h0: the same bootstrap on y - h0 * x, with the null imposed
+.         tempvar yh
+ 63.         quietly gen double `yh' = dm_`y' - `h0' * dm_`h0var' if `touse'
+ 64.         mata: st_matrix("__w", wcb_wald("`yh'", "`dmx'", "dm_`h0var'", "study", "`touse'", `reps', `seed'))
+ 65.         local jj : list posof "`h0var'" in xs
+ 66.         local tb = (`b'[1, `jj'] - `h0') / sqrt(`Vb'[`jj', `jj'])
+ 67.         post `post' ("`model'") ("H0: `h0var' = `: display %6.4f `h0''") (`h0') (.) (2 * ttail(`Gb' - 1, abs(`tb'
+> ))) ///
+>             (__w[1, 2]) (.) (.) (`N') (`Gb') (`Gp') (`ymean')
+ 68.         display as text "`model'  H0 `h0var' = " %6.4f `h0' _col(40) as result "CR p " %5.3f 2 * ttail(`Gb' - 1, 
+> abs(`tb')) ///
+>             "  wild p " %5.3f __w[1, 2]
+ 69.     }
+ 70.     foreach v of local varlist {
+ 71.         capture drop dm_`v'
+ 72.     }
+ 73. end
+
+. 
+. * figure style (as in 16_figures.do)
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE   "42 120 214"
+
+. local ORANGE "235 104 52"
+
+. local INK    "11 11 11"
+
+. local INK2   "82 81 78"
+
+. local GRID   "230 229 225"
+
+. local AX   lcolor("`INK2'") lwidth(0.5pt)
+
+. local GOPT graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none) margin(1 1 1 1))
+
+. local ZERO yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid))
+
+. local GRD  grid glcolor("`GRID'") glwidth(0.4pt) glpattern(solid)
+
+. local LEG  region(lstyle(none) fcolor(none)) symxsize(8pt) rowgap(0.3pt)
+
+. local NOTE size(7.5pt) color("`INK2'") position(7)
+
+. 
+. *==============================================================================
+. * A. Sample, the change in the young gap, cell counts and minimum detectable effects
+. *==============================================================================
+. use "$SD/barometers.dta", clear
+(FID4553)
+
+. mn_sample
+(282,443 observations deleted)
+(518,560 missing values generated)
+(301,601 real changes made)
+(18,691 real changes made)
+(95,965 real changes made)
+(89,482 real changes made)
+(12,821 observations deleted)
+(505,739 missing values generated)
+(357,543 real changes made)
+(91,663 real changes made)
+(25,572 real changes made)
+(17,122 real changes made)
+(10,589 real changes made)
+(3,250 observations deleted)
+
+. tab cg per
+
+                  |                     per
+               cg | before (t  w1 Dec 20  w2 Apr 20  w3 Jan 20 |     Total
+------------------+--------------------------------------------+----------
+reference 1940-79 |   239,089     11,852     58,135     48,467 |   357,543 
+       k1 1980-89 |    48,815      3,823     19,587     19,438 |    91,663 
+       k2 1990-94 |     8,404      1,600      7,732      7,836 |    25,572 
+       k3 1995-99 |     2,043      1,276      6,962      6,841 |    17,122 
+newcomers 2000-07 |         0        140      3,549      6,900 |    10,589 
+------------------+--------------------------------------------+----------
+            Total |   298,351     18,691     95,965     89,482 |   502,489 
+
+. 
+. * the change in the young (19-24) gap that the decision rules refer to: mean of the
+. * barometer gaps (women minus men) before March 2018 and in 2024-26
+. preserve
+
+. keep if inrange(age, 19, 24)
+(454,124 observations deleted)
+
+. collapse (mean) ideol, by(study tm per female)
+
+. reshape wide ideol, i(study tm per) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              546   ->   273         
+Number of variables                   5   ->   5           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                  ideol   ->   ideol0 ideol1
+-----------------------------------------------------------------------------
+
+. gen double g = ideol1 - ideol0
+
+. quietly summarize g if per == 0
+
+. local g0 = r(mean)
+
+. local nb0 = r(N)
+
+. quietly summarize g if per == 3
+
+. local g3 = r(mean)
+
+. local nb3 = r(N)
+
+. restore
+
+. local dG   = `g3' - `g0'
+
+. local half = `dG' / 2
+
+. display as result "young gap: before " %6.3f `g0' " (`nb0' barometers), 2024-26 " %6.3f `g3' ///
+>     " (`nb3'); change " %6.3f `dG' "; half " %6.3f `half'
+young gap: before -0.074 (198 barometers), 2024-26 -0.970 (30); change -0.896; half -0.448
+
+. tempname S
+
+. postfile `S' str60 item double value using "$SO/movers_summary.dta", replace
+
+. post `S' ("young gap 19-24, mean of barometer gaps, Jan 2000 - Feb 2018") (`g0')
+
+. post `S' ("barometers, Jan 2000 - Feb 2018") (`nb0')
+
+. post `S' ("young gap 19-24, mean of barometer gaps, Jan 2024 - Oct 2026") (`g3')
+
+. post `S' ("barometers, Jan 2024 - Oct 2026") (`nb3')
+
+. post `S' ("change in the young gap") (`dG')
+
+. post `S' ("half the change (decision-rule threshold)") (`half')
+
+. 
+. * cells and approximate minimum detectable effects (80% power, 5% two-sided): 2.8 x SD of
+. * left-right before 2018 x sqrt(sum of 1/n over the k x window and k x before cells);
+. * ignores clustering and the estimation of the reference change
+. quietly summarize ideol if per == 0
+
+. local sd0 = r(sd)
+
+. post `S' ("SD of left-right, ages 19-64, before window") (`sd0')
+
+. postclose `S'
+
+. preserve
+
+. use "$SO/movers_summary.dta", clear
+
+. export delimited using "$SO/movers_summary.csv", replace
+file <package>/results/b2000/output/movers_summary.csv saved
+
+. restore
+
+. preserve
+
+. contract cg per female, freq(n)
+
+. reshape wide n, i(cg per) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               38   ->   19          
+Number of variables                   4   ->   4           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. rename (n0 n1) (n_men n_women)
+
+. bysort cg (per): gen double nm0 = n_men[1] if per[1] == 0
+(3 missing values generated)
+
+. bysort cg (per): gen double nw0 = n_women[1] if per[1] == 0
+(3 missing values generated)
+
+. gen double mde_gap   = 2.8 * `sd0' * sqrt(1 / n_men + 1 / n_women + 1 / nm0 + 1 / nw0) if inrange(cg, 1, 3) & per >=
+>  1
+(10 missing values generated)
+
+. gen double mde_men   = 2.8 * `sd0' * sqrt(1 / n_men + 1 / nm0) if inrange(cg, 1, 3) & per >= 1
+(10 missing values generated)
+
+. gen double mde_women = 2.8 * `sd0' * sqrt(1 / n_women + 1 / nw0) if inrange(cg, 1, 3) & per >= 1
+(10 missing values generated)
+
+. drop nm0 nw0
+
+. label variable mde_gap "Approximate minimum detectable beta, gap model (80% power)"
+
+. save "$SO/movers_cells.dta", replace
+file <package>/results/b2000/output/movers_cells.dta saved
+
+. export delimited using "$SO/movers_cells.csv", replace
+file <package>/results/b2000/output/movers_cells.csv saved
+
+. list, noobs sepby(cg)
+
+  +---------------------------------------------------------------------------------------------------+
+  |                cg                      per    n_men   n_women     mde_gap     mde_men   mde_women |
+  |---------------------------------------------------------------------------------------------------|
+  | reference 1940-79     before (to Feb 2018)   123619    115470           .           .           . |
+  | reference 1940-79   w1 Dec 2018 - Mar 2020     6024      5828           .           .           . |
+  | reference 1940-79   w2 Apr 2020 - Dec 2023    29742     28393           .           .           . |
+  | reference 1940-79   w3 Jan 2024 - Oct 2026    24782     23685           .           .           . |
+  |---------------------------------------------------------------------------------------------------|
+  |        k1 1980-89     before (to Feb 2018)    25816     22999           .           .           . |
+  |        k1 1980-89   w1 Dec 2018 - Mar 2020     1922      1901   .16930448   .11915855   .12027156 |
+  |        k1 1980-89   w2 Apr 2020 - Dec 2023    10142      9445   .08533289   .05906093   .06159146 |
+  |        k1 1980-89   w3 Jan 2024 - Oct 2026    10252      9186   .08561923   .05883301   .06220393 |
+  |---------------------------------------------------------------------------------------------------|
+  |        k2 1990-94     before (to Feb 2018)     4487      3917           .           .           . |
+  |        k2 1990-94   w1 Dec 2018 - Mar 2020      873       727   .27599946   .18642581   .20352179 |
+  |        k2 1990-94   w2 Apr 2020 - Dec 2023     4053      3679   .15910822   .10921226   .11570699 |
+  |        k2 1990-94   w3 Jan 2024 - Oct 2026     4235      3601   .15873138   .10797224    .1163514 |
+  |---------------------------------------------------------------------------------------------------|
+  |        k3 1995-99     before (to Feb 2018)     1133       910           .           .           . |
+  |        k3 1995-99   w1 Dec 2018 - Mar 2020      666       610   .36069807   .24607773   .26372116 |
+  |        k3 1995-99   w2 Apr 2020 - Dec 2023     3542      3420   .25480586   .17201264   .18798318 |
+  |        k3 1995-99   w3 Jan 2024 - Oct 2026     3692      3149   .25548741   .17116369   .18967552 |
+  |---------------------------------------------------------------------------------------------------|
+  | newcomers 2000-07   w1 Dec 2018 - Mar 2020       74        66           .           .           . |
+  | newcomers 2000-07   w2 Apr 2020 - Dec 2023     1882      1667           .           .           . |
+  | newcomers 2000-07   w3 Jan 2024 - Oct 2026     3946      2954           .           .           . |
+  +---------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * B. Main estimates: theta_w and beta_kw (gap), beta_kw by sex
+. *==============================================================================
+. local TH f_a1 f_a2 f_a3
+
+. local BE
+
+. local BS
+
+. forvalues w = 1/3 {
+  2.     forvalues k = 1/3 {
+  3.         local BE `BE' f_k`k'_a`w'
+  4.         local BS `BS' k`k'_a`w'
+  5.     }
+  6. }
+
+. postfile MN str40 model str40 term double(b se p wild_p se_prov p_prov N G G_prov ymean) ///
+>     using "$SO/movers_newcomers.dta", replace
+
+. mn_fit ideol `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_as study) model("gap") post(MN) ///
+>     wild(`TH' `BE') joint(`BE') h0(`half') h0var(f_k3_a3) reps(`B') seed(`SEED')
+gap  f_a1                               -0.0283 (0.0359)  p 0.431  wild p 0.446  prov p 0.494
+gap  f_a2                               -0.1193 (0.0264)  p 0.000  wild p 0.000  prov p 0.001
+gap  f_a3                               -0.1625 (0.0336)  p 0.000  wild p 0.000  prov p 0.000
+gap  f_k1_a1                             0.0526 (0.0509)  p 0.303  wild p 0.325  prov p 0.389
+gap  f_k2_a1                            -0.2122 (0.0624)  p 0.001  wild p 0.005  prov p 0.051
+gap  f_k3_a1                            -0.1052 (0.1223)  p 0.390  wild p 0.405  prov p 0.610
+gap  f_k1_a2                             0.0575 (0.0528)  p 0.278  wild p 0.299  prov p 0.195
+gap  f_k2_a2                            -0.1841 (0.0783)  p 0.019  wild p 0.026  prov p 0.046
+gap  f_k3_a2                            -0.0876 (0.1016)  p 0.389  wild p 0.381  prov p 0.490
+gap  f_k1_a3                             0.0052 (0.0547)  p 0.924  wild p 0.912  prov p 0.936
+gap  f_k2_a3                            -0.2237 (0.0797)  p 0.005  wild p 0.008  prov p 0.024
+gap  f_k3_a3                            -0.3330 (0.1021)  p 0.001  wild p 0.001  prov p 0.008
+gap  k1_a1                              -0.0234 (0.0429)  p 0.585  wild p     .  prov p 0.676
+gap  k2_a1                               0.1167 (0.0749)  p 0.121  wild p     .  prov p 0.184
+gap  k3_a1                              -0.0862 (0.0941)  p 0.360  wild p     .  prov p 0.581
+gap  k1_a2                              -0.0011 (0.0337)  p 0.973  wild p     .  prov p 0.974
+gap  k2_a2                               0.0931 (0.0514)  p 0.071  wild p     .  prov p 0.197
+gap  k3_a2                              -0.0936 (0.0701)  p 0.183  wild p     .  prov p 0.396
+gap  k1_a3                               0.0413 (0.0371)  p 0.267  wild p     .  prov p 0.385
+gap  k2_a3                               0.1717 (0.0639)  p 0.008  wild p     .  prov p 0.007
+gap  k3_a3                               0.2382 (0.0734)  p 0.001  wild p     .  prov p 0.036
+gap  joint 9 terms                     CR p 0.000  wild p 0.002
+gap  H0 f_k3_a3 = -0.4482              CR p 0.260  wild p 0.252
+
+. mn_fit ideol `BS' if cg <= 3 & female == 0, fe(fe_c fe_a study) model("men") post(MN) ///
+>     wild(`BS') joint(`BS') reps(`B') seed(`SEED')
+men  k1_a1                              -0.0215 (0.0430)  p 0.617  wild p 0.614  prov p 0.701
+men  k2_a1                               0.1088 (0.0760)  p 0.153  wild p 0.228  prov p 0.215
+men  k3_a1                              -0.0912 (0.0949)  p 0.338  wild p 0.343  prov p 0.558
+men  k1_a2                              -0.0004 (0.0334)  p 0.990  wild p 0.992  prov p 0.990
+men  k2_a2                               0.0908 (0.0514)  p 0.079  wild p 0.085  prov p 0.206
+men  k3_a2                              -0.0972 (0.0708)  p 0.171  wild p 0.185  prov p 0.377
+men  k1_a3                               0.0413 (0.0374)  p 0.271  wild p 0.286  prov p 0.382
+men  k2_a3                               0.1676 (0.0636)  p 0.009  wild p 0.014  prov p 0.009
+men  k3_a3                               0.2319 (0.0744)  p 0.002  wild p 0.002  prov p 0.038
+men  joint 9 terms                     CR p 0.000  wild p 0.000
+
+. mn_fit ideol `BS' if cg <= 3 & female == 1, fe(fe_c fe_a study) model("women") post(MN) ///
+>     wild(`BS') joint(`BS') reps(`B') seed(`SEED')
+women  k1_a1                             0.0285 (0.0398)  p 0.474  wild p 0.501  prov p 0.543
+women  k2_a1                            -0.0920 (0.0682)  p 0.179  wild p 0.209  prov p 0.153
+women  k3_a1                            -0.1899 (0.0984)  p 0.055  wild p 0.076  prov p 0.093
+women  k1_a2                             0.0565 (0.0341)  p 0.098  wild p 0.102  prov p 0.092
+women  k2_a2                            -0.0884 (0.0568)  p 0.120  wild p 0.121  prov p 0.073
+women  k3_a2                            -0.1777 (0.0820)  p 0.031  wild p 0.032  prov p 0.020
+women  k1_a3                             0.0471 (0.0370)  p 0.204  wild p 0.183  prov p 0.327
+women  k2_a3                            -0.0480 (0.0613)  p 0.435  wild p 0.419  prov p 0.463
+women  k3_a3                            -0.0896 (0.0816)  p 0.273  wild p 0.254  prov p 0.396
+women  joint 9 terms                   CR p 0.045  wild p 0.115
+
+. postclose MN
+
+. preserve
+
+. use "$SO/movers_newcomers.dta", clear
+
+. gen double mde80 = 2.8 * se
+(4 missing values generated)
+
+. gen double lo = b - invttail(G - 1, 0.025) * se
+(4 missing values generated)
+
+. gen double hi = b + invttail(G - 1, 0.025) * se
+(4 missing values generated)
+
+. save "$SO/movers_newcomers.dta", replace
+file <package>/results/b2000/output/movers_newcomers.dta saved
+
+. export delimited using "$SO/movers_newcomers.csv", replace
+file <package>/results/b2000/output/movers_newcomers.csv saved
+
+. list model term b se p wild_p p_prov mde80, noobs sepby(model) abbreviate(12)
+
+  +--------------------------------------------------------------------------------------------------------+
+  | model                    term            b          se           p      wild_p      p_prov       mde80 |
+  |--------------------------------------------------------------------------------------------------------|
+  |   gap                    f_a1   -.02828956   .03586854   .43097345   .44644645   .49434123    .1004319 |
+  |   gap                    f_a2   -.11928836   .02643101   9.515e-06           0   .00085773   .07400684 |
+  |   gap                    f_a3   -.16245492   .03357572   2.195e-06           0   6.042e-06   .09401203 |
+  |   gap                 f_k1_a1     .0525726   .05091457   .30272476   .32532533   .38892537   .14256079 |
+  |   gap                 f_k2_a1   -.21219956   .06242287   .00077658   .00500501   .05089509   .17478403 |
+  |   gap                 f_k3_a1   -.10520737   .12225388   .39023576   .40540541   .60953254   .34231087 |
+  |   gap                 f_k1_a2    .05746883   .05284005   .27773462    .2992993   .19457381   .14795214 |
+  |   gap                 f_k2_a2   -.18405861   .07828501   .01943017   .02602603   .04586224   .21919803 |
+  |   gap                 f_k3_a2   -.08763789   .10159077   .38908655   .38138138   .48981832   .28445415 |
+  |   gap                 f_k1_a3      .005204   .05468388   .92425372   .91191191   .93591295   .15311486 |
+  |   gap                 f_k2_a3   -.22371231   .07968017   .00535203   .00800801   .02407004   .22310449 |
+  |   gap                 f_k3_a3   -.33298601   .10208437   .00124802     .001001   .00815126   .28583623 |
+  |   gap                   k1_a1   -.02342141   .04289045   .58546181           .   .67584987   .12009325 |
+  |   gap                   k2_a1    .11665814   .07490279    .1205239           .   .18418513   .20972781 |
+  |   gap                   k3_a1   -.08624288   .09414835   .36046167           .   .58065594   .26361539 |
+  |   gap                   k1_a2   -.00114211   .03372497    .9730093           .   .97354961   .09442993 |
+  |   gap                   k2_a2    .09310405   .05135322   .07093205           .   .19673213   .14378901 |
+  |   gap                   k3_a2    -.0936057   .07007548    .1827365           .    .3963849   .19621133 |
+  |   gap                   k1_a3     .0413132   .03712132   .26672369           .   .38477957   .10393969 |
+  |   gap                   k2_a3    .17171962   .06390787   .00765405           .   .00707545   .17894205 |
+  |   gap                   k3_a3    .23821303   .07340471    .0013205           .     .035829   .20553318 |
+  |   gap      joint: 9 terms = 0            .           .   .00002987     .002002           .           . |
+  |   gap   H0: f_k3_a3 = -0.4482   -.44818841           .   .26010239   .25225225           .           . |
+  |--------------------------------------------------------------------------------------------------------|
+  |   men                   k1_a1    -.0215393   .04304526   .61720697   .61361361   .70132929   .12052673 |
+  |   men                   k2_a1    .10876758   .07597348   .15339149   .22822823   .21512264   .21272575 |
+  |   men                   k3_a1   -.09118003   .09494247   .33772125   .34334334   .55785464   .26583892 |
+  |   men                   k1_a2   -.00043044   .03342916   .98973604   .99199199   .98999093   .09360164 |
+  |   men                   k2_a2     .0907701   .05142302    .0786582   .08508509   .20609249   .14398446 |
+  |   men                   k3_a2   -.09718389   .07081604   .17108729   .18518519   .37657316    .1982849 |
+  |   men                   k1_a3    .04131378   .03743142    .2706904   .28628629   .38186581   .10480796 |
+  |   men                   k2_a3    .16762959   .06357517   .00885262   .01401401   .00853283   .17801047 |
+  |   men                   k3_a3    .23192454   .07440612   .00202276     .002002   .03778907   .20833714 |
+  |   men      joint: 9 terms = 0            .           .   6.838e-09           0           .           . |
+  |--------------------------------------------------------------------------------------------------------|
+  | women                   k1_a1    .02850904   .03977758   .47416723    .5005005   .54330441   .11137722 |
+  | women                   k2_a1   -.09195126   .06817496   .17853779   .20920921    .1526642    .1908899 |
+  | women                   k3_a1   -.18993245    .0983705   .05454867   .07607608   .09340325    .2754374 |
+  | women                   k1_a2    .05653049   .03406416   .09816153    .1021021    .0917097   .09537963 |
+  | women                   k2_a2   -.08843039   .05675966   .12040081   .12112112    .0731022   .15892704 |
+  | women                   k3_a2   -.17774847    .0820271   .03110687   .03203203   .01986967   .22967589 |
+  | women                   k1_a3    .04709057   .03697787   .20393511   .18318318   .32667617   .10353804 |
+  | women                   k2_a3   -.04796883   .06129805   .43457176   .41941942   .46291356   .17163455 |
+  | women                   k3_a3   -.08959258   .08160038   .27320024   .25425425   .39632708   .22848106 |
+  | women      joint: 9 terms = 0            .           .   .04525349   .11511512           .           . |
+  +--------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * C. Birth-year figure and Firebaugh decomposition
+. *==============================================================================
+. * C1. the gap's age profile from the before window (no female x period movement assumed)
+. preserve
+
+. keep if per == 0 & cg <= 3
+(204,138 observations deleted)
+
+. forvalues a = 20/64 {
+  2.     gen byte fa`a' = female * (age == `a')
+  3. }
+
+. olsfe ideol fa20-fa64, fe(fe_cs fe_a study) cluster(study)
+
+. matrix H = e(b)
+
+. matrix HV = e(V)
+
+. restore
+
+. gen double hhat = 0
+
+. forvalues a = 20/64 {
+  2.     quietly replace hhat = H[1, colnumb(H, "fa`a'")] if age == `a'
+  3. }
+
+. * normalise to ages 19-24 (unweighted mean of the six ages = 0): the adjusted gap is the
+. * gap a cohort would show at ages 19-24
+. local hn = 0
+
+. forvalues a = 20/24 {
+  2.     local hn = `hn' + H[1, colnumb(H, "fa`a'")]
+  3. }
+
+. local hn = `hn' / 6
+
+. quietly replace hhat = hhat - `hn'
+
+. preserve
+
+. clear
+
+. set obs 46
+Number of observations (_N) was 0, now 46.
+
+. gen byte age = 18 + _n
+
+. gen double h = 0
+
+. gen double h_se = 0
+
+. forvalues a = 20/64 {
+  2.     quietly replace h = H[1, colnumb(H, "fa`a'")] if age == `a'
+  3.     quietly replace h_se = sqrt(HV[colnumb(HV, "fa`a'"), colnumb(HV, "fa`a'")]) if age == `a'
+  4. }
+
+. gen double h_norm = h - `hn'
+
+. label variable h "Gap age profile (women minus men), relative to age 19, before window"
+
+. label variable h_norm "Same, normalised to mean zero over ages 19-24"
+
+. export delimited using "$SO/movers_age_profile.csv", replace
+file <package>/results/b2000/output/movers_age_profile.csv saved
+
+. restore
+
+. 
+. * C2. age-adjusted gap by birth year and window
+. gen double ystar = ideol - female * hhat
+
+. preserve
+
+. keep if inrange(c, 1960, 2007)
+(92,647 observations deleted)
+
+. collapse (mean) m = ystar (sd) s = ystar (count) n = ystar, by(c per female)
+
+. reshape wide m s n, i(c per) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              346   ->   173         
+Number of variables                   6   ->   8           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      m   ->   m0 m1
+                                      s   ->   s0 s1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen double gap = m1 - m0
+
+. gen double gap_se = sqrt(s1^2 / n1 + s0^2 / n0)
+
+. gen double lo = gap - 1.96 * gap_se
+
+. gen double hi = gap + 1.96 * gap_se
+
+. rename (n0 n1) (n_men n_women)
+
+. drop m0 m1 s0 s1
+
+. gen byte cg = cond(c <= 1979, 0, cond(c <= 1989, 1, cond(c <= 1994, 2, cond(c <= 1999, 3, 4))))
+
+. label variable gap "Age-adjusted gap (women minus men), at ages 19-24 equivalent"
+
+. save "$SO/movers_cohort_gap.dta", replace
+file <package>/results/b2000/output/movers_cohort_gap.dta saved
+
+. export delimited using "$SO/movers_cohort_gap.csv", replace
+file <package>/results/b2000/output/movers_cohort_gap.csv saved
+
+. 
+. * C3. figure: before window and 2024-26 (cells with at least 50 men and 50 women)
+. gen byte ok = n_men >= 50 & n_women >= 50
+
+. quietly summarize hi if ok & inlist(per, 0, 3)
+
+. local yt = ceil((r(max) + 0.05) * 10) / 10
+
+. twoway (rarea lo hi c if per == 0 & ok, color("`BLUE'%22") lwidth(none)) ///
+>        (rarea lo hi c if per == 3 & ok, color("`ORANGE'%22") lwidth(none)) ///
+>        (connected gap c if per == 0 & ok, lcolor("`BLUE'") lwidth(1.1pt) msymbol(O) msize(2.6pt) mcolor("`BLUE'")) /
+> //
+>        (connected gap c if per == 3 & ok, lcolor("`ORANGE'") lwidth(1.1pt) msymbol(O) msize(2.6pt) mcolor("`ORANGE'"
+> )), ///
+>        `ZERO' xline(1979.5 1989.5 1994.5 1999.5, lcolor("`INK2'") lwidth(0.5pt) lpattern(dash)) ///
+>        xscale(range(1959.5 2007.5) `AX') xlabel(1960(5)2005, labsize(9pt) labcolor("`INK2'") nogrid) ///
+>        yscale(`AX') ylabel(, labsize(9pt) labcolor("`INK2'") angle(0) format(%3.1f) `GRD') ///
+>        xtitle("Birth year", size(9.5pt) color("`INK'")) ///
+>        ytitle("Women minus men, left-right 1-10", size(9.5pt) color("`INK'")) ///
+>        text(`yt' 1984.5 "1980-89", size(7.5pt) color("`INK2'")) text(`yt' 1992 "1990-94", size(7.5pt) color("`INK2'"
+> )) ///
+>        text(`yt' 1997 "1995-99", size(7.5pt) color("`INK2'")) text(`yt' 2003.5 "2000-07", size(7.5pt) color("`INK2'"
+> )) ///
+>        legend(order(3 "Jan 2000 - Feb 2018" 4 "Jan 2024 - Oct 2026") rows(1) position(7) ring(0) size(8.5pt) `LEG') 
+> ///
+>        note("Source: CIS barometers (FID$BAR).", `NOTE') `GOPT' xsize(7.6) ysize(3.2)
+
+. graph export "$FIG/fig_movers_newcomers.png", width(2280) replace
+file <package>/results/b2000/figures/fig_movers_newcomers.png saved as PNG
+    format
+
+. capture graph close _all
+
+. restore
+
+. 
+. * C4. Firebaugh (1989) linear decomposition of the change in the 19-30 gap between the
+. * before window and 2024-26: within-cohort change b_T x change in mean date and cohort
+. * replacement b_C x change in mean birth year, each sex, then women minus men
+. tempname FB
+
+. postfile `FB' str60 item double(b se p) using "$SO/movers_firebaugh.dta", replace
+
+. preserve
+
+. keep if inrange(age, 19, 30) & inlist(per, 0, 3)
+(411,936 observations deleted)
+
+. gen double T = year + (month - 0.5) / 12
+
+. gen double fT = female * T
+
+. gen double fC = female * c
+
+. gen byte post3 = per == 3
+
+. gen byte f_post3 = female * post3
+
+. foreach g in 0 1 {
+  2.     foreach p in 0 3 {
+  3.         quietly summarize T if female == `g' & per == `p'
+  4.         local T`p'_`g' = r(mean)
+  5.         quietly summarize c if female == `g' & per == `p'
+  6.         local C`p'_`g' = r(mean)
+  7.     }
+  8.     local dT_`g' = `T3_`g'' - `T0_`g''
+  9.     local dC_`g' = `C3_`g'' - `C0_`g''
+ 10. }
+
+. regress ideol female post3 f_post3, vce(cluster study)
+
+Linear regression                               Number of obs     =     90,553
+                                                F(3, 227)         =     149.99
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0090
+                                                Root MSE          =     1.9075
+
+                                (Std. err. adjusted for 228 clusters in study)
+------------------------------------------------------------------------------
+             |               Robust
+       ideol | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      female |  -.0456456   .0125912    -3.63   0.000    -.0704562   -.0208351
+       post3 |   .5624703   .0313859    17.92   0.000     .5006253    .6243154
+     f_post3 |  -.7476194   .0476965   -15.67   0.000    -.8416039   -.6536349
+       _cons |   4.519212   .0125034   361.44   0.000     4.494575     4.54385
+------------------------------------------------------------------------------
+
+. post `FB' ("actual change in the 19-30 gap (women minus men)") (_b[f_post3]) (_se[f_post3]) (2 * ttail(e(df_r), abs(
+> _b[f_post3] / _se[f_post3])))
+
+. local actual = _b[f_post3]
+
+. regress ideol female T c fT fC, vce(cluster study)
+
+Linear regression                               Number of obs     =     90,553
+                                                F(5, 227)         =      50.56
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0073
+                                                Root MSE          =     1.9092
+
+                                (Std. err. adjusted for 228 clusters in study)
+------------------------------------------------------------------------------
+             |               Robust
+       ideol | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+      female |   66.23718   4.730408    14.00   0.000     56.91606    75.55831
+           T |   .0057785   .0028048     2.06   0.041     .0002517    .0113052
+           c |   .0143746   .0029732     4.83   0.000      .008516    .0202332
+          fT |  -.0227659   .0038771    -5.87   0.000    -.0304056   -.0151262
+          fC |  -.0103875    .003861    -2.69   0.008    -.0179955   -.0027795
+       _cons |  -35.54487   4.277074    -8.31   0.000    -43.97271   -27.11702
+------------------------------------------------------------------------------
+
+. lincom `=`dT_1' - `dT_0''*T + `dT_1'*fT
+
+ ( 1)  - .0770104*T + 16.99564*fT = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |  -.3873658   .0660294    -5.87   0.000    -.5174747   -.2572568
+------------------------------------------------------------------------------
+
+. post `FB' ("within-cohort change (b_T x change in mean date)") (r(estimate)) (r(se)) (r(p))
+
+. local intra = r(estimate)
+
+. lincom `=`dC_1' - `dC_0''*c + `dC_1'*fC
+
+ ( 1)  - .1944093*c + 16.75499*fC = 0
+
+------------------------------------------------------------------------------
+       ideol | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         (1) |  -.1768372   .0651173    -2.72   0.007    -.3051489   -.0485256
+------------------------------------------------------------------------------
+
+. post `FB' ("cohort replacement (b_C x change in mean birth year)") (r(estimate)) (r(se)) (r(p))
+
+. local repl = r(estimate)
+
+. post `FB' ("linear model total (within + replacement)") (`intra' + `repl') (.) (.)
+
+. post `FB' ("change in mean interview date, women / men (years)") (`dT_1') (`dT_0') (.)
+
+. post `FB' ("change in mean birth year, women / men") (`dC_1') (`dC_0') (.)
+
+. restore
+
+. postclose `FB'
+
+. preserve
+
+. use "$SO/movers_firebaugh.dta", clear
+
+. export delimited using "$SO/movers_firebaugh.csv", replace
+file <package>/results/b2000/output/movers_firebaugh.csv saved
+
+. list, noobs abbreviate(40)
+
+  +-------------------------------------------------------------------------------------------+
+  |                                                 item            b          se           p |
+  |-------------------------------------------------------------------------------------------|
+  |     actual change in the 19-30 gap (women minus men)   -.74761941   .04769652   5.109e-38 |
+  |     within-cohort change (b_T x change in mean date)   -.38736579   .06602941   1.562e-08 |
+  | cohort replacement (b_C x change in mean birth year)   -.17683724    .0651173   .00712302 |
+  |            linear model total (within + replacement)   -.56420304           .           . |
+  |   change in mean interview date, women / men (years)    16.995638   17.072648           . |
+  |-------------------------------------------------------------------------------------------|
+  |               change in mean birth year, women / men    16.754991   16.949401           . |
+  +-------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * D. Checks
+. *==============================================================================
+. postfile CK str48 model str40 term double(b se p wild_p se_prov p_prov N G G_prov ymean) ///
+>     using "$SO/movers_checks.dta", replace
+
+. * D0. the equation without the gamma_kw terms (no group x window terms for men)
+. mn_fit ideol `TH' `BE' if cg <= 3, fe(fe_cs fe_as study) model("D0 equation as written (no gamma_kw)") post(CK) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D0 equation as written (no gamma_kw)  f_a1 -0.0264 (0.0371)  p 0.477  wild p     .  prov p 0.485
+D0 equation as written (no gamma_kw)  f_a2 -0.1197 (0.0237)  p 0.000  wild p     .  prov p 0.000
+D0 equation as written (no gamma_kw)  f_a3 -0.2085 (0.0303)  p 0.000  wild p     .  prov p 0.000
+D0 equation as written (no gamma_kw)  f_k1_a1  0.0292 (0.0399)  p 0.466  wild p     .  prov p 0.533
+D0 equation as written (no gamma_kw)  f_k2_a1 -0.0960 (0.0683)  p 0.161  wild p     .  prov p 0.140
+D0 equation as written (no gamma_kw)  f_k3_a1 -0.1920 (0.0982)  p 0.052  wild p     .  prov p 0.092
+D0 equation as written (no gamma_kw)  f_k1_a2  0.0563 (0.0343)  p 0.102  wild p     .  prov p 0.091
+D0 equation as written (no gamma_kw)  f_k2_a2 -0.0913 (0.0572)  p 0.111  wild p     .  prov p 0.068
+D0 equation as written (no gamma_kw)  f_k3_a2 -0.1819 (0.0815)  p 0.026  wild p     .  prov p 0.020
+D0 equation as written (no gamma_kw)  f_k1_a3  0.0464 (0.0370)  p 0.210  wild p     .  prov p 0.328
+D0 equation as written (no gamma_kw)  f_k2_a3 -0.0525 (0.0610)  p 0.390  wild p 0.379  prov p 0.424
+D0 equation as written (no gamma_kw)  f_k3_a3 -0.0955 (0.0807)  p 0.238  wild p 0.222  prov p 0.369
+
+. * D1. no movement of the gap before 2018: female x (2009 - Feb 2018) for the reference
+. *     cohorts and for 1980-89 (the only group observed in 2000-08), jointly zero
+. gen byte p09 = per == 0 & tm >= tm(2009m1)
+
+. gen byte f_p09 = female * p09
+
+. gen byte f_k1_p09 = female * (cg == 1) * p09
+
+. gen byte k1_p09 = (cg == 1) * p09
+
+. mn_fit ideol f_p09 f_k1_p09 k1_p09 `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_as study) model("D1 pre-trend terms added"
+> ) post(CK) ///
+>     wild(f_p09 f_k1_p09 f_k2_a3 f_k3_a3) joint(f_p09 f_k1_p09) reps(`B') seed(`SEED')
+D1 pre-trend terms added  f_p09         -0.0012 (0.0297)  p 0.967  wild p 0.962  prov p 0.964
+D1 pre-trend terms added  f_k1_p09      -0.0742 (0.0504)  p 0.142  wild p 0.138  prov p 0.207
+D1 pre-trend terms added  k1_p09         0.0308 (0.0386)  p 0.426  wild p     .  prov p 0.433
+D1 pre-trend terms added  f_a1          -0.0329 (0.0559)  p 0.557  wild p     .  prov p 0.522
+D1 pre-trend terms added  f_a2          -0.1246 (0.0558)  p 0.026  wild p     .  prov p 0.018
+D1 pre-trend terms added  f_a3          -0.1687 (0.0637)  p 0.009  wild p     .  prov p 0.005
+D1 pre-trend terms added  f_k1_a1       -0.0107 (0.0682)  p 0.876  wild p     .  prov p 0.899
+D1 pre-trend terms added  f_k2_a1       -0.2350 (0.0649)  p 0.000  wild p     .  prov p 0.040
+D1 pre-trend terms added  f_k3_a1       -0.1183 (0.1236)  p 0.339  wild p     .  prov p 0.563
+D1 pre-trend terms added  f_k1_a2       -0.0054 (0.0677)  p 0.937  wild p     .  prov p 0.929
+D1 pre-trend terms added  f_k2_a2       -0.2146 (0.0813)  p 0.009  wild p     .  prov p 0.015
+D1 pre-trend terms added  f_k3_a2       -0.1167 (0.1062)  p 0.273  wild p     .  prov p 0.346
+D1 pre-trend terms added  f_k1_a3       -0.0579 (0.0717)  p 0.421  wild p     .  prov p 0.493
+D1 pre-trend terms added  f_k2_a3       -0.2546 (0.0830)  p 0.002  wild p 0.005  prov p 0.007
+D1 pre-trend terms added  f_k3_a3       -0.3773 (0.1095)  p 0.001  wild p 0.001  prov p 0.002
+D1 pre-trend terms added  k1_a1          0.0026 (0.0541)  p 0.961  wild p     .  prov p 0.969
+D1 pre-trend terms added  k2_a1          0.1262 (0.0761)  p 0.098  wild p     .  prov p 0.149
+D1 pre-trend terms added  k3_a1         -0.0810 (0.0945)  p 0.392  wild p     .  prov p 0.598
+D1 pre-trend terms added  k1_a2          0.0248 (0.0468)  p 0.597  wild p     .  prov p 0.605
+D1 pre-trend terms added  k2_a2          0.1059 (0.0543)  p 0.052  wild p     .  prov p 0.124
+D1 pre-trend terms added  k3_a2         -0.0817 (0.0733)  p 0.266  wild p     .  prov p 0.436
+D1 pre-trend terms added  k1_a3          0.0673 (0.0493)  p 0.173  wild p     .  prov p 0.194
+D1 pre-trend terms added  k2_a3          0.1846 (0.0655)  p 0.005  wild p     .  prov p 0.002
+D1 pre-trend terms added  k3_a3          0.2564 (0.0781)  p 0.001  wild p     .  prov p 0.013
+D1 pre-trend terms added  joint 2 termsCR p 0.226  wild p 0.224
+
+. * D2. cubic age profile of the gap instead of age dummies
+. gen double ag = (age - 40) / 10
+
+. gen double f_ag1 = female * ag
+
+. gen double f_ag2 = female * ag^2
+
+. gen double f_ag3 = female * ag^3
+
+. mn_fit ideol f_ag1 f_ag2 f_ag3 `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_a study) model("D2 cubic age profile") post(CK
+> ) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D2 cubic age profile  f_ag1             -0.0691 (0.0176)  p 0.000  wild p     .  prov p 0.000
+D2 cubic age profile  f_ag2             -0.0016 (0.0060)  p 0.790  wild p     .  prov p 0.769
+D2 cubic age profile  f_ag3              0.0039 (0.0036)  p 0.283  wild p     .  prov p 0.228
+D2 cubic age profile  f_a1              -0.0245 (0.0356)  p 0.492  wild p     .  prov p 0.551
+D2 cubic age profile  f_a2              -0.1150 (0.0262)  p 0.000  wild p     .  prov p 0.001
+D2 cubic age profile  f_a3              -0.1599 (0.0337)  p 0.000  wild p     .  prov p 0.000
+D2 cubic age profile  f_k1_a1            0.0342 (0.0489)  p 0.485  wild p     .  prov p 0.560
+D2 cubic age profile  f_k2_a1           -0.2048 (0.0611)  p 0.001  wild p     .  prov p 0.081
+D2 cubic age profile  f_k3_a1           -0.1275 (0.1228)  p 0.300  wild p     .  prov p 0.531
+D2 cubic age profile  f_k1_a2            0.0436 (0.0511)  p 0.394  wild p     .  prov p 0.320
+D2 cubic age profile  f_k2_a2           -0.1892 (0.0763)  p 0.014  wild p     .  prov p 0.036
+D2 cubic age profile  f_k3_a2           -0.1063 (0.0986)  p 0.282  wild p     .  prov p 0.394
+D2 cubic age profile  f_k1_a3           -0.0054 (0.0528)  p 0.918  wild p     .  prov p 0.926
+D2 cubic age profile  f_k2_a3           -0.2159 (0.0779)  p 0.006  wild p 0.010  prov p 0.029
+D2 cubic age profile  f_k3_a3           -0.3446 (0.1004)  p 0.001  wild p 0.001  prov p 0.009
+D2 cubic age profile  k1_a1             -0.0147 (0.0417)  p 0.724  wild p     .  prov p 0.791
+D2 cubic age profile  k2_a1              0.1143 (0.0752)  p 0.130  wild p     .  prov p 0.211
+D2 cubic age profile  k3_a1             -0.0748 (0.0942)  p 0.428  wild p     .  prov p 0.624
+D2 cubic age profile  k1_a2              0.0051 (0.0331)  p 0.877  wild p     .  prov p 0.882
+D2 cubic age profile  k2_a2              0.0955 (0.0506)  p 0.060  wild p     .  prov p 0.180
+D2 cubic age profile  k3_a2             -0.0845 (0.0701)  p 0.229  wild p     .  prov p 0.430
+D2 cubic age profile  k1_a3              0.0462 (0.0364)  p 0.205  wild p     .  prov p 0.323
+D2 cubic age profile  k2_a3              0.1684 (0.0635)  p 0.008  wild p     .  prov p 0.007
+D2 cubic age profile  k3_a3              0.2448 (0.0739)  p 0.001  wild p     .  prov p 0.028
+
+. * D3. age profile of the gap estimated on 2000-08 only, then held fixed
+. preserve
+
+. keep if tm <= tm(2008m12) & cg <= 3
+(357,546 observations deleted)
+
+. forvalues a = 20/64 {
+  2.     gen byte fa`a' = female * (age == `a')
+  3. }
+
+. olsfe ideol fa20-fa64, fe(fe_cs fe_a study) cluster(study)
+
+. matrix H08 = e(b)
+
+. restore
+
+. gen double h08 = 0
+
+. forvalues a = 20/64 {
+  2.     quietly replace h08 = H08[1, colnumb(H08, "fa`a'")] if age == `a'
+  3. }
+
+. gen double y08 = ideol - female * h08
+
+. mn_fit y08 `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_a study) model("D3 age profile from 2000-08") post(CK) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D3 age profile from 2000-08  f_a1        0.0071 (0.0317)  p 0.822  wild p     .  prov p 0.847
+D3 age profile from 2000-08  f_a2       -0.0790 (0.0178)  p 0.000  wild p     .  prov p 0.010
+D3 age profile from 2000-08  f_a3       -0.1154 (0.0251)  p 0.000  wild p     .  prov p 0.000
+D3 age profile from 2000-08  f_k1_a1     0.0060 (0.0443)  p 0.893  wild p     .  prov p 0.912
+D3 age profile from 2000-08  f_k2_a1    -0.2917 (0.0565)  p 0.000  wild p     .  prov p 0.011
+D3 age profile from 2000-08  f_k3_a1    -0.1027 (0.1218)  p 0.400  wild p     .  prov p 0.613
+D3 age profile from 2000-08  f_k1_a2     0.0212 (0.0501)  p 0.673  wild p     .  prov p 0.592
+D3 age profile from 2000-08  f_k2_a2    -0.2465 (0.0705)  p 0.001  wild p     .  prov p 0.007
+D3 age profile from 2000-08  f_k3_a2    -0.1205 (0.0955)  p 0.208  wild p     .  prov p 0.327
+D3 age profile from 2000-08  f_k1_a3    -0.0145 (0.0466)  p 0.757  wild p     .  prov p 0.774
+D3 age profile from 2000-08  f_k2_a3    -0.3151 (0.0705)  p 0.000  wild p 0.000  prov p 0.001
+D3 age profile from 2000-08  f_k3_a3    -0.3917 (0.0947)  p 0.000  wild p 0.000  prov p 0.002
+D3 age profile from 2000-08  k1_a1      -0.0007 (0.0407)  p 0.986  wild p     .  prov p 0.989
+D3 age profile from 2000-08  k2_a1       0.1542 (0.0744)  p 0.039  wild p     .  prov p 0.089
+D3 age profile from 2000-08  k3_a1      -0.0873 (0.0947)  p 0.358  wild p     .  prov p 0.566
+D3 age profile from 2000-08  k1_a2       0.0163 (0.0325)  p 0.617  wild p     .  prov p 0.610
+D3 age profile from 2000-08  k2_a2       0.1222 (0.0494)  p 0.014  wild p     .  prov p 0.086
+D3 age profile from 2000-08  k3_a2      -0.0776 (0.0688)  p 0.260  wild p     .  prov p 0.471
+D3 age profile from 2000-08  k1_a3       0.0507 (0.0346)  p 0.144  wild p     .  prov p 0.260
+D3 age profile from 2000-08  k2_a3       0.2148 (0.0614)  p 0.001  wild p     .  prov p 0.000
+D3 age profile from 2000-08  k3_a3       0.2656 (0.0728)  p 0.000  wild p     .  prov p 0.018
+
+. * D4. without university graduates
+. mn_fit ideol `TH' `BE' `BS' if cg <= 3 & univ == 0, fe(fe_cs fe_as study) model("D4 no university degree") post(CK) 
+> ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D4 no university degree  f_a1            0.0036 (0.0464)  p 0.939  wild p     .  prov p 0.946
+D4 no university degree  f_a2           -0.1239 (0.0359)  p 0.001  wild p     .  prov p 0.017
+D4 no university degree  f_a3           -0.2041 (0.0466)  p 0.000  wild p     .  prov p 0.000
+D4 no university degree  f_k1_a1         0.0471 (0.0547)  p 0.390  wild p     .  prov p 0.607
+D4 no university degree  f_k2_a1        -0.1826 (0.0866)  p 0.036  wild p     .  prov p 0.170
+D4 no university degree  f_k3_a1        -0.1296 (0.1287)  p 0.315  wild p     .  prov p 0.511
+D4 no university degree  f_k1_a2         0.1295 (0.0784)  p 0.099  wild p     .  prov p 0.044
+D4 no university degree  f_k2_a2        -0.0776 (0.1216)  p 0.524  wild p     .  prov p 0.498
+D4 no university degree  f_k3_a2         0.0642 (0.1257)  p 0.610  wild p     .  prov p 0.617
+D4 no university degree  f_k1_a3         0.1913 (0.0766)  p 0.013  wild p     .  prov p 0.042
+D4 no university degree  f_k2_a3        -0.2232 (0.1265)  p 0.079  wild p 0.089  prov p 0.206
+D4 no university degree  f_k3_a3        -0.2510 (0.1483)  p 0.092  wild p 0.087  prov p 0.100
+D4 no university degree  k1_a1          -0.0154 (0.0601)  p 0.798  wild p     .  prov p 0.823
+D4 no university degree  k2_a1           0.0793 (0.1032)  p 0.443  wild p     .  prov p 0.505
+D4 no university degree  k3_a1          -0.0435 (0.0960)  p 0.651  wild p     .  prov p 0.763
+D4 no university degree  k1_a2           0.0744 (0.0467)  p 0.112  wild p     .  prov p 0.112
+D4 no university degree  k2_a2           0.1718 (0.0766)  p 0.026  wild p     .  prov p 0.061
+D4 no university degree  k3_a2          -0.0883 (0.0842)  p 0.295  wild p     .  prov p 0.339
+D4 no university degree  k1_a3           0.1405 (0.0515)  p 0.007  wild p     .  prov p 0.046
+D4 no university degree  k2_a3           0.4214 (0.0898)  p 0.000  wild p     .  prov p 0.000
+D4 no university degree  k3_a3           0.5149 (0.0939)  p 0.000  wild p     .  prov p 0.000
+
+. * D5. urban and non-urban: FID4553 has no municipality size (A.2), so this uses FID4542
+. *     (barometers from 2009; the before window is then Jan 2009 - Feb 2018)
+. use "$DER/b2009/barometers.dta", clear
+(FID4542)
+
+. mn_sample
+(187,222 observations deleted)
+(370,367 missing values generated)
+(153,408 real changes made)
+(18,691 real changes made)
+(95,965 real changes made)
+(89,482 real changes made)
+(12,821 observations deleted)
+(357,546 missing values generated)
+(229,910 real changes made)
+(74,353 real changes made)
+(25,572 real changes made)
+(17,122 real changes made)
+(10,589 real changes made)
+(0 observations deleted)
+
+. mn_fit ideol `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_as study) model("D5 FID4542, all") post(CK) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D5 FID4542, all  f_a1                   -0.0564 (0.0426)  p 0.187  wild p     .  prov p 0.189
+D5 FID4542, all  f_a2                   -0.1542 (0.0412)  p 0.000  wild p     .  prov p 0.000
+D5 FID4542, all  f_a3                   -0.2051 (0.0521)  p 0.000  wild p     .  prov p 0.000
+D5 FID4542, all  f_k1_a1                 0.0803 (0.0636)  p 0.209  wild p     .  prov p 0.252
+D5 FID4542, all  f_k2_a1                -0.1861 (0.0743)  p 0.013  wild p     .  prov p 0.080
+D5 FID4542, all  f_k3_a1                -0.1192 (0.1271)  p 0.350  wild p     .  prov p 0.571
+D5 FID4542, all  f_k1_a2                 0.0820 (0.0657)  p 0.213  wild p     .  prov p 0.071
+D5 FID4542, all  f_k2_a2                -0.1879 (0.0912)  p 0.041  wild p     .  prov p 0.047
+D5 FID4542, all  f_k3_a2                -0.0890 (0.1220)  p 0.466  wild p     .  prov p 0.496
+D5 FID4542, all  f_k1_a3                 0.0177 (0.0808)  p 0.827  wild p     .  prov p 0.807
+D5 FID4542, all  f_k2_a3                -0.2130 (0.1061)  p 0.046  wild p 0.046  prov p 0.049
+D5 FID4542, all  f_k3_a3                -0.3406 (0.1290)  p 0.009  wild p 0.003  prov p 0.008
+D5 FID4542, all  k1_a1                   0.0005 (0.0503)  p 0.992  wild p     .  prov p 0.993
+D5 FID4542, all  k2_a1                   0.1730 (0.0797)  p 0.031  wild p     .  prov p 0.022
+D5 FID4542, all  k3_a1                  -0.0376 (0.0970)  p 0.699  wild p     .  prov p 0.808
+D5 FID4542, all  k1_a2                   0.0390 (0.0457)  p 0.394  wild p     .  prov p 0.306
+D5 FID4542, all  k2_a2                   0.1934 (0.0585)  p 0.001  wild p     .  prov p 0.015
+D5 FID4542, all  k3_a2                  -0.0063 (0.0808)  p 0.938  wild p     .  prov p 0.957
+D5 FID4542, all  k1_a3                   0.1031 (0.0519)  p 0.048  wild p     .  prov p 0.051
+D5 FID4542, all  k2_a3                   0.2828 (0.0733)  p 0.000  wild p     .  prov p 0.000
+D5 FID4542, all  k3_a3                   0.3832 (0.0835)  p 0.000  wild p     .  prov p 0.001
+
+. mn_fit ideol `TH' `BE' `BS' if cg <= 3 & urban == 1, fe(fe_cs fe_as study) model("D5 FID4542, municipality over 100,
+> 000") post(CK) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D5 FID4542, municipality over 100,000  f_a1 -0.0067 (0.0600)  p 0.911  wild p     .  prov p 0.924
+D5 FID4542, municipality over 100,000  f_a2 -0.1491 (0.0591)  p 0.013  wild p     .  prov p 0.009
+D5 FID4542, municipality over 100,000  f_a3 -0.2381 (0.0768)  p 0.002  wild p     .  prov p 0.000
+D5 FID4542, municipality over 100,000  f_k1_a1  0.1416 (0.1357)  p 0.298  wild p     .  prov p 0.212
+D5 FID4542, municipality over 100,000  f_k2_a1 -0.2335 (0.1604)  p 0.147  wild p     .  prov p 0.260
+D5 FID4542, municipality over 100,000  f_k3_a1 -0.3066 (0.2233)  p 0.171  wild p     .  prov p 0.343
+D5 FID4542, municipality over 100,000  f_k1_a2  0.0836 (0.1051)  p 0.428  wild p     .  prov p 0.274
+D5 FID4542, municipality over 100,000  f_k2_a2 -0.2087 (0.1488)  p 0.162  wild p     .  prov p 0.076
+D5 FID4542, municipality over 100,000  f_k3_a2 -0.0740 (0.2064)  p 0.721  wild p     .  prov p 0.745
+D5 FID4542, municipality over 100,000  f_k1_a3 -0.0331 (0.1176)  p 0.779  wild p     .  prov p 0.730
+D5 FID4542, municipality over 100,000  f_k2_a3 -0.2276 (0.1481)  p 0.126  wild p 0.133  prov p 0.064
+D5 FID4542, municipality over 100,000  f_k3_a3 -0.0596 (0.2206)  p 0.787  wild p 0.780  prov p 0.768
+D5 FID4542, municipality over 100,000  k1_a1  0.0299 (0.0967)  p 0.757  wild p     .  prov p 0.707
+D5 FID4542, municipality over 100,000  k2_a1  0.1539 (0.1358)  p 0.259  wild p     .  prov p 0.230
+D5 FID4542, municipality over 100,000  k3_a1  0.2042 (0.1348)  p 0.131  wild p     .  prov p 0.338
+D5 FID4542, municipality over 100,000  k1_a2  0.0236 (0.0717)  p 0.742  wild p     .  prov p 0.692
+D5 FID4542, municipality over 100,000  k2_a2  0.2078 (0.0936)  p 0.028  wild p     .  prov p 0.009
+D5 FID4542, municipality over 100,000  k3_a2 -0.0917 (0.1284)  p 0.476  wild p     .  prov p 0.585
+D5 FID4542, municipality over 100,000  k1_a3  0.0830 (0.0811)  p 0.308  wild p     .  prov p 0.157
+D5 FID4542, municipality over 100,000  k2_a3  0.2663 (0.1052)  p 0.012  wild p     .  prov p 0.002
+D5 FID4542, municipality over 100,000  k3_a3  0.0717 (0.1341)  p 0.594  wild p     .  prov p 0.603
+
+. mn_fit ideol `TH' `BE' `BS' if cg <= 3 & urban == 0, fe(fe_cs fe_as study) model("D5 FID4542, municipality up to 100
+> ,000") post(CK) ///
+>     wild(f_k2_a3 f_k3_a3) reps(`B') seed(`SEED')
+D5 FID4542, municipality up to 100,000  f_a1 -0.0954 (0.0735)  p 0.196  wild p     .  prov p 0.081
+D5 FID4542, municipality up to 100,000  f_a2 -0.1613 (0.0506)  p 0.002  wild p     .  prov p 0.010
+D5 FID4542, municipality up to 100,000  f_a3 -0.1845 (0.0698)  p 0.009  wild p     .  prov p 0.042
+D5 FID4542, municipality up to 100,000  f_k1_a1  0.0581 (0.1037)  p 0.576  wild p     .  prov p 0.571
+D5 FID4542, municipality up to 100,000  f_k2_a1 -0.1538 (0.1225)  p 0.211  wild p     .  prov p 0.212
+D5 FID4542, municipality up to 100,000  f_k3_a1 -0.0417 (0.1585)  p 0.793  wild p     .  prov p 0.829
+D5 FID4542, municipality up to 100,000  f_k1_a2  0.0800 (0.0817)  p 0.329  wild p     .  prov p 0.298
+D5 FID4542, municipality up to 100,000  f_k2_a2 -0.1571 (0.1204)  p 0.194  wild p     .  prov p 0.272
+D5 FID4542, municipality up to 100,000  f_k3_a2 -0.0654 (0.1663)  p 0.695  wild p     .  prov p 0.680
+D5 FID4542, municipality up to 100,000  f_k1_a3  0.0546 (0.1059)  p 0.607  wild p     .  prov p 0.585
+D5 FID4542, municipality up to 100,000  f_k2_a3 -0.1885 (0.1485)  p 0.206  wild p 0.224  prov p 0.230
+D5 FID4542, municipality up to 100,000  f_k3_a3 -0.5427 (0.1848)  p 0.004  wild p 0.003  prov p 0.004
+D5 FID4542, municipality up to 100,000  k1_a1 -0.0307 (0.0845)  p 0.717  wild p     .  prov p 0.658
+D5 FID4542, municipality up to 100,000  k2_a1  0.1776 (0.1142)  p 0.122  wild p     .  prov p 0.067
+D5 FID4542, municipality up to 100,000  k3_a1 -0.1457 (0.1196)  p 0.225  wild p     .  prov p 0.333
+D5 FID4542, municipality up to 100,000  k1_a2  0.0557 (0.0622)  p 0.372  wild p     .  prov p 0.342
+D5 FID4542, municipality up to 100,000  k2_a2  0.1824 (0.0852)  p 0.034  wild p     .  prov p 0.106
+D5 FID4542, municipality up to 100,000  k3_a2  0.0178 (0.1102)  p 0.872  wild p     .  prov p 0.888
+D5 FID4542, municipality up to 100,000  k1_a3  0.1263 (0.0704)  p 0.075  wild p     .  prov p 0.068
+D5 FID4542, municipality up to 100,000  k2_a3  0.3038 (0.0987)  p 0.002  wild p     .  prov p 0.001
+D5 FID4542, municipality up to 100,000  k3_a3  0.6072 (0.1223)  p 0.000  wild p     .  prov p 0.000
+
+. postclose CK
+
+. use "$SO/movers_checks.dta", clear
+
+. export delimited using "$SO/movers_checks.csv", replace
+file <package>/results/b2000/output/movers_checks.csv saved
+
+. list model term b se p wild_p p_prov if strpos(term, "a3") | strpos(term, "p09") | strpos(term, "joint"), ///
+>     noobs sepby(model) abbreviate(12)
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |   D0 equation as written (no gamma_kw) |               f_a3 | -.20854863 | .03026253 | 3.843e-11 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  3.783e-08                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |   D0 equation as written (no gamma_kw) |            f_k1_a3 |  .04641829 | .03696274 | .21026141 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .3284013                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |   D0 equation as written (no gamma_kw) |            f_k2_a3 | -.05249599 | .06102775 | .39043705 | .37937938 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .42350681                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |   D0 equation as written (no gamma_kw) |            f_k3_a3 | -.09553959 | .08072662 | .23764615 | .22222222 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .3686504                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |              f_p09 |  -.0012257 | .02969183 | .96710242 | .96196196 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .96354615                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |           f_k1_p09 | -.07420983 | .05040933 | .14213789 | .13813814 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .20749737                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |             k1_p09 |  .03083869 | .03864996 | .42562634 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .43308267                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |               f_a3 | -.16867254 | .06369532 | .00856693 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00526763                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |            f_k1_a3 | -.05786225 | .07173673 | .42060645 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .49257921                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |            f_k2_a3 | -.25455172 | .08296293 | .00237043 | .00500501 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00727296                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |            f_k3_a3 | -.37733498 | .10950488 |  .0006593 |   .001001 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00244008                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |              k1_a3 |  .06733404 | .04930186 | .17314554 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .19440303                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |              k2_a3 |  .18462519 | .06551707 | .00518743 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00238982                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added |              k3_a3 |  .25641378 | .07812599 | .00116521 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .01282278                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |               D1 pre-trend terms added | joint: 2 terms = 0 |          . |         . | .22618244 | .22422422 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                          .                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |               f_a3 | -.15987905 | .03366937 | 3.319e-06 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  4.737e-06                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |            f_k1_a3 | -.00542584 | .05283545 |  .9182821 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .92575854                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |            f_k2_a3 | -.21585979 | .07789118 | .00596847 | .01001001 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .02896227                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |            f_k3_a3 | -.34457018 | .10043634 | .00069548 |   .001001 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00928084                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |              k1_a3 |   .0462455 | .03638265 | .20478384 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .32315807                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |              k2_a3 |    .168386 | .06347202 | .00844909 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00686515                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                   D2 cubic age profile |              k3_a3 |  .24476873 | .07392976 | .00105595 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .02792205                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |               f_a3 |  -.1153783 |  .0250752 | 6.446e-06 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00044747                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |            f_k1_a3 | -.01446552 | .04661371 | .75654945 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .77435681                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |            f_k2_a3 | -.31506366 | .07050093 | .00001155 |         0 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .0007668                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |            f_k3_a3 | -.39172858 | .09470094 | .00004705 |         0 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00220446                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |              k1_a3 |  .05071252 | .03462481 | .14417685 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .25959195                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |              k2_a3 |  .21482822 | .06144215 | .00055048 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00037437                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |            D3 age profile from 2000-08 |              k3_a3 |  .26558736 | .07280763 | .00031696 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .0182971                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |               f_a3 | -.20414498 | .04656701 | .00001667 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00004816                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |            f_k1_a3 |  .19134449 | .07660409 | .01308637 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                    .042171                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |            f_k2_a3 | -.22317173 | .12647692 |  .0787659 | .08908909 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .20641273                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |            f_k3_a3 | -.25100813 | .14828949 | .09165951 | .08708709 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .10010953                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |              k1_a3 |  .14048216 | .05150726 | .00679833 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .04600571                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |              k2_a3 |  .42136503 | .08977833 | 4.263e-06 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00003948                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                D4 no university degree |              k3_a3 |  .51492791 | .09390395 | 9.523e-08 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00007418                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |               f_a3 | -.20505207 | .05214201 | .00012121 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00018071                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |            f_k1_a3 |  .01771242 | .08075193 | .82663951 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .80677394                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |            f_k2_a3 | -.21302062 | .10609225 | .04620309 | .04604605 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .04898356                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |            f_k3_a3 | -.34060163 | .12899698 | .00903428 |   .003003 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00758062                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |              k1_a3 |  .10313657 | .05188304 | .04839486 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .0508052                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |              k2_a3 |  .28279666 | .07332119 | .00016146 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00007023                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |                        D5 FID4542, all |              k3_a3 |  .38315042 | .08345163 | 8.416e-06 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00112872                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |               f_a3 | -.23805677 | .07679854 | .00225943 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00047593                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |            f_k1_a3 |  -.0330674 | .11758936 | .77888285 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .72984635                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |            f_k2_a3 | -.22758055 | .14810776 | .12621075 | .13313313 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .06435975                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |            f_k3_a3 | -.05963009 | .22057453 | .78721918 | .77977978 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .76798159                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |              k1_a3 |  .08295053 | .08107088 | .30764069 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .15738712                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |              k2_a3 |  .26630062 | .10519097 | .01224018 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                   .0022149                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  |  D5 FID4542, municipality over 100,000 |              k3_a3 |  .07165179 |  .1340741 | .59373363 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .60282267                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |               f_a3 | -.18454858 | .06975124 | .00889626 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .04207185                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |            f_k1_a3 |  .05456091 | .10592871 | .60715646 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .58497959                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |            f_k2_a3 | -.18850358 | .14850413 |  .2060118 | .22422422 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .22964228                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |            f_k3_a3 | -.54267275 | .18482055 | .00377182 |   .003003 |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00440834                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |              k1_a3 |  .12630096 | .07042479 | .07464308 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .06785411                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |              k2_a3 |  .30376233 |  .0987253 | .00243066 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00125649                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                  model |               term |          b |        se |         p |    wild_p |
+  | D5 FID4542, municipality up to 100,000 |              k3_a3 |  .60722141 | .12228188 | 1.624e-06 |         . |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                                     p_prov                                                   |
+  |                                                  .00003869                                                   |
+  +--------------------------------------------------------------------------------------------------------------+
+
+. 
+. *==============================================================================
+. * E. Share of the change carried by people already adult at the break, and the decision
+. *    rules, applied to beta_{k3,w3} of the gap model:
+. *      period : beta_k3w3 < 0 with wild p < 0.05, and beta_k3w3 at least half the change
+. *               in the young gap (beta <= half, both negative)
+. *      cohort : wild p >= 0.05, and the wild test of H0: beta = half rejects at 5%
+. *      mixed  : anything else
+. *    Also beta_{k2,w3} (the sharper test of pure teen imprinting, which predicts zero), and,
+. *    as a description outside the decision rule, each group's own change in the gap
+. *    (theta_w + beta_kw), from the gap model re-estimated without the bootstrap.
+. *    Output: $SO/movers_decision.csv
+. *==============================================================================
+. use "$SO/movers_summary.dta", clear
+
+. quietly summarize value if item == "change in the young gap"
+
+. local dG = r(mean)
+
+. quietly summarize value if item == "half the change (decision-rule threshold)"
+
+. local half = r(mean)
+
+. use "$SO/movers_newcomers.dta", clear
+
+. keep if model == "gap"
+(20 observations deleted)
+
+. foreach t in f_k3_a3 f_k2_a3 {
+  2.     foreach s in b se wild_p lo hi {
+  3.         quietly summarize `s' if term == "`t'"
+  4.         local `s'_`t' = r(mean)
+  5.     }
+  6. }
+
+. quietly summarize wild_p if strpos(term, "H0: f_k3_a3")
+
+. local wh0 = r(mean)
+
+. quietly summarize p if strpos(term, "H0: f_k3_a3")
+
+. local ch0 = r(mean)
+
+. local rule "mixed"
+
+. if `b_f_k3_a3' < 0 & `wild_p_f_k3_a3' < 0.05 & `b_f_k3_a3' <= `half' local rule "period"
+
+. if `wild_p_f_k3_a3' >= 0.05 & `wh0' < 0.05 local rule "cohort"
+
+. tempname D
+
+. postfile `D' str72 item double(b se p) str8 rule using "$SO/movers_decision.dta", replace
+
+. post `D' ("change in the young gap (before window to 2024-26)") (`dG') (.) (.) ("")
+
+. post `D' ("half the change (threshold)") (`half') (.) (.) ("")
+
+. post `D' ("beta k3 (born 1995-99) x w3 (2024-26), gap model") (`b_f_k3_a3') (`se_f_k3_a3') (`wild_p_f_k3_a3') ("")
+
+. post `D' ("  H0: beta = half the change: cluster p (wild p in column b)") (`wh0') (.) (`ch0') ("")
+
+. post `D' ("  share of the change: beta / change") (`b_f_k3_a3' / `dG') (.) (.) ("")
+
+. post `D' ("  share, 95% interval, low end") (`hi_f_k3_a3' / `dG') (.) (.) ("")
+
+. post `D' ("  share, 95% interval, high end") (`lo_f_k3_a3' / `dG') (.) (.) ("")
+
+. post `D' ("decision rule (design report, Section 4.4)") (.) (.) (.) ("`rule'")
+
+. post `D' ("beta k2 (born 1990-94) x w3, gap model (pure imprinting: 0)") (`b_f_k2_a3') (`se_f_k2_a3') (`wild_p_f_k2_
+> a3') ("")
+
+. post `D' ("  share of the change: beta / change") (`b_f_k2_a3' / `dG') (.) (.) ("")
+
+. * each group's own change in the gap, theta_w + beta_kw (descriptive)
+. use "$SD/barometers.dta", clear
+(FID4553)
+
+. mn_sample
+(282,443 observations deleted)
+(518,560 missing values generated)
+(301,601 real changes made)
+(18,691 real changes made)
+(95,965 real changes made)
+(89,482 real changes made)
+(12,821 observations deleted)
+(505,739 missing values generated)
+(357,543 real changes made)
+(91,663 real changes made)
+(25,572 real changes made)
+(17,122 real changes made)
+(10,589 real changes made)
+(3,250 observations deleted)
+
+. local TH f_a1 f_a2 f_a3
+
+. local BE
+
+. local BS
+
+. forvalues w = 1/3 {
+  2.     forvalues k = 1/3 {
+  3.         local BE `BE' f_k`k'_a`w'
+  4.         local BS `BS' k`k'_a`w'
+  5.     }
+  6. }
+
+. olsfe ideol `TH' `BE' `BS' if cg <= 3, fe(fe_cs fe_as study) cluster(study)
+
+. forvalues k = 1/3 {
+  2.     forvalues w = 1/3 {
+  3.         quietly lincom f_a`w' + f_k`k'_a`w'
+  4.         post `D' ("own gap change, group k`k', window w`w' (theta + beta; descriptive)") (r(estimate)) (r(se)) (r
+> (p)) ("")
+  5.     }
+  6. }
+
+. forvalues w = 1/3 {
+  2.     quietly lincom f_a`w'
+  3.     post `D' ("own gap change, reference 1940-79, window w`w' (theta)") (r(estimate)) (r(se)) (r(p)) ("")
+  4. }
+
+. postclose `D'
+
+. use "$SO/movers_decision.dta", clear
+
+. export delimited using "$SO/movers_decision.csv", replace
+file <package>/results/b2000/output/movers_decision.csv saved
+
+. list, noobs abbreviate(72)
+
+  +--------------------------------------------------------------------------------------------------------------+
+  |                                                            item            b          se           p    rule |
+  |--------------------------------------------------------------------------------------------------------------|
+  |              change in the young gap (before window to 2024-26)   -.89637683           .           .         |
+  |                                     half the change (threshold)   -.44818841           .           .         |
+  |                beta k3 (born 1995-99) x w3 (2024-26), gap model   -.33298601   .10208437     .001001         |
+  |      H0: beta = half the change: cluster p (wild p in column b)    .25225225           .   .26010239         |
+  |                              share of the change: beta / change    .37147994           .           .         |
+  |--------------------------------------------------------------------------------------------------------------|
+  |                                    share, 95% interval, low end    .14727075           .           .         |
+  |                                   share, 95% interval, high end    .59568914           .           .         |
+  |                      decision rule (design report, Section 4.4)            .           .           .   mixed |
+  |     beta k2 (born 1990-94) x w3, gap model (pure imprinting: 0)   -.22371231   .07968017   .00800801         |
+  |                              share of the change: beta / change    .24957396           .           .         |
+  |--------------------------------------------------------------------------------------------------------------|
+  | own gap change, group k1, window w1 (theta + beta; descriptive)    .02428303   .04715839    .6070236         |
+  | own gap change, group k1, window w2 (theta + beta; descriptive)   -.06181954   .04930308   .21096665         |
+  | own gap change, group k1, window w3 (theta + beta; descriptive)   -.15725092    .0463851   .00080221         |
+  | own gap change, group k2, window w1 (theta + beta; descriptive)   -.24048912   .06533727   .00028039         |
+  | own gap change, group k2, window w2 (theta + beta; descriptive)   -.30334697    .0700923   .00002118         |
+  |--------------------------------------------------------------------------------------------------------------|
+  | own gap change, group k2, window w3 (theta + beta; descriptive)   -.38616723   .07264823   2.218e-07         |
+  | own gap change, group k3, window w1 (theta + beta; descriptive)   -.13349693   .13399019   .31998083         |
+  | own gap change, group k3, window w2 (theta + beta; descriptive)   -.20692625   .09924343    .0379984         |
+  | own gap change, group k3, window w3 (theta + beta; descriptive)   -.49544093   .09743537   6.860e-07         |
+  |            own gap change, reference 1940-79, window w1 (theta)   -.02828956   .03586854   .43097345         |
+  |--------------------------------------------------------------------------------------------------------------|
+  |            own gap change, reference 1940-79, window w2 (theta)   -.11928836   .02643101   9.515e-06         |
+  |            own gap change, reference 1940-79, window w3 (theta)   -.16245492   .03357572   2.195e-06         |
+  +--------------------------------------------------------------------------------------------------------------+
+
+. 
+end of do-file

@@ -1,0 +1,351 @@
+report,page,province,lte_pct
+cobertura-ba-1trimestre2014,72,Albacete,27.2
+cobertura-ba-1trimestre2014,72,Alicante/Alacant,47.4
+cobertura-ba-1trimestre2014,72,Almería,46.9
+cobertura-ba-1trimestre2014,72,Araba/Álava,76.0
+cobertura-ba-1trimestre2014,72,Asturias,54.9
+cobertura-ba-1trimestre2014,72,Badajoz,24.2
+cobertura-ba-1trimestre2014,72,"Balears, Illes",41.8
+cobertura-ba-1trimestre2014,72,Barcelona,63.5
+cobertura-ba-1trimestre2014,72,Bizkaia,68.5
+cobertura-ba-1trimestre2014,72,Burgos,0.0
+cobertura-ba-1trimestre2014,72,Cantabria,29.6
+cobertura-ba-1trimestre2014,72,Castellón/Castelló,38.8
+cobertura-ba-1trimestre2014,72,Ciudad Real,16.0
+cobertura-ba-1trimestre2014,72,"Coruña, A",46.7
+cobertura-ba-1trimestre2014,72,Cuenca,0.0
+cobertura-ba-1trimestre2014,72,Cáceres,19.2
+cobertura-ba-1trimestre2014,72,Cádiz,56.9
+cobertura-ba-1trimestre2014,72,Córdoba,38.9
+cobertura-ba-1trimestre2014,72,Gipuzkoa,23.7
+cobertura-ba-1trimestre2014,72,Girona,14.1
+cobertura-ba-1trimestre2014,72,Granada,31.4
+cobertura-ba-1trimestre2014,72,Guadalajara,36.8
+cobertura-ba-1trimestre2014,72,Huelva,31.6
+cobertura-ba-1trimestre2014,72,Huesca,0.0
+cobertura-ba-1trimestre2014,72,Jaén,11.8
+cobertura-ba-1trimestre2014,72,León,0.0
+cobertura-ba-1trimestre2014,72,Lleida,0.0
+cobertura-ba-1trimestre2014,72,Lugo,0.0
+cobertura-ba-1trimestre2014,72,Madrid,88.4
+cobertura-ba-1trimestre2014,72,Murcia,47.2
+cobertura-ba-1trimestre2014,72,Málaga,63.5
+cobertura-ba-1trimestre2014,72,Navarra,0.0
+cobertura-ba-1trimestre2014,72,Ourense,0.0
+cobertura-ba-1trimestre2014,72,Palencia,0.0
+cobertura-ba-1trimestre2014,72,"Palmas, Las",37.3
+cobertura-ba-1trimestre2014,72,Pontevedra,47.8
+cobertura-ba-1trimestre2014,72,"Rioja, La",0.0
+cobertura-ba-1trimestre2014,72,Salamanca,0.0
+cobertura-ba-1trimestre2014,72,Santa Cruz de Tenerife,9.2
+cobertura-ba-1trimestre2014,72,Segovia,0.0
+cobertura-ba-1trimestre2014,72,Sevilla,54.6
+cobertura-ba-1trimestre2014,72,Soria,0.0
+cobertura-ba-1trimestre2014,72,Tarragona,26.4
+cobertura-ba-1trimestre2014,72,Teruel,0.0
+cobertura-ba-1trimestre2014,72,Toledo,12.4
+cobertura-ba-1trimestre2014,72,Valencia/València,58.4
+cobertura-ba-1trimestre2014,72,Valladolid,65.6
+cobertura-ba-1trimestre2014,72,Zamora,0.0
+cobertura-ba-1trimestre2014,72,Zaragoza,73.1
+cobertura-ba-1trimestre2014,72,Ávila,0.0
+cobertura-ba-1trimestre2015,76,Albacete,62.03
+cobertura-ba-1trimestre2015,76,Alicante/Alacant,82.28
+cobertura-ba-1trimestre2015,76,Almería,63.91
+cobertura-ba-1trimestre2015,76,Araba/Álava,79.54
+cobertura-ba-1trimestre2015,76,Asturias,79.60
+cobertura-ba-1trimestre2015,76,Badajoz,46.58
+cobertura-ba-1trimestre2015,76,"Balears, Illes",73.42
+cobertura-ba-1trimestre2015,76,Barcelona,89.59
+cobertura-ba-1trimestre2015,76,Bizkaia,85.25
+cobertura-ba-1trimestre2015,76,Burgos,69.53
+cobertura-ba-1trimestre2015,76,Cantabria,68.80
+cobertura-ba-1trimestre2015,76,Castellón/Castelló,78.42
+cobertura-ba-1trimestre2015,76,Ciudad Real,47.57
+cobertura-ba-1trimestre2015,76,"Coruña, A",77.83
+cobertura-ba-1trimestre2015,76,Cuenca,25.69
+cobertura-ba-1trimestre2015,76,Cáceres,38.29
+cobertura-ba-1trimestre2015,76,Cádiz,84.73
+cobertura-ba-1trimestre2015,76,Córdoba,54.75
+cobertura-ba-1trimestre2015,76,Gipuzkoa,70.63
+cobertura-ba-1trimestre2015,76,Girona,75.82
+cobertura-ba-1trimestre2015,76,Granada,59.98
+cobertura-ba-1trimestre2015,76,Guadalajara,55.12
+cobertura-ba-1trimestre2015,76,Huelva,56.79
+cobertura-ba-1trimestre2015,76,Huesca,45.85
+cobertura-ba-1trimestre2015,76,Jaén,36.80
+cobertura-ba-1trimestre2015,76,León,59.51
+cobertura-ba-1trimestre2015,76,Lleida,56.37
+cobertura-ba-1trimestre2015,76,Lugo,52.37
+cobertura-ba-1trimestre2015,76,Madrid,96.12
+cobertura-ba-1trimestre2015,76,Murcia,78.89
+cobertura-ba-1trimestre2015,76,Málaga,84.01
+cobertura-ba-1trimestre2015,76,Navarra,58.95
+cobertura-ba-1trimestre2015,76,Ourense,52.84
+cobertura-ba-1trimestre2015,76,Palencia,52.90
+cobertura-ba-1trimestre2015,76,"Palmas, Las",86.04
+cobertura-ba-1trimestre2015,76,Pontevedra,80.20
+cobertura-ba-1trimestre2015,76,"Rioja, La",72.59
+cobertura-ba-1trimestre2015,76,Salamanca,62.40
+cobertura-ba-1trimestre2015,76,Santa Cruz de Tenerife,80.40
+cobertura-ba-1trimestre2015,76,Segovia,50.38
+cobertura-ba-1trimestre2015,76,Sevilla,76.41
+cobertura-ba-1trimestre2015,76,Soria,43.54
+cobertura-ba-1trimestre2015,76,Tarragona,72.57
+cobertura-ba-1trimestre2015,76,Teruel,22.86
+cobertura-ba-1trimestre2015,76,Toledo,26.47
+cobertura-ba-1trimestre2015,76,Valencia/València,79.10
+cobertura-ba-1trimestre2015,76,Valladolid,79.56
+cobertura-ba-1trimestre2015,76,Zamora,37.11
+cobertura-ba-1trimestre2015,76,Zaragoza,76.80
+cobertura-ba-1trimestre2015,76,Ávila,53.51
+cobertura-ba-1trimestre2016,81,Albacete,74.96
+cobertura-ba-1trimestre2016,81,Alicante/Alacant,96.87
+cobertura-ba-1trimestre2016,81,Almería,87.24
+cobertura-ba-1trimestre2016,81,Araba/Álava,90.02
+cobertura-ba-1trimestre2016,82,Asturias,90.34
+cobertura-ba-1trimestre2016,81,Badajoz,78.02
+cobertura-ba-1trimestre2016,81,"Balears, Illes",96.92
+cobertura-ba-1trimestre2016,81,Barcelona,96.80
+cobertura-ba-1trimestre2016,82,Bizkaia,95.37
+cobertura-ba-1trimestre2016,81,Burgos,80.43
+cobertura-ba-1trimestre2016,82,Cantabria,93.82
+cobertura-ba-1trimestre2016,81,Castellón/Castelló,87.86
+cobertura-ba-1trimestre2016,81,Ciudad Real,79.83
+cobertura-ba-1trimestre2016,81,"Coruña, A",92.34
+cobertura-ba-1trimestre2016,81,Cuenca,52.45
+cobertura-ba-1trimestre2016,81,Cáceres,72.54
+cobertura-ba-1trimestre2016,81,Cádiz,96.01
+cobertura-ba-1trimestre2016,81,Córdoba,86.87
+cobertura-ba-1trimestre2016,81,Gipuzkoa,92.01
+cobertura-ba-1trimestre2016,81,Girona,87.69
+cobertura-ba-1trimestre2016,81,Granada,83.71
+cobertura-ba-1trimestre2016,81,Guadalajara,75.73
+cobertura-ba-1trimestre2016,81,Huelva,84.39
+cobertura-ba-1trimestre2016,81,Huesca,71.29
+cobertura-ba-1trimestre2016,81,Jaén,78.09
+cobertura-ba-1trimestre2016,81,León,78.68
+cobertura-ba-1trimestre2016,81,Lleida,74.70
+cobertura-ba-1trimestre2016,81,Lugo,67.43
+cobertura-ba-1trimestre2016,81,Madrid,98.53
+cobertura-ba-1trimestre2016,81,Murcia,95.01
+cobertura-ba-1trimestre2016,81,Málaga,92.39
+cobertura-ba-1trimestre2016,82,Navarra,78.01
+cobertura-ba-1trimestre2016,82,Ourense,78.93
+cobertura-ba-1trimestre2016,82,Palencia,71.95
+cobertura-ba-1trimestre2016,82,"Palmas, Las",94.39
+cobertura-ba-1trimestre2016,82,Pontevedra,95.80
+cobertura-ba-1trimestre2016,81,"Rioja, La",79.70
+cobertura-ba-1trimestre2016,82,Salamanca,73.47
+cobertura-ba-1trimestre2016,82,Santa Cruz de Tenerife,93.09
+cobertura-ba-1trimestre2016,82,Segovia,66.67
+cobertura-ba-1trimestre2016,82,Sevilla,94.64
+cobertura-ba-1trimestre2016,82,Soria,57.70
+cobertura-ba-1trimestre2016,82,Tarragona,87.20
+cobertura-ba-1trimestre2016,82,Teruel,48.00
+cobertura-ba-1trimestre2016,82,Toledo,66.17
+cobertura-ba-1trimestre2016,82,Valencia/València,94.52
+cobertura-ba-1trimestre2016,82,Valladolid,87.85
+cobertura-ba-1trimestre2016,82,Zamora,63.71
+cobertura-ba-1trimestre2016,82,Zaragoza,87.45
+cobertura-ba-1trimestre2016,81,Ávila,66.32
+cobertura-ba-2017,84,Albacete,93.38
+cobertura-ba-2017,84,Alicante/Alacant,97.86
+cobertura-ba-2017,84,Almería,97.15
+cobertura-ba-2017,84,Araba/Álava,97.92
+cobertura-ba-2017,85,Asturias,96.88
+cobertura-ba-2017,84,Badajoz,93.23
+cobertura-ba-2017,84,"Balears, Illes",97.88
+cobertura-ba-2017,84,Barcelona,99.53
+cobertura-ba-2017,85,Bizkaia,99.52
+cobertura-ba-2017,84,Burgos,89.71
+cobertura-ba-2017,85,Cantabria,97.91
+cobertura-ba-2017,84,Castellón/Castelló,95.41
+cobertura-ba-2017,84,Ciudad Real,95.00
+cobertura-ba-2017,84,"Coruña, A",99.36
+cobertura-ba-2017,84,Cuenca,81.89
+cobertura-ba-2017,84,Cáceres,92.89
+cobertura-ba-2017,84,Cádiz,99.05
+cobertura-ba-2017,84,Córdoba,97.38
+cobertura-ba-2017,84,Gipuzkoa,98.71
+cobertura-ba-2017,84,Girona,97.56
+cobertura-ba-2017,84,Granada,94.59
+cobertura-ba-2017,84,Guadalajara,90.51
+cobertura-ba-2017,84,Huelva,96.94
+cobertura-ba-2017,84,Huesca,83.46
+cobertura-ba-2017,84,Jaén,96.32
+cobertura-ba-2017,84,León,91.16
+cobertura-ba-2017,84,Lleida,91.71
+cobertura-ba-2017,84,Lugo,96.86
+cobertura-ba-2017,84,Madrid,99.72
+cobertura-ba-2017,85,Murcia,98.18
+cobertura-ba-2017,84,Málaga,98.06
+cobertura-ba-2017,85,Navarra,91.08
+cobertura-ba-2017,85,Ourense,97.74
+cobertura-ba-2017,85,Palencia,87.78
+cobertura-ba-2017,85,"Palmas, Las",98.17
+cobertura-ba-2017,85,Pontevedra,99.60
+cobertura-ba-2017,84,"Rioja, La",94.83
+cobertura-ba-2017,85,Salamanca,87.82
+cobertura-ba-2017,85,Santa Cruz de Tenerife,98.02
+cobertura-ba-2017,85,Segovia,89.08
+cobertura-ba-2017,85,Sevilla,98.99
+cobertura-ba-2017,85,Soria,80.65
+cobertura-ba-2017,85,Tarragona,97.34
+cobertura-ba-2017,85,Teruel,71.26
+cobertura-ba-2017,85,Toledo,94.17
+cobertura-ba-2017,85,Valencia/València,98.77
+cobertura-ba-2017,85,Valladolid,94.35
+cobertura-ba-2017,85,Zamora,80.83
+cobertura-ba-2017,85,Zaragoza,95.30
+cobertura-ba-2017,84,Ávila,86.03
+cobertura-ba-2018,84,Albacete,99.12
+cobertura-ba-2018,84,Alicante/Alacant,99.90
+cobertura-ba-2018,84,Almería,99.66
+cobertura-ba-2018,84,Araba/Álava,99.70
+cobertura-ba-2018,85,Asturias,99.29
+cobertura-ba-2018,84,Badajoz,98.82
+cobertura-ba-2018,84,"Balears, Illes",99.92
+cobertura-ba-2018,84,Barcelona,99.96
+cobertura-ba-2018,85,Bizkaia,99.97
+cobertura-ba-2018,84,Burgos,97.23
+cobertura-ba-2018,85,Cantabria,99.52
+cobertura-ba-2018,84,Castellón/Castelló,99.31
+cobertura-ba-2018,84,Ciudad Real,99.47
+cobertura-ba-2018,84,"Coruña, A",99.92
+cobertura-ba-2018,84,Cuenca,95.90
+cobertura-ba-2018,84,Cáceres,98.67
+cobertura-ba-2018,84,Cádiz,99.95
+cobertura-ba-2018,84,Córdoba,99.85
+cobertura-ba-2018,84,Gipuzkoa,99.84
+cobertura-ba-2018,84,Girona,99.81
+cobertura-ba-2018,84,Granada,99.74
+cobertura-ba-2018,84,Guadalajara,96.40
+cobertura-ba-2018,84,Huelva,99.51
+cobertura-ba-2018,84,Huesca,97.39
+cobertura-ba-2018,84,Jaén,99.57
+cobertura-ba-2018,84,León,97.43
+cobertura-ba-2018,84,Lleida,98.67
+cobertura-ba-2018,84,Lugo,99.89
+cobertura-ba-2018,84,Madrid,99.98
+cobertura-ba-2018,84,Murcia,99.66
+cobertura-ba-2018,84,Málaga,99.92
+cobertura-ba-2018,84,Navarra,99.25
+cobertura-ba-2018,85,Ourense,99.75
+cobertura-ba-2018,85,Palencia,96.29
+cobertura-ba-2018,85,"Palmas, Las",99.70
+cobertura-ba-2018,85,Pontevedra,99.44
+cobertura-ba-2018,84,"Rioja, La",98.90
+cobertura-ba-2018,85,Salamanca,96.72
+cobertura-ba-2018,85,Santa Cruz de Tenerife,99.84
+cobertura-ba-2018,85,Segovia,97.79
+cobertura-ba-2018,85,Sevilla,99.99
+cobertura-ba-2018,85,Soria,93.95
+cobertura-ba-2018,85,Tarragona,99.66
+cobertura-ba-2018,85,Teruel,90.04
+cobertura-ba-2018,85,Toledo,99.73
+cobertura-ba-2018,85,Valencia/València,99.86
+cobertura-ba-2018,85,Valladolid,98.45
+cobertura-ba-2018,85,Zamora,94.77
+cobertura-ba-2018,85,Zaragoza,98.94
+cobertura-ba-2018,84,Ávila,97.00
+cobertura-ba-2019,90,Albacete,99.50
+cobertura-ba-2019,90,Alicante/Alacant,99.92
+cobertura-ba-2019,90,Almería,99.90
+cobertura-ba-2019,90,Araba/Álava,99.93
+cobertura-ba-2019,91,Asturias,99.61
+cobertura-ba-2019,90,Badajoz,99.67
+cobertura-ba-2019,90,"Balears, Illes",99.86
+cobertura-ba-2019,90,Barcelona,99.97
+cobertura-ba-2019,91,Bizkaia,99.98
+cobertura-ba-2019,90,Burgos,98.74
+cobertura-ba-2019,91,Cantabria,99.66
+cobertura-ba-2019,90,Castellón/Castelló,99.83
+cobertura-ba-2019,90,Ciudad Real,99.70
+cobertura-ba-2019,90,"Coruña, A",99.97
+cobertura-ba-2019,90,Cuenca,97.71
+cobertura-ba-2019,90,Cáceres,99.42
+cobertura-ba-2019,90,Cádiz,99.92
+cobertura-ba-2019,90,Córdoba,99.87
+cobertura-ba-2019,90,Gipuzkoa,99.91
+cobertura-ba-2019,90,Girona,99.85
+cobertura-ba-2019,90,Granada,99.86
+cobertura-ba-2019,90,Guadalajara,98.51
+cobertura-ba-2019,90,Huelva,99.78
+cobertura-ba-2019,90,Huesca,98.76
+cobertura-ba-2019,90,Jaén,99.77
+cobertura-ba-2019,90,León,98.68
+cobertura-ba-2019,90,Lleida,99.16
+cobertura-ba-2019,90,Lugo,99.88
+cobertura-ba-2019,90,Madrid,99.99
+cobertura-ba-2019,90,Murcia,99.88
+cobertura-ba-2019,90,Málaga,99.96
+cobertura-ba-2019,90,Navarra,99.69
+cobertura-ba-2019,91,Ourense,99.81
+cobertura-ba-2019,91,Palencia,98.69
+cobertura-ba-2019,91,"Palmas, Las",99.86
+cobertura-ba-2019,91,Pontevedra,99.99
+cobertura-ba-2019,90,"Rioja, La",99.36
+cobertura-ba-2019,91,Salamanca,98.57
+cobertura-ba-2019,91,Santa Cruz de Tenerife,99.86
+cobertura-ba-2019,91,Segovia,99.04
+cobertura-ba-2019,91,Sevilla,99.98
+cobertura-ba-2019,91,Soria,97.58
+cobertura-ba-2019,91,Tarragona,99.83
+cobertura-ba-2019,91,Teruel,94.96
+cobertura-ba-2019,91,Toledo,99.90
+cobertura-ba-2019,91,Valencia/València,99.91
+cobertura-ba-2019,91,Valladolid,99.27
+cobertura-ba-2019,91,Zamora,97.68
+cobertura-ba-2019,91,Zaragoza,99.45
+cobertura-ba-2019,90,Ávila,97.76
+cobertura-ba-mediados2016,83,Albacete,84.16
+cobertura-ba-mediados2016,83,Alicante/Alacant,96.42
+cobertura-ba-mediados2016,83,Almería,92.09
+cobertura-ba-mediados2016,83,Araba/Álava,93.12
+cobertura-ba-mediados2016,84,Asturias,94.11
+cobertura-ba-mediados2016,83,Badajoz,85.56
+cobertura-ba-mediados2016,83,"Balears, Illes",96.74
+cobertura-ba-mediados2016,83,Barcelona,99.10
+cobertura-ba-mediados2016,84,Bizkaia,98.97
+cobertura-ba-mediados2016,83,Burgos,81.44
+cobertura-ba-mediados2016,84,Cantabria,96.91
+cobertura-ba-mediados2016,83,Castellón/Castelló,90.04
+cobertura-ba-mediados2016,83,Ciudad Real,87.90
+cobertura-ba-mediados2016,83,"Coruña, A",97.22
+cobertura-ba-mediados2016,83,Cuenca,62.62
+cobertura-ba-mediados2016,83,Cáceres,85.41
+cobertura-ba-mediados2016,83,Cádiz,98.82
+cobertura-ba-mediados2016,83,Córdoba,95.14
+cobertura-ba-mediados2016,83,Gipuzkoa,98.37
+cobertura-ba-mediados2016,83,Girona,96.21
+cobertura-ba-mediados2016,83,Granada,89.31
+cobertura-ba-mediados2016,83,Guadalajara,82.35
+cobertura-ba-mediados2016,83,Huelva,94.45
+cobertura-ba-mediados2016,83,Huesca,75.73
+cobertura-ba-mediados2016,83,Jaén,90.50
+cobertura-ba-mediados2016,83,León,82.84
+cobertura-ba-mediados2016,83,Lleida,85.14
+cobertura-ba-mediados2016,83,Lugo,82.99
+cobertura-ba-mediados2016,83,Madrid,99.18
+cobertura-ba-mediados2016,83,Murcia,96.85
+cobertura-ba-mediados2016,83,Málaga,97.09
+cobertura-ba-mediados2016,84,Navarra,87.40
+cobertura-ba-mediados2016,84,Ourense,84.86
+cobertura-ba-mediados2016,84,Palencia,77.78
+cobertura-ba-mediados2016,84,"Palmas, Las",97.85
+cobertura-ba-mediados2016,84,Pontevedra,97.94
+cobertura-ba-mediados2016,83,"Rioja, La",87.01
+cobertura-ba-mediados2016,84,Salamanca,75.61
+cobertura-ba-mediados2016,84,Santa Cruz de Tenerife,96.15
+cobertura-ba-mediados2016,84,Segovia,75.92
+cobertura-ba-mediados2016,84,Sevilla,97.85
+cobertura-ba-mediados2016,84,Soria,68.32
+cobertura-ba-mediados2016,84,Tarragona,94.41
+cobertura-ba-mediados2016,84,Teruel,61.08
+cobertura-ba-mediados2016,84,Toledo,85.86
+cobertura-ba-mediados2016,84,Valencia/València,96.57
+cobertura-ba-mediados2016,84,Valladolid,91.05
+cobertura-ba-mediados2016,84,Zamora,65.60
+cobertura-ba-mediados2016,84,Zaragoza,92.44
+cobertura-ba-mediados2016,83,Ávila,69.14

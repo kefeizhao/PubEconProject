@@ -1,0 +1,536 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  build
+       log:  <package>/results/logs/build_unzip.log
+  log type:  text
+ opened on:  19 Dec 2026, 05:30:02
+
+. *==============================================================================
+. * unzip.do -- the archives the analysis reads, unpacked
+. *
+. * Input   $RAW/tich/datos_<year>.zip, 2006-2026: INE TIC-H microdata; each holds a second
+. *           archive with the survey files and, for 2006-2018, the record layout (Excel)
+. *         $RAW/pisa/PUF_SPSS_COMBINED_CMB_STU_QQQ.zip (PISA 2015, OECD student file)
+. *         $RAW/pisa/SPSS_STU_QQQ.zip (PISA 2018, OECD student file)
+. *         $RAW/ess/ESS8e02_3-ESS9e03_3-ESS10e03_3-ESS10SCe03_2-ESS11e04_2.zip (ESS rounds 8-11)
+. *         $RAW/ess/ESS country data - ES.zip (ESS, Spain, all rounds)
+. * Output  $DER/tich/extracted/<year>/: the layout and datos_tich<year>/ (2006-2018), or
+. *           FicheroCuestionario/ (household and person file, 2019-2026)
+. *         $DER/pisa/extracted/2015/ and $DER/pisa/extracted/2018/STU/
+. *         $DER/ess/extracted/ (rounds 8-11) and $DER/ess/es_only/ (Spain)
+. *==============================================================================
+. version 19
+
+. 
+. * unzip_to "<archive>" "<folder>": unpack the archive into the folder (made if needed)
+. capture program drop unzip_to
+
+. program define unzip_to
+  1.     args zip dir
+  2.     confirm file `"`zip'"'
+  3.     local here `"`c(pwd)'"'
+  4.     capture mkdir `"`dir'"'
+  5.     quietly cd `"`dir'"'
+  6.     capture noisily unzipfile `"`zip'"', replace
+  7.     local rc = _rc
+  8.     quietly cd `"`here'"'
+  9.     if `rc' exit `rc'
+ 10. end
+
+. 
+. *------------------------------------------------------------------ TIC-H
+. capture mkdir "$DER/tich"
+
+. capture mkdir "$DER/tich/extracted"
+
+. forvalues y = 2006/2026 {
+  2.     local Y "$DER/tich/extracted/`y'"
+  3.     unzip_to "$RAW/tich/datos_`y'.zip" "`Y'"
+  4.     if `y' <= 2018 unzip_to "`Y'/datos_tich`y'.zip" "`Y'/datos_tich`y'"
+  5.     else           unzip_to "`Y'/FicheroCuestionario.zip" "`Y'/FicheroCuestionario"
+  6. }
+    inflating: datos_tich2006.zip
+    inflating: tich_disreg_06.xls
+
+successfully unzipped <package>/data/raw/tich/datos_2006.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2006.txt
+    inflating: Fichero Miembros 2006.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2006/datos_tich200
+> 6.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: datos_tich2007.zip
+    inflating: tich_disreg_07.xls
+
+successfully unzipped <package>/data/raw/tich/datos_2007.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Miembros 2007.txt
+    inflating: Fichero Cuestionario 2007.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2007/datos_tich200
+> 7.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: tich_disreg_08.xls
+    inflating: datos_tich2008.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2008.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2008.txt
+    inflating: Fichero Miembros 2008.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2008/datos_tich200
+> 8.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: datos_tich2009.zip
+    inflating: tich_disreg_09.xls
+
+successfully unzipped <package>/data/raw/tich/datos_2009.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: datos_tich2009/Fichero Cuestionario 2009.txt
+    inflating: datos_tich2009/Fichero Miembros 2009.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2009/datos_tich200
+> 9.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: tich_disreg_10.xls
+    inflating: datos_tich2010.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2010.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2010.txt
+    inflating: Fichero Miembros 2010.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2010/datos_tich201
+> 0.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: tich_disreg_11.xls
+    inflating: datos_tich2011.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2011.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2011.txt
+    inflating: Fichero Miembros 2011.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2011/datos_tich201
+> 1.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: datos_tich2012.zip
+    inflating: tich_disreg_12.xls
+
+successfully unzipped <package>/data/raw/tich/datos_2012.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2012.txt
+    inflating: Fichero Miembros 2012.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2012/datos_tich201
+> 2.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: tich_disreg_13.xls
+    inflating: datos_tich2013.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2013.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2013.txt
+    inflating: Fichero Miembros 2013.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2013/datos_tich201
+> 3.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: tich_disreg_14.xls
+    inflating: datos_tich2014.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2014.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2014.txt
+    inflating: Fichero Miembros 2014.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2014/datos_tich201
+> 4.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: disreg_tich15.xlsx
+    inflating: datos_tich2015.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2015.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2015.txt
+    inflating: Fichero Miembros 2015.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2015/datos_tich201
+> 5.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: disreg_tich16.xlsx
+    inflating: datos_tich2016.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2016.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2016.txt
+    inflating: Fichero Miembros 2016.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2016/datos_tich201
+> 6.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Diseño Registro anonimizado NACIONAL TIC-H'17.xlsx
+    inflating: datos_tich2017.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2017.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2017.txt
+    inflating: Fichero Miembros 2017.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2017/datos_tich201
+> 7.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Diseño Registro anonimizado NACIONAL TIC-H'18.xlsx
+    inflating: datos_tich2018.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2018.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: Fichero Cuestionario 2018.txt
+    inflating: Fichero Miembros 2018.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2018/datos_tich201
+> 8.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2019.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2019.tab
+    inflating: R/TICHcuestionario_2019.RData
+    inflating: SAS/tichcuestionario_2019.sas7bdat
+    inflating: SAS/TICHcuestionario_2019_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2019.sav
+    inflating: STATA/TICHcuestionario_2019.dta
+    inflating: dr_TICHcuestionario_2019.json
+    inflating: dr_TICHcuestionario_2019.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2019.parquet
+    inflating: md_TICHcuestionario_2019.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2019/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2020.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2020.tab
+    inflating: R/TICHcuestionario_2020.RData
+    inflating: SAS/tichcuestionario_2020.sas7bdat
+    inflating: SAS/TICHcuestionario_2020_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2020.sav
+    inflating: STATA/TICHcuestionario_2020.dta
+    inflating: dr_TICHcuestionario_2020.json
+    inflating: dr_TICHcuestionario_2020.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2020.parquet
+    inflating: md_TICHcuestionario_2020.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2020/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2021.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2021.tab
+    inflating: R/TICHcuestionario_2021.RData
+    inflating: SAS/tichcuestionario_2021.sas7bdat
+    inflating: SAS/TICHcuestionario_2021_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2021.sav
+    inflating: STATA/TICHcuestionario_2021.dta
+    inflating: dr_TICHcuestionario_2021.json
+    inflating: dr_TICHcuestionario_2021.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2021.parquet
+    inflating: md_TICHcuestionario_2021.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2021/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2022.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2022.tab
+    inflating: R/TICHcuestionario_2022.RData
+    inflating: SAS/tichcuestionario_2022.sas7bdat
+    inflating: SAS/TICHcuestionario_2022_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2022.sav
+    inflating: STATA/TICHcuestionario_2022.dta
+    inflating: dr_TICHcuestionario_2022.json
+    inflating: dr_TICHcuestionario_2022.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2022.parquet
+    inflating: md_TICHcuestionario_2022.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2022/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2023.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2023.tab
+    inflating: R/TICHCuestionario_2023.RData
+    inflating: SAS/tichcuestionario_2023.sas7bdat
+    inflating: SAS/TICHcuestionario_2023_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2023.sav
+    inflating: STATA/TICHcuestionario_2023.dta
+    inflating: dr_TICHcuestionario_2023.json
+    inflating: dr_TICHcuestionario_2023.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHCuestionario_2023.parquet
+    inflating: md_TICHCuestionario_2023.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2023/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2024.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2024.tab
+    inflating: R/TICHcuestionario_2024.RData
+    inflating: SAS/tichcuestionario_2024.sas7bdat
+    inflating: SAS/TICHcuestionario_2024_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2024.sav
+    inflating: STATA/TICHcuestionario_2024.dta
+    inflating: dr_TICHcuestionario_2024.json
+    inflating: dr_TICHcuestionario_2024.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2024.parquet
+    inflating: md_TICHcuestionario_2024.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2024/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2025.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2025.tab
+    inflating: R/TICHcuestionario_2025.RData
+    inflating: SAS/tichcuestionario_2025.sas7bdat
+    inflating: SAS/TICHcuestionario_2025_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2025.sav
+    inflating: STATA/TICHcuestionario_2025.dta
+    inflating: dr_TICHcuestionario_2025.json
+    inflating: dr_TICHcuestionario_2025.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2025.parquet
+    inflating: md_TICHcuestionario_2025.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2025/FicheroCuesti
+> onario.zip to current directory
+total processed:  11
+        skipped:  0
+      extracted:  11
+    inflating: FicheroCuestionario.zip
+    inflating: FicheroMiembros.zip
+
+successfully unzipped <package>/data/raw/tich/datos_2026.zip to current direct
+> ory
+total processed:  2
+        skipped:  0
+      extracted:  2
+    inflating: CSV/TICHcuestionario_2026.tab
+    inflating: R/.Rhistory
+    inflating: R/TICHcuestionario_2026.RData
+    inflating: SAS/tichcuestionario_2026.sas7bdat
+    inflating: SAS/TICHcuestionario_2026_conFormato.sas
+    inflating: SPSS/TICHcuestionario_2026.sav
+    inflating: STATA/TICHcuestionario_2026.dta
+    inflating: dr_TICHcuestionario_2026.json
+    inflating: dr_TICHcuestionario_2026.xlsx
+    inflating: Leeme.txt
+    inflating: md_TICHcuestionario_2026.parquet
+    inflating: md_TICHcuestionario_2026.txt
+
+successfully unzipped <package>/data/derived/tich/extracted/2026/FicheroCuesti
+> onario.zip to current directory
+total processed:  12
+        skipped:  0
+      extracted:  12
+
+. 
+. *------------------------------------------------------------------ PISA 2015 and 2018
+. capture mkdir "$DER/pisa"
+
+. capture mkdir "$DER/pisa/extracted"
+
+. unzip_to "$RAW/pisa/PUF_SPSS_COMBINED_CMB_STU_QQQ.zip" "$DER/pisa/extracted/2015"
+    inflating: To Read.txt
+    inflating: CY6_MS_CMB_STU_QQ2.sav
+    inflating: CY6_MS_CMB_STU_QQQ.sav
+
+successfully unzipped <package>/data/raw/pisa/PUF_SPSS_COMBINED_CMB_STU_QQQ.zi
+> p to current directory
+total processed:  3
+        skipped:  0
+      extracted:  3
+
+. unzip_to "$RAW/pisa/SPSS_STU_QQQ.zip" "$DER/pisa/extracted/2018"
+    inflating: STU/CY07_MSU_STU_QQQ.sav
+
+successfully unzipped <package>/data/raw/pisa/SPSS_STU_QQQ.zip to current dire
+> ctory
+total processed:  1
+        skipped:  0
+      extracted:  1
+
+. 
+. *------------------------------------------------------------------ ESS
+. capture mkdir "$DER/ess"
+
+. unzip_to "$RAW/ess/ESS8e02_3-ESS9e03_3-ESS10e03_3-ESS10SCe03_2-ESS11e04_2.zip" "$DER/ess/extracted"
+    inflating: ESS8e02_3-ESS9e03_3-ESS10e03_3-ESS10SCe03_2-ESS11e04_2 codebook.html
+    inflating: ESS8e02_3-ESS9e03_3-ESS10e03_3-ESS10SCe03_2-ESS11e04_2.dta
+
+successfully unzipped <package>/data/raw/ess/ESS8e02_3-ESS9e03_3-ESS10e03_3-ES
+> S10SCe03_2-ESS11e04_2.zip to current directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+
+. unzip_to "$RAW/ess/ESS country data - ES.zip" "$DER/ess/es_only"
+    inflating: ESS country data - ES.dta
+    inflating: ESS country data - ES codebook.html
+
+successfully unzipped <package>/data/raw/ess/ESS country data - ES.zip to curr
+> ent directory
+total processed:  2
+        skipped:  0
+      extracted:  2
+
+. 
+. * the files the steps read
+. forvalues y = 2006/2018 {
+  2.     local t "$DER/tich/extracted/`y'/datos_tich`y'/Fichero Cuestionario `y'.txt"
+  3.     capture confirm file "`t'"
+  4.     if _rc confirm file "$DER/tich/extracted/`y'/datos_tich`y'/datos_tich`y'/Fichero Cuestionario `y'.txt"
+  5. }
+
+. forvalues y = 2019/2026 {
+  2.     confirm file "$DER/tich/extracted/`y'/FicheroCuestionario/STATA/TICHcuestionario_`y'.dta"
+  3. }
+
+. confirm file "$DER/pisa/extracted/2015/CY6_MS_CMB_STU_QQQ.sav"
+
+. confirm file "$DER/pisa/extracted/2018/STU/CY07_MSU_STU_QQQ.sav"
+
+. confirm file "$DER/ess/extracted/ESS8e02_3-ESS9e03_3-ESS10e03_3-ESS10SCe03_2-ESS11e04_2.dta"
+
+. confirm file "$DER/ess/es_only/ESS country data - ES.dta"
+
+. display as text "unzip.do: TIC-H 2006-2026, PISA 2015 and 2018, ESS unpacked in $DER"
+unzip.do: TIC-H 2006-2026, PISA 2015 and 2018, ESS unpacked in <package>/data/
+> derived
+
+. 
+end of do-file

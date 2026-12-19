@@ -1,0 +1,633 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/30_cis_internet.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:15:51
+==== 30_cis_internet ====  19 Dec 2026 07:15:51
+
+. *==============================================================================
+. * 30_cis_internet.do -- T2a: internet use and the youth gender gap before 2018
+. *
+. * Question. Before the December 2018 break, was the women-minus-men gap in left-right
+. * placement already present among young people who used social networks, and absent among
+. * the others (an internet channel already at work)? Or was there no gap whatever their use,
+. * with a gap after 2018 even among young people who do not get political news from social
+. * networks (a period shock that the internet only carries)?
+. * The model (Q5) lets teen hours matter only once gender is politically salient, so it does
+. * not itself predict a gap among users before 2018. The test here is the T2a prediction for
+. * an internet channel already at work before 2018.
+. *
+. * Data: CIS barometers read from the raw ASCII files (data/raw/cis/MD<study>/DA<study>).
+. *   Columns from each study's SPSS syntax (ES<study>) and questionnaire.
+. *   All four: face to face, national, ages 18+, about 2,450 interviews, no weights
+. *   ("Ponderacion: no procede"), so estimates are unweighted.
+. *     2948  June 2012       P16 used the internet in the last 3 months; P18 frequency;
+. *                           P23 last time on a social network; P25 the internet as a source
+. *                           of news (asked to users); P30 left-right; P32 sex; P33 age
+. *     2987  May 2013        P24 used the internet in the last 12 months; P24A frequency;
+. *                           P24B11 social networks among the main uses (item read out);
+. *                           P29 left-right; P31 sex; P32 age
+. *     3038  September 2014  P19_4 used social networks in the last 6 months (asked to all);
+. *                           P69 used the internet in the last 12 months; P47 left-right;
+. *                           P49 sex; P50 age
+. *     3168  February 2017   P21 used the internet in the last 3 months; P21A frequency;
+. *                           P21C18 social networks among the main uses (item read out);
+. *                           P27 left-right; P29 sex; P30 age
+. *   Ceuta and Melilla dropped, as in the rest of the pipeline.
+. *
+. * Measures:
+. *   soc    (main) uses social networks. 2948: on a social network in the last 30 days
+. *          (P23 = 1-3); 2987: P24B11; 3038: P19_4 = 1; 3168: P21C18. Non-users of the
+. *          internet = 0. "No answer" to the item (or to the whole list) = missing.
+. *   daily  uses the internet every day (2948: P18 = 1-2; 2987: P24A = 1; 3168: P21A = 1).
+. *          Not asked in 3038.
+. *   user   used the internet (window as asked: 3 months in 2948 and 3168, 12 in 2987 and 3038).
+. *   newsnet  2948 only: the internet is the respondent's main source of news (P25 = 1).
+. *   The windows and wordings differ by study; every model lets the use effect differ by
+. *   study (study x use fixed effects), and the gap is compared within study.
+. *
+. * Groups: young 19-30 (main, the project's age window), 19-24 (shown), older 35-64.
+. * Model (unweighted OLS, province clusters, 50 provinces at most):
+. *     ideol = (study x use FE) + gL x Female + d x Female x use + e
+. *   gL = gap among non-users, gH = gL + d = gap among users, d = extra gap among users.
+. *   Wild cluster bootstrap p (Rademacher, null imposed, 999 draws) for gL = 0, gH = 0,
+. *   d = 0, and d = -0.25 (the last by subtracting -0.25 x Female x use from ideol).
+. *
+. * Decision rule (soc, ages 19-30, all four studies), applied in this order:
+. *   1. Supported (a gap among young users already before 2018, larger than among other
+. *      young people) if d < 0 with wild p < 0.05 and gH < 0 with wild p < 0.05.
+. *   2. Rejected if d > -0.25 and the wild test of d = -0.25 has p < 0.05: before 2018 the
+. *      gap among young social-network users exceeded the gap among other young people by
+. *      less than 0.25 points.
+. *   3. Otherwise inconclusive.
+. *   The benchmark 0.25 is that of steps 32 and 34 (about a quarter of the 19-24 gap, -0.97,
+. *   in the Jan 2024 - Oct 2026 barometers).
+. *
+. * Reported, no rule: daily use (2948, 2987, 3168); ages 19-24; ages 35-64; 2012 news source
+. *   (2948); and the same split after 2018 in the pre-election surveys 3411 (Jun 2023) and
+. *   3584 (Oct 2026) with "social networks are the main source of political news"
+. *   (medio_social; CIS weights). That item is not the barometers' item, so the two periods
+. *   are set side by side, not tested against each other.
+. * Output: $SD/cis_net.dta, $SO/cis_net_shares.csv, $SO/cis_net_gaps.csv,
+. *         $SO/cis_net_decision.csv, $FIG/fig_cis_net_gaps.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "30_cis_internet runs in the long run only (FID4553); skipped"
+.     exit
+. }
+
+. local R 999
+
+. if "$CN_REPS" != "" local R $CN_REPS      // a smaller number only for test runs
+
+. 
+. *==============================================================================
+. * 1. Read the four barometers
+. *==============================================================================
+. tempfile b2948 b2987 b3038 b3168
+
+. 
+. * 2948, June 2012 ---------------------------------------------------------------
+. infix prov 12-13 p16 73 p18 76 p2112 107 p2119 114 p23 128 p25 146 ///
+>       ideol_raw 176-177 sex 181 age 182-183 ///
+>       using "$RAW/cis/MD2948/DA2948.", clear
+(2,482 observations read)
+
+. assert _N == 2482
+
+. quietly count if p16 == 1
+
+. assert r(N) == 1579
+
+. quietly count if inlist(p23, 1, 2, 3)
+
+. assert r(N) == 1195
+
+. gen int study = 2948
+
+. gen byte user = (p16 == 1) if inlist(p16, 1, 2, 3)          // 3 = does not know what it is
+
+. gen byte soc = 0 if user == 0
+(1,579 missing values generated)
+
+. replace soc = inlist(p23, 1, 2, 3) if user == 1 & inrange(p23, 1, 6)
+(1,564 real changes made)
+
+. gen byte daily = 0 if user == 0
+(1,579 missing values generated)
+
+. replace daily = inlist(p18, 1, 2) if user == 1 & inrange(p18, 1, 6)
+(1,578 real changes made)
+
+. gen byte newsnet = 0 if user == 0
+(1,579 missing values generated)
+
+. replace newsnet = (p25 == 1) if user == 1 & inrange(p25, 1, 4)
+(1,537 real changes made)
+
+. keep study prov sex age ideol_raw user soc daily newsnet
+
+. save `b2948'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. 
+. * 2987, May 2013 ----------------------------------------------------------------
+. infix prov 12-13 p24 105 p24a 106 p24b11 117 p24b13 119 ///
+>       ideol_raw 161-162 sex 166 age 167-168 ///
+>       using "$RAW/cis/MD2987/DA2987.", clear
+(2,467 observations read)
+
+. assert _N == 2467
+
+. quietly count if p24 == 1
+
+. assert r(N) == 1659
+
+. quietly count if p24b11 == 1
+
+. assert r(N) == 966
+
+. gen int study = 2987
+
+. gen byte user = (p24 == 1) if inlist(p24, 1, 2)
+
+. gen byte soc = 0 if user == 0
+(1,659 missing values generated)
+
+. replace soc = (p24b11 == 1) if user == 1 & p24b13 != 1        // P24B13 = 1: no answer to the list
+(1,656 real changes made)
+
+. gen byte daily = 0 if user == 0
+(1,659 missing values generated)
+
+. replace daily = (p24a == 1) if user == 1 & inrange(p24a, 1, 5)
+(1,622 real changes made)
+
+. gen byte newsnet = .
+(2,467 missing values generated)
+
+. keep study prov sex age ideol_raw user soc daily newsnet
+
+. save `b2987'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. 
+. * 3038, September 2014 ----------------------------------------------------------
+. infix prov 12-13 p1904 123 ideol_raw 399-400 sex 404 age 405-406 p69 490 ///
+>       using "$RAW/cis/MD3038/DA3038.", clear
+(2,444 observations read)
+
+. assert _N == 2444
+
+. quietly count if p1904 == 1
+
+. assert r(N) == 1142
+
+. quietly count if p69 == 1
+
+. assert r(N) == 1649
+
+. gen int study = 3038
+
+. gen byte user = (p69 == 1) if inlist(p69, 1, 2)
+(9 missing values generated)
+
+. gen byte soc = (p1904 == 1) if inlist(p1904, 1, 2, 3)         // asked to all; 3 = does not know what it is
+(5 missing values generated)
+
+. gen byte daily = .
+(2,444 missing values generated)
+
+. gen byte newsnet = .
+(2,444 missing values generated)
+
+. keep study prov sex age ideol_raw user soc daily newsnet
+
+. save `b3038'
+file <tempdir>\ST_36b4_fh6k_000003.tmp saved as .dta format
+
+. 
+. * 3168, February 2017 -----------------------------------------------------------
+. infix prov 12-13 p21 99 p21a 100 p21c18 125 p21c20 127 ///
+>       ideol_raw 181-182 sex 186 age 187-188 ///
+>       using "$RAW/cis/MD3168/DA3168.", clear
+(2,487 observations read)
+
+. assert _N == 2487
+
+. quietly count if p21 == 1
+
+. assert r(N) == 1811
+
+. quietly count if p21c18 == 1
+
+. assert r(N) == 1166
+
+. gen int study = 3168
+
+. gen byte user = (p21 == 1) if inlist(p21, 1, 2)
+
+. gen byte soc = 0 if user == 0
+(1,811 missing values generated)
+
+. replace soc = (p21c18 == 1) if user == 1 & p21c20 != 9        // P21C20 = 9: no answer to the list
+(1,806 real changes made)
+
+. gen byte daily = 0 if user == 0
+(1,811 missing values generated)
+
+. replace daily = (p21a == 1) if user == 1 & inrange(p21a, 1, 5)
+(1,806 real changes made)
+
+. gen byte newsnet = .
+(2,487 missing values generated)
+
+. keep study prov sex age ideol_raw user soc daily newsnet
+
+. save `b3168'
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. 
+. use `b2948', clear
+
+. append using `b2987' `b3038' `b3168'
+
+. drop if inlist(prov, 51, 52) | missing(prov) | prov < 1        // Ceuta, Melilla
+(12 observations deleted)
+
+. drop if !inlist(sex, 1, 2) | missing(age) | age > 98           // 99 = no answer
+(1 observation deleted)
+
+. gen byte female = sex == 2
+
+. gen double ideol = ideol_raw if inrange(ideol_raw, 1, 10)
+(2,523 missing values generated)
+
+. gen int year = cond(study == 2948, 2012, cond(study == 2987, 2013, cond(study == 3038, 2014, 2017)))
+
+. gen byte young30 = inrange(age, 19, 30)
+
+. gen byte young24 = inrange(age, 19, 24)
+
+. gen byte older   = inrange(age, 35, 64)
+
+. label variable study   "CIS study (barometer)"
+
+. label variable prov    "Province, INE code"
+
+. label variable female  "Woman (1) / man (0)"
+
+. label variable age     "Age in years"
+
+. label variable ideol   "Left-right self-placement, 1 (left) to 10 (right)"
+
+. label variable user    "Used the internet (3 months: 2948, 3168; 12 months: 2987, 3038)"
+
+. label variable soc     "Uses social networks (study-specific item; see header)"
+
+. label variable daily   "Uses the internet every day (2948, 2987, 3168)"
+
+. label variable newsnet "The internet is the main source of news (2948)"
+
+. compress
+  variable prov was float now byte
+  variable ideol_raw was float now byte
+  variable age was float now byte
+  variable ideol was double now byte
+  (157,872 bytes saved)
+
+. save "$SD/cis_net.dta", replace
+file <package>/data/derived/b2000/cis_net.dta saved
+
+. tab study female, missing
+
+ CIS study |
+(barometer |  Woman (1) / man (0)
+         ) |         0          1 |     Total
+-----------+----------------------+----------
+      2948 |     1,221      1,260 |     2,481 
+      2987 |     1,211      1,256 |     2,467 
+      3038 |     1,189      1,247 |     2,436 
+      3168 |     1,207      1,276 |     2,483 
+-----------+----------------------+----------
+     Total |     4,828      5,039 |     9,867 
+
+. 
+. *==============================================================================
+. * 2. Shares of use by study, sex and age group (exposure only)
+. *==============================================================================
+. tempname SH
+
+. postfile `SH' int study str8 group byte female str8 measure double(share) long N ///
+>     using "$SO/cis_net_shares.dta", replace
+
+. foreach s in 2948 2987 3038 3168 {
+  2.     foreach g in young24 young30 older {
+  3.         foreach f in 0 1 {
+  4.             foreach m in user soc daily newsnet {
+  5.                 quietly summarize `m' if study == `s' & `g' == 1 & female == `f'
+  6.                 if r(N) > 0 post `SH' (`s') ("`g'") (`f') ("`m'") (r(mean)) (r(N))
+  7.             }
+  8.         }
+  9.     }
+ 10. }
+
+. postclose `SH'
+
+. preserve
+
+. use "$SO/cis_net_shares.dta", clear
+
+. export delimited using "$SO/cis_net_shares.csv", replace
+file <package>/results/b2000/output/cis_net_shares.csv saved
+
+. list if measure == "soc", noobs sepby(study) abbreviate(10)
+
+  +------------------------------------------------------+
+  | study     group   female   measure       share     N |
+  |------------------------------------------------------|
+  |  2948   young24        0       soc   .91666667    96 |
+  |  2948   young24        1       soc   .89795918    98 |
+  |  2948   young30        0       soc   .84897959   245 |
+  |  2948   young30        1       soc   .89912281   228 |
+  |  2948     older        0       soc   .47086614   635 |
+  |  2948     older        1       soc   .41693291   626 |
+  |------------------------------------------------------|
+  |  2987   young24        0       soc         .85   100 |
+  |  2987   young24        1       soc    .8556701    97 |
+  |  2987   young30        0       soc       .8125   224 |
+  |  2987   young30        1       soc   .83410138   217 |
+  |  2987     older        0       soc   .32398754   642 |
+  |  2987     older        1       soc   .32810047   637 |
+  |------------------------------------------------------|
+  |  3038   young24        0       soc   .87628866    97 |
+  |  3038   young24        1       soc   .88888889    81 |
+  |  3038   young30        0       soc   .83856502   223 |
+  |  3038   young30        1       soc    .8627451   204 |
+  |  3038     older        0       soc   .43759874   633 |
+  |  3038     older        1       soc    .4708589   652 |
+  |------------------------------------------------------|
+  |  3168   young24        0       soc   .88095238    84 |
+  |  3168   young24        1       soc   .89333333    75 |
+  |  3168   young30        0       soc   .84042553   188 |
+  |  3168   young30        1       soc   .89655172   174 |
+  |  3168     older        0       soc   .47941176   680 |
+  |  3168     older        1       soc   .51569507   669 |
+  +------------------------------------------------------+
+
+. restore
+
+. 
+. *==============================================================================
+. * 3. Gaps among users and non-users, 2012-17 barometers
+. *==============================================================================
+. tempname GP
+
+. postfile `GP' str14 piece str8 measure str8 group str10 period str6 est ///
+>     double(b se p p_wild lo hi) long(N G) using "$SO/cis_net_gaps.dta", replace
+
+. 
+. * fit: post gL, gH, d (and the wild test of d = -0.25 for the main piece) for one piece
+. capture program drop cn_fit
+
+. program define cn_fit
+  1.     args P piece m g R
+  2.     capture drop fnon fuse ss y0
+  3.     quietly gen byte fnon = female * (1 - `m')
+  4.     quietly gen byte fuse = female * `m'
+  5.     quietly egen long ss = group(study `m')
+  6.     local cond "`g' == 1 & !missing(ideol, `m')"
+  7.     * gL and gH
+.     foreach v in fnon fuse {
+  8.         olsfe ideol fnon fuse if `cond', fe(ss) cluster(prov) wild(`v') reps(`R')
+  9.         local est = cond("`v'" == "fnon", "gL", "gH")
+ 10.         local df = e(df_r)
+ 11.         post `P' ("`piece'") ("`m'") ("`g'") ("2012-17") ("`est'") (_b[`v']) (_se[`v']) ///
+>             (2 * ttail(`df', abs(_b[`v'] / _se[`v']))) (e(wild_p)) ///
+>             (_b[`v'] - invttail(`df', 0.025) * _se[`v']) (_b[`v'] + invttail(`df', 0.025) * _se[`v']) ///
+>             (e(N)) (e(N_clust))
+ 12.     }
+ 13.     * d
+.     olsfe ideol female fuse if `cond', fe(ss) cluster(prov) wild(fuse) reps(`R')
+ 14.     local df = e(df_r)
+ 15.     post `P' ("`piece'") ("`m'") ("`g'") ("2012-17") ("d") (_b[fuse]) (_se[fuse]) ///
+>         (2 * ttail(`df', abs(_b[fuse] / _se[fuse]))) (e(wild_p)) ///
+>         (_b[fuse] - invttail(`df', 0.025) * _se[fuse]) (_b[fuse] + invttail(`df', 0.025) * _se[fuse]) ///
+>         (e(N)) (e(N_clust))
+ 16.     * d = -0.25
+.     quietly gen double y0 = ideol + 0.25 * fuse
+ 17.     olsfe y0 female fuse if `cond', fe(ss) cluster(prov) wild(fuse) reps(`R')
+ 18.     local df = e(df_r)
+ 19.     post `P' ("`piece'") ("`m'") ("`g'") ("2012-17") ("d=-.25") (_b[fuse] - 0.25) (_se[fuse]) ///
+>         (2 * ttail(`df', abs(_b[fuse] / _se[fuse]))) (e(wild_p)) (.) (.) (e(N)) (e(N_clust))
+ 20.     drop fnon fuse ss y0
+ 21. end
+
+. 
+. use "$SD/cis_net.dta", clear
+
+. cn_fit `GP' main    soc   young30 `R'
+
+. cn_fit `GP' y24     soc   young24 `R'
+
+. cn_fit `GP' older   soc   older   `R'
+
+. cn_fit `GP' daily   daily young30 `R'
+
+. 
+. * 2012 news source (2948 only): descriptive, cluster-robust
+. foreach g in young30 older {
+  2.     quietly regress ideol i.newsnet##i.female if study == 2948 & `g' == 1, vce(cluster prov)
+  3.     local N = e(N)
+  4.     local G = e(N_clust)
+  5.     quietly lincom 1.female
+  6.     post `GP' ("news2012") ("newsnet") ("`g'") ("2012") ("gL") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(ub)) (
+> `N') (`G')
+  7.     quietly lincom 1.female + 1.newsnet#1.female
+  8.     post `GP' ("news2012") ("newsnet") ("`g'") ("2012") ("gH") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(ub)) (
+> `N') (`G')
+  9.     quietly lincom 1.newsnet#1.female
+ 10.     post `GP' ("news2012") ("newsnet") ("`g'") ("2012") ("d") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(ub)) (`
+> N') (`G')
+ 11. }
+
+. 
+. *==============================================================================
+. * 4. After 2018: pre-election 3411 (Jun 2023) and 3584 (Oct 2026), main political news
+. *    source = social networks; CIS weights, province clusters (descriptive)
+. *==============================================================================
+. use "$SD/preelection.dta", clear
+
+. keep if inlist(study, 3411, 3584) & !missing(ideol, medio_social)
+(104,384 observations deleted)
+
+. gen byte young30 = inrange(age, 19, 30)
+
+. gen byte young24 = inrange(age, 19, 24)
+
+. gen byte older   = inrange(age, 35, 64)
+
+. foreach s in 3411 3584 {
+  2.     local per = cond(`s' == 3411, "2023", "2026")
+  3.     foreach g in young30 young24 older {
+  4.         quietly regress ideol i.medio_social##i.female [pw = weight] if study == `s' & `g' == 1, vce(cluster prov
+> )
+  5.         local N = e(N)
+  6.         local G = e(N_clust)
+  7.         quietly lincom 1.female
+  8.         post `GP' ("medio`per'") ("medio") ("`g'") ("`per'") ("gL") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(u
+> b)) (`N') (`G')
+  9.         quietly lincom 1.female + 1.medio_social#1.female
+ 10.         post `GP' ("medio`per'") ("medio") ("`g'") ("`per'") ("gH") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(u
+> b)) (`N') (`G')
+ 11.         quietly lincom 1.medio_social#1.female
+ 12.         post `GP' ("medio`per'") ("medio") ("`g'") ("`per'") ("d") (r(estimate)) (r(se)) (r(p)) (.) (r(lb)) (r(ub
+> )) (`N') (`G')
+ 13.     }
+ 14. }
+
+. postclose `GP'
+
+. 
+. use "$SO/cis_net_gaps.dta", clear
+
+. export delimited using "$SO/cis_net_gaps.csv", replace
+file <package>/results/b2000/output/cis_net_gaps.csv saved
+
+. format b se p p_wild lo hi %8.3f
+
+. list piece measure group period est b se p p_wild N G, noobs sepby(piece) abbreviate(8)
+
+  +-------------------------------------------------------------------------------------------------+
+  |     piece   measure     group    period      est        b      se       p   p_wild       N    G |
+  |-------------------------------------------------------------------------------------------------|
+  |      main       soc   young30   2012-17       gL   -0.165   0.230   0.475    0.490    1233   49 |
+  |      main       soc   young30   2012-17       gH   -0.320   0.134   0.021    0.037    1233   49 |
+  |      main       soc   young30   2012-17        d   -0.155   0.202   0.449    0.442    1233   49 |
+  |      main       soc   young30   2012-17   d=-.25   -0.155   0.202   0.639    0.650    1233   49 |
+  |-------------------------------------------------------------------------------------------------|
+  |       y24       soc   young24   2012-17       gL   -0.380   0.396   0.342    0.356     518   47 |
+  |       y24       soc   young24   2012-17       gH   -0.142   0.162   0.384    0.365     518   47 |
+  |       y24       soc   young24   2012-17        d    0.238   0.403   0.558    0.568     518   47 |
+  |       y24       soc   young24   2012-17   d=-.25    0.238   0.403   0.232    0.236     518   47 |
+  |-------------------------------------------------------------------------------------------------|
+  |     older       soc     older   2012-17       gL    0.019   0.075   0.798    0.792    4019   50 |
+  |     older       soc     older   2012-17       gH   -0.096   0.080   0.235    0.249    4019   50 |
+  |     older       soc     older   2012-17        d   -0.115   0.113   0.311    0.305    4019   50 |
+  |     older       soc     older   2012-17   d=-.25   -0.115   0.113   0.237    0.231    4019   50 |
+  |-------------------------------------------------------------------------------------------------|
+  |     daily     daily   young30   2012-17       gL   -0.094   0.337   0.782    0.782     913   49 |
+  |     daily     daily   young30   2012-17       gH   -0.346   0.164   0.040    0.056     913   49 |
+  |     daily     daily   young30   2012-17        d   -0.252   0.333   0.453    0.466     913   49 |
+  |     daily     daily   young30   2012-17   d=-.25   -0.252   0.333   0.996    0.995     913   49 |
+  |-------------------------------------------------------------------------------------------------|
+  |  news2012   newsnet   young30      2012       gL   -0.903   0.396   0.028        .     327   43 |
+  |  news2012   newsnet   young30      2012       gH    0.156   0.245   0.526        .     327   43 |
+  |  news2012   newsnet   young30      2012        d    1.060   0.408   0.013        .     327   43 |
+  |  news2012   newsnet     older      2012       gL    0.048   0.139   0.730        .     970   46 |
+  |  news2012   newsnet     older      2012       gH    0.135   0.315   0.670        .     970   46 |
+  |  news2012   newsnet     older      2012        d    0.087   0.354   0.807        .     970   46 |
+  |-------------------------------------------------------------------------------------------------|
+  | medio2023     medio   young30      2023       gL   -0.520   0.081   0.000        .    3337   50 |
+  | medio2023     medio   young30      2023       gH   -0.982   0.134   0.000        .    3337   50 |
+  | medio2023     medio   young30      2023        d   -0.462   0.146   0.003        .    3337   50 |
+  | medio2023     medio   young24      2023       gL   -0.804   0.129   0.000        .    1508   50 |
+  | medio2023     medio   young24      2023       gH   -1.095   0.198   0.000        .    1508   50 |
+  | medio2023     medio   young24      2023        d   -0.291   0.235   0.221        .    1508   50 |
+  | medio2023     medio     older      2023       gL   -0.140   0.041   0.001        .   16659   50 |
+  | medio2023     medio     older      2023       gH   -0.253   0.151   0.101        .   16659   50 |
+  | medio2023     medio     older      2023        d   -0.113   0.138   0.416        .   16659   50 |
+  |-------------------------------------------------------------------------------------------------|
+  | medio2026     medio   young30      2026       gL   -1.039   0.148   0.000        .    5419   50 |
+  | medio2026     medio   young30      2026       gH   -1.248   0.105   0.000        .    5419   50 |
+  | medio2026     medio   young30      2026        d   -0.209   0.195   0.287        .    5419   50 |
+  | medio2026     medio   young24      2026       gL   -1.075   0.231   0.000        .    2370   50 |
+  | medio2026     medio   young24      2026       gH   -1.427   0.172   0.000        .    2370   50 |
+  | medio2026     medio   young24      2026        d   -0.352   0.284   0.222        .    2370   50 |
+  | medio2026     medio     older      2026       gL   -0.110   0.052   0.038        .   26193   50 |
+  | medio2026     medio     older      2026       gH   -0.378   0.140   0.009        .   26193   50 |
+  | medio2026     medio     older      2026        d   -0.268   0.122   0.034        .   26193   50 |
+  +-------------------------------------------------------------------------------------------------+
+
+. 
+. *==============================================================================
+. * 5. Decision (soc, ages 19-30)
+. *==============================================================================
+. foreach e in d gH {
+  2.     quietly summarize b if piece == "main" & est == "`e'"
+  3.     local b_`e' = r(mean)
+  4.     quietly summarize p_wild if piece == "main" & est == "`e'"
+  5.     local pw_`e' = r(mean)
+  6. }
+
+. quietly summarize p_wild if piece == "main" & est == "d=-.25"
+
+. local pw_d25 = r(mean)
+
+. local verdict "inconclusive"
+
+. if `b_d' > -0.25 & `pw_d25' < 0.05 local verdict "rejected"
+
+. if `b_d' < 0 & `pw_d' < 0.05 & `b_gH' < 0 & `pw_gH' < 0.05 local verdict "supported"
+
+. clear
+
+. set obs 1
+Number of observations (_N) was 0, now 1.
+
+. gen str40 test = "T2a: gap among young social-network users"
+
+. gen str12 verdict = "`verdict'"
+
+. gen double d = `b_d'
+
+. gen double d_pwild = `pw_d'
+
+. gen double gH = `b_gH'
+
+. gen double gH_pwild = `pw_gH'
+
+. gen double d25_pwild = `pw_d25'
+
+. export delimited using "$SO/cis_net_decision.csv", replace
+file <package>/results/b2000/output/cis_net_decision.csv saved
+
+. list, noobs abbreviate(10)
+
+  +---------------------------------------------------------------------------------------------------------+
+  |                                     test |      verdict |         d |   d_pwild |        gH |  gH_pwild |
+  | T2a: gap among young social-network user | inconclusive | -.1545193 | .44244244 | -.3199202 | .03703704 |
+  |---------------------------------------------------------------------------------------------------------|
+  |                                                d25_pwild                                                |
+  |                                                .64964965                                                |
+  +---------------------------------------------------------------------------------------------------------+
+
+. 
+. *==============================================================================
+. * 6. Figure: gap among users and non-users, ages 19-30, before and after 2018
+. *==============================================================================
+. use "$SO/cis_net_gaps.dta", clear
+
+. keep if group == "young30" & inlist(est, "gL", "gH") & inlist(piece, "main", "medio2023", "medio2026")
+(34 observations deleted)
+
+. gen double x = cond(piece == "main", 1, cond(piece == "medio2023", 2, 3)) + cond(est == "gH", 0.12, -0.12)
+
+. twoway (rcap lo hi x if est == "gH", lcolor(navy)) ///
+>        (scatter b x if est == "gH", mcolor(navy) msymbol(circle)) ///
+>        (rcap lo hi x if est == "gL", lcolor(maroon)) ///
+>        (scatter b x if est == "gL", mcolor(maroon) msymbol(square)), ///
+>        yline(0, lcolor(gs10)) ///
+>        xlabel(1 "2012-17: use social networks" 2 "2023: main news source" 3 "2026: main news source", noticks) ///
+>        xscale(range(0.6 3.4)) xtitle("") ytitle("Women minus men, left-right (1-10)") ///
+>        legend(order(2 "Social networks" 4 "Others") rows(1) position(6)) ///
+>        note("Source: CIS studies 2948, 2987, 3038, 3168 (barometers); 3411, 3584 (pre-election surveys). Ages 19-30.
+> ") ///
+>        graphregion(color(white)) plotregion(color(white))
+
+. graph export "$FIG/fig_cis_net_gaps.png", replace width(1600)
+file <package>/results/b2000/figures/fig_cis_net_gaps.png saved as PNG
+    format
+
+. 
+end of do-file

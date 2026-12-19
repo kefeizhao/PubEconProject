@@ -1,0 +1,35 @@
+check,value,expected,pass
+"FID A.3 sex: codes other than 1, 2, 9",0,0,1
+"FID C.3.1 left-right: codes other than 1-10, 98, 99",0,0,1
+FID A.5 province: codes outside 1-52,0,0,1
+FID: share coded 2 (woman) among 1/2,.5065569567893513,about 0.51,1
+respondents whose province has more than one CIS region code,0,0,1
+respondents whose CNMC region does not match the CIS region code,0,0,1
+surveys with a share of women outside 0.45-0.56,0,0,1
+surveys with left-right outside 1-10,0,0,1
+surveys (not 2997) where under 60% answer left-right,0,0,1
+barometers: lowest share of women,.4598997533321381,> 0.45,1
+"barometers: range of mean left-right, low",4.403472900390625,4-5,1
+"barometers: range of mean left-right, high",5.034379482269287,4-5.5,1
+cohort_modal not equal to year-age or year-age-1,0,0,1
+W_c differs from the count of teen years in 2010-16,0,0,1
+E_pc nonzero for cohorts with W_c = 0,0,0,1
+E_pc zero with W_c > 0 (Teruel 1992 excepted: 0.0005 rounds to 0),0,0,1
+E_pc: max |stored - re-derived| over 50 x 28 cells (stored to 3 decimals),.0005000000000015,<= 5e-4,1
+"E_pc, cohorts 1995-2000: mean fast lines per 100",5.292916666666667,info,1
+respondent E_modal vs stored E_pc: max difference,0,0,1
+C_p = 1 - Movistar share: max difference,1.11022302463e-16,< 1e-3,1
+"corr(C_p, cable share 2007) across 50 provinces",.9031049970789283,info,1
+Cz: mean,1.82423520734e-16,0,1
+Cz: SD,1,1,1
+provinces,50,50,1
+D = Female x E: max difference,0,0,1
+Z = Female x C_p x W: max difference,0,0,1
+respondents without C_p or province,0,0,1
+"pooled respondents with left-right, ages 19-24",59095,info,1
+"pooled respondents with left-right, ages 19-25",73203,info,1
+"pooled respondents with left-right, ages 19-26",85043,info,1
+"pooled respondents with left-right, ages 19-27",97003,info,1
+"pooled respondents with left-right, ages 19-28",109248,info,1
+"pooled respondents with left-right, ages 19-29",121128,info,1
+"pooled respondents with left-right, ages 19-30",134834,info,1

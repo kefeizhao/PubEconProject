@@ -1,0 +1,179 @@
+sample,spec,test,term,b,se,p,N,note
+pre,ext,rf_bins,Zb12,.047705751,.074375108,.52423835,20619,
+pre,ext,rf_bins,Zb34,-.013811994,.068921044,.84199476,20619,
+pre,ext,rf_bins,Zb56,.004516019,.10095488,.96450192,20619,
+pre,ext,rf_bins,equal,,,.83229834,20619,"H0: equal effects of 1-2, 3-4, 5-6 teen years"
+pre,ext,rf_bins,all_zero,,,.92921555,20619,H0: all three zero
+pre,ext,spline2,D_t1,.024271,.092536658,.79420108,20619,first-stage F: 24.90320403785623 19.88578249235943; overid p = 0.542
+pre,ext,spline2,D_t2,-.011361108,.068518013,.8689872,20619,first-stage F: 24.90320403785623 19.88578249235943; overid p = 0.542
+pre,ext,spline2,t2_minus_t1,-.035632107,.13829437,.79775292,20619,H0: same slope below and above E = 4
+pre,ext,spline,D_s1,.22463164,.3305476,.49997202,20619,first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818
+pre,ext,spline,D_s2,-.099729277,.19842547,.61749476,20619,first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818
+pre,ext,spline,D_s3,.041471001,.13134727,.75354415,20619,first-stage F: 20.32345385538114 23.06487998739792 16.49726358600818
+pre,ext,spline,equal,,,.78402472,20619,H0: same slope on all segments (linear)
+pre,ext,spline,s2_minus_s1,-.32436091,.50469434,.52342266,20619,
+pre,ext,spline,s3_minus_s2,.14120027,.31458214,.65551853,20619,
+pre,ext,quadratic,D_modal,-.016720969,.14316015,.90749669,20619,first-stage F: 16.76901709009106 16.25661382729329; overid p = 0.213
+pre,ext,quadratic,D_q2,.014154625,.1208311,.90722489,20619,first-stage F: 16.76901709009106 16.25661382729329; overid p = 0.213
+pre,ext,quadratic,ME_at_E1,-.013890045,.12038336,.9086141,20619,marginal effect dG/dE at E = 1
+pre,ext,quadratic,ME_at_E4,-.0053972695,.059094876,.92760092,20619,marginal effect dG/dE at E = 4
+pre,ext,quadratic,ME_at_E8,.0059264307,.071956798,.93469518,20619,marginal effect dG/dE at E = 8
+pre,ext,quadratic,ME_at_E12,.01725013,.15984854,.9145034,20619,marginal effect dG/dE at E = 12
+pre,ext,bench,gap,-.40429953,,,,"women minus men, before singleton drops"
+pre,ext,bench,Ebar,2.4607902,,,,"mean exposure E, before singleton drops"
+pre,ext,theory_u,u=0,-.0043258029,.045557257,.9247393,20619,overid p = 0.754; J =  0.098; first-stage F: 22.03426374579572
+pre,ext,theory_J,u=0,.098075837,,.75415105,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=0,-.010644893,.11210685,.9247393,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=0,-.16429664,,.00096762122,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=0.1,-.0033562258,.098715752,.97301614,20619,overid p = 0.759; J =  0.094; first-stage F: 24.13522732273086
+pre,ext,theory_J,u=0.1,.094251677,,.75884002,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=0.1,-.0066279643,.1949465,.97301614,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=0.1,-.20472659,,.046769924,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=0.25,.0045396145,.18625855,.98065436,20619,overid p = 0.771; J =  0.085; first-stage F: 25.78836689338853
+pre,ext,theory_J,u=0.25,.084863275,,.77081192,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=0.25,.0069162059,.28376913,.98065436,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=0.25,-.26537153,,.15367389,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=0.5,.030265348,.35299399,.93202329,20619,overid p = 0.787; J =  0.073; first-stage F: 25.11742102109139
+pre,ext,theory_J,u=0.5,.073288314,,.7866078,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=0.5,.033391692,.38945752,.93202329,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=0.5,-.36644641,,.26655316,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=1,.1157992,.7598657,.87950176,20619,overid p = 0.806; J =  0.060; first-stage F: 20.74636551530288
+pre,ext,theory_J,u=1,.06001199,,.80647701,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=1,.08233887,.5403015,.87950176,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=1,-.56859618,,.3721644,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=2,.38402554,1.8293425,.83459628,20619,overid p = 0.827; J =  0.048; first-stage F: 14.31980910440288
+pre,ext,theory_J,u=2,.047531322,,.827416,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=2,.15958683,.76020718,.83459628,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=2,-.97289574,,.4617773,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,ext,theory_u,u=5,1.7075421,6.5692024,.79600579,20619,overid p = 0.853; J =  0.034; first-stage F: 7.146821376948524
+pre,ext,theory_J,u=5,.034220282,,.85323906,20619,"Hansen J (cluster-robust), 1 df"
+pre,ext,atmean_u,u=5,.31583872,1.2150848,.79600579,20619,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,ext,bench_u,u=5,-2.1857944,,.55613077,20619,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.4043; Ebar = 2.4608
+pre,main,spline2,D_t1,-.4082683,.42468733,.34110209,5838,first-stage F: 32.1522558943246 31.55405966007468; overid p =     .
+pre,main,spline2,D_t2,-.075385362,.1096653,.49506345,5838,first-stage F: 32.1522558943246 31.55405966007468; overid p =     .
+pre,main,spline2,t2_minus_t1,.33288294,.43850216,.45140755,5838,H0: same slope below and above E = 4
+pre,main,quadratic,D_modal,-.19893806,.40457639,.62511337,5838,first-stage F: 23.76738520847859 16.02731472633642; overid p = 0.799
+pre,main,quadratic,D_q2,.097259372,.27008158,.72031164,5838,first-stage F: 23.76738520847859 16.02731472633642; overid p = 0.799
+pre,main,quadratic,ME_at_E1,-.17948619,.35225457,.61266422,5838,marginal effect dG/dE at E = 1
+pre,main,quadratic,ME_at_E4,-.12113056,.20074899,.5490303,5838,marginal effect dG/dE at E = 4
+pre,main,quadratic,ME_at_E8,-.043323059,.10142314,.67114013,5838,marginal effect dG/dE at E = 8
+pre,main,quadratic,ME_at_E12,.034484442,.27136976,.89940071,5838,marginal effect dG/dE at E = 12
+pre,main,bench,gap,-.50415343,,,,"women minus men, before singleton drops"
+pre,main,bench,Ebar,4.223752,,,,"mean exposure E, before singleton drops"
+pre,main,theory_u,u=0,-.05653264,.097272545,.56378454,5838,overid p = 0.766; J =  0.089; first-stage F: 32.41634335935859
+pre,main,theory_J,u=0,.088826187,,.76567477,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=0,-.23877987,.41085511,.56378454,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=0,-.1193615,,.52135414,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=0.1,-.18687071,.27383259,.49818271,5838,overid p = 0.902; J =  0.015; first-stage F: 39.92762186857841
+pre,main,theory_J,u=0.1,.015295235,,.90157348,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=0.1,-.55491376,.81314766,.49818271,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=0.1,-.16977686,,.95047873,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=0.25,-.49487036,.72713351,.49934259,5838,overid p = 0.943; J =  0.005; first-stage F: 32.19139946867259
+pre,main,theory_J,u=0.25,.0051707537,,.94267517,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=0.25,-1.0166696,1.4938349,.49934259,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=0.25,-.24539986,,.73300016,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=0.5,-1.089976,2.1376636,.6124168,5838,overid p = 0.714; J =  0.134; first-stage F: 22.63311738881361
+pre,main,theory_J,u=0.5,.13429964,,.71401501,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=0.5,-1.4794253,2.9014528,.6124168,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=0.5,-.37143824,,.73820633,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=1,-.48699135,5.833075,.93380374,5838,overid p = 0.474; J =  0.514; first-stage F: 14.81689332902156
+pre,main,theory_J,u=1,.51368558,,.47354773,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=1,-.393765,4.7164307,.93380374,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=1,-.62351495,,.98142219,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=2,2.9430058,9.6892033,.76261145,5838,overid p = 0.564; J =  0.332; first-stage F: 11.52535437743228
+pre,main,theory_J,u=2,.33213896,,.56440228,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=2,1.3157473,4.33181,.76261145,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=2,-1.1276684,,.67623097,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pre,main,theory_u,u=5,10.595283,20.364548,.60521084,5838,overid p = 0.711; J =  0.137; first-stage F: 9.525603256510072
+pre,main,theory_J,u=5,.13746233,,.71081692,5838,"Hansen J (cluster-robust), 1 df"
+pre,main,atmean_u,u=5,2.023253,3.8887715,.60521084,5838,effect at mean E = beta*Ebar/(1+u*Ebar)
+pre,main,bench_u,u=5,-2.6401286,,.51877677,5838,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5042; Ebar = 4.2238
+pool,ext,rf_bins,Zb12,-.032422829,.042922489,.45363632,131253,
+pool,ext,rf_bins,Zb34,.022275085,.044650104,.62009561,131253,
+pool,ext,rf_bins,Zb56,-.025266707,.040974889,.54032755,131253,
+pool,ext,rf_bins,equal,,,.5606696,131253,"H0: equal effects of 1-2, 3-4, 5-6 teen years"
+pool,ext,rf_bins,all_zero,,,.71859872,131253,H0: all three zero
+pool,ext,spline2,D_t1,.0056793531,.063183039,.92874318,131253,first-stage F: 26.06247569216052 28.18264755151262; overid p = 0.327
+pool,ext,spline2,D_t2,-.010761856,.026223468,.68330866,131253,first-stage F: 26.06247569216052 28.18264755151262; overid p = 0.327
+pool,ext,spline2,t2_minus_t1,-.016441209,.076947615,.83169287,131253,H0: same slope below and above E = 4
+pool,ext,spline,D_s1,-.16258726,.17229985,.34998855,131253,first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835
+pool,ext,spline,D_s2,.092409469,.094881907,.33486909,131253,first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835
+pool,ext,spline,D_s3,-.050745185,.047580115,.29141513,131253,first-stage F: 26.46304928658897 25.71633469483069 28.55888011464835
+pool,ext,spline,equal,,,.5426203,131253,H0: same slope on all segments (linear)
+pool,ext,spline,s2_minus_s1,.25499672,.24085328,.29491761,131253,
+pool,ext,spline,s3_minus_s2,-.14315465,.13590622,.29735452,131253,
+pool,ext,quadratic,D_modal,.013068203,.079181202,.86959016,131253,first-stage F: 13.64634098436279 14.3531003999803; overid p = 0.396
+pool,ext,quadratic,D_q2,-.015620668,.060702477,.79800034,131253,first-stage F: 13.64634098436279 14.3531003999803; overid p = 0.396
+pool,ext,quadratic,ME_at_E1,.0099440692,.067469209,.88343155,131253,marginal effect dG/dE at E = 1
+pool,ext,quadratic,ME_at_E4,.00057166826,.034177326,.98672271,131253,marginal effect dG/dE at E = 4
+pool,ext,quadratic,ME_at_E8,-.011924867,.027983012,.67186719,131253,marginal effect dG/dE at E = 8
+pool,ext,quadratic,ME_at_E12,-.024421401,.071516015,.73420119,131253,marginal effect dG/dE at E = 12
+pool,ext,bench,gap,-.23606561,,,,"women minus men, before singleton drops"
+pool,ext,bench,Ebar,1.7255366,,,,"mean exposure E, before singleton drops"
+pool,ext,theory_u,u=0,-.0059906561,.019746367,.76288456,131253,overid p = 0.688; J =  0.161; first-stage F: 19.45699041755765
+pool,ext,theory_J,u=0,.1607789,,.68844044,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=0,-.010337096,.034073077,.76288456,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=0,-.13680707,,2.5300064e-08,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=0.1,-.0085689891,.047979269,.85898995,131253,overid p = 0.639; J =  0.221; first-stage F: 24.21121992893747
+pool,ext,theory_J,u=0.1,.22055194,,.63861966,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=0.1,-.012610172,.07060656,.85898995,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=0.1,-.16041364,,.0026670517,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=0.25,-.0081132473,.099064514,.93506098,131253,overid p = 0.612; J =  0.258; first-stage F: 25.69815062446711
+pool,ext,theory_J,u=0.25,.25780511,,.61163211,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=0.25,-.0097805364,.11942247,.93506098,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=0.25,-.19582348,,.064023606,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=0.5,.00021955399,.20314597,.99914205,131253,overid p = 0.598; J =  0.278; first-stage F: 24.17165461404592
+pool,ext,theory_J,u=0.5,.27801263,,.59800678,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=0.5,.00020337926,.18818003,.99914205,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=0.5,-.25483987,,.21523443,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=1,.03675146,.46983796,.9379704,131253,overid p = 0.596; J =  0.282; first-stage F: 20.32131640804835
+pool,ext,theory_J,u=1,.28156403,,.59567791,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=1,.02326734,.29745433,.9379704,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=1,-.37287268,,.38754696,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=2,.16940673,1.1972069,.88805383,131253,overid p = 0.603; J =  0.270; first-stage F: 15.28033801909776
+pool,ext,theory_J,u=2,.2699607,,.60335815,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=2,.065673485,.46411821,.88805383,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=2,-.60893828,,.51864225,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,ext,theory_u,u=5,.93296891,4.5837593,.83955753,131253,overid p = 0.621; J =  0.244; first-stage F: 9.030328115338952
+pool,ext,theory_J,u=5,.2442254,,.62117082,131253,"Hansen J (cluster-robust), 1 df"
+pool,ext,atmean_u,u=5,.16721281,.82153147,.83955753,131253,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,ext,bench_u,u=5,-1.3171351,,.62569833,131253,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.2361; Ebar = 1.7255
+pool,main,spline2,D_t1,.46317986,.33282083,.17030521,26051,first-stage F: 32.89419529784672 35.59339513812719; overid p =     .
+pool,main,spline2,D_t2,.073696576,.056619983,.19913954,26051,first-stage F: 32.89419529784672 35.59339513812719; overid p =     .
+pool,main,spline2,t2_minus_t1,-.38948327,.30770132,.21157601,26051,H0: same slope below and above E = 4
+pool,main,quadratic,D_modal,.25089705,.24630594,.31337729,26051,first-stage F: 17.95410947503108 15.69120236893754; overid p = 0.519
+pool,main,quadratic,D_q2,-.12088148,.15144229,.42860514,26051,first-stage F: 17.95410947503108 15.69120236893754; overid p = 0.519
+pool,main,quadratic,ME_at_E1,.22672075,.21664107,.30045283,26051,marginal effect dG/dE at E = 1
+pool,main,quadratic,ME_at_E4,.15419187,.12939185,.2391322,26051,marginal effect dG/dE at E = 4
+pool,main,quadratic,ME_at_E8,.057486676,.046630308,.22352588,26051,marginal effect dG/dE at E = 8
+pool,main,quadratic,ME_at_E12,-.039218511,.13024217,.76459718,26051,marginal effect dG/dE at E = 12
+pool,main,bench,gap,-.51999235,,,,"women minus men, before singleton drops"
+pool,main,bench,Ebar,4.9139061,,,,"mean exposure E, before singleton drops"
+pool,main,theory_u,u=0,.048095379,.044639122,.2865656,26051,overid p = 0.396; J =  0.721; first-stage F: 24.34052240825721
+pool,main,theory_J,u=0,.72082227,,.39587432,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=0,.23633617,.21935245,.2865656,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=0,-.10582057,,.0011693964,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=0.1,.2031613,.14392082,.1643811,26051,overid p = 0.546; J =  0.364; first-stage F: 23.73238706492825
+pool,main,theory_J,u=0.1,.36436221,,.54609352,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=0.1,.66938573,.4741973,.1643811,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=0.1,-.15781981,,.015495377,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=0.25,.78533012,.50790787,.12848969,26051,overid p = 0.780; J =  0.078; first-stage F: 22.53803409125257
+pool,main,theory_J,u=0.25,.07836464,,.77952594,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=0.25,1.7316935,1.1199632,.12848969,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=0.25,-.23581865,,.049898729,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=0.5,2.8958371,2.9903369,.3376013,26051,overid p = 0.444; J =  0.586; first-stage F: 15.84958196231765
+pool,main,theory_J,u=0.5,.58614695,,.44391295,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=0.5,4.1163049,4.2506318,.3376013,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=0.5,-.36581674,,.28072581,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=1,-2.3503189,3.2966976,.47926983,26051,overid p = 0.284; J =  1.147; first-stage F: 13.21527267010442
+pool,main,theory_J,u=1,1.1468573,,.284208,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=1,-1.9528966,2.7392492,.47926983,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=1,-.62581295,,.60326153,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=2,-4.6918569,3.7736046,.21966036,26051,overid p = 0.460; J =  0.547; first-stage F: 15.71543483891267
+pool,main,theory_J,u=2,.54666173,,.45968494,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=2,-2.1292708,1.7125472,.21966036,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=2,-1.1458052,,.35198155,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139
+pool,main,theory_u,u=5,-12.754416,9.0298939,.16413295,26051,overid p = 0.558; J =  0.343; first-stage F: 16.62604821925616
+pool,main,theory_J,u=5,.34315726,,.55801243,26051,"Hansen J (cluster-robust), 1 df"
+pool,main,atmean_u,u=5,-2.4511206,1.7353486,.16413295,26051,effect at mean E = beta*Ebar/(1+u*Ebar)
+pool,main,bench_u,u=5,-2.7057824,,.27121598,26051,H0: beta = gap*(1+u*Ebar)/Ebar; gap = -0.5200; Ebar = 4.9139

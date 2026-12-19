@@ -1,0 +1,1570 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/36_eb_usage.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:30:02
+==== 36_eb_usage ====  19 Dec 2026 07:30:02
+
+. *==============================================================================
+. * 36_eb_usage.do -- T3, Eurobarometer half: social-network use and the youth gender gap
+. *                   across the EU, Standard Eurobarometer 2010-2025
+. *
+. * Question. The same as step 29 (ESS): is the young gender gap in left-right placement larger,
+. * and did it widen more, among young people who use social networks more? This tests the
+. * model's prediction Q2: the internet amplifies gender
+. * salience, I(1 + eta*h*s_t), with feed sorting s_t rising after 2016, so a use gradient in the
+. * gap should be absent up to 2016 and appear afterwards. Step 29 measured use as time online
+. * (2016-24); this step measures social-network use directly and starts in 2010. It is a second
+. * test of Q2 with its own rule; the two are reported side by side, not pooled.
+. *
+. * Data      Standard Eurobarometer, GESIS (search.gesis.org/research_data/ZA<number>), in
+. *           data/raw/eurobarometer, one Stata file per wave.
+. *           The 13 autumn waves that carry both the media-use battery (from EB 74.2) and the
+. *           left-right item D1, per the GESIS trend lists "Media use" and "Left-right
+. *           self-placement". D1 is not listed for the 2011-13 autumn waves;
+. *           there is no autumn 2020 wave.
+. *             wave  EB     ZA    fieldwork        social-network item
+. *              1    74.2  5449   Nov-Dec 2010     v554 (QD3)
+. *              2    82.3  5932   Nov 2014         qe3_6
+. *              3    84.3  6643   Nov 2015         qe3_6
+. *              4    86.2  6788   Nov 2016         qe3_6
+. *              5    88.3  6928   Nov 2017         qe3_6
+. *              6    90.3  7489   Nov 2018         qe3_6
+. *              7    92.3  7601   Nov-Dec 2019     qd3_6
+. *              8    94.3  7780   Feb-Mar 2021     qd3_6
+. *              9    96.3  7848   Jan-Feb 2022     qd3_8
+. *             10    98.2  7953   Jan-Feb 2023     qf3_7
+. *             11   100.2  8779   Oct-Nov 2023     qe3_7
+. *             12   102.2  8905   Oct-Nov 2024     qe3_7
+. *             13   104.1  9130   Oct-Nov 2025     qe2_7
+. *           Other variables: isocntry, w1, d1, d10, d11 (2010: v7, v8, v594, v602, v603).
+. *           The social-network item is not asked in every country and wave (the code
+. *           tabulates country by wave).
+. * Periods   base = waves 1-4 (2010-16); middle = waves 5-7 (2017-19); late = waves 8-13 (2021-25).
+. * Countries Every country with respondents in the base and in the late period: 30 countries,
+. *           including the United Kingdom (interviewed again in 2024-25), Turkey and North
+. *           Macedonia (2010 and 2024-25); step 36b repeats the main model without these three.
+. *           Country = first two letters of isocntry (DE-W and DE-E are Germany; GB-GBN and
+. *           GB-NIR the United Kingdom); CY-TCC is dropped.
+. * Coding    y = d1 (1 = left, 10 = right; other codes missing). Social-network use: 1 every day or
+. *           almost, 2 two or three times a week, 3 about once a week, 4 two or three times a month,
+. *           5 less often, 6 never, 7 no access (spontaneous); don't know missing. The same seven
+. *           categories in every wave. Heavy user = every day or almost (category 1), the same
+. *           threshold in every wave, so it measures absolute use. Female = d10 == 2 (d10 = 3,
+. *           offered in 2024-25, missing). Young = ages 18-29; older adults = 35-64 (as in step 29).
+. *
+. * (i) Main model, young respondents (gaps are women minus men):
+. *       y = FE(country x wave x heavy) + FE(country x wave x female)
+. *           + g0 * female x heavy + dm * female x heavy x [middle]
+. *           + theta * female x heavy x [late] + e
+. *     g0 is the extra gap among daily users in 2010-16, within country and wave; theta is how
+. *     much more negative that extra gap became in 2021-25 than in 2010-16.
+. *     OLS, unweighted (as in the rest of the project); country clusters, t(G-1) intervals and
+. *     wild cluster bootstrap p (Rademacher, null imposed, 9,999 draws).
+. * Decision rule for Q2, applied in this order (the rule of step 29):
+. *     1. Rejected if g0 < 0 with wild p < 0.05: the use gradient was already there in 2010-16.
+. *     2. Supported if theta < 0 with wild p < 0.05.
+. *     3. Rejected if the wild test of H0: theta = -0.2 rejects at 5% with theta > -0.2: the
+. *        extra widening among daily users is smaller than 0.2 points on the 1-10 scale.
+. *     4. Otherwise inconclusive.
+. * (ii) Country x wave panel, the second test of T3 (reported with its sign and wild p):
+. *       D_cw = gap at 18-29 - gap at 35-64 (w1-weighted cell means),
+. *       D_cw = FE(country) + FE(wave) + delta * H_cw, H_cw = share of 18-29-year-olds who use
+. *       social networks every day or almost, in tens of percentage points (w1-weighted).
+. *     Internet as a channel: delta < 0. Internet as the medium of a political shock: delta = 0.
+. * Checks, all reported: (c1) late = waves 11-13 only (Oct 2023-Nov 2025; drops the 2021-early
+. *     2023 waves); (c2) base = waves 2-4 only (drops 2010); (c3) weights w1; (c4) any use
+. *     (categories 1-5) against never or no access instead of the daily split; (c5) the same
+. *     model at ages 35-64, where the model predicts a weaker gradient; (c6) Spain alone,
+. *     descriptive: the young gap by wave and by daily or less use.
+. * Predictions: internet as a channel -> the young gap widens more where
+. *     and among whom social-network use grew more; internet as the medium of the 2018 shock ->
+. *     the young gap widens where gender became politically salient, regardless of use.
+. *
+. * Output    $SD/eb.dta, $SO/eb_samples.csv, $SO/eb_use.csv, $SO/eb_t3.csv,
+. *           $SO/eb_wave_gradient.csv, $SO/eb_cells.csv, $SO/eb_spain.csv, $SO/eb_decision.csv,
+. *           $FIG/fig_eb_t3.png
+. * Option    global T3EB_STAGE "data": build and check the data, then stop (no estimates).
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "36_eb_usage runs in the long run only; skipped"
+.     exit
+. }
+
+. local B 9999
+
+. if "$MN_REPS" != "" local B $MN_REPS
+
+. local RAW "$RAW/eurobarometer"
+
+. 
+. *------------------------------------------------------------------ A. read the 13 waves
+. local za    "5449 5932 6643 6788 6928 7489 7601 7780 7848 7953 8779 8905 9130"
+
+. local sn    "v554 qe3_6 qe3_6 qe3_6 qe3_6 qe3_6 qd3_6 qd3_6 qd3_8 qf3_7 qe3_7 qe3_7 qe2_7"
+
+. local ebno  "74.2 82.3 84.3 86.2 88.3 90.3 92.3 94.3 96.3 98.2 100.2 102.2 104.1"
+
+. local fdate "2010.9 2014.9 2015.9 2016.9 2017.9 2018.9 2019.9 2021.2 2022.1 2023.1 2023.8 2024.8 2025.8"
+
+. tempfile ALL
+
+. forvalues w = 1/13 {
+  2.     local z : word `w' of `za'
+  3.     local s : word `w' of `sn'
+  4.     local fs : dir "`RAW'" files "*`z'_v*.dta"
+  5.     local nf : word count `fs'
+  6.     if `nf' != 1 {
+  7.         display as error "expected one file ZA`z'_v*.dta in data/raw/eurobarometer, found `nf': 36_eb_usage stops
+> "
+  8.         exit 601
+  9.     }
+ 10.     local f : word 1 of `fs'
+ 11.     if `z' == 5449 {
+ 12.         use v7 v8 v554 v594 v602 v603 using "`RAW'/`f'", clear
+ 13.         rename (v7 v8 v554 v594 v602 v603) (isocntry w1 sn d1 d10 d11)
+ 14.     }
+ 15.     else {
+ 16.         use isocntry w1 `s' d1 d10 d11 using "`RAW'/`f'", clear
+ 17.         rename `s' sn
+ 18.     }
+ 19.     * the variables are the ones named in the header
+.     local l_sn  : variable label sn
+ 20.     local l_d1  : variable label d1
+ 21.     local l_d10 : variable label d10
+ 22.     local l_d11 : variable label d11
+ 23.     local l_w1  : variable label w1
+ 24.     assert strpos(upper(`"`l_sn'"'), "ONLINE SOCIAL NETWORKS") > 0
+ 25.     assert strpos(upper(`"`l_d1'"'), "LEFT-RIGHT") > 0
+ 26.     assert strpos(upper(`"`l_d10'"'), "GENDER") > 0
+ 27.     assert strpos(upper(`"`l_d11'"'), "AGE EXACT") > 0
+ 28.     assert strpos(upper(`"`l_w1'"'), "WEIGHT RESULT FROM TARGET") > 0
+ 29.     display as text "wave `w' (EB `: word `w' of `ebno'', ZA`z'): `f', " _N " respondents; " `"`l_sn'"'
+ 30.     tab sn, missing
+ 31.     label values sn d1 d10 d11 .
+ 32.     gen byte wave = `w'
+ 33.     gen str5 eb = "`: word `w' of `ebno''"
+ 34.     gen double fdate = `: word `w' of `fdate''
+ 35.     keep isocntry w1 sn d1 d10 d11 wave eb fdate
+ 36.     if `w' > 1 append using `ALL'
+ 37.     save `ALL', replace
+ 38. }
+wave 1 (EB 74.2, ZA5449): za5449_v2-2-0.dta, 30780 respondents; QD3 MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    QD3 MEDIA USE - ONLINE |
+           SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------+-----------------------------------
+  Everyday/Almost everyday |      5,644       18.34       18.34
+ Two or three times a week |      2,704        8.78       27.12
+         About once a week |      1,647        5.35       32.47
+Two or three times a month |        879        2.86       35.33
+                Less often |      2,196        7.13       42.46
+                     Never |     13,576       44.11       86.57
+        No access (SPONT). |      3,766       12.24       98.80
+                        DK |        368        1.20      100.00
+---------------------------+-----------------------------------
+                     Total |     30,780      100.00
+(file <tempdir>\ST_36b4_fh6k_000001.tmp not found)
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 2 (EB 82.3, ZA5932): za5932_v3-0-0.dta, 33662 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |      8,506       25.27       25.27
+             Two or three times a week |      2,783        8.27       33.54
+                     About once a week |      1,317        3.91       37.45
+            Two or three times a month |        608        1.81       39.25
+                            Less often |      1,675        4.98       44.23
+                                 Never |      9,943       29.54       73.77
+No access to this medium (SPONTANEOUS) |      2,962        8.80       82.57
+                                    DK |        107        0.32       82.89
+      Inap. not EU28 (coded 0 in eu28) |      5,761       17.11      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     33,662      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 3 (EB 84.3, ZA6643): za6643_v4-0-0.dta, 32833 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |      9,307       28.35       28.35
+             Two or three times a week |      2,592        7.89       36.24
+                     About once a week |      1,399        4.26       40.50
+            Two or three times a month |        515        1.57       42.07
+                            Less often |      1,186        3.61       45.68
+                                 Never |     10,336       31.48       77.16
+No access to this medium (SPONTANEOUS) |      2,229        6.79       83.95
+                                    DK |        117        0.36       84.31
+      Inap. not EU28 (coded 0 in eu28) |      5,152       15.69      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     32,833      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 4 (EB 86.2, ZA6788): za6788_v2-0-0.dta, 32896 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |     10,229       31.09       31.09
+             Two or three times a week |      2,857        8.68       39.78
+                     About once a week |      1,426        4.33       44.11
+            Two or three times a month |        509        1.55       45.66
+                            Less often |      1,145        3.48       49.14
+                                 Never |     10,205       31.02       80.16
+No access to this medium (SPONTANEOUS) |      1,003        3.05       83.21
+                                    DK |        331        1.01       84.22
+      Inap. not EU28 (coded 0 in eu28) |      5,191       15.78      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     32,896      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 5 (EB 88.3, ZA6928): za6928_v2-0-0.dta, 33193 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |     11,304       34.06       34.06
+             Two or three times a week |      3,043        9.17       43.22
+                     About once a week |      1,334        4.02       47.24
+            Two or three times a month |        497        1.50       48.74
+                            Less often |      1,142        3.44       52.18
+                                 Never |      9,302       28.02       80.20
+No access to this medium (SPONTANEOUS) |      1,103        3.32       83.53
+                                    DK |        330        0.99       84.52
+      Inap. not EU28 (coded 0 in eu28) |      5,138       15.48      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     33,193      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 6 (EB 90.3, ZA7489): za7489_v2-0-0.dta, 32600 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |     11,527       35.36       35.36
+             Two or three times a week |      2,902        8.90       44.26
+                     About once a week |      1,354        4.15       48.41
+            Two or three times a month |        492        1.51       49.92
+                            Less often |      1,094        3.36       53.28
+                                 Never |      8,847       27.14       80.42
+No access to this medium (SPONTANEOUS) |        893        2.74       83.16
+                      DK (SPONTANEOUS) |        315        0.97       84.12
+      Inap. not EU28 (coded 0 in eu28) |      5,176       15.88      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     32,600      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 7 (EB 92.3, ZA7601): za7601_v1-0-0.dta, 32510 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+              Everyday/Almost everyday |     13,040       40.11       40.11
+             Two or three times a week |      2,744        8.44       48.55
+                     About once a week |      1,215        3.74       52.29
+            Two or three times a month |        423        1.30       53.59
+                            Less often |      1,006        3.09       56.68
+                                 Never |      7,915       24.35       81.03
+No access to this medium (SPONTANEOUS) |        805        2.48       83.51
+                                    DK |        234        0.72       84.23
+                 Inap. (not 1 in eu28) |      5,128       15.77      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     32,510      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 8 (EB 94.3, ZA7780): za7780_v2-0-0.dta, 38718 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+             Everyday/ Almost everyday |     15,799       40.81       40.81
+             Two or three times a week |      2,937        7.59       48.39
+                     About once a week |      1,386        3.58       51.97
+            Two or three times a month |        557        1.44       53.41
+                            Less often |      1,560        4.03       57.44
+                                 Never |      4,684       12.10       69.54
+No access to this medium (SPONTANEOUS) |        384        0.99       70.53
+              Don't know (SPONTANEOUS) |        102        0.26       70.79
+                Inap. (not 1 in eu27b) |     11,309       29.21      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     38,718      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 9 (EB 96.3, ZA7848): za7848_v1-0-0.dta, 37487 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+             Everyday/ Almost everyday |     13,112       34.98       34.98
+             Two or three times a week |      3,356        8.95       43.93
+                     About once a week |      1,444        3.85       47.78
+            Two or three times a month |        571        1.52       49.31
+                            Less often |      1,322        3.53       52.83
+                                 Never |      6,254       16.68       69.51
+No access to this medium (SPONTANEOUS) |        500        1.33       70.85
+              Don't know (SPONTANEOUS) |        122        0.33       71.17
+                Inap. (not 1 in eu27b) |     10,806       28.83      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     37,487      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 10 (EB 98.2, ZA7953): za7953_v1-0-0.dta, 37793 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+             Everyday/ Almost everyday |     13,499       35.72       35.72
+             Two or three times a week |      3,367        8.91       44.63
+                     About once a week |      1,324        3.50       48.13
+            Two or three times a month |        530        1.40       49.53
+                            Less often |        999        2.64       52.18
+                                 Never |      6,146       16.26       68.44
+No access to this medium (SPONTANEOUS) |        447        1.18       69.62
+              Don't know (SPONTANEOUS) |        149        0.39       70.02
+                Inap. (not 1 in eu27b) |     11,332       29.98      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     37,793      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 11 (EB 100.2, ZA8779): za8779_v1-0-0.dta, 35575 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+             Everyday/ Almost everyday |     13,571       38.15       38.15
+             Two or three times a week |      3,408        9.58       47.73
+                     About once a week |      1,448        4.07       51.80
+            Two or three times a month |        576        1.62       53.42
+                            Less often |      1,047        2.94       56.36
+                                 Never |      5,832       16.39       72.75
+No access to this medium (SPONTANEOUS) |        428        1.20       73.96
+              Don't know (SPONTANEOUS) |        149        0.42       74.38
+                Inap. (not 1 in eu27b) |      9,116       25.62      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     35,575      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 12 (EB 102.2, ZA8905): za8905_v1-0-0.dta, 36648 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+             Everyday/ Almost everyday |     20,237       55.22       55.22
+             Two or three times a week |      4,575       12.48       67.70
+                     About once a week |      1,600        4.37       72.07
+            Two or three times a month |        652        1.78       73.85
+                            Less often |      1,749        4.77       78.62
+                                 Never |      7,543       20.58       99.20
+No access to this medium (SPONTANEOUS) |        237        0.65       99.85
+              Don't know (SPONTANEOUS) |         55        0.15      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     36,648      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+wave 13 (EB 104.1, ZA9130): za9130_v1-0-0.dta, 36634 respondents; MEDIA USE - ONLINE SOCIAL NETWORKS
+
+    MEDIA USE - ONLINE SOCIAL NETWORKS |      Freq.     Percent        Cum.
+---------------------------------------+-----------------------------------
+            Everyday / Almost everyday |     21,477       58.63       58.63
+             Two or three times a week |      4,362       11.91       70.53
+                     About once a week |      1,468        4.01       74.54
+            Two or three times a month |        605        1.65       76.19
+                            Less often |      1,597        4.36       80.55
+                                 Never |      6,871       18.76       99.31
+No access to this medium (SPONTANEOUS) |        212        0.58       99.89
+              Don't know (SPONTANEOUS) |         42        0.11      100.00
+---------------------------------------+-----------------------------------
+                                 Total |     36,634      100.00
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. use `ALL', clear
+
+. tab isocntry wave if !missing(sn)
+
+   COUNTRY |
+CODE - ISO |                                          wave
+      3166 |         1          2          3          4          5          6          7          8 |     Total
+-----------+----------------------------------------------------------------------------------------+----------
+        AL |         0          0          0          0          0          0          0          0 |     2,016 
+        AT |       995      1,028        998      1,018      1,005      1,011      1,018      1,020 |    13,140 
+        BA |         0          0          0          0          0          0          0          0 |     2,003 
+        BE |     1,000        987      1,020      1,017        996      1,068      1,012      1,060 |    13,460 
+        BG |       976      1,005      1,035        998      1,021      1,013      1,039      1,032 |    13,246 
+        CY |       494        499        500        491        498        503        505        505 |     6,514 
+    CY-TCC |       499          0          0          0          0          0          0          0 |     1,523 
+        CZ |     1,017      1,055      1,002        993      1,013        993      1,013      1,100 |    13,392 
+      DE-E |       555        515        516        519        515        496        505        494 |     6,663 
+      DE-W |     1,044      1,089      1,028      1,004      1,030      1,009      1,035      1,081 |    13,491 
+        DK |     1,036      1,003      1,001        993        994      1,012      1,022      1,010 |    13,108 
+        EE |       945      1,001      1,001        984        984        983      1,001      1,054 |    12,942 
+        ES |     1,001      1,054      1,001      1,003      1,006        999      1,008      1,007 |    13,107 
+        FI |       988      1,000        998      1,020      1,000        992      1,001      1,102 |    13,176 
+        FR |     1,030      1,011      1,014        993      1,062      1,004      1,014      1,020 |    13,198 
+        GB |         0          0          0          0          0        975      1,010          0 |     4,042 
+    GB-GBN |       998        998      1,002      1,038      1,022          0          0          0 |     5,058 
+    GB-NIR |       299        312        300        296        309          0          0          0 |     1,516 
+        GE |         0          0          0          0          0          0          0          0 |     2,009 
+        GR |       987      1,009      1,002        992        999      1,001      1,008      1,058 |    13,109 
+        HR |       990      1,025      1,004      1,051      1,092      1,008      1,013      1,028 |    13,250 
+        HU |     1,031      1,059      1,040        999      1,038      1,014      1,011      1,054 |    13,376 
+        IE |       996        997        993        997        983        980      1,013      1,094 |    13,087 
+        IS |       501          0          0          0          0          0          0          0 |       501 
+        IT |     1,014      1,012      1,008      1,010      1,014      1,006      1,023      1,023 |    13,225 
+        LT |       992        997      1,003        962      1,000        991      1,008      1,040 |    13,038 
+        LU |       511        506        506        500        500        496        510        599 |     6,658 
+        LV |       972        991        997        995      1,004        979      1,000      1,037 |    13,033 
+        MD |         0          0          0          0          0          0          0          0 |     2,025 
+        ME |         0          0          0          0          0          0          0          0 |     1,042 
+        MK |     1,010          0          0          0          0          0          0          0 |     3,036 
+        MT |       496        505        503        505        492        486        501        535 |     6,535 
+        NL |     1,037      1,009      1,019      1,008      1,033      1,035      1,006      1,011 |    13,249 
+        PL |       984      1,018      1,003      1,012      1,003      1,018      1,008      1,036 |    13,188 
+        PT |     1,014      1,000      1,009        999      1,067        995      1,003      1,100 |    13,354 
+        RO |       970      1,014      1,012        990      1,058      1,034      1,058      1,033 |    13,418 
+        RS |         0          0          0          0          0          0          0          0 |     2,045 
+     RS-KM |         0          0          0          0          0          0          0          0 |     2,008 
+        SE |     1,017      1,020      1,015      1,027        998      1,011      1,023      1,100 |    13,489 
+        SI |       990      1,045      1,007        973      1,000      1,003      1,007      1,038 |    13,095 
+        SK |     1,024      1,030      1,027        987        989        994      1,007      1,138 |    13,215 
+        TR |       999          0          0          0          0          0          0          0 |     3,072 
+-----------+----------------------------------------------------------------------------------------+----------
+     Total |    30,412     27,794     27,564     27,374     27,725     27,109     27,382     27,409 |   375,652 
+
+
+   COUNTRY |
+CODE - ISO |                          wave
+      3166 |         9         10         11         12         13 |     Total
+-----------+-------------------------------------------------------+----------
+        AL |         0          0          0      1,009      1,007 |     2,016 
+        AT |     1,019      1,012      1,005      1,008      1,003 |    13,140 
+        BA |         0          0          0      1,000      1,003 |     2,003 
+        BE |     1,100      1,035      1,016      1,136      1,013 |    13,460 
+        BG |     1,036      1,032      1,010      1,019      1,030 |    13,246 
+        CY |       504        505        505        501        504 |     6,514 
+    CY-TCC |         0          0          0        501        523 |     1,523 
+        CZ |     1,020      1,025      1,011      1,048      1,102 |    13,392 
+      DE-E |       526        521        517        506        478 |     6,663 
+      DE-W |     1,077      1,010      1,010      1,036      1,038 |    13,491 
+        DK |       995      1,015      1,011      1,011      1,005 |    13,108 
+        EE |     1,001        982      1,003      1,001      1,002 |    12,942 
+        ES |     1,004      1,011      1,006      1,005      1,002 |    13,107 
+        FI |     1,037      1,017      1,009      1,000      1,012 |    13,176 
+        FR |     1,004      1,014      1,025      1,007      1,000 |    13,198 
+        GB |         0          0          0      1,017      1,040 |     4,042 
+    GB-GBN |         0          0          0          0          0 |     5,058 
+    GB-NIR |         0          0          0          0          0 |     1,516 
+        GE |         0          0          0      1,007      1,002 |     2,009 
+        GR |     1,011      1,014      1,012      1,007      1,009 |    13,109 
+        HR |     1,001      1,000      1,032      1,002      1,004 |    13,250 
+        HU |     1,030      1,040      1,022      1,023      1,015 |    13,376 
+        IE |     1,006      1,008      1,016      1,004      1,000 |    13,087 
+        IS |         0          0          0          0          0 |       501 
+        IT |     1,019      1,024      1,023      1,022      1,027 |    13,225 
+        LT |     1,007      1,003      1,011      1,018      1,006 |    13,038 
+        LU |       501        510        503        512        504 |     6,658 
+        LV |     1,005      1,039      1,007      1,005      1,002 |    13,033 
+        MD |         0          0          0      1,014      1,011 |     2,025 
+        ME |         0          0          0        519        523 |     1,042 
+        MK |         0          0          0      1,014      1,012 |     3,036 
+        MT |       498        503        503        500        508 |     6,535 
+        NL |     1,012      1,031      1,011      1,028      1,009 |    13,249 
+        PL |     1,033      1,014      1,024      1,006      1,029 |    13,188 
+        PT |     1,056      1,007      1,031      1,040      1,033 |    13,354 
+        RO |     1,051      1,041      1,062      1,044      1,051 |    13,418 
+        RS |         0          0          0      1,008      1,037 |     2,045 
+     RS-KM |         0          0          0      1,003      1,005 |     2,008 
+        SE |     1,120      1,043      1,051      1,021      1,043 |    13,489 
+        SI |     1,007      1,001      1,017      1,004      1,003 |    13,095 
+        SK |     1,001      1,004      1,006      1,004      1,004 |    13,215 
+        TR |         0          0          0      1,038      1,035 |     3,072 
+-----------+-------------------------------------------------------+----------
+     Total |    26,681     26,461     26,459     36,648     36,634 |   375,652 
+
+. drop if upper(isocntry) == "CY-TCC"
+(6,545 observations deleted)
+
+. gen str2 cntry = upper(substr(isocntry, 1, 2))
+
+. gen byte female = d10 == 2 if inlist(d10, 1, 2)
+(195 missing values generated)
+
+. gen double y = d1 if inrange(d1, 1, 10)
+(65,925 missing values generated)
+
+. gen int age = d11 if inrange(d11, 15, 99)
+
+. gen byte heavy = sn == 1 if inrange(sn, 1, 7)
+(71,508 missing values generated)
+
+. gen byte user = inrange(sn, 1, 5) if inrange(sn, 1, 7)
+(71,508 missing values generated)
+
+. gen byte period = cond(wave <= 4, 0, cond(wave <= 7, 1, 2))
+
+. gen byte ok = !missing(y, heavy, female, age)
+
+. bysort cntry: egen byte inbase = max(period == 0 & ok)
+
+. bysort cntry: egen byte inlate = max(period == 2 & ok)
+
+. tab cntry if !(inbase & inlate) & ok
+
+      cntry |      Freq.     Percent        Cum.
+------------+-----------------------------------
+         AL |      1,730       14.72       14.72
+         BA |      1,807       15.37       30.09
+         GE |      1,472       12.52       42.62
+         IS |        470        4.00       46.61
+         MD |      1,751       14.90       61.51
+         ME |      1,036        8.81       70.32
+         RS |      3,488       29.68      100.00
+------------+-----------------------------------
+      Total |     11,754      100.00
+
+. keep if inbase & inlate
+(57,739 observations deleted)
+
+. egen int cid = group(cntry)
+
+. gen byte young = inrange(age, 18, 29)
+
+. gen byte older = inrange(age, 35, 64)
+
+. compress
+  variable age was int now byte
+  variable cid was int now byte
+  variable y was double now byte
+  (3,483,405 bytes saved)
+
+. save "$SD/eb.dta", replace
+file <package>/data/derived/b2000/eb.dta saved
+
+. 
+. * samples by country and wave, and social-network use at 18-29 by wave
+. preserve
+
+. gen byte n_young = young & ok
+
+. gen byte n_older = older & ok
+
+. collapse (sum) n_young n_older, by(cntry wave)
+
+. reshape wide n_young n_older, i(cntry) j(wave)
+(j = 1 2 3 4 5 6 7 8 9 10 11 12 13)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              390   ->   30          
+Number of variables                   4   ->   27          
+j variable (13 values)             wave   ->   (dropped)
+xij variables:
+                                n_young   ->   n_young1 n_young2 ... n_young13
+                                n_older   ->   n_older1 n_older2 ... n_older13
+-----------------------------------------------------------------------------
+
+. list, noobs
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    AT |      146 |      491 |      116 |      527 |      108 |      527 |      148  |      492  |      112  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      521 |      124 |      434 |      158 |      529 |      160 |      530 |      154 |      495 |      133 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        483   |         97   |        524    |        117    |        485    |        119    |        511    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    BE |      138 |      527 |       98 |      481 |      124 |      481 |      151  |      534  |      132  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      501 |      170 |      466 |      153 |      449 |      105 |      583 |      192 |      517 |      222 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        404   |        269   |        393    |        271    |        476    |        236    |        450    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    BG |      134 |      427 |       91 |      477 |       89 |      441 |      100  |      447  |      105  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      448 |       83 |      426 |       96 |      483 |       99 |      501 |      115 |      512 |      108 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        486   |         79   |        480    |         97    |        474    |         90    |        476    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    CY |       58 |      159 |       38 |      172 |       33 |      123 |       41  |      129  |       40  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      146 |       28 |      120 |       39 |      137 |       33 |      133 |       27 |      135 |       39 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        155   |         26   |        140    |         30    |        163    |         33    |        147    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    CZ |      138 |      523 |      153 |      560 |      111 |      509 |      136  |      528  |      114  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      524 |      104 |      450 |      154 |      516 |      135 |      655 |      104 |      636 |       90 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        544   |        102   |        561    |        118    |        518    |        147    |        557    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    DE |      274 |      702 |      189 |      708 |      190 |      649 |      158  |      604  |      184  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      627 |      193 |      670 |      219 |      626 |      176 |      741 |      206 |      752 |      208 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        645   |        232   |        672    |        264    |        700    |        239    |        683    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    DK |      120 |      548 |       86 |      467 |      101 |      435 |       62  |      452  |       37  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      451 |       64 |      438 |       68 |      456 |      174 |      490 |      111 |      493 |       80 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        438   |         64   |        389    |         43    |        405    |         54    |        449    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    EE |      139 |      332 |       95 |      330 |       78 |      328 |       80  |      315  |       63  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      284 |       47 |      269 |       58 |      349 |      162 |      539 |      135 |      464 |      131 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        397   |        122   |        409    |        133    |        406    |        123    |        417    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    ES |      150 |      436 |      125 |      453 |      126 |      400 |      132  |      456  |      134  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      442 |      117 |      332 |      116 |      458 |      136 |      440 |      115 |      441 |      136 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        457   |        132   |        446    |        134    |        413    |        157    |        435    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    FI |       72 |      453 |       80 |      436 |      105 |      388 |      102  |      387  |       72  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      402 |      108 |      362 |       94 |      368 |       58 |      565 |       94 |      408 |       92 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        398   |         57   |        409    |         70    |        463    |         71    |        478    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    FR |      115 |      465 |      102 |      406 |       91 |      412 |      117  |      409  |      135  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      406 |      103 |      319 |      126 |      349 |      119 |      410 |      110 |      385 |      108 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        382   |        133   |        350    |        138    |        372    |        113    |        386    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    GB |      197 |      492 |      137 |      567 |      151 |      505 |      141  |      522  |      158  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      535 |      120 |      334 |      118 |      349 |        0 |        0 |        0 |        0 |        0 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |          0   |          0   |          0    |        132    |        402    |        117    |        404    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    GR |      115 |      378 |       99 |      426 |      111 |      418 |       94  |      425  |       93  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      406 |       77 |      430 |       69 |      469 |      162 |      565 |       77 |      459 |       96 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        442   |        105   |        436    |         81    |        393    |         95    |        452    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    HR |      153 |      365 |      181 |      436 |      177 |      492 |      197  |      501  |      186  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      501 |      155 |      560 |      183 |      495 |      179 |      570 |      227 |      499 |      160 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        541   |        161   |        543    |        166    |        522    |        157    |        549    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    HU |      123 |      484 |       97 |      487 |       92 |      497 |       85  |      471  |      101  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      491 |       76 |      471 |       98 |      526 |       94 |      580 |      111 |      569 |       96 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        532   |         87   |        563    |         92    |        531    |        100    |        577    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    IE |       87 |      447 |      110 |      454 |      100 |      462 |      103  |      471  |       82  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      513 |       89 |      482 |      123 |      476 |       73 |      661 |      114 |      529 |      108 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        495   |        110   |        484    |         98    |        491    |         95    |        486    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    IT |      110 |      389 |       83 |      451 |       99 |      381 |       77  |      358  |       77  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      418 |       99 |      390 |      117 |      409 |      119 |      457 |      118 |      459 |      106 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        471   |         99   |        472    |        115    |        459    |        106    |        465    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    LT |       70 |      276 |       94 |      300 |       93 |      296 |       82  |      304  |       63  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      307 |       57 |      260 |       64 |      314 |      182 |      524 |       53 |      326 |       46 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        313   |         45   |        306    |         53    |        274    |         40    |        306    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    LU |       49 |      261 |       38 |      227 |       38 |      258 |       37  |      239  |       57  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      238 |       40 |      206 |       42 |      230 |       48 |      402 |       67 |      260 |       52 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        231   |         62   |        243    |         44    |        253    |         46    |        243    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    LV |      181 |      355 |      172 |      424 |      105 |      355 |      132  |      361  |      105  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      388 |      102 |      311 |      108 |      315 |      112 |      573 |      137 |      485 |       95 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        398   |        105   |        346    |        106    |        307    |        104    |        287    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    MK |      115 |      380 |        0 |        0 |        0 |        0 |        0  |        0  |        0  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |          0   |          0   |          0    |        116    |        503    |        117    |        519    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    MT |       43 |      159 |       29 |      127 |       22 |      122 |       34  |      140  |       35  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      148 |       24 |      108 |       30 |      170 |       60 |      231 |       61 |      210 |       26 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        214   |         34   |        200    |         30    |        174    |         46    |        193    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    NL |      103 |      556 |       58 |      515 |       64 |      582 |       54  |      543  |       39  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      553 |       30 |      562 |       35 |      504 |      142 |      478 |       29 |      549 |       98 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        588   |        127   |        507    |        236    |        351    |        164    |        354    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    PL |      138 |      376 |       94 |      439 |      126 |      384 |       95  |      413  |       84  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      368 |       87 |      410 |       85 |      471 |      108 |      551 |      104 |      548 |       81 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        597   |         99   |        562    |         88    |        567    |         72    |        561    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    PT |      104 |      405 |       72 |      366 |       71 |      416 |       72  |      387  |       96  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      431 |       70 |      352 |       91 |      415 |      209 |      677 |      126 |      497 |       95 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        369   |         82   |        396    |         76    |        392    |         73    |        399    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    RO |      117 |      335 |      129 |      427 |       90 |      385 |      120  |      413  |      139  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      434 |      103 |      342 |      157 |      515 |      156 |      526 |      147 |      546 |      187 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        562   |        176   |        522    |        135    |        525    |        177    |        471    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    SE |       60 |      513 |       96 |      478 |       90 |      403 |       87  |      377  |      104  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      379 |       88 |      350 |       72 |      354 |      127 |      542 |       70 |      478 |       72 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        388   |         60   |        371    |         26    |        411    |         27    |        420    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    SI |       96 |      329 |       74 |      342 |       62 |      297 |       75  |      317  |       82  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      342 |       75 |      295 |       78 |      364 |      175 |      478 |       89 |      400 |       96 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        378   |         80   |        430    |         71    |        366    |         59    |        362    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    SK |      144 |      519 |       98 |      498 |       76 |      493 |       91  |      470  |       95  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |      449 |       98 |      385 |       96 |      496 |      152 |      585 |      102 |      464 |       84 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |        411   |         87   |        461    |        128    |        500    |        129    |        471    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  | cntry | n_young1 | n_older1 | n_young2 | n_older2 | n_young3 | n_older3 | n_young4  | n_older4  | n_young5  |
+  |    TR |      269 |      412 |        0 |        0 |        0 |        0 |        0  |        0  |        0  |
+  |-------------------------------------------------------------------------------------------------------------|
+  | n_older5 | n_young6 | n_older6 | n_young7 | n_older7 | n_young8 | n_older8 | n_young9 | n_older9 | n_you~10 |
+  |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |        0 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |   n_old~10   |   n_you~11   |   n_old~11    |   n_you~12    |   n_old~12    |   n_you~13    |   n_old~13    |
+  |          0   |          0   |          0    |        292    |        485    |        277    |        485    |
+  +-------------------------------------------------------------------------------------------------------------+
+
+. export delimited using "$SO/eb_samples.csv", replace
+file <package>/results/b2000/output/eb_samples.csv saved
+
+. restore
+
+. tabstat heavy user if young & ok, by(wave) statistics(mean n)
+
+Summary statistics: Mean, N
+Group variable: wave 
+
+    wave |     heavy      user
+---------+--------------------
+       1 |   .454231  .7977648
+         |      3758      3758
+---------+--------------------
+       2 |  .7233592  .9364855
+         |      2834      2834
+---------+--------------------
+       3 |   .748072  .9379361
+         |      2723      2723
+---------+--------------------
+       4 |  .7755976  .9625401
+         |      2803      2803
+---------+--------------------
+       5 |  .8010279  .9643906
+         |      2724      2724
+---------+--------------------
+       6 |  .8060055  .9656262
+         |      2531      2531
+---------+--------------------
+       7 |  .8528275   .972954
+         |      2847      2847
+---------+--------------------
+       8 |  .8535456  .9869754
+         |      3455      3455
+---------+--------------------
+       9 |  .7833055  .9682805
+         |      2995      2995
+---------+--------------------
+      10 |  .7908612  .9775044
+         |      2845      2845
+---------+--------------------
+      11 |  .7838983  .9774011
+         |      2832      2832
+---------+--------------------
+      12 |  .7982857  .9808571
+         |      3500      3500
+---------+--------------------
+      13 |  .8205735  .9790127
+         |      3383      3383
+---------+--------------------
+   Total |  .7635228   .952052
+         |     39230     39230
+------------------------------
+
+. count if young & ok & !heavy
+  9,277
+
+. preserve
+
+. keep if young & ok & !missing(w1)
+(347,815 observations deleted)
+
+. gen byte light = !heavy
+
+. gen byte one = 1
+
+. * shares are w1-weighted; the counts are unweighted (rawsum)
+. collapse (mean) heavy user (rawsum) n_light = light n = one [aw = w1], by(wave eb fdate)
+
+. list, noobs
+
+  +------------------------------------------------------------+
+  | wave      eb    fdate     heavy      user   n_light      n |
+  |------------------------------------------------------------|
+  |    1    74.2   2010.9   .469353   .807216      2051   3758 |
+  |    2    82.3   2014.9   .731642   .939502       784   2834 |
+  |    3    84.3   2015.9   .758892   .943418       686   2723 |
+  |    4    86.2   2016.9   .790409   .964607       629   2803 |
+  |    5    88.3   2017.9   .808717   .966776       542   2724 |
+  |------------------------------------------------------------|
+  |    6    90.3   2018.9   .817257   .968623       491   2531 |
+  |    7    92.3   2019.9   .854748    .97306       419   2847 |
+  |    8    94.3   2021.2   .846308   .985963       506   3455 |
+  |    9    96.3   2022.1   .789318   .966278       649   2995 |
+  |   10    98.2   2023.1   .794197   .978651       595   2845 |
+  |------------------------------------------------------------|
+  |   11   100.2   2023.8   .793402   .977427       612   2832 |
+  |   12   102.2   2024.8   .810124   .981436       706   3500 |
+  |   13   104.1   2025.8   .823761   .977854       607   3383 |
+  +------------------------------------------------------------+
+
+. export delimited using "$SO/eb_use.csv", replace
+file <package>/results/b2000/output/eb_use.csv saved
+
+. restore
+
+. if "$T3EB_STAGE" == "data" {
+.     display as text "T3EB_STAGE = data: stopping before the estimates"
+.     exit
+. }
+
+. 
+. *------------------------------------------------------------------ B. (i) main model and checks
+. gen byte fh  = female * heavy
+(27,563 missing values generated)
+
+. gen byte fhm = fh * (period == 1)
+(27,563 missing values generated)
+
+. gen byte fhl = fh * (period == 2)
+(27,563 missing values generated)
+
+. forvalues w = 1/13 {
+  2.     gen byte fhw`w' = fh * (wave == `w')
+  3. }
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+(27,563 missing values generated)
+
+. egen long cwh = group(cntry wave heavy)
+(27,400 missing values generated)
+
+. egen long cwf = group(cntry wave female)
+(178 missing values generated)
+
+. 
+. capture program drop eb_post
+
+. program define eb_post
+  1.     * eb_post, post() model() coef() [wp()]: posts the coefficient of the last estimation
+.     syntax, post(string) model(string) coef(string) [wp(real -1)]
+  2.     local b  = _b[`coef']
+  3.     local se = _se[`coef']
+  4.     local G  = e(N_clust)
+  5.     local t  = invttail(`G' - 1, 0.025)
+  6.     local w  = cond(`wp' == -1, ., `wp')
+  7.     post `post' ("`model'") ("`coef'") (e(N)) (`G') (`b') (`se') (`b' - `t' * `se') (`b' + `t' * `se') ///
+>         (2 * ttail(`G' - 1, abs(`b' / `se'))) (`w')
+  8. end
+
+. 
+. tempname R
+
+. postfile `R' str40 model str8 coef double(N G b se lo hi p wild_p) using "$SO/eb_t3.dta", replace
+
+. * main: g0 (wild test of g0 = 0), then theta (wild test of theta = 0)
+. olsfe y fh fhm fhl if young, fe(cwh cwf) cluster(cid) wild(fh) reps(`B')
+
+. local g0 = _b[fh]
+
+. local wp_g0 = e(wild_p)
+
+. eb_post, post(`R') model("main, ages 18-29") coef("fh") wp(`wp_g0')
+
+. olsfe y fh fhm fhl if young, fe(cwh cwf) cluster(cid) wild(fhl) reps(`B')
+
+. local th = _b[fhl]
+
+. local se_th = _se[fhl]
+
+. local G_th = e(N_clust)
+
+. local N_th = e(N)
+
+. local wp_th = e(wild_p)
+
+. eb_post, post(`R') model("main, ages 18-29") coef("fhm")
+
+. eb_post, post(`R') model("main, ages 18-29") coef("fhl") wp(`wp_th')
+
+. * the benchmark: wild test of H0: theta = -0.2
+. gen double yb = y + 0.2 * fhl
+(81,788 missing values generated)
+
+. olsfe yb fh fhm fhl if young, fe(cwh cwf) cluster(cid) wild(fhl) reps(`B')
+
+. local wp_bench = e(wild_p)
+
+. drop yb
+
+. * (c1) late = waves 11-13 only
+. olsfe y fh fhm fhl if young & !inlist(wave, 8, 9, 10), fe(cwh cwf) cluster(cid) wild(fhl) reps(`B')
+
+. eb_post, post(`R') model("c1 late = Oct 2023-2025") coef("fh")
+
+. eb_post, post(`R') model("c1 late = Oct 2023-2025") coef("fhl") wp(`e(wild_p)')
+
+. * (c2) base = 2014-16 only
+. olsfe y fh fhm fhl if young & wave != 1, fe(cwh cwf) cluster(cid) wild(fhl) reps(`B')
+
+. eb_post, post(`R') model("c2 base = 2014-16") coef("fh")
+
+. eb_post, post(`R') model("c2 base = 2014-16") coef("fhl") wp(`e(wild_p)')
+
+. * (c3) weights w1
+. quietly regress y fh fhm fhl i.cwh i.cwf [pw = w1] if young, vce(cluster cid)
+
+. eb_post, post(`R') model("c3 weights w1") coef("fh")
+
+. eb_post, post(`R') model("c3 weights w1") coef("fhl")
+
+. * (c4) any use instead of daily use
+. gen byte fu  = female * user
+(27,563 missing values generated)
+
+. gen byte fum = fu * (period == 1)
+(27,563 missing values generated)
+
+. gen byte ful = fu * (period == 2)
+(27,563 missing values generated)
+
+. egen long cwu = group(cntry wave user)
+(27,400 missing values generated)
+
+. olsfe y fu fum ful if young, fe(cwu cwf) cluster(cid) wild(ful) reps(`B')
+
+. eb_post, post(`R') model("c4 any use vs never") coef("fu")
+
+. eb_post, post(`R') model("c4 any use vs never") coef("ful") wp(`e(wild_p)')
+
+. * (c5) ages 35-64
+. olsfe y fh fhm fhl if older, fe(cwh cwf) cluster(cid) wild(fhl) reps(`B')
+
+. eb_post, post(`R') model("c5 ages 35-64") coef("fh")
+
+. eb_post, post(`R') model("c5 ages 35-64") coef("fhl") wp(`e(wild_p)')
+
+. postclose `R'
+
+. preserve
+
+. use "$SO/eb_t3.dta", clear
+
+. export delimited using "$SO/eb_t3.csv", replace
+file <package>/results/b2000/output/eb_t3.csv saved
+
+. list, noobs abbreviate(12)
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |        main, ages 18-29 |   fh |  39229 | 30 |  .15001296 | .08156423 | -.01680463 |  .31683054 | .07614529 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .08240824                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |        main, ages 18-29 |  fhm |  39229 | 30 | -.48480146 | .11506752 | -.72014097 | -.24946196 | .00022362 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |        main, ages 18-29 |  fhl |  39229 | 30 | -.21110636 | .12623674 | -.46928947 |  .04707676 |  .1052209 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .12111211                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  | c1 late = Oct 2023-2025 |   fh |  29934 | 30 |  .15001296 | .08156488 | -.01680595 |  .31683186 | .07614749 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  | c1 late = Oct 2023-2025 |  fhl |  29934 | 30 | -.32309184 | .14496246 | -.61957337 | -.02661032 | .03373962 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .04450445                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |       c2 base = 2014-16 |   fh |  35471 | 30 |  .13861306 | .12277177 |  -.1124834 |  .38970952 | .26813826 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |       c2 base = 2014-16 |  fhl |  35471 | 30 | -.19970647 | .16026455 | -.52748428 |  .12807135 | .22269876 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .23652365                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |           c3 weights w1 |   fh |  39230 | 30 |  .13229423 | .08828853 | -.04827608 |  .31286454 | .14482887 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |           c3 weights w1 |  fhl |  39230 | 30 | -.20085133 | .13354951 | -.47399074 |  .07228808 | .14340883 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |     c4 any use vs never |   fu |  39161 | 30 |  .23418015 | .12484093 | -.02114822 |  .48950851 | .07077816 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |     c4 any use vs never |  ful |  39161 | 30 | -.13619839 | .31552173 | -.78151278 |    .509116 | .66918024 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .67626763                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |           c5 ages 35-64 |   fh | 156769 | 30 | -.09556711 | .04714256 | -.19198447 |  .00085026 | .05192231 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                          .                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------------------+
+  |                   model | coef |      N |  G |          b |        se |         lo |         hi |         p |
+  |           c5 ages 35-64 |  fhl | 156769 | 30 | -.02956911 | .04786433 | -.12746267 |  .06832444 | .54154878 |
+  |-------------------------------------------------------------------------------------------------------------|
+  |                                                     wild_p                                                  |
+  |                                                  .54055406                                                  |
+  +-------------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. 
+. * the gradient wave by wave (for the figure)
+. tempname E
+
+. postfile `E' int wave double(fdate b se lo hi) using "$SO/eb_wave_gradient.dta", replace
+
+. olsfe y fhw1-fhw13 if young, fe(cwh cwf) cluster(cid)
+
+. local t = invttail(e(N_clust) - 1, 0.025)
+
+. forvalues w = 1/13 {
+  2.     post `E' (`w') (`: word `w' of `fdate'') (_b[fhw`w']) (_se[fhw`w']) ///
+>         (_b[fhw`w'] - `t' * _se[fhw`w']) (_b[fhw`w'] + `t' * _se[fhw`w'])
+  3. }
+
+. postclose `E'
+
+. preserve
+
+. use "$SO/eb_wave_gradient.dta", clear
+
+. export delimited using "$SO/eb_wave_gradient.csv", replace
+file <package>/results/b2000/output/eb_wave_gradient.csv saved
+
+. list, noobs
+
+  +------------------------------------------------------------------+
+  | wave    fdate            b          se           lo           hi |
+  |------------------------------------------------------------------|
+  |    1   2010.9    .16865515   .13313661   -.10363979    .44095009 |
+  |    2   2014.9    .27927254   .20465611   -.13929619    .69784128 |
+  |    3   2015.9   -.04766868   .18765689   -.43147012    .33613275 |
+  |    4   2016.9    .17026029   .15254377   -.14172675    .48224734 |
+  |    5   2017.9    -.1711389   .20118821   -.58261499    .24033719 |
+  |------------------------------------------------------------------|
+  |    6   2018.9   -.22358918    .2168876   -.66717412    .21999576 |
+  |    7   2019.9   -.66925928   .21033895   -1.0994507   -.23906782 |
+  |    8   2021.2    .08468935   .18472119    -.2931079     .4624866 |
+  |    9   2022.1    .09675515   .18319565   -.27792204    .47143233 |
+  |   10   2023.1   -.00303586   .17270549   -.35625825    .35018653 |
+  |------------------------------------------------------------------|
+  |   11   2023.8   -.28888328   .10097339   -.49539706    -.0823695 |
+  |   12   2024.8    .02443052   .19081828   -.36583669    .41469772 |
+  |   13   2025.8   -.28640532   .19527005   -.68577742    .11296678 |
+  +------------------------------------------------------------------+
+
+. restore
+
+. 
+. * (c6) Spain, descriptive
+. preserve
+
+. keep if cntry == "ES" & young & ok & !missing(w1)
+(385,335 observations deleted)
+
+. gen byte one = 1
+
+. collapse (mean) y (rawsum) n = one [aw = w1], by(wave heavy female)
+
+. reshape wide y n, i(wave heavy) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               52   ->   26          
+Number of variables                   5   ->   6           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      y   ->   y0 y1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen double gap = y1 - y0
+
+. list, noobs
+
+  +-------------------------------------------------------------+
+  | wave   heavy          y0   n0          y1   n1          gap |
+  |-------------------------------------------------------------|
+  |    1       0   4.4797792   32   5.1728849   34     .6931057 |
+  |    1       1   5.0603814   42   5.0499034   42   -.01047802 |
+  |    2       0   4.9382482   19   3.0460007    7   -1.8922474 |
+  |    2       1   4.5536251   49   4.3395367   50   -.21408844 |
+  |    3       0   3.8770733   16   4.1473455   12    .27027225 |
+  |-------------------------------------------------------------|
+  |    3       1   4.2914286   49   4.2593265   49   -.03210211 |
+  |    4       0   5.4492359   17   4.5584621   17   -.89077377 |
+  |    4       1   3.9502437   48   4.0760913   50    .12584758 |
+  |    5       0   4.0278239   10    3.987071   11   -.04075289 |
+  |    5       1     4.15306   61   4.3594112   52    .20635128 |
+  |-------------------------------------------------------------|
+  |    6       0   3.4873917    4    3.671289   11    .18389726 |
+  |    6       1    4.048306   52   4.0098639   50   -.03844213 |
+  |    7       0   4.5697169   13   5.0724926    3    .50277567 |
+  |    7       1     4.38869   46   3.9362631   54   -.45242691 |
+  |    8       0   5.4129725   10   4.9334135    5   -.47955894 |
+  |-------------------------------------------------------------|
+  |    8       1   4.4234085   66    4.550786   55    .12737751 |
+  |    9       0   4.8467503   12   6.0872798    3    1.2405295 |
+  |    9       1   4.3548903   54   3.7749007   46   -.57998967 |
+  |   10       0   4.7269888   16   4.4437785   12   -.28321028 |
+  |   10       1   4.2755971   49   4.3639379   59    .08834076 |
+  |-------------------------------------------------------------|
+  |   11       0   5.0099616   13   4.7706466   10   -.23931503 |
+  |   11       1   4.8114147   56   4.2697248   53   -.54168987 |
+  |   12       0   4.7515554    8   4.0219326    7   -.72962284 |
+  |   12       1   4.8938599   62   4.7668691   57    -.1269908 |
+  |   13       0   6.4959917    7           5    6   -1.4959917 |
+  |-------------------------------------------------------------|
+  |   13       1   5.3511243   66   4.7500935   78   -.60103083 |
+  +-------------------------------------------------------------+
+
+. export delimited using "$SO/eb_spain.csv", replace
+file <package>/results/b2000/output/eb_spain.csv saved
+
+. restore
+
+. 
+. *------------------------------------------------------------------ C. (ii) country x wave panel
+. preserve
+
+. keep if ok & (young | older) & !missing(w1)
+(191,046 observations deleted)
+
+. gen byte grp = young
+
+. collapse (mean) y [aw = w1], by(cid cntry wave grp female)
+
+. reshape wide y, i(cid cntry wave grp) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,464   ->   732         
+Number of variables                   6   ->   6           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      y   ->   y0 y1
+-----------------------------------------------------------------------------
+
+. gen double gap = y1 - y0
+
+. keep cid cntry wave grp gap
+
+. reshape wide gap, i(cid cntry wave) j(grp)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              732   ->   366         
+Number of variables                   5   ->   5           
+j variable (2 values)               grp   ->   (dropped)
+xij variables:
+                                    gap   ->   gap0 gap1
+-----------------------------------------------------------------------------
+
+. gen double D = gap1 - gap0
+
+. tempfile GAPS
+
+. save `GAPS'
+file <tempdir>\ST_36b4_fh6k_000008.tmp saved as .dta format
+
+. restore
+
+. preserve
+
+. keep if ok & young & !missing(w1)
+(347,815 observations deleted)
+
+. collapse (mean) H = heavy [aw = w1], by(cid cntry wave)
+
+. replace H = 10 * H
+(366 real changes made)
+
+. merge 1:1 cid wave using `GAPS', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               366  
+    -----------------------------------------
+
+. label variable D "Young (18-29) minus older (35-64) gender gap, women minus men"
+
+. label variable H "Share of 18-29 using social networks daily, tens of percentage points"
+
+. save "$SO/eb_cells.dta", replace
+file <package>/results/b2000/output/eb_cells.dta saved
+
+. export delimited using "$SO/eb_cells.csv", replace
+file <package>/results/b2000/output/eb_cells.csv saved
+
+. olsfe D H, fe(cid wave) cluster(cid) wild(H) reps(`B')
+
+. local dl = _b[H]
+
+. local dl_se = _se[H]
+
+. local dl_wp = e(wild_p)
+
+. local dl_N = e(N)
+
+. restore
+
+. 
+. *------------------------------------------------------------------ D. decision
+. local t = invttail(`G_th' - 1, 0.025)
+
+. local q2 "inconclusive"
+
+. if `g0' < 0 & `wp_g0' < 0.05 {
+.     local q2 "rejected: the use gradient was already there in 2010-16"
+. }
+
+. else if `th' < 0 & `wp_th' < 0.05 {
+.     local q2 "supported"
+. }
+
+. else if `th' > -0.2 & `wp_bench' < 0.05 {
+.     local q2 "rejected: the widening among daily users is smaller than 0.2 points"
+. }
+
+. tempname D
+
+. postfile `D' str48 item double value using "$SO/eb_decision.dta", replace
+
+. post `D' ("young respondents in the main model") (`N_th')
+
+. post `D' ("countries (clusters)") (`G_th')
+
+. post `D' ("g0 (2010-16 gradient)") (`g0')
+
+. post `D' ("g0 wild p") (`wp_g0')
+
+. post `D' ("theta (2021-25 minus 2010-16)") (`th')
+
+. post `D' ("theta 95% low") (`th' - `t' * `se_th')
+
+. post `D' ("theta 95% high") (`th' + `t' * `se_th')
+
+. post `D' ("theta wild p") (`wp_th')
+
+. post `D' ("wild p of theta = -0.2") (`wp_bench')
+
+. post `D' ("Q2 supported (1 = yes)") ("`q2'" == "supported")
+
+. post `D' ("Q2 rejected (1 = yes)") (substr("`q2'", 1, 8) == "rejected")
+
+. post `D' ("panel delta (per 10 pp daily use at 18-29)") (`dl')
+
+. post `D' ("panel delta se") (`dl_se')
+
+. post `D' ("panel delta wild p") (`dl_wp')
+
+. post `D' ("panel cells") (`dl_N')
+
+. postclose `D'
+
+. preserve
+
+. use "$SO/eb_decision.dta", clear
+
+. export delimited using "$SO/eb_decision.csv", replace
+file <package>/results/b2000/output/eb_decision.csv saved
+
+. list, noobs
+
+  +---------------------------------------------------------+
+  |                                       item        value |
+  |---------------------------------------------------------|
+  |        young respondents in the main model        39229 |
+  |                       countries (clusters)           30 |
+  |                      g0 (2010-16 gradient)    .15001296 |
+  |                                  g0 wild p    .08240824 |
+  |              theta (2021-25 minus 2010-16)   -.21110636 |
+  |---------------------------------------------------------|
+  |                              theta 95% low   -.46928947 |
+  |                             theta 95% high    .04707676 |
+  |                               theta wild p    .12111211 |
+  |                     wild p of theta = -0.2    .93089309 |
+  |                     Q2 supported (1 = yes)            0 |
+  |---------------------------------------------------------|
+  |                      Q2 rejected (1 = yes)            0 |
+  | panel delta (per 10 pp daily use at 18-29)   -.02792397 |
+  |                             panel delta se    .03484002 |
+  |                         panel delta wild p    .42184218 |
+  |                                panel cells          366 |
+  +---------------------------------------------------------+
+
+. restore
+
+. display as result "Q2 (amplifier), Eurobarometer: `q2'"
+Q2 (amplifier), Eurobarometer: inconclusive
+
+. 
+. *------------------------------------------------------------------ E. figure
+. use "$SO/eb_wave_gradient.dta", clear
+
+. local XL `"2010.9 "Nov 2010" 2014.9 "Nov 2014" 2015.9 "Nov 2015" 2016.9 "Nov 2016" 2017.9 "Nov 2017" 2018.9 "Nov 201
+> 8" 2019.9 "Nov 2019" 2021.2 "Feb 2021" 2022.1 "Jan 2022" 2023.1 "Jan 2023" 2023.8 "Oct 2023" 2024.8 "Oct 2024" 2025.
+> 8 "Oct 2025""'
+
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE "42 120 214"
+
+. local INK  "11 11 11"
+
+. local INK2 "82 81 78"
+
+. local GRID "230 229 225"
+
+. twoway (rcap lo hi fdate, lcolor("`BLUE'")) ///
+>        (connected b fdate, lcolor("`BLUE'") mcolor("`BLUE'") msymbol(O) msize(3pt) lwidth(1pt)), ///
+>        yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid)) ///
+>        xscale(range(2010.4 2026.3) lcolor("`INK2'") lwidth(0.5pt)) ///
+>        xlabel(`XL', angle(45) labsize(7.5pt) labcolor("`INK2'") nogrid) ///
+>        ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.1f) grid glcolor("`GRID'") glwidth(0.4pt) glpat
+> tern(solid)) ///
+>        yscale(lcolor("`INK2'") lwidth(0.5pt)) ///
+>        xtitle("") ytitle("Left-right points (1-10)", size(9pt) color("`INK'")) ///
+>        title("Extra gender gap among daily social-network users, ages 18-29", size(10pt) color("`INK'") position(11)
+> ) ///
+>        legend(off) graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none)) ///
+>        xsize(6) ysize(3.7) note("Source: Standard Eurobarometer, 2010-2025 (GESIS).", size(7.5pt) color("`INK2'") po
+> sition(7))
+
+. graph export "$FIG/fig_eb_t3.png", width(1800) replace
+file <package>/results/b2000/figures/fig_eb_t3.png saved as PNG format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file

@@ -1,0 +1,31 @@
+name,b,se,p,N,lo,hi
+"men: eight pre-election surveys, levels",2.8670607,,,8,2.1070354,3.2977648
+"men: eight pre-election surveys, changes",2.4995124,,,7,1.6070613,3.0436699
+"women: eight pre-election surveys, levels",.60433316,,,8,-.11963864,1.2013432
+"women: eight pre-election surveys, changes",.1826915,,,7,-.3822903,.72090101
+"men: young on older, levels",1.0989776,.11310045,2.0588412e-19,281,,
+"men: levels, Newey-West (6 lags)",1.0989776,.19035238,2.0669130e-08,281,,
+men: levels + telephone dummy,.59726739,.099569499,6.1823187e-09,281,,
+men: changes between barometers,.18090984,.12168659,.13823488,279,,
+"men: levels + telephone, H0 slope = 1",,,.0000679105,281,,
+"men: split-sample IV, levels",1.3761958,.1678565,2.4311288e-16,281,,
+"men: split-sample IV, levels + telephone",.81786227,.16900793,1.3036614e-06,281,,
+"men: split-sample IV + telephone, H0 slope = 1",,,.28117323,281,,
+"men: split-sample IV, changes",.46447963,.38763374,.23082221,279,,
+men: corr of the two half-sample older means,.66294056,,,281,,
+"men: OLS intercept, levels",-.43088093,,,281,,
+"women: young on older, levels",.61052448,.070134766,2.8273486e-16,281,,
+"women: levels, Newey-West (6 lags)",.61052448,.081819415,1.0885734e-12,281,,
+women: levels + telephone dummy,.531398,.073701613,5.2998248e-12,281,,
+women: changes between barometers,.143116,.12866662,.26697323,279,,
+"women: levels + telephone, H0 slope = 1",,,8.3517382e-10,281,,
+"women: split-sample IV, levels",.62588602,.099182613,2.7824151e-10,281,,
+"women: split-sample IV, levels + telephone",.5588966,.10678327,1.6593945e-07,281,,
+"women: split-sample IV + telephone, H0 slope = 1",,,.000036145768,281,,
+"women: split-sample IV, changes",-.49247006,.53895736,.36085039,279,,
+women: corr of the two half-sample older means,.6291762,,,281,,
+"women: OLS intercept, levels",1.5709137,,,281,,
+barometers: mean SE of one barometer's young gap,.29216778,,,281,,
+barometers: mean young respondents per sex,87.868324,,,281,,
+barometers: mean older (35-64) respondents per sex,637.95551,,,281,,
+young gap: Dec 2018-Mar 2020 minus Jun-Nov 2018,-.53603327,.17641014,.0026074823,281,,

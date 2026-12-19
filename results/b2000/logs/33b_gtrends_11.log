@@ -1,0 +1,2651 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/33b_gtrends_11.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:22:36
+==== 33b_gtrends_11 ====  19 Dec 2026 07:22:36
+
+. *==============================================================================
+. * 33b_gtrends_11.do -- T2c with 11 communities: feminismo
+. *
+. * In step 33 a term is analysed only if at least 12 of the 17 communities have a usable
+. * series. In the export without Vox, feminismo is usable in 11 (Andalucia, Aragon, Canarias,
+. * Castilla y Leon, Castilla-La Mancha, Cataluna, Comunitat Valenciana, Galicia, Madrid,
+. * Murcia, Pais Vasco); the other six have more than 10% zero months (Google's privacy
+. * threshold). So step 33 does not analyse feminismo and its Part B does not run.
+. *
+. * What changes. Only the number of communities needed to analyse a term: 11 instead of 12.
+. * This file sets the global GT_MINUS to 11 and runs 33_gtrends.do unchanged otherwise: the same
+. * usable-series rule (at most 10% zero months and a highest month of at least 20 in
+. * 2015-2024), the same windows, statistics, seed and reading rules A and B. 11 is the number
+. * of usable feminismo series; no other threshold is run. Outputs carry the suffix _c11, so
+. * the files of step 33 are not overwritten.
+. *
+. * Reading. Rules A and B of step 33, with 11 in place of 12. With 11 communities a two-sided
+. * test at 5% detects only a large rank correlation (about |rho| > 0.6). Violencia de genero
+. * stays below 11 usable communities (6), so its pairs do not run.
+. *
+. * Output: $SD/gt_series_c11.dta, $SD/gt_regional_c11.dta, $SO/gt_quality_c11.csv,
+. *         $SO/gt_timing_c11.csv, $SO/gt_regional_c11.csv, $SO/gt_tests_c11.csv,
+. *         $SO/gt_halfyear_c11.csv, $SO/gt_decision_c11.csv, $FIG/fig_gt_timing_c11.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "33b_gtrends_11 runs in the long run only; skipped"
+.     exit
+. }
+
+. global GT_MINUS 11
+
+. capture noisily do "$ST/33_gtrends.do"
+
+. *==============================================================================
+. * 33_gtrends.do -- T2c: Google Trends by autonomous community (descriptive)
+. *
+. * Question. Did search interest in gender-political terms rise around the end of 2018, when
+. * the young women-minus-men gap in left-right placement widened (steps 13 and 23), and did it
+. * grow more in the communities where the young gap widened more? Search interest measures
+. * demand for this content and cannot separate demand from supply. Descriptive: nothing here
+. * changes the verdict of another step.
+. *
+. * Data. Manual exports from trends.google.com, one CSV per query in data/raw/gtrends/, named
+. *   time_series_ES-XX_<from>_<exported>.csv (XX: region code), monthly, 2010-2026. Other files
+. *   in the folder are skipped. Google scales each query so that its highest month over all its
+. *   terms is 100, so levels are not comparable across regions or queries. Only scale-free
+. *   statistics are used: ratios within one series, and months.
+. *   "<1" is read as 0.5. Ceuta and Melilla are dropped (not among the barometers' 50 provinces).
+. *   Months used: Jan 2010 - Nov 2026 (December 2026, the export month, is partial).
+. *   When several files hold the same region and term (first export, re-export), the series
+. *   comes from the file in which that term's highest month is highest (best resolution); ties
+. *   go to the later file.
+. * Usable series (a resolution rule on the search data only): in Jan 2015 - Dec 2024 at most
+. *   10% of months are zero (Google reports months below its privacy threshold as 0), and the
+. *   highest month is at least 20 (one index point is then at most 5% of the peak). A term is
+. *   analysed if at least 12 of the 17 communities have a usable series (11 in step 33b).
+. *   The exports contain whole numbers only and no "<1", so a 0 is either a month below
+. *   Google's privacy threshold or a month below 0.5% of the query's highest month. With Vox
+. *   in the same query the second case is common, so feminismo is also exported without Vox.
+. *   Without Vox in the query feminismo still has more than 10% zero months in six communities
+. *   (Asturias, Baleares, Cantabria, Extremadura, Navarra, La Rioja), so it is usable in 11 of 17
+. *   and is not analysed here: Part B does not run (step 33b runs it with 11). These zeros are
+. *   Google's privacy threshold, so another export of the same term cannot remove them.
+. *
+. * Part A, timing (every analysed term). For each usable series: centred 2x12 moving average MA
+. *   (weight 1/24 on t-6 and t+6, 1/12 on t-5 ... t+5); pre = mean of the monthly index in
+. *   Jan 2015 - Dec 2017; top = highest MA in Jan 2015 - Dec 2024; half-rise month = first month
+. *   from Jan 2015 with MA >= pre + 0.5 x (top - pre). For a lasting step at month T the centred
+. *   MA reaches half the step at T; for a one-month spike it can cross up to six months earlier.
+. *   Also reported: the month of the highest raw value in 2015-2024.
+. *   Rule A: a term "rose around the end of 2018" if its half-rise month falls in Jul 2018 -
+. *   Jun 2019 in at least two-thirds of its usable communities; otherwise "not concentrated
+. *   there". The median month is reported (the lower middle one when the number is even).
+. *   Order (communities usable for both feminismo and Vox, at least 12 of them): d = half-rise
+. *   month of feminismo minus that of Vox. "Feminismo first" if the median d < 0 and d < 0 in at
+. *   least two-thirds of them; "Vox first" if the median d > 0 and d > 0 in at least two-thirds;
+. *   otherwise "no clear order".
+. *
+. * Part B, regional link (feminismo; violencia de genero as a second term).
+. *   Windows (w1 and w3 as in step 23): pre Jan 2016 - Feb 2018; w1 Dec 2018 - Mar 2020;
+. *   w3 Jan 2024 - Oct 2026.
+. *   Search growth in community r: g_w = ln(mean index in w / mean index in pre).
+. *   Young gap: barometers (FID$BAR), ages 19-30, left-right answered, unweighted (the barometers
+. *   carry no weights); gap = mean of women - mean of men, pooled over the barometers of the
+. *   window; province -> community as in step 32. V = s_f^2/n_f + s_m^2/n_m;
+. *   D_w = gap_w - gap_pre; Var(D_w) = V_w + V_pre.
+. *   Main pair: feminismo g_1 with D_1. Other pairs, reported only: feminismo g_3 with D_3;
+. *   violencia de genero with D_1 and with D_3. D_3 also carries the switch from face-to-face to
+. *   telephone interviews in April 2020 (common to every community).
+. *   Statistic: Spearman rho over the communities usable for the term; two-sided permutation p
+. *   from 10,000 random permutations of D across communities (seed 20261205),
+. *   p = (1 + #{|rho*| >= |rho|}) / 10,001. The slope of D on g by WLS (weights 1/Var(D)),
+. *   robust SE, is reported and not used in the reading.
+. *   Reliability of D across communities: 1 - mean of Var(D_r) / variance of D_r across r.
+. *   Rule B (main pair), in this order: "link" (more growth in feminismo searches, larger
+. *   widening: D more negative) if rho < 0 with p < 0.05; "opposite" if rho > 0 with p < 0.05;
+. *   "uninformative" if reliability < 0.2 (most of the spread in D is sampling noise);
+. *   otherwise "no link detected".
+. *   Vox is not used in Part B: before 2018 searches for "vox" are mostly not about the party
+. *   (founded Dec 2013; also a common word and a brand name), so its pre-window mean is no
+. *   baseline for interest in the party.
+. * Part C, figure: by half-year, the young gap (19-30, all communities pooled) and, for each
+. *   analysed term, the mean over its usable communities of the index scaled to each series'
+. *   own highest month (= 100).
+. *
+. * Output: $SD/gt_series.dta, $SD/gt_regional.dta, $SO/gt_quality.csv, $SO/gt_timing.csv,
+. *         $SO/gt_regional.csv, $SO/gt_tests.csv, $SO/gt_halfyear.csv, $SO/gt_decision.csv,
+. *         $FIG/fig_gt_timing.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "33_gtrends runs in the long run only; skipped"
+.     exit
+. }
+
+. local GT     "$RAW/gtrends"
+
+. local MINUS  12            // communities with a usable series needed to analyse a term
+
+. local ZMAX   0.10          // largest share of zero months in 2015-2024
+
+. local TMIN   20            // smallest highest month in 2015-2024
+
+. local REPS   10000
+
+. local SEED   20261205
+
+. local RELMIN 0.2
+
+. * Step 33b: when the global GT_MINUS is 11, this same code runs with 11 communities instead
+. * of 12 and writes every output with the suffix _c11.
+. local SFX ""
+
+. if "$GT_MINUS" != "" {
+.     assert "$GT_MINUS" == "11"
+.     local MINUS 11
+.     local SFX "_c11"
+.     display as result "Step 33b: a term is analysed with at least 11 usable communities"
+Step 33b: a term is analysed with at least 11 usable communities
+. }
+
+. local NM = tm(2026m11) - tm(2010m1) + 1
+
+. local L_fem "feminismo"
+
+. local L_vox "Vox"
+
+. local L_vdg "violencia de género"
+
+. local L_den "denuncias falsas"
+
+. 
+. *------------------------------------------------------------------ 0. permutation test (Mata)
+. capture mata: mata drop gt_perm()
+
+. mata:
+------------------------------------------------- mata (type end to exit) --------------------------------------------
+: // Spearman rho from the ranks in xv and yv (rows with tv != 0) and its two-sided permutation
+: // p: the ranks in yv are shuffled across rows reps times; p = (1 + #{|rho*| >= |rho|}) /
+: // (1 + reps). Returns (rho, p, n). Uses Stata's random-number generator (set seed first).
+: real rowvector gt_perm(string scalar xv, string scalar yv, string scalar tv, real scalar reps)
+> {
+>     idx = selectindex(st_data(., tv) :!= 0)
+>     x = st_data(idx, xv)
+>     y = st_data(idx, yv)
+>     n = rows(x)
+>     x = x :- mean(x)
+>     y = y :- mean(y)
+>     den = sqrt(cross(x, x) * cross(y, y))
+>     r0 = cross(x, y) / den
+>     c = 0
+>     for (i = 1; i <= reps; i++) {
+>         yp = jumble(y)
+>         c = c + (abs(cross(x, yp) / den) >= abs(r0) - 1e-12)
+>     }
+>     return((r0, (1 + c) / (1 + reps), n))
+> }
+
+: end
+----------------------------------------------------------------------------------------------------------------------
+
+. 
+. *------------------------------------------------------------------ 1. communities
+. * province -> community (INE code cc) as in step 32, checked against the INE province codes
+. import delimited using "$RAW/phone_bans/phone_bans.csv", varnames(1) encoding("utf-8") stringcols(_all) clear
+(13 vars, 17 obs)
+
+. destring ccaa_ine, replace
+ccaa_ine: all characters numeric; replaced as byte
+
+. rename ccaa_ine cc
+
+. keep region cc
+
+. assert _N == 17
+
+. isid cc
+
+. isid region
+
+. tempfile regs
+
+. save `regs'
+file <tempdir>\ST_36b4_fh6k_000001.tmp saved as .dta format
+
+. use "$SD/province.dta", clear
+
+. keep prov region
+
+. merge m:1 region using `regs', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                50  
+    -----------------------------------------
+
+. gen byte cc_chk = .
+(50 missing values generated)
+
+. replace cc_chk = 1  if inlist(prov, 4, 11, 14, 18, 21, 23, 29, 41)
+(8 real changes made)
+
+. replace cc_chk = 2  if inlist(prov, 22, 44, 50)
+(3 real changes made)
+
+. replace cc_chk = 3  if prov == 33
+(1 real change made)
+
+. replace cc_chk = 4  if prov == 7
+(1 real change made)
+
+. replace cc_chk = 5  if inlist(prov, 35, 38)
+(2 real changes made)
+
+. replace cc_chk = 6  if prov == 39
+(1 real change made)
+
+. replace cc_chk = 7  if inlist(prov, 5, 9, 24, 34, 37, 40, 42, 47, 49)
+(9 real changes made)
+
+. replace cc_chk = 8  if inlist(prov, 2, 13, 16, 19, 45)
+(5 real changes made)
+
+. replace cc_chk = 9  if inlist(prov, 8, 17, 25, 43)
+(4 real changes made)
+
+. replace cc_chk = 10 if inlist(prov, 3, 12, 46)
+(3 real changes made)
+
+. replace cc_chk = 11 if inlist(prov, 6, 10)
+(2 real changes made)
+
+. replace cc_chk = 12 if inlist(prov, 15, 27, 32, 36)
+(4 real changes made)
+
+. replace cc_chk = 13 if prov == 28
+(1 real change made)
+
+. replace cc_chk = 14 if prov == 30
+(1 real change made)
+
+. replace cc_chk = 15 if prov == 31
+(1 real change made)
+
+. replace cc_chk = 16 if inlist(prov, 1, 20, 48)
+(3 real changes made)
+
+. replace cc_chk = 17 if prov == 26
+(1 real change made)
+
+. assert _N == 50 & cc == cc_chk
+
+. keep prov cc
+
+. tempfile pcc
+
+. save `pcc'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. 
+. * Google Trends region codes (ISO 3166-2:ES) -> INE community code
+. clear
+
+. input str2 rgc byte cc
+
+           rgc        cc
+  1. "AN" 1
+  2. "AR" 2
+  3. "AS" 3
+  4. "IB" 4
+  5. "CN" 5
+  6. "CB" 6
+  7. "CL" 7
+  8. "CM" 8
+  9. "CT" 9
+ 10. "VC" 10
+ 11. "EX" 11
+ 12. "GA" 12
+ 13. "MD" 13
+ 14. "MC" 14
+ 15. "NC" 15
+ 16. "PV" 16
+ 17. "RI" 17
+ 18. end
+
+. merge 1:1 cc using `regs', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                17  
+    -----------------------------------------
+
+. tempfile gcode
+
+. save `gcode'
+file <tempdir>\ST_36b4_fh6k_000003.tmp saved as .dta format
+
+. 
+. *------------------------------------------------------------------ 2. Google Trends files
+. local files : dir "`GT'" files "*.csv", respectcase
+
+. local files : list sort files
+
+. clear
+
+. tempfile gt
+
+. save `gt', emptyok
+(dataset contains 0 observations)
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. local k 0
+
+. foreach f of local files {
+  2.     if !ustrregexm("`f'", "^time_series_ES-([A-Za-z]{2})_") {
+  3.         display as text "`f': not a regional export (time_series_ES-XX_...), skipped"
+  4.         continue
+  5.     }
+  6.     local rg = ustrupper(ustrregexs(1))
+  7.     import delimited using "`GT'/`f'", varnames(nonames) stringcols(_all) encoding("utf-8") clear
+  8.     if _N < 2 {
+  9.         * header only: an export that came out empty (Madrid, Vox-only query)
+.         display as text "`f': no data rows, skipped"
+ 10.         continue
+ 11.     }
+ 12.     if !ustrregexm(ustrtrim(v1[1]), "Time$") {
+ 13.         display as error "`f': the first column is not Time (unexpected export format)"
+ 14.         exit 459
+ 15.     }
+ 16.     ds v1, not
+ 17.     foreach v in `r(varlist)' {
+ 18.         local t = ustrlower(ustrtrim(`v'[1]))
+ 19.         local key
+ 20.         if "`t'" == "feminismo"        local key fem
+ 21.         if "`t'" == "vox"              local key vox
+ 22.         if "`t'" == "denuncias falsas" local key den
+ 23.         if ustrregexm("`t'", "^violencia de g.nero$") local key vdg
+ 24.         if "`key'" == "" {
+ 25.             display as text "`f': term `t' not used"
+ 26.             drop `v'
+ 27.         }
+ 28.         else {
+ 29.             rename `v' x_`key'
+ 30.         }
+ 31.     }
+ 32.     capture ds x_*
+ 33.     if _rc {
+ 34.         display as text "`f': no term used, skipped"
+ 35.         continue
+ 36.     }
+ 37.     local ++k
+ 38.     drop in 1
+ 39.     rename v1 time
+ 40.     drop if ustrtrim(time) == ""
+ 41.     gen int tm = mofd(date(time, "YMD"))
+ 42.     replace tm = monthly(substr(time, 1, 7), "YM") if missing(tm)
+ 43.     assert !missing(tm)
+ 44.     drop time
+ 45.     isid tm
+ 46.     reshape long x_, i(tm) j(term) string
+ 47.     gen double v = cond(ustrtrim(x_) == "<1", 0.5, real(ustrtrim(x_)))
+ 48.     assert !missing(v) & v >= 0
+ 49.     drop x_
+ 50.     gen str2 rgc = "`rg'"
+ 51.     gen int file = `k'
+ 52.     gen fname = "`f'"
+ 53.     append using `gt'
+ 54.     save `gt', replace
+ 55. }
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 1 obs)
+time_series_ES-MD_20100101-0000_20261205-1344.csv: no data rows, skipped
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 206 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   410         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(5 vars, 206 obs)
+v2  v3  v4  v5
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = den fem vdg vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   820         
+Number of variables                   5   ->   3           
+j variable (4 values)                     ->   term
+xij variables:
+                  x_den x_fem ... x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(2 vars, 206 obs)
+v2
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = vox)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              205   ->   205         
+Number of variables                   2   ->   3           
+j variable (1 values)                     ->   term
+xij variables:
+                                  x_vox   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+(3 vars, 205 obs)
+v2  v3
+(1 observation deleted)
+(0 observations deleted)
+(0 real changes made)
+(j = fem vdg)
+
+Data                               Wide   ->   Long
+-----------------------------------------------------------------------------
+Number of observations              204   ->   408         
+Number of variables                   3   ->   3           
+j variable (2 values)                     ->   term
+xij variables:
+                            x_fem x_vdg   ->   x_
+-----------------------------------------------------------------------------
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. if `k' == 0 {
+.     display as error "no Google Trends file in `GT'"
+.     exit 601
+. }
+
+. 
+. *------------------------------------------------------------------ 3. one series per region and term; usable series
+. use `gt', clear
+
+. display as text "regional files read: `k'"
+regional files read: 57
+
+. drop if inlist(rgc, "CE", "ML")
+(2,866 observations deleted)
+
+. merge m:1 rgc using `gcode'
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            24,379  (_merge==3)
+    -----------------------------------------
+
+. assert _merge != 1
+
+. quietly count if _merge == 2
+
+. if r(N) {
+.     display as text "communities without a file:"
+.     list region if _merge == 2, noobs
+. }
+
+. keep if _merge == 3
+(0 observations deleted)
+
+. drop _merge
+
+. keep if inrange(tm, tm(2010m1), tm(2026m11))
+(222 observations deleted)
+
+. bysort rgc term file: egen double fmax = max(v)
+
+. preserve
+
+. keep rgc term file fname fmax
+
+. duplicates drop
+
+Duplicates in terms of all variables
+
+(24,038 observations deleted)
+
+. bysort rgc term (fmax file): gen byte best = _n == _N
+
+. list rgc term fmax best fname, noobs sepby(rgc) abbreviate(10)
+
+  +------------------------------------------------------------------------------+
+  | rgc   term   fmax   best                                               fname |
+  |------------------------------------------------------------------------------|
+  |  AN    den      1      1   time_series_ES-AN_20100101-0000_20261205-0006.csv |
+  |  AN    fem      6      0   time_series_ES-AN_20100101-0000_20261205-0006.csv |
+  |  AN    fem    100      1   time_series_ES-AN_20100101-0000_20261205-1348.csv |
+  |  AN    vdg      4      0   time_series_ES-AN_20100101-0000_20261205-0006.csv |
+  |  AN    vdg     75      1   time_series_ES-AN_20100101-0000_20261205-1348.csv |
+  |  AN    vox    100      0   time_series_ES-AN_20100101-0000_20261205-0006.csv |
+  |  AN    vox    100      1   time_series_ES-AN_20100101-0000_20261205-1341.csv |
+  |------------------------------------------------------------------------------|
+  |  AR    den      1      1   time_series_ES-AR_20100101-0000_20261205-0007.csv |
+  |  AR    fem      9      0   time_series_ES-AR_20100101-0000_20261205-0007.csv |
+  |  AR    fem    100      1   time_series_ES-AR_20100101-0000_20261205-1348.csv |
+  |  AR    vdg      3      0   time_series_ES-AR_20100101-0000_20261205-0007.csv |
+  |  AR    vdg     31      1   time_series_ES-AR_20100101-0000_20261205-1348.csv |
+  |  AR    vox    100      0   time_series_ES-AR_20100101-0000_20261205-0007.csv |
+  |  AR    vox    100      1   time_series_ES-AR_20100101-0000_20261205-1341.csv |
+  |------------------------------------------------------------------------------|
+  |  AS    den      1      1   time_series_ES-AS_20100101-0000_20261205-0007.csv |
+  |  AS    fem      8      0   time_series_ES-AS_20100101-0000_20261205-0007.csv |
+  |  AS    fem    100      1   time_series_ES-AS_20100101-0000_20261205-1348.csv |
+  |  AS    vdg      3      0   time_series_ES-AS_20100101-0000_20261205-0007.csv |
+  |  AS    vdg     31      1   time_series_ES-AS_20100101-0000_20261205-1348.csv |
+  |  AS    vox    100      0   time_series_ES-AS_20100101-0000_20261205-0007.csv |
+  |  AS    vox    100      1   time_series_ES-AS_20100101-0000_20261205-1341.csv |
+  |------------------------------------------------------------------------------|
+  |  CB    den      0      1   time_series_ES-CB_20100101-0000_20261205-0009.csv |
+  |  CB    fem      8      0   time_series_ES-CB_20100101-0000_20261205-0009.csv |
+  |  CB    fem    100      1   time_series_ES-CB_20100101-0000_20261205-1347.csv |
+  |  CB    vdg      3      0   time_series_ES-CB_20100101-0000_20261205-0009.csv |
+  |  CB    vdg     38      1   time_series_ES-CB_20100101-0000_20261205-1347.csv |
+  |  CB    vox    100      0   time_series_ES-CB_20100101-0000_20261205-0009.csv |
+  |  CB    vox    100      1   time_series_ES-CB_20100101-0000_20261205-1343.csv |
+  |------------------------------------------------------------------------------|
+  |  CL    den      1      1   time_series_ES-CL_20100101-0000_20261205-0009.csv |
+  |  CL    fem      7      0   time_series_ES-CL_20100101-0000_20261205-0009.csv |
+  |  CL    fem    100      1   time_series_ES-CL_20100101-0000_20261205-1347.csv |
+  |  CL    vdg      2      0   time_series_ES-CL_20100101-0000_20261205-0009.csv |
+  |  CL    vdg     35      1   time_series_ES-CL_20100101-0000_20261205-1347.csv |
+  |  CL    vox    100      0   time_series_ES-CL_20100101-0000_20261205-0009.csv |
+  |  CL    vox    100      1   time_series_ES-CL_20100101-0000_20261205-1343.csv |
+  |------------------------------------------------------------------------------|
+  |  CM    den      1      1   time_series_ES-CM_20100101-0000_20261205-0009.csv |
+  |  CM    fem      6      0   time_series_ES-CM_20100101-0000_20261205-0009.csv |
+  |  CM    fem    100      1   time_series_ES-CM_20100101-0000_20261205-1347.csv |
+  |  CM    vdg      3      0   time_series_ES-CM_20100101-0000_20261205-0009.csv |
+  |  CM    vdg     57      1   time_series_ES-CM_20100101-0000_20261205-1347.csv |
+  |  CM    vox    100      0   time_series_ES-CM_20100101-0000_20261205-0009.csv |
+  |  CM    vox    100      1   time_series_ES-CM_20100101-0000_20261205-1343.csv |
+  |------------------------------------------------------------------------------|
+  |  CN    den      1      1   time_series_ES-CN_20100101-0000_20261205-0008.csv |
+  |  CN    fem      9      0   time_series_ES-CN_20100101-0000_20261205-0008.csv |
+  |  CN    fem    100      1   time_series_ES-CN_20100101-0000_20261205-1347.csv |
+  |  CN    vdg      7      0   time_series_ES-CN_20100101-0000_20261205-0008.csv |
+  |  CN    vdg     85      1   time_series_ES-CN_20100101-0000_20261205-1347.csv |
+  |  CN    vox    100      0   time_series_ES-CN_20100101-0000_20261205-0008.csv |
+  |  CN    vox    100      1   time_series_ES-CN_20100101-0000_20261205-1342.csv |
+  |------------------------------------------------------------------------------|
+  |  CT    den      1      1   time_series_ES-CT_20100101-0000_20261205-0009.csv |
+  |  CT    fem     11      0   time_series_ES-CT_20100101-0000_20261205-0009.csv |
+  |  CT    fem    100      1   time_series_ES-CT_20100101-0100_20261205-1345.csv |
+  |  CT    vdg      2      0   time_series_ES-CT_20100101-0000_20261205-0009.csv |
+  |  CT    vdg     16      1   time_series_ES-CT_20100101-0100_20261205-1345.csv |
+  |  CT    vox     87      0   time_series_ES-CT_20100101-0000_20261205-0009.csv |
+  |  CT    vox     91      1   time_series_ES-CT_20100101-0000_20261205-1343.csv |
+  |------------------------------------------------------------------------------|
+  |  EX    den      1      1   time_series_ES-EX_20100101-0000_20261205-0010.csv |
+  |  EX    fem     10      0   time_series_ES-EX_20100101-0000_20261205-0010.csv |
+  |  EX    fem    100      1   time_series_ES-EX_20100101-0100_20261205-1345.csv |
+  |  EX    vdg      7      0   time_series_ES-EX_20100101-0000_20261205-0010.csv |
+  |  EX    vdg     81      1   time_series_ES-EX_20100101-0100_20261205-1345.csv |
+  |  EX    vox    100      0   time_series_ES-EX_20100101-0000_20261205-0010.csv |
+  |  EX    vox    100      1   time_series_ES-EX_20100101-0000_20261205-1344.csv |
+  |------------------------------------------------------------------------------|
+  |  GA    den      1      1   time_series_ES-GA_20100101-0000_20261205-0010.csv |
+  |  GA    fem     13      0   time_series_ES-GA_20100101-0000_20261205-0010.csv |
+  |  GA    fem    100      1   time_series_ES-GA_20100101-0100_20261205-1345.csv |
+  |  GA    vdg      5      0   time_series_ES-GA_20100101-0000_20261205-0010.csv |
+  |  GA    vdg     42      1   time_series_ES-GA_20100101-0100_20261205-1345.csv |
+  |  GA    vox    100      0   time_series_ES-GA_20100101-0000_20261205-0010.csv |
+  |  GA    vox    100      1   time_series_ES-GA_20100101-0000_20261205-1344.csv |
+  |------------------------------------------------------------------------------|
+  |  IB    den      0      1   time_series_ES-IB_20100101-0000_20261205-0007.csv |
+  |  IB    fem     11      0   time_series_ES-IB_20100101-0000_20261205-0007.csv |
+  |  IB    fem    100      1   time_series_ES-IB_20100101-0000_20261205-1348.csv |
+  |  IB    vdg      3      0   time_series_ES-IB_20100101-0000_20261205-0007.csv |
+  |  IB    vdg     27      1   time_series_ES-IB_20100101-0000_20261205-1348.csv |
+  |  IB    vox    100      0   time_series_ES-IB_20100101-0000_20261205-0007.csv |
+  |  IB    vox    100      1   time_series_ES-IB_20100101-0000_20261205-1342.csv |
+  |------------------------------------------------------------------------------|
+  |  MC    den      1      1   time_series_ES-MC_20100101-0000_20261205-0011.csv |
+  |  MC    fem      7      0   time_series_ES-MC_20100101-0000_20261205-0011.csv |
+  |  MC    fem    100      1   time_series_ES-MC_20100101-0100_20261205-1340.csv |
+  |  MC    vdg      3      0   time_series_ES-MC_20100101-0000_20261205-0011.csv |
+  |  MC    vdg     37      1   time_series_ES-MC_20100101-0100_20261205-1340.csv |
+  |  MC    vox    100      0   time_series_ES-MC_20100101-0000_20261205-0011.csv |
+  |  MC    vox    100      1   time_series_ES-MC_20100101-0000_20261205-1340.csv |
+  |------------------------------------------------------------------------------|
+  |  MD    den      1      1   time_series_ES-MD_20100101-0000_20261205-0004.csv |
+  |  MD    fem      9      0   time_series_ES-MD_20100101-0000_20261205-0004.csv |
+  |  MD    fem    100      1   time_series_ES-MD_20100101-0100_20261205-1345.csv |
+  |  MD    vdg      2      0   time_series_ES-MD_20100101-0000_20261205-0004.csv |
+  |  MD    vdg     24      1   time_series_ES-MD_20100101-0100_20261205-1345.csv |
+  |  MD    vox    100      0   time_series_ES-MD_20100101-0000_20261205-0004.csv |
+  |  MD    vox    100      1   time_series_ES-MD_20100101-0000_20261205-1355.csv |
+  |------------------------------------------------------------------------------|
+  |  NC    den      2      1   time_series_ES-NC_20100101-0000_20261205-0011.csv |
+  |  NC    fem     11      0   time_series_ES-NC_20100101-0000_20261205-0011.csv |
+  |  NC    fem    100      1   time_series_ES-NC_20100101-0100_20261205-1340.csv |
+  |  NC    vdg      5      0   time_series_ES-NC_20100101-0000_20261205-0011.csv |
+  |  NC    vdg     38      1   time_series_ES-NC_20100101-0100_20261205-1340.csv |
+  |  NC    vox    100      0   time_series_ES-NC_20100101-0000_20261205-0011.csv |
+  |  NC    vox    100      1   time_series_ES-NC_20100101-0000_20261205-1340.csv |
+  |------------------------------------------------------------------------------|
+  |  PV    den      1      1   time_series_ES-PV_20100101-0000_20261205-0008.csv |
+  |  PV    fem     15      0   time_series_ES-PV_20100101-0000_20261205-0008.csv |
+  |  PV    fem    100      1   time_series_ES-PV_20100101-0000_20261205-1348.csv |
+  |  PV    vdg      3      0   time_series_ES-PV_20100101-0000_20261205-0008.csv |
+  |  PV    vdg     23      1   time_series_ES-PV_20100101-0000_20261205-1348.csv |
+  |  PV    vox    100      0   time_series_ES-PV_20100101-0000_20261205-0008.csv |
+  |  PV    vox    100      1   time_series_ES-PV_20100101-0000_20261205-1342.csv |
+  |------------------------------------------------------------------------------|
+  |  RI    den      0      1   time_series_ES-RI_20100101-0000_20261205-0010.csv |
+  |  RI    fem      9      0   time_series_ES-RI_20100101-0000_20261205-0010.csv |
+  |  RI    fem    100      1   time_series_ES-RI_20100101-0100_20261205-1340.csv |
+  |  RI    vdg      3      0   time_series_ES-RI_20100101-0000_20261205-0010.csv |
+  |  RI    vdg     53      1   time_series_ES-RI_20100101-0100_20261205-1340.csv |
+  |  RI    vox    100      0   time_series_ES-RI_20100101-0000_20261205-0010.csv |
+  |  RI    vox    100      1   time_series_ES-RI_20100101-0000_20261205-1340.csv |
+  |------------------------------------------------------------------------------|
+  |  VC    den      1      1   time_series_ES-VC_20100101-0000_20261205-0011.csv |
+  |  VC    fem      7      0   time_series_ES-VC_20100101-0000_20261205-0011.csv |
+  |  VC    fem    100      1   time_series_ES-VC_20100101-0100_20261205-1339.csv |
+  |  VC    vdg      3      0   time_series_ES-VC_20100101-0000_20261205-0011.csv |
+  |  VC    vdg     37      1   time_series_ES-VC_20100101-0100_20261205-1339.csv |
+  |  VC    vox    100      0   time_series_ES-VC_20100101-0000_20261205-0011.csv |
+  |  VC    vox    100      1   time_series_ES-VC_20100101-0000_20261205-1339.csv |
+  +------------------------------------------------------------------------------+
+
+. keep if best
+(51 observations deleted)
+
+. keep rgc term file
+
+. tempfile bestf
+
+. save `bestf'
+file <tempdir>\ST_36b4_fh6k_000006.tmp saved as .dta format
+
+. restore
+
+. merge m:1 rgc term file using `bestf', keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            13,804  
+    -----------------------------------------
+
+. isid rgc term tm
+
+. bysort rgc term: gen int nm = _N
+
+. quietly count if nm != `NM'
+
+. if r(N) {
+.     display as error "a series does not cover Jan 2010 - Nov 2026 (export 2010-01 to 2026-12)"
+.     exit 459
+. }
+
+. drop nm
+
+. gen byte in1524 = inrange(tm, tm(2015m1), tm(2024m12))
+
+. bysort rgc term: egen double zsh  = mean(cond(in1524, v == 0, .))
+
+. bysort rgc term: egen double vtop = max(cond(in1524, v, .))
+
+. bysort rgc term: egen double pre0 = mean(cond(inrange(tm, tm(2016m1), tm(2018m2)), v, .))
+
+. gen byte usable = zsh <= `ZMAX' + 1e-9 & vtop >= `TMIN'
+
+. bysort term: egen int nus = total(usable * (tm == tm(2015m1)))
+
+. gen byte analysed = nus >= `MINUS'
+
+. drop in1524
+
+. format tm %tm
+
+. label variable v        "Google Trends index (from the file with the term's highest maximum)"
+
+. label variable fmax     "Highest month of the term in its file, Jan 2010 - Nov 2026"
+
+. label variable zsh      "Share of zero months, Jan 2015 - Dec 2024"
+
+. label variable vtop     "Highest month, Jan 2015 - Dec 2024"
+
+. label variable pre0     "Mean index, Jan 2016 - Feb 2018"
+
+. label variable usable   "Usable: zero share <= 0.10 and highest month >= 20"
+
+. label variable nus      "Communities with a usable series for the term"
+
+. label variable analysed "Term analysed: at least `MINUS' usable communities"
+
+. sort term cc tm
+
+. save "$SD/gt_series`SFX'.dta", replace
+file <package>/data/derived/b2000/gt_series_c11.dta saved
+
+. 
+. preserve
+
+. keep if tm == tm(2015m1)
+(13,736 observations deleted)
+
+. keep term cc rgc region usable zsh vtop fmax pre0 nus analysed fname
+
+. order term cc rgc region usable zsh vtop fmax pre0 nus analysed fname
+
+. sort term cc
+
+. export delimited using "$SO/gt_quality`SFX'.csv", replace
+file <package>/results/b2000/output/gt_quality_c11.csv saved
+
+. list term rgc usable zsh vtop pre0, noobs sepby(term) abbreviate(8)
+
+  +----------------------------------------------------+
+  | term   rgc   usable         zsh   vtop        pre0 |
+  |----------------------------------------------------|
+  |  den    AN        0   .98333333      1           0 |
+  |  den    AR        0   .99166667      1           0 |
+  |  den    AS        0   .99166667      1           0 |
+  |  den    IB        0           1      0           0 |
+  |  den    CN        0   .96666667      1   .03846154 |
+  |  den    CB        0           1      0           0 |
+  |  den    CL        0   .98333333      1           0 |
+  |  den    CM        0   .99166667      1           0 |
+  |  den    CT        0   .99166667      1           0 |
+  |  den    VC        0   .98333333      1           0 |
+  |  den    EX        0   .99166667      1           0 |
+  |  den    GA        0        .975      1           0 |
+  |  den    MD        0   .98333333      1           0 |
+  |  den    MC        0   .98333333      1           0 |
+  |  den    NC        0   .99166667      2           0 |
+  |  den    PV        0   .98333333      1           0 |
+  |  den    RI        0           1      0           0 |
+  |----------------------------------------------------|
+  |  fem    AN        1           0    100   17.961538 |
+  |  fem    AR        1        .075    100   15.423077 |
+  |  fem    AS        0         .15    100   12.692308 |
+  |  fem    IB        0   .21666667    100   8.4230769 |
+  |  fem    CN        1   .01666667    100   20.230769 |
+  |  fem    CB        0   .50833333    100   8.0384615 |
+  |  fem    CL        1   .00833333    100          14 |
+  |  fem    CM        1   .08333333    100   14.730769 |
+  |  fem    CT        1           0    100   14.615385 |
+  |  fem    VC        1           0    100   17.461538 |
+  |  fem    EX        0         .25    100   11.153846 |
+  |  fem    GA        1           0    100   17.230769 |
+  |  fem    MD        1           0    100   15.615385 |
+  |  fem    MC        1   .09166667    100   15.769231 |
+  |  fem    NC        0        .275    100   13.923077 |
+  |  fem    PV        1           0    100   16.692308 |
+  |  fem    RI        0   .86666667    100   1.3461538 |
+  |----------------------------------------------------|
+  |  vdg    AN        1           0     70   9.9615385 |
+  |  vdg    AR        0   .31666667     31   2.3076923 |
+  |  vdg    AS        0   .36666667     31   1.6923077 |
+  |  vdg    IB        0   .55833333     27   2.2307692 |
+  |  vdg    CN        1         .05     85   12.769231 |
+  |  vdg    CB        0        .675     38   1.9230769 |
+  |  vdg    CL        1   .04166667     35   7.4615385 |
+  |  vdg    CM        0   .13333333     57   7.0769231 |
+  |  vdg    CT        0   .01666667     16   3.1538462 |
+  |  vdg    VC        1           0     37   8.2692308 |
+  |  vdg    EX        0         .25     81   7.9615385 |
+  |  vdg    GA        1   .04166667     42   6.3461538 |
+  |  vdg    MD        1           0     23           6 |
+  |  vdg    MC        0        .275     37   4.9230769 |
+  |  vdg    NC        0   .70833333     35   .61538462 |
+  |  vdg    PV        0   .13333333     20         4.5 |
+  |  vdg    RI        0          .9     50           0 |
+  |----------------------------------------------------|
+  |  vox    AN        1           0    100   1.8846154 |
+  |  vox    AR        1           0    100           3 |
+  |  vox    AS        1           0    100   2.4615385 |
+  |  vox    IB        1           0    100         4.5 |
+  |  vox    CN        1           0    100   3.0384615 |
+  |  vox    CB        1   .00833333    100   3.1538462 |
+  |  vox    CL        1           0    100   2.1153846 |
+  |  vox    CM        1           0    100           2 |
+  |  vox    CT        1           0     91   3.2692308 |
+  |  vox    VC        1           0    100   2.2692308 |
+  |  vox    EX        1   .00833333    100   2.2692308 |
+  |  vox    GA        1           0    100         3.5 |
+  |  vox    MD        1           0    100   2.6923077 |
+  |  vox    MC        1           0    100   2.6538462 |
+  |  vox    NC        1         .05    100   2.7307692 |
+  |  vox    PV        1           0    100   3.8461538 |
+  |  vox    RI        0         .15    100           2 |
+  +----------------------------------------------------+
+
+. foreach t in fem vox vdg den {
+  2.     quietly count if term == "`t'" & usable
+  3.     local u_`t' = r(N)
+  4.     local an_`t' = `u_`t'' >= `MINUS'
+  5.     display as text "`L_`t'': usable in `u_`t'' communities; analysed: " cond(`an_`t'', "yes", "no")
+  6. }
+feminismo: usable in 11 communities; analysed: yes
+Vox: usable in 16 communities; analysed: yes
+violencia de género: usable in 6 communities; analysed: no
+denuncias falsas: usable in 0 communities; analysed: no
+
+. restore
+
+. 
+. *------------------------------------------------------------------ 4. Part A: timing
+. foreach t in fem vox vdg den {
+  2.     local n_`t' 0
+  3.     local s_`t' .
+  4.     local m_`t' .
+  5.     local mt_`t' "none"
+  6.     local a_`t' .
+  7. }
+
+. local n_ord 0
+
+. local md_ord .
+
+. local sf_ord .
+
+. local sv_ord .
+
+. local ord .
+
+. use "$SD/gt_series`SFX'.dta", clear
+
+. keep if usable & analysed
+(8,323 observations deleted)
+
+. local anyA = _N > 0
+
+. if `anyA' {
+.     egen long sid = group(cc term)
+.     tsset sid tm
+
+Panel variable: sid (strongly balanced)
+ Time variable: tm, 2010m1 to 2026m11
+         Delta: 1 month
+.     gen double ma = (0.5 * L6.v + L5.v + L4.v + L3.v + L2.v + L1.v + v + F1.v + F2.v + F3.v + F4.v + F5.v + 0.5 * F6
+> .v) / 12
+(324 missing values generated)
+.     bysort sid: egen double pre  = mean(cond(inrange(tm, tm(2015m1), tm(2017m12)), v, .))
+.     bysort sid: egen double top  = max(cond(inrange(tm, tm(2015m1), tm(2024m12)), ma, .))
+.     gen double thr = pre + 0.5 * (top - pre)
+.     bysort sid: egen int half = min(cond(tm >= tm(2015m1) & !missing(ma) & ma >= thr, tm, .))
+.     bysort sid: egen double rtop = max(cond(inrange(tm, tm(2015m1), tm(2024m12)), v, .))
+.     bysort sid: egen int peak = min(cond(inrange(tm, tm(2015m1), tm(2024m12)) & v == rtop, tm, .))
+.     by sid: keep if _n == 1
+(5,454 observations deleted)
+.     quietly count if missing(half)
+.     if r(N) display as text "series whose MA never reaches the half-rise level: " r(N)
+.     gen byte in_w = inrange(half, tm(2018m7), tm(2019m6))
+.     format half peak %tm
+.     gen str8 half_m = string(half, "%tm")
+.     gen str8 peak_m = string(peak, "%tm")
+.     keep term cc rgc region half_m peak_m in_w pre top thr half peak
+.     order term cc rgc region half_m peak_m in_w pre top thr half peak
+.     sort term half cc
+.     export delimited using "$SO/gt_timing`SFX'.csv", replace
+file <package>/results/b2000/output/gt_timing_c11.csv saved
+.     list term rgc half_m peak_m in_w pre top, noobs sepby(term) abbreviate(8)
+
+  +---------------------------------------------------------------+
+  | term   rgc    half_m    peak_m   in_w         pre         top |
+  |---------------------------------------------------------------|
+  |  fem    AN    2017m9    2019m3      0          15   31.583333 |
+  |  fem    AR    2017m9    2019m3      0   11.166667       29.25 |
+  |  fem    MD    2017m9    2019m3      0   12.222222      28.625 |
+  |  fem    CN   2017m10    2019m3      0   17.611111   35.291667 |
+  |  fem    CM   2017m10    2019m3      0   11.027778      29.125 |
+  |  fem    CT   2017m10    2019m3      0   11.972222   29.958333 |
+  |  fem    VC   2017m10    2019m3      0   13.972222       31.75 |
+  |  fem    GA   2017m10    2019m3      0        14.5      28.625 |
+  |  fem    MC   2017m10    2019m3      0   12.333333   29.958333 |
+  |  fem    PV   2017m10    2019m3      0   14.277778      28.125 |
+  |  fem    CL   2017m12    2019m3      0   11.888889       27.75 |
+  |---------------------------------------------------------------|
+  |  vox    AN    2018m9   2018m12      1   2.3333333   32.583333 |
+  |  vox    AR    2018m9    2019m4      1   3.6111111   42.083333 |
+  |  vox    IB    2018m9   2018m12      1   5.1666667   41.458333 |
+  |  vox    CT    2018m9    2019m4      1   3.8055556   39.458333 |
+  |  vox    EX    2018m9    2019m4      1   2.8611111   40.166667 |
+  |  vox    NC    2018m9    2019m4      1   3.5555556   40.166667 |
+  |  vox    AS   2018m10    2019m4      1   3.1388889       36.25 |
+  |  vox    CN   2018m10    2019m4      1   3.6944444   35.291667 |
+  |  vox    CB   2018m10    2019m4      1   3.8055556      39.875 |
+  |  vox    CL   2018m10    2019m4      1   2.8055556   34.416667 |
+  |  vox    CM   2018m10    2019m4      1   2.6111111   35.958333 |
+  |  vox    VC   2018m10    2019m4      1   2.8055556   35.708333 |
+  |  vox    GA   2018m10    2019m4      1   4.0555556   38.666667 |
+  |  vox    MD   2018m10    2019m4      1   3.2222222      38.625 |
+  |  vox    MC   2018m10    2019m4      1        3.25      39.375 |
+  |  vox    PV   2018m10    2019m4      1   4.5277778        39.5 |
+  +---------------------------------------------------------------+
+.     gen long r_ = _n
+.     foreach t in fem vox vdg den {
+  2.         quietly count if term == "`t'"
+  3.         if r(N) == 0 continue
+  4.         local n_`t' = r(N)
+  5.         quietly count if term == "`t'" & in_w
+  6.         local s_`t' = r(N) / `n_`t''
+  7.         quietly summarize r_ if term == "`t'", meanonly
+  8.         local m_`t' = half[r(min) + ceil(`n_`t'' / 2) - 1]
+  9.         local mt_`t' = string(`m_`t'', "%tm")
+ 10.         local a_`t' = `s_`t'' >= 2 / 3 - 1e-9
+ 11.         display as result "`L_`t'': half-rise in Jul 2018 - Jun 2019 in " %4.2f `s_`t'' ///
+>             " of `n_`t'' communities; median month `mt_`t''; rose around the end of 2018: " cond(`a_`t'', "yes", "no
+> ")
+ 12.     }
+feminismo: half-rise in Jul 2018 - Jun 2019 in 0.00 of 11 communities; median month 2017m10; rose around the end of 20
+> 18: no
+Vox: half-rise in Jul 2018 - Jun 2019 in 1.00 of 16 communities; median month 2018m10; rose around the end of 2018: ye
+> s
+.     drop r_
+.     * order of feminismo and Vox
+.     if `n_fem' > 0 & `n_vox' > 0 {
+.         keep if inlist(term, "fem", "vox")
+(0 observations deleted)
+.         keep cc term half
+.         reshape wide half, i(cc) j(term) string
+(j = fem vox)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               27   ->   16          
+Number of variables                   3   ->   3           
+j variable (2 values)              term   ->   (dropped)
+xij variables:
+                                   half   ->   halffem halfvox
+-----------------------------------------------------------------------------
+.         keep if !missing(halffem, halfvox)
+(5 observations deleted)
+.         local n_ord = _N
+.         if `n_ord' >= `MINUS' {
+.             gen int d = halffem - halfvox
+.             sort d cc
+.             local md_ord = d[ceil(_N / 2)]
+.             quietly count if d < 0
+.             local sf_ord = r(N) / _N
+.             quietly count if d > 0
+.             local sv_ord = r(N) / _N
+.             local ord 0
+.             if `md_ord' < 0 & `sf_ord' >= 2 / 3 - 1e-9 local ord 1
+.             if `md_ord' > 0 & `sv_ord' >= 2 / 3 - 1e-9 local ord -1
+.             list cc halffem halfvox d, noobs sep(0)
+
+  +------------------------------+
+  | cc   halffem   halfvox     d |
+  |------------------------------|
+  | 13    2017m9   2018m10   -13 |
+  |  1    2017m9    2018m9   -12 |
+  |  2    2017m9    2018m9   -12 |
+  |  5   2017m10   2018m10   -12 |
+  |  8   2017m10   2018m10   -12 |
+  | 10   2017m10   2018m10   -12 |
+  | 12   2017m10   2018m10   -12 |
+  | 14   2017m10   2018m10   -12 |
+  | 16   2017m10   2018m10   -12 |
+  |  9   2017m10    2018m9   -11 |
+  |  7   2017m12   2018m10   -10 |
+  +------------------------------+
+.         }
+.     }
+. }
+
+. else {
+.     display as text "Part A: no term has at least `MINUS' usable communities"
+. }
+
+. local otxt "not assessed (feminismo and Vox both need at least `MINUS' usable communities)"
+
+. if `ord' == 1  local otxt "feminismo rose first"
+
+. if `ord' == -1 local otxt "Vox rose first"
+
+. if `ord' == 0  local otxt "no clear order"
+
+. 
+. *------------------------------------------------------------------ 5. Part B: regional link
+. * young sample of the barometers (also used for the figure)
+. use "$SD/barometers.dta", clear
+(FID4553)
+
+. keep if inrange(age, 19, 30) & !missing(ideol, female, prov)
+(688,245 observations deleted)
+
+. assert inlist(female, 0, 1)
+
+. merge m:1 prov using `pcc', assert(match using) keep(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           112,758  
+    -----------------------------------------
+
+. gen int tm = ym(year, month)
+
+. format tm %tm
+
+. keep tm year month mode cc female ideol
+
+. tempfile young
+
+. save `young'
+file <tempdir>\ST_36b4_fh6k_000008.tmp saved as .dta format
+
+. 
+. gen byte w = .
+(112,758 missing values generated)
+
+. replace w = 0 if inrange(tm, tm(2016m1), tm(2018m2))
+(6,882 real changes made)
+
+. replace w = 1 if inrange(tm, tm(2018m12), tm(2020m3))
+(3,474 real changes made)
+
+. replace w = 3 if inrange(tm, tm(2024m1), tm(2026m10))
+(14,731 real changes made)
+
+. keep if !missing(w)
+(87,671 observations deleted)
+
+. tab w mode
+
+           |  Interview mode: F2F
+           | until Mar 2020, CATI
+           |     from Apr 2020
+         w |      CATI        F2F |     Total
+-----------+----------------------+----------
+         0 |         0      6,882 |     6,882 
+         1 |         0      3,474 |     3,474 
+         3 |    14,731          0 |    14,731 
+-----------+----------------------+----------
+     Total |    14,731     10,356 |    25,087 
+
+. collapse (mean) m = ideol (sd) s = ideol (count) n = ideol, by(cc w female)
+
+. reshape wide m s n, i(cc w) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              102   ->   51          
+Number of variables                   6   ->   8           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                      m   ->   m0 m1
+                                      s   ->   s0 s1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. assert !missing(n0, n1) & n0 >= 2 & n1 >= 2
+
+. gen double gap = m1 - m0
+
+. gen double vg  = s1^2 / n1 + s0^2 / n0
+
+. rename (n0 n1) (nmen nwom)
+
+. keep cc w gap vg nmen nwom
+
+. reshape wide gap vg nmen nwom, i(cc) j(w)
+(j = 0 1 3)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               51   ->   17          
+Number of variables                   6   ->   13          
+j variable (3 values)                 w   ->   (dropped)
+xij variables:
+                                    gap   ->   gap0 gap1 gap3
+                                     vg   ->   vg0 vg1 vg3
+                                   nmen   ->   nmen0 nmen1 nmen3
+                                   nwom   ->   nwom0 nwom1 nwom3
+-----------------------------------------------------------------------------
+
+. assert _N == 17 & !missing(gap0, gap1, gap3)
+
+. gen double D1  = gap1 - gap0
+
+. gen double VD1 = vg1 + vg0
+
+. gen double D3  = gap3 - gap0
+
+. gen double VD3 = vg3 + vg0
+
+. label variable D1 "Change in the young gap (women - men), w1 minus pre"
+
+. label variable D3 "Change in the young gap (women - men), w3 minus pre"
+
+. tempfile gaps
+
+. save `gaps'
+file <tempdir>\ST_36b4_fh6k_000009.tmp saved as .dta format
+
+. 
+. * search growth by community (usable series of analysed terms)
+. use "$SD/gt_series`SFX'.dta", clear
+
+. keep if inlist(term, "fem", "vdg") & usable & analysed
+(11,571 observations deleted)
+
+. local anyB = _N > 0
+
+. if `anyB' {
+.     gen byte w = .
+(2,233 missing values generated)
+.     replace w = 0 if inrange(tm, tm(2016m1), tm(2018m2))
+(286 real changes made)
+.     replace w = 1 if inrange(tm, tm(2018m12), tm(2020m3))
+(176 real changes made)
+.     replace w = 3 if inrange(tm, tm(2024m1), tm(2026m10))
+(374 real changes made)
+.     keep if !missing(w)
+(1,397 observations deleted)
+.     collapse (mean) v, by(cc term w)
+.     reshape wide v, i(cc term) j(w)
+(j = 0 1 3)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               33   ->   11          
+Number of variables                   4   ->   5           
+j variable (3 values)                 w   ->   (dropped)
+xij variables:
+                                      v   ->   v0 v1 v3
+-----------------------------------------------------------------------------
+.     gen double g1 = ln(v1 / v0) if v0 > 0 & v1 > 0
+.     gen double g3 = ln(v3 / v0) if v0 > 0 & v3 > 0
+.     keep cc term g1 g3
+.     reshape wide g1 g3, i(cc) j(term) string
+(j = fem)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               11   ->   11          
+Number of variables                   4   ->   3           
+j variable (1 values)              term   ->   (dropped)
+xij variables:
+                                     g1   ->   g1fem
+                                     g3   ->   g3fem
+-----------------------------------------------------------------------------
+.     merge 1:1 cc using `gaps', assert(match using) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             6
+        from master                         0  
+        from using                          6  
+
+    Matched                                11  
+    -----------------------------------------
+. }
+
+. else {
+.     use `gaps', clear
+. }
+
+. merge 1:1 cc using `regs', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                17  
+    -----------------------------------------
+
+. order cc region
+
+. sort cc
+
+. save "$SD/gt_regional`SFX'.dta", replace
+file <package>/data/derived/b2000/gt_regional_c11.dta saved
+
+. export delimited using "$SO/gt_regional`SFX'.csv", replace
+file <package>/results/b2000/output/gt_regional_c11.csv saved
+
+. list, noobs abbreviate(8) sep(0)
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  1 |                   Andalucía | .54373632 | -.53406026 |  .04993677 | .00722174 |   846 |   791 | -.37116766 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .01987292 |   368 |   312 | -.81532621  | .00906094  |  1466  |  1127  | -.42110443  | .02709466  | -.86526299  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .01628268                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  2 |                      Aragón | .50035957 | -.67497676 | -.82960153 | .10777877 |    77 |    58 | -.32938576 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .17003358 |    57 |    40 | -1.0704002  | .06693747  |   231  |   160  |  .50021577  | .27781234  | -.24079871  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .17471624                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  3 |     Asturias, Principado de |         . |          . |  .60975599 | .15231079 |    41 |    35 | -.82857132 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .18552576 |    35 |    28 | -.49417353  | .09554579  |   128  |   118  | -1.4383273  | .33783655  | -1.1039295  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .24785659                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  4 |              Balears, Illes |         . |          . | -.08667755 | .08819324 |    92 |    78 | -.65343952 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .16893767 |    54 |    42 | -.89534903  | .05926919  |   215  |   172  | -.56676197  | .25713091  | -.80867147  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .14746243                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  5 |                    Canarias |  .5154726 | -.44679047 | -.02868223 | .02969039 |   202 |   194 | -.09441853 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .08222444 |    86 |   100 | -.69981623  |  .0328513  |   359  |   329  | -.06573629  | .11191483  |   -.671134  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .06254169                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  6 |                   Cantabria |         . |          . |  .24092674 | .24544817 |    37 |    35 | -.57489872 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .61548386 |    19 |    13 | -.76847219  | .08024981  |   171  |   137  | -.81582546  | .86093203  | -1.0093989  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .32569799                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  7 |             Castilla y León | .59470711 |  -.4750584 | -.28151226 | .07132722 |   119 |   102 |  .03033066 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .12832564 |    68 |    64 | -1.0208769  | .03519629  |   361  |   287  |  .31184292  | .19965287  | -.73936462  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .10652351                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  8 |        Castilla - La Mancha | .69656822 | -.48945123 | -.42020369 | .04259705 |   194 |   179 | -.14285707 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .09870823 |   102 |    77 | -.71365356  | .04417886  |   347  |   265  |  .27734661  | .14130528  | -.29344988  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .08677591                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  |  9 |                    Cataluña | .69166582 | -.29493223 | -.05380034 | .01202029 |   556 |   483 | -.21359301 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .02418103 |   277 |   242 | -.91851783  | .01120495  |  1262  |   863  | -.15979266  | .03620132  | -.86471748  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .02322524                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 10 |        Comunitat Valenciana | .54535473 |  -.5058282 | -.56078911 | .01770322 |   428 |   338 | -.24173355 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .03739721 |   195 |   181 | -.68625164  | .01521051  |   862  |   705  |  .31905556  | .05510043  | -.12546253  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .03291372                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 11 |                 Extremadura |         . |          . | -.16807079 | .04724221 |   123 |   110 | -.17408085 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .13340061 |    55 |    47 | -.71182251  | .08042872  |   169  |   151  | -.00601006  | .18064282  | -.54375172  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .12767093                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 12 |                     Galicia | .48550782 | -.45955421 | -.11515808 | .04321254 |   158 |   159 | -.15561056 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .06856544 |   106 |    95 | -1.3116624  | .02362515  |   431  |   389  | -.04045248  | .11177797  | -1.1965044  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .06683769                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 13 |        Madrid, Comunidad de | .54293986 | -.52522416 | -.04573059 | .01495677 |   519 |   474 | -.58018112 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .03284079 |   258 |   249 | -.56473207  | .01012128  |  1225  |  1086  | -.53445053  | .04779756  | -.51900148  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .02507804                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 14 |           Murcia, Región de | .57859824 | -.58397757 | -.08510637 | .09858862 |    96 |    47 |  .14016199 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .14949804 |    53 |    49 | -.75947618  | .04820166  |   275  |   229  |  .22526836  | .24808667  | -.67436981  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .14679029                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 15 | Navarra, Comunidad Foral de |         . |          . |  .08630943 | .12249854 |    49 |    48 | -.63888884 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .27819418 |    24 |    18 | -.81809378  | .06429491  |   212  |   156  | -.72519827  | .40069273  | -.90440321  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .18679345                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 16 |                  País Vasco | .49923801 | -.33742145 |  .02093601 | .05620523 |   112 |    87 |  .26328373 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .06263764 |    75 |    67 | -.59311628  | .03333505  |   311  |   257  |  .24234772  | .11884288  |  -.6140523  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    .08954028                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+  +-----------------------------------------------------------------------------------------------------------------+
+  | cc |                      region |     g1fem |      g3fem |       gap0 |       vg0 | nmen0 | nwom0 |       gap1 |
+  | 17 |                   Rioja, La |         . |          . | -2.2272725 | 1.8183196 |    11 |     4 | -1.4749999 |
+  |------------------------------------------------------------------------+----------------------------------------|
+  |       vg1 | nmen1 | nwom1 |       gap3  |       vg3  | nmen3  | nwom3  |         D1  |       VD1  |         D3  |
+  | .71054565 |    10 |     8 | -1.0665913  | .08138906  |   153  |   122  |  .75227261  | 2.5288653  |  1.1606812  |
+  |-----------------------------------------------------------------------------------------------------------------|
+  |                                                          VD3                                                    |
+  |                                                    1.8997087                                                    |
+  +-----------------------------------------------------------------------------------------------------------------+
+
+. 
+. tempname T
+
+. postfile `T' str4 term byte w str6 role int n double(rho p_perm rel slope se_slope p_slope) byte reading ///
+>     using "$SO/gt_tests`SFX'.dta", replace
+
+. foreach pr in "fem 1 main" "fem 3 other" "vdg 1 other" "vdg 3 other" {
+  2.     tokenize `pr'
+  3.     local t `1'
+  4.     local w `2'
+  5.     local role `3'
+  6.     capture confirm variable g`w'`t'
+  7.     if _rc {
+  8.         post `T' ("`t'") (`w') ("`role'") (0) (.) (.) (.) (.) (.) (.) (.)
+  9.         continue
+ 10.     }
+ 11.     tempvar tu rkg rkd
+ 12.     gen byte `tu' = !missing(g`w'`t', D`w', VD`w')
+ 13.     quietly count if `tu'
+ 14.     local n = r(N)
+ 15.     if `n' < `MINUS' {
+ 16.         post `T' ("`t'") (`w') ("`role'") (`n') (.) (.) (.) (.) (.) (.) (.)
+ 17.         drop `tu'
+ 18.         continue
+ 19.     }
+ 20.     egen double `rkg' = rank(g`w'`t') if `tu'
+ 21.     egen double `rkd' = rank(D`w') if `tu'
+ 22.     set seed `SEED'
+ 23.     mata: st_local("res", invtokens(strofreal(gt_perm("`rkg'", "`rkd'", "`tu'", `REPS'), "%21.15g")))
+ 24.     local rho : word 1 of `res'
+ 25.     local pp  : word 2 of `res'
+ 26.     quietly spearman D`w' g`w'`t' if `tu'
+ 27.     assert reldif(r(rho), `rho') < 1e-8
+ 28.     quietly summarize D`w' if `tu'
+ 29.     local vD = r(Var)
+ 30.     quietly summarize VD`w' if `tu', meanonly
+ 31.     local rel = 1 - r(mean) / `vD'
+ 32.     quietly regress D`w' g`w'`t' [aweight = 1 / VD`w'] if `tu', vce(robust)
+ 33.     local sl = _b[g`w'`t']
+ 34.     local ss = _se[g`w'`t']
+ 35.     local sp = 2 * ttail(e(df_r), abs(`sl' / `ss'))
+ 36.     local rdg = cond(`rho' < 0 & `pp' < 0.05, 1, cond(`rho' > 0 & `pp' < 0.05, -1, cond(`rel' < `RELMIN', 9, 0)))
+ 37.     post `T' ("`t'") (`w') ("`role'") (`n') (`rho') (`pp') (`rel') (`sl') (`ss') (`sp') (`rdg')
+ 38.     drop `tu' `rkg' `rkd'
+ 39. }
+(6 missing values generated)
+(6 missing values generated)
+(6 missing values generated)
+(6 missing values generated)
+
+. postclose `T'
+
+. use "$SO/gt_tests`SFX'.dta", clear
+
+. label define rdg 1 "link" -1 "opposite" 0 "no link detected" 9 "uninformative", replace
+
+. label values reading rdg
+
+. save "$SO/gt_tests`SFX'.dta", replace
+file <package>/results/b2000/output/gt_tests_c11.dta saved
+
+. export delimited using "$SO/gt_tests`SFX'.csv", replace
+file <package>/results/b2000/output/gt_tests_c11.csv saved
+
+. list, noobs abbreviate(10) sep(0)
+
+  +-------------------------------------------------------------------------------------------------+
+  | term | w |  role |  n |        rho |    p_perm |       rel |      slope |  se_slope |   p_slope |
+  |  fem | 1 |  main | 11 |  .05454545 | .88461154 | -.1460506 |  .22028845 | 1.0207454 | .83394653 |
+  |-------------------------------------------------------------------------------------------------|
+  |                                                 reading                                         |
+  |                                           uninformative                                         |
+  +-------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------+
+  | term | w |  role |  n |        rho |    p_perm |       rel |      slope |  se_slope |   p_slope |
+  |  fem | 3 | other | 11 | -.32727273 | .32426757 | .22688808 | -.97094561 | .62268797 | .15336008 |
+  |-------------------------------------------------------------------------------------------------|
+  |                                                 reading                                         |
+  |                                        no link detected                                         |
+  +-------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------+
+  | term | w |  role |  n |        rho |    p_perm |       rel |      slope |  se_slope |   p_slope |
+  |  vdg | 1 | other |  0 |          . |         . |         . |          . |         . |         . |
+  |-------------------------------------------------------------------------------------------------|
+  |                                                 reading                                         |
+  |                                                       .                                         |
+  +-------------------------------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------------------------------+
+  | term | w |  role |  n |        rho |    p_perm |       rel |      slope |  se_slope |   p_slope |
+  |  vdg | 3 | other |  0 |          . |         . |         . |          . |         . |         . |
+  |-------------------------------------------------------------------------------------------------|
+  |                                                 reading                                         |
+  |                                                       .                                         |
+  +-------------------------------------------------------------------------------------------------+
+
+. gen long r_ = _n
+
+. quietly summarize r_ if term == "fem" & w == 1, meanonly
+
+. local i = r(min)
+
+. local B_n   = n[`i']
+
+. local B_rho = rho[`i']
+
+. local B_p   = p_perm[`i']
+
+. local B_rel = rel[`i']
+
+. local B_sl  = slope[`i']
+
+. local B_rd  = reading[`i']
+
+. local Btxt "not run: feminismo has fewer than `MINUS' usable communities (zero months from Google's privacy threshol
+> d in the smaller communities)"
+
+. if `B_rd' == 1  local Btxt "link: more growth in feminismo searches, larger widening of the young gap"
+
+. if `B_rd' == -1 local Btxt "opposite: more growth in feminismo searches, smaller widening of the young gap"
+
+. if `B_rd' == 0  local Btxt "no link detected"
+
+. if `B_rd' == 9  local Btxt "uninformative: the change in the gap by community is mostly sampling noise"
+
+. 
+. *------------------------------------------------------------------ 6. decision file
+. tempname D
+
+. postfile `D' str90 item double value using "$SO/gt_decision`SFX'.dta", replace
+
+. foreach t in fem vox vdg den {
+  2.     post `D' ("`L_`t'': communities with a usable series") (`u_`t'')
+  3.     post `D' ("`L_`t'': analysed (1 = at least `MINUS' usable)") (`an_`t'')
+  4.     post `D' ("`L_`t'': share of half-rise months in Jul 2018 - Jun 2019") (`s_`t'')
+  5.     post `D' ("`L_`t'': median half-rise month (`mt_`t'')") (`m_`t'')
+  6.     post `D' ("`L_`t'': rose around the end of 2018 (1 yes, 0 no)") (`a_`t'')
+  7. }
+
+. post `D' ("order: communities usable for feminismo and Vox") (`n_ord')
+
+. post `D' ("order: median of feminismo minus Vox half-rise month (months)") (`md_ord')
+
+. post `D' ("order: share with feminismo earlier") (`sf_ord')
+
+. post `D' ("order: share with Vox earlier") (`sv_ord')
+
+. post `D' ("order (1 feminismo first, -1 Vox first, 0 no clear order)") (`ord')
+
+. post `D' ("B main (feminismo, w1): communities") (`B_n')
+
+. post `D' ("B main: Spearman rho") (`B_rho')
+
+. post `D' ("B main: permutation p, two-sided") (`B_p')
+
+. post `D' ("B main: reliability of the change in the gap") (`B_rel')
+
+. post `D' ("B main: WLS slope (not used in the reading)") (`B_sl')
+
+. post `D' ("B main reading (1 link, -1 opposite, 0 none detected, 9 uninformative)") (`B_rd')
+
+. postclose `D'
+
+. preserve
+
+. use "$SO/gt_decision`SFX'.dta", clear
+
+. export delimited using "$SO/gt_decision`SFX'.csv", replace
+file <package>/results/b2000/output/gt_decision_c11.csv saved
+
+. list, noobs abbreviate(90) sep(0)
+
+  +------------------------------------------------------------------------------------+
+  |                                                                   item       value |
+  |------------------------------------------------------------------------------------|
+  |                            feminismo: communities with a usable series          11 |
+  |                           feminismo: analysed (1 = at least 11 usable)           1 |
+  |            feminismo: share of half-rise months in Jul 2018 - Jun 2019           0 |
+  |                            feminismo: median half-rise month (2017m10)         693 |
+  |                   feminismo: rose around the end of 2018 (1 yes, 0 no)           0 |
+  |                                  Vox: communities with a usable series          16 |
+  |                                 Vox: analysed (1 = at least 11 usable)           1 |
+  |                  Vox: share of half-rise months in Jul 2018 - Jun 2019           1 |
+  |                                  Vox: median half-rise month (2018m10)         705 |
+  |                         Vox: rose around the end of 2018 (1 yes, 0 no)           1 |
+  |                  violencia de género: communities with a usable series           6 |
+  |                 violencia de género: analysed (1 = at least 11 usable)           0 |
+  |  violencia de género: share of half-rise months in Jul 2018 - Jun 2019           . |
+  |                     violencia de género: median half-rise month (none)           . |
+  |         violencia de género: rose around the end of 2018 (1 yes, 0 no)           . |
+  |                     denuncias falsas: communities with a usable series           0 |
+  |                    denuncias falsas: analysed (1 = at least 11 usable)           0 |
+  |     denuncias falsas: share of half-rise months in Jul 2018 - Jun 2019           . |
+  |                        denuncias falsas: median half-rise month (none)           . |
+  |            denuncias falsas: rose around the end of 2018 (1 yes, 0 no)           . |
+  |                        order: communities usable for feminismo and Vox          11 |
+  |          order: median of feminismo minus Vox half-rise month (months)         -12 |
+  |                                    order: share with feminismo earlier           1 |
+  |                                          order: share with Vox earlier           0 |
+  |              order (1 feminismo first, -1 Vox first, 0 no clear order)           1 |
+  |                                    B main (feminismo, w1): communities          11 |
+  |                                                   B main: Spearman rho   .05454545 |
+  |                                       B main: permutation p, two-sided   .88461154 |
+  |                           B main: reliability of the change in the gap   -.1460506 |
+  |                            B main: WLS slope (not used in the reading)   .22028845 |
+  | B main reading (1 link, -1 opposite, 0 none detected, 9 uninformative)           9 |
+  +------------------------------------------------------------------------------------+
+
+. restore
+
+. foreach t in fem vox vdg den {
+  2.     local atxt "not analysed (fewer than `MINUS' usable communities)"
+  3.     if `a_`t'' == 1 local atxt "rose around the end of 2018 (median `mt_`t'')"
+  4.     if `a_`t'' == 0 local atxt "not concentrated around the end of 2018 (median `mt_`t'')"
+  5.     display as result "T2c Part A, `L_`t'': `atxt'"
+  6. }
+T2c Part A, feminismo: not concentrated around the end of 2018 (median 2017m10)
+T2c Part A, Vox: rose around the end of 2018 (median 2018m10)
+T2c Part A, violencia de género: not analysed (fewer than 11 usable communities)
+T2c Part A, denuncias falsas: not analysed (fewer than 11 usable communities)
+
+. display as result "T2c Part A, order: `otxt'"
+T2c Part A, order: feminismo rose first
+
+. display as result "T2c Part B (feminismo, Dec 2018 - Mar 2020): `Btxt'"
+T2c Part B (feminismo, Dec 2018 - Mar 2020): uninformative: the change in the gap by community is mostly sampling nois
+> e
+
+. 
+. *------------------------------------------------------------------ 7. figure: search interest and the young gap by 
+> half-year
+. use "$SD/gt_series`SFX'.dta", clear
+
+. keep if usable & analysed
+(8,323 observations deleted)
+
+. local anyC = _N > 0
+
+. if `anyC' {
+.     bysort cc term: egen double smax = max(v)
+.     gen double sv = 100 * v / smax
+.     collapse (mean) sv, by(term tm)
+.     gen double hx = year(dofm(tm)) + cond(month(dofm(tm)) <= 6, 0.25, 0.75)
+.     collapse (mean) sv, by(term hx)
+.     reshape wide sv, i(hx) j(term) string
+(j = fem vox)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               68   ->   34          
+Number of variables                   3   ->   3           
+j variable (2 values)              term   ->   (dropped)
+xij variables:
+                                     sv   ->   svfem svvox
+-----------------------------------------------------------------------------
+.     tempfile sh
+.     save `sh'
+file <tempdir>\ST_36b4_fh6k_00000b.tmp saved as .dta format
+. }
+
+. use `young', clear
+(FID4553)
+
+. keep if inrange(tm, tm(2010m1), tm(2026m10))
+(46,621 observations deleted)
+
+. gen double hx = year + cond(month <= 6, 0.25, 0.75)
+
+. collapse (mean) ideol (count) n = ideol, by(hx female)
+
+. reshape wide ideol n, i(hx) j(female)
+(j = 0 1)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations               68   ->   34          
+Number of variables                   4   ->   5           
+j variable (2 values)            female   ->   (dropped)
+xij variables:
+                                  ideol   ->   ideol0 ideol1
+                                      n   ->   n0 n1
+-----------------------------------------------------------------------------
+
+. gen double gap = ideol1 - ideol0
+
+. if `anyC' {
+.     merge 1:1 hx using `sh', nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                34  
+    -----------------------------------------
+. }
+
+. sort hx
+
+. export delimited using "$SO/gt_halfyear`SFX'.csv", replace
+file <package>/results/b2000/output/gt_halfyear_c11.csv saved
+
+. 
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE   "42 120 214"
+
+. local ORANGE "235 104 52"
+
+. local AQUA   "27 175 122"
+
+. local GOLD   "212 160 23"
+
+. local INK    "11 11 11"
+
+. local INK2   "82 81 78"
+
+. local GRID   "230 229 225"
+
+. local C_fem "`BLUE'"
+
+. local C_vox "`ORANGE'"
+
+. local C_vdg "`AQUA'"
+
+. local C_den "`GOLD'"
+
+. local AX   lcolor("`INK2'") lwidth(0.5pt)
+
+. local GOPT graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none) margin(1 1 1 1))
+
+. local GRD  grid glcolor("`GRID'") glwidth(0.4pt) glpattern(solid)
+
+. local LEG  region(lstyle(none) fcolor(none)) symxsize(8pt) rowgap(0.3pt)
+
+. local NOTE size(7.5pt) color("`INK2'") position(7)
+
+. local XL   xscale(range(2010 2027) `AX') xlabel(2010(2)2026, labsize(8.5pt) labcolor("`INK2'") nogrid)
+
+. local BRK  xline(2018.917, lcolor("`INK2'") lpattern(dash) lwidth(0.5pt))
+
+. if `anyC' {
+.     local plots
+.     local leg
+.     local j 0
+.     foreach t in fem vox vdg den {
+  2.         capture confirm variable sv`t'
+  3.         if _rc continue
+  4.         local ++j
+  5.         local plots `plots' (line sv`t' hx, lcolor("`C_`t''") lwidth(1.2pt))
+  6.         local leg `"`leg' `j' "`L_`t''""'
+  7.     }
+.     twoway `plots', `XL' `BRK' ///
+>         yscale(range(0 100) `AX') ylabel(0(25)100, labsize(8.5pt) labcolor("`INK2'") angle(0) `GRD') ///
+>         xtitle("") ytitle("Index, each series' peak = 100", size(9pt) color("`INK'")) ///
+>         title("Search interest, mean over communities", size(10pt) color("`INK'") position(11)) ///
+>         legend(on order(`leg') rows(1) position(6) size(8pt) `LEG') `GOPT' name(gA, replace) nodraw
+. }
+
+. twoway (connected gap hx, lcolor("`INK2'") mcolor("`INK2'") msymbol(O) msize(2.5pt) lwidth(1pt)), ///
+>     `XL' `BRK' xline(2020.25, lcolor("`INK2'") lpattern(shortdash) lwidth(0.5pt)) ///
+>     yline(0, lcolor("`INK2'") lwidth(0.6pt) lpattern(solid)) ///
+>     ylabel(, labsize(8.5pt) labcolor("`INK2'") angle(0) format(%3.1f) `GRD') yscale(`AX') ///
+>     xtitle("") ytitle("Women - men, left-right scale", size(9pt) color("`INK'")) ///
+>     title("Young gap, ages 19-30", size(10pt) color("`INK'") position(11)) legend(off) ///
+>     `GOPT' name(gB, replace) nodraw
+
+. local SRC "Source: Google Trends (manual exports by autonomous community); CIS barometers (FID$BAR)."
+
+. if `anyC' {
+.     graph combine gA gB, cols(2) iscale(1) imargin(0 0 0 0) graphregion(color(white)) xsize(7.6) ysize(3.0) ///
+>         note("`SRC'", `NOTE')
+. }
+
+. else {
+.     graph combine gB, cols(1) iscale(1) imargin(0 0 0 0) graphregion(color(white)) xsize(3.8) ysize(3.0) ///
+>         note("`SRC'", `NOTE')
+. }
+
+. graph export "$FIG/fig_gt_timing`SFX'.png", width(2280) replace
+file <package>/results/b2000/figures/fig_gt_timing_c11.png saved as PNG
+    format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file
+
+. local rc = _rc
+
+. global GT_MINUS
+
+. if `rc' exit `rc'
+
+. display as result "33b: outputs in $SO/gt_*_c11.csv"
+33b: outputs in <package>/results/b2000/output/gt_*_c11.csv
+
+. 
+end of do-file

@@ -1,0 +1,15 @@
+item,value
+"beta, 2012-15 change in the slope, girls",-9.695251325197132
+"beta 95% low, girls",-17.63094216376376
+"beta 95% high, girls",-1.759560486630511
+"wild p of beta = 0, girls",.056005600560056
+"L = -3b, 2015-18 change (step 28), girls",3.005419850349426
+"wild p of beta = L, girls",.026002600260026
+"reading (1 trend, -1 opposite, 0 later larger, 9 uninf.), girls",9
+"beta, 2012-15 change in the slope, boys",-3.806050384332309
+"beta 95% low, boys",-7.72666868796912
+"beta 95% high, boys",.1145679193045015
+"wild p of beta = 0, boys",.0792079207920792
+"L = -3b, 2015-18 change (step 28), boys",2.422540247440338
+"wild p of beta = L, boys",.016001600160016
+"reading (1 trend, -1 opposite, 0 later larger, 9 uninf.), boys",9

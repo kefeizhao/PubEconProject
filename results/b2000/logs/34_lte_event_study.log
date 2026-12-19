@@ -1,0 +1,1270 @@
+----------------------------------------------------------------------------------------------------------------------
+      name:  step
+       log:  <package>/results/b2000/logs/34_lte_event_study.log
+  log type:  text
+ opened on:  19 Dec 2026, 07:22:43
+==== 34_lte_event_study ====  19 Dec 2026 07:22:43
+
+. *==============================================================================
+. * 34_lte_event_study.do -- T4b: event study in the age at which 4G reached the province
+. *
+. * Question. Step 22 dated the arrival of FIXED fast broadband and found no change in the
+. * young gender gap with the number of teen years it covered. Teenagers reach social media on
+. * smartphones over mobile broadband, so this step repeats the design with 4G (LTE). If the
+. * internet acts as a channel through adolescent use, cohorts with more teen years under 4G
+. * should have a larger (more negative) women-minus-men gap. If it is only the medium of a
+. * political shock after 2018 that reaches every young adult alike, there is no cohort gradient
+. * (T4). Base stations (step 18, A5) cannot date arrival: by that measure 4G arrives in 2013 or
+. * 2014 in every province, and stations per head are highest in the emptiest provinces.
+. * Population coverage is used.
+. *
+. * Data     Government broadband coverage reports ("Informe de cobertura de banda ancha en
+. *          Espana", digital.gob.es), Annex III: LTE coverage, % of the population, by
+. *          province. Editions Q1 2014, Q1 2015, Q1 2016, mid-2016, 30 June 2017, 30 June 2018
+. *          and 30 June 2019, transcribed into data/raw/cobertura/lte_coverage_reports.csv
+. *          (values as printed; the reports are in data/raw/cobertura).
+. *          Dates: Q1 editions = 31 March; mid-2016 = 30 June 2016. The first-half 2013 edition
+. *          has no LTE figures (commercial 4G started in May-July 2013), so coverage is set to 0
+. *          on 30 June 2013.
+. * Coverage at the end of each year 2013-2018: linear in days between the surrounding dates.
+. * Arrival year A_p(t): first year at whose end LTE covered at least t% of the province's
+. *   population. t = 75 (main) and 90 (sensitivity). At 50%, 29 of 50 provinces arrive in
+. *   2014; at 60%, arrival spans only three years; 75% is the lowest round threshold at which
+. *   arrival spans four years with no year holding more than half of the provinces (8, 21, 17
+. *   and 4 provinces in 2014-2017); at 90%: 1, 11, 20, 14 and 4 in 2014-2018. Section 1
+. *   tabulates all four thresholds again.
+. * Event time, in cohort units: K = c - (A_p - 18) = 18 - (age at arrival), as in step 22.
+. *   K = -1: 19 at arrival (reference). K = 0,...,5: arrived at 18,...,13 (1 to 6 teen years
+. *   under 4G). Endpoints binned, not dropped: K >= 6 (before 13) and K <= -10 (28 or later).
+. * Sample: pooled pre-election surveys and barometers, left-right answered, ages 19-30,
+. *   cohorts $ES0-2007. 4G reached the provinces in 2014-2018, so the cohorts with teen years
+. *   under it were born about 1996-2007; 2007 is the last cohort aged 19 by 2026 (step 22
+. *   stopped at 2003).
+. * Regressors: Female x 1[K = k]; fixed effects as in step 22 (province x cohort, province x
+. *   sex, cohort x sex, province x year, survey x sex); 50 province clusters.
+. * Estimators: (i) TWFE, one coefficient per event time; pre-event test also by wild cluster
+. *   bootstrap (999 draws). (ii) Sun-Abraham interaction-weighted (IW), as in step 22: control
+. *   group = the last two arrival years, kept only for cohorts born before its first exposed
+. *   cohort. Because 4G reached every province within four years, IW identifies only k <= 1
+. *   (75%) or k <= 2 (90%); its mean is over the event times k >= 0 it identifies.
+. * Tests: pre-event (k <= -2) jointly zero; mean of k = 0-5; that mean = -0.25; slope across
+. *   k = 0-5; the k >= 6 bin.
+. *
+. * Decision rule (TWFE, 75%), applied in this order:
+. *   1. Uninformative if the pre-event coefficients are jointly non-zero (wild p < 0.05).
+. *   2. Supported (teen years under 4G widen the gap) if the mean of k = 0-5 is < 0 at 5%.
+. *   3. Rejected if the test of mean = -0.25 rejects at 5% with the mean above -0.25: 1-6
+. *      teen years under 4G widen the gap by less than 0.25 points on the 1-10 scale.
+. *   4. Otherwise inconclusive.
+. *   The benchmark 0.25 is about a quarter of the 19-24 gap in the Jan 2024 -
+. *   Oct 2026 barometers (-0.97, windows.csv). Tests 2-3: cluster-robust, t with 49 df.
+. *   Reported with the decision, without changing it: the same rule at 90%, and whether the
+. *   IW mean (75%) is significant at 5% with the opposite sign to the TWFE mean.
+. * Checks, all reported: (c1) dose: Female x E_lte, E_lte = average year-end LTE coverage
+. *   (share, 0-1) at ages 13-18, 0 before 2013 and the June 2019 value from 2019 on; OLS, same
+. *   fixed effects and sample. (c2) TWFE at 75% with cohorts $ES0-2003, step 22's sample.
+. *
+. * Checkpoints: each piece is saved to $SO/lte_parts/ when it ends, and a rerun skips the
+. *   pieces already saved (set global ES_REDO 1 to redo them).
+. * Output: $SD/lte_coverage.dta, $SD/lte_arrival.dta, $SD/lte_dose.dta, $SO/lte_arrival.csv,
+. *         $SO/lte_es.csv, $SO/lte_es_tests.csv, $SO/lte_decision.csv, $FIG/fig_lte_es.png
+. *==============================================================================
+. if "$BAR" != "4553" {
+.     display as text "34_lte_event_study runs in the long run only; skipped"
+.     exit
+. }
+
+. local FE fe_pc fe_pf fe_cf fe_py fe_sf
+
+. local THRS 75 90
+
+. local BENCH = -0.25
+
+. local CLAST 2007
+
+. capture mkdir "$SO/lte_parts"
+
+. 
+. *------------------------------------------------------------------ 0. helpers
+. capture program drop es_name
+
+. program define es_name, rclass
+  1.     * variable-name suffix for event time k: m10 ... m2, p0 ... p6
+.     args k
+  2.     if `k' < 0 return local nm "m`=abs(`k')'"
+  3.     else       return local nm "p`k'"
+  4. end
+
+. 
+. capture program drop lte_sample
+
+. program define lte_sample
+  1.     * load the event-study sample for one threshold and last cohort; attach A, K, Kb
+.     args thr clast
+  2.     use "$SD/analysis.dta", clear
+  3.     keep if inlist(source, 1, 2) & inrange(age, 19, 30) & inrange(cohort_modal, $ES0, `clast') & !missing(ideol)
+  4.     merge m:1 prov using "$SD/lte_arrival.dta", keepusing(A_`thr') assert(match using) keep(match) nogenerate
+  5.     rename A_`thr' A
+  6.     gen int K  = cohort_modal - (A - 18)
+  7.     gen int Kb = max(min(K, 6), -10)
+  8. end
+
+. 
+. capture program drop lte_get
+
+. program define lte_get, rclass
+  1.     * one posted test of a saved piece: lte_get PIECE "start of its name" -> r(b) r(se) r(p)
+.     args piece lab
+  2.     preserve
+  3.     use "$SO/lte_parts/`piece'.dta", clear
+  4.     quietly keep if kind == "test" & strpos(name, `"`lab'"') == 1
+  5.     assert _N == 1
+  6.     return scalar b  = b[1]
+  7.     return scalar se = se[1]
+  8.     return scalar p  = p[1]
+  9.     restore
+ 10. end
+
+. 
+. *------------------------------------------------------------------ 1. coverage, arrival year and teen dose by provi
+> nce
+. import delimited using "$RAW/cobertura/lte_coverage_reports.csv", varnames(1) encoding("utf-8") asdouble clear
+(4 vars, 350 obs)
+
+. gen int date = .
+(350 missing values generated)
+
+. replace date = mdy(3, 31, 2014) if report == "cobertura-ba-1trimestre2014"
+(50 real changes made)
+
+. replace date = mdy(3, 31, 2015) if report == "cobertura-ba-1trimestre2015"
+(50 real changes made)
+
+. replace date = mdy(3, 31, 2016) if report == "cobertura-ba-1trimestre2016"
+(50 real changes made)
+
+. replace date = mdy(6, 30, 2016) if report == "cobertura-ba-mediados2016"
+(50 real changes made)
+
+. replace date = mdy(6, 30, 2017) if report == "cobertura-ba-2017"
+(50 real changes made)
+
+. replace date = mdy(6, 30, 2018) if report == "cobertura-ba-2018"
+(50 real changes made)
+
+. replace date = mdy(6, 30, 2019) if report == "cobertura-ba-2019"
+(50 real changes made)
+
+. assert !missing(date)
+
+. format date %td
+
+. merge m:1 province using "$SD/province.dta", keepusing(prov) assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                               350  
+    -----------------------------------------
+
+. rename lte_pct lte
+
+. keep prov province date lte
+
+. isid prov date
+
+. assert _N == 350 & inrange(lte, 0, 100)
+
+. * 30 June 2013: no LTE figures yet (commercial 4G started in May-July 2013), coverage 0
+. expand 2 if date == mdy(3, 31, 2014), generate(_new)
+(50 observations created)
+
+. replace date = mdy(6, 30, 2013) if _new
+(50 real changes made)
+
+. replace lte  = 0 if _new
+(34 real changes made)
+
+. drop _new
+
+. sort prov date
+
+. label variable lte  "LTE coverage, % of the population (coverage report)"
+
+. label variable date "Reference date of the coverage report"
+
+. save "$SD/lte_coverage.dta", replace
+file <package>/data/derived/b2000/lte_coverage.dta saved
+
+. table date, statistic(min lte) statistic(p50 lte) statistic(max lte) nformat(%5.1f)
+
+----------------------------------------------------------------------------------------
+                                      |  Minimum value   50th percentile   Maximum value
+--------------------------------------+-------------------------------------------------
+Reference date of the coverage report |                                                 
+  30jun2013                           |            0.0               0.0             0.0
+  31mar2014                           |            0.0              26.8            88.4
+  31mar2015                           |           22.9              66.4            96.1
+  31mar2016                           |           48.0              85.6            98.5
+  30jun2016                           |           61.1              90.8            99.2
+  30jun2017                           |           71.3              96.6            99.7
+  30jun2018                           |           90.0              99.5           100.0
+  30jun2019                           |           95.0              99.8           100.0
+  Total                               |            0.0              87.2           100.0
+----------------------------------------------------------------------------------------
+
+. 
+. * coverage at the end of each year 2013-2018, linear in days between report dates
+. preserve
+
+. keep prov province
+
+. bysort prov: keep if _n == 1
+(350 observations deleted)
+
+. expand 6
+(250 observations created)
+
+. bysort prov: gen int date = mdy(12, 31, 2012 + _n)
+
+. gen byte yearend = 1
+
+. tempfile ye
+
+. save `ye'
+file <tempdir>\ST_36b4_fh6k_000002.tmp saved as .dta format
+
+. restore
+
+. gen byte yearend = 0
+
+. append using `ye'
+
+. bysort prov (date): ipolate lte date, generate(cov)
+
+. keep if yearend
+(400 observations deleted)
+
+. gen int year = year(date)
+
+. assert !missing(cov) & inrange(year, 2013, 2018)
+
+. keep prov province year cov
+
+. tempfile yearend
+
+. save `yearend'
+file <tempdir>\ST_36b4_fh6k_000003.tmp saved as .dta format
+
+. 
+. * arrival year at four thresholds (75 and 90 are used; 50 and 60 document the choice)
+. foreach t in 50 60 75 90 {
+  2.     bysort prov: egen int A_`t' = min(cond(cov >= `t', year, .))
+  3.     assert !missing(A_`t')
+  4.     label variable A_`t' "First year at whose end LTE covered >= `t'% of the population"
+  5. }
+
+. reshape wide cov, i(prov province A_50 A_60 A_75 A_90) j(year)
+(j = 2013 2014 2015 2016 2017 2018)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations              300   ->   50          
+Number of variables                   8   ->   12          
+j variable (6 values)              year   ->   (dropped)
+xij variables:
+                                    cov   ->   cov2013 cov2014 ... cov2018
+-----------------------------------------------------------------------------
+
+. forvalues y = 2013/2018 {
+  2.     label variable cov`y' "LTE coverage at 31 December `y', % (interpolated)"
+  3. }
+
+. order prov province A_50 A_60 A_75 A_90
+
+. sort prov
+
+. save "$SD/lte_arrival.dta", replace
+file <package>/data/derived/b2000/lte_arrival.dta saved
+
+. export delimited using "$SO/lte_arrival.csv", replace
+file <package>/results/b2000/output/lte_arrival.csv saved
+
+. foreach t in 50 60 75 90 {
+  2.     tab A_`t'
+  3. }
+
+ First year |
+   at whose |
+    end LTE |
+ covered >= |
+ 50% of the |
+ population |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2013 |          2        4.00        4.00
+       2014 |         29       58.00       62.00
+       2015 |         17       34.00       96.00
+       2016 |          2        4.00      100.00
+------------+-----------------------------------
+      Total |         50      100.00
+
+ First year |
+   at whose |
+    end LTE |
+ covered >= |
+ 60% of the |
+ population |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2014 |         21       42.00       42.00
+       2015 |         24       48.00       90.00
+       2016 |          5       10.00      100.00
+------------+-----------------------------------
+      Total |         50      100.00
+
+ First year |
+   at whose |
+    end LTE |
+ covered >= |
+ 75% of the |
+ population |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2014 |          8       16.00       16.00
+       2015 |         21       42.00       58.00
+       2016 |         17       34.00       92.00
+       2017 |          4        8.00      100.00
+------------+-----------------------------------
+      Total |         50      100.00
+
+ First year |
+   at whose |
+    end LTE |
+ covered >= |
+ 90% of the |
+ population |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2014 |          1        2.00        2.00
+       2015 |         11       22.00       24.00
+       2016 |         20       40.00       64.00
+       2017 |         14       28.00       92.00
+       2018 |          4        8.00      100.00
+------------+-----------------------------------
+      Total |         50      100.00
+
+. tab A_75 A_90
+
+First year |
+  at whose |
+   end LTE |
+covered >= |   First year at whose end LTE covered >= 90% of the
+75% of the |                       population
+population |      2014       2015       2016       2017       2018 |     Total
+-----------+-------------------------------------------------------+----------
+      2014 |         1          4          3          0          0 |         8 
+      2015 |         0          7         13          1          0 |        21 
+      2016 |         0          0          4         13          0 |        17 
+      2017 |         0          0          0          0          4 |         4 
+-----------+-------------------------------------------------------+----------
+     Total |         1         11         20         14          4 |        50 
+
+. list prov province A_75 A_90 cov2014 cov2015 cov2016 cov2017, noobs sep(0) abbreviate(10)
+
+  +---------------------------------------------------------------------------------------------+
+  | prov                 province   A_75   A_90     cov2014     cov2015     cov2016     cov2017 |
+  |---------------------------------------------------------------------------------------------|
+  |    1              Araba/Álava   2014   2016   78.667123   87.414317   95.539726   98.817315 |
+  |    2                 Albacete   2016   2017   53.441781   71.745164    88.80789   96.273589 |
+  |    3         Alicante/Alacant   2015   2015   73.679452   93.242432   97.145918   98.888384 |
+  |    4                  Almería   2015   2016   59.715753   81.439372   94.640795   98.415315 |
+  |    5                    Ávila   2016   2017   40.315753      63.135   77.654411   91.560082 |
+  |    6                  Badajoz   2016   2017   41.061644   70.202951   89.426521   96.047973 |
+  |    7           Balears, Illes   2015   2015   65.623288   91.077104   97.314685   98.908384 |
+  |    8                Barcelona   2014   2015   83.156849    95.00735   99.316767   99.746767 |
+  |    9                   Burgos   2015   2017   52.385616   77.719891   85.608986   93.500904 |
+  |   10                  Cáceres   2016   2017   33.582877    64.02429    89.18074   95.803753 |
+  |   11                    Cádiz   2014   2015   77.867808    93.20541   98.935945   99.503699 |
+  |   12       Castellón/Castelló   2015   2016   68.650685   85.512896   92.747068   97.376027 |
+  |   13              Ciudad Real   2016   2016   39.785616   71.809071   91.479178    97.25337 |
+  |   14                  Córdoba   2015   2016   50.841781    78.88388   96.269205   98.625151 |
+  |   15                Coruña, A   2015   2016    70.15411   88.732322   98.298795   99.642301 |
+  |   16                   Cuenca   2017   2018   19.355479   45.796557   72.334192   88.952575 |
+  |   17                   Girona   2015   2016    60.60137   84.738716   96.890548   98.694247 |
+  |   18                  Granada   2015   2016   52.932877   77.809918   91.971699   97.186164 |
+  |   19              Guadalajara   2016   2017    50.60274   70.605656   86.463534   93.479205 |
+  |   20                 Gipuzkoa   2015   2016   59.058219   86.694208   98.541397   99.279644 |
+  |   21                   Huelva   2015   2016   50.578767   77.527705   95.705233   98.235562 |
+  |   22                   Huesca   2016   2017   34.544521   64.964754   79.626767   90.482247 |
+  |   23                     Jaén   2016   2016   30.635616   67.823907   93.433918   97.958356 |
+  |   24                     León   2016   2017   44.836301   73.913689   87.034192   94.320767 |
+  |   25                   Lleida   2016   2017   42.470548   70.142541      88.452   95.218603 |
+  |   26                Rioja, La   2015   2016   54.691096   77.932213   90.952137   96.881726 |
+  |   27                     Lugo   2016   2017   39.456849   63.685574      89.982   98.387452 |
+  |   28                   Madrid   2014   2014   94.216438   97.930792   99.452219   99.851068 |
+  |   29                   Málaga   2014   2015    78.95274   90.306448   97.578986   98.997644 |
+  |   30                   Murcia   2015   2015   71.076027   91.002022   97.520466   98.926082 |
+  |   31                  Navarra   2016   2017   44.414384   73.271038   89.255123   95.198575 |
+  |   32                  Ourense   2016   2016   39.810959   72.443142   91.352932    98.75326 |
+  |   33                 Asturias   2015   2016   73.509589   87.669672   95.506384   98.094904 |
+  |   34                 Palencia   2016   2017   39.856164   67.213525   82.821096   92.069973 |
+  |   35              Palmas, Las   2015   2015   74.021918   92.313907   98.011315   98.941288 |
+  |   36               Pontevedra   2015   2015   72.210959   91.921311   98.776822   99.519342 |
+  |   37                Salamanca   2016   2017   47.013699   70.717623   81.765178   92.306575 |
+  |   38   Santa Cruz de Tenerife   2015   2016   62.843836   89.934836   97.092685   98.937479 |
+  |   39                Cantabria   2015   2016   59.134247    87.59918    97.41411   98.721616 |
+  |   40                  Segovia   2016   2017   37.957534   62.619754   82.554082   93.470795 |
+  |   41                  Sevilla   2015   2015   71.032192   90.107404   98.424685    99.49411 |
+  |   42                    Soria   2017   2018    32.80411   54.179344   74.535671   87.354658 |
+  |   43                Tarragona   2015   2016   61.185616   83.562486   95.887041   98.509534 |
+  |   44                   Teruel   2017   2018   17.223288   41.749344   66.211836   80.727178 |
+  |   45                   Toledo   2016   2016   23.000685   56.299235   90.049151   96.972849 |
+  |   46        Valencia/València   2015   2015    73.99589   90.686066   97.679041   99.319479 |
+  |   47               Valladolid   2014   2016   76.117808   85.788825   92.713562   96.416849 |
+  |   48                  Bizkaia   2014   2015   81.119863   92.853825    99.24726   99.746849 |
+  |   49                   Zamora   2017   2018   27.959589   57.096339   73.277589   87.857288 |
+  |   50                 Zaragoza   2014   2016   75.887671   84.802049   93.881753   97.134959 |
+  +---------------------------------------------------------------------------------------------+
+
+. 
+. * province x year coverage 1980-2026 for the dose (c1): 0 before 2013, June 2019 value from 2019
+. use "$SD/lte_coverage.dta", clear
+
+. keep if date == mdy(6, 30, 2019)
+(350 observations deleted)
+
+. keep prov lte
+
+. rename lte cov19
+
+. tempfile c19
+
+. save `c19'
+file <tempdir>\ST_36b4_fh6k_000004.tmp saved as .dta format
+
+. clear
+
+. set obs 50
+Number of observations (_N) was 0, now 50.
+
+. gen int prov = _n
+
+. expand 47
+(2,300 observations created)
+
+. bysort prov: gen int year = 1979 + _n
+
+. merge 1:1 prov year using `yearend', keepusing(cov) assert(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,050
+        from master                     2,050  
+        from using                          0  
+
+    Matched                               300  
+    -----------------------------------------
+
+. merge m:1 prov using `c19', assert(match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             2,350  
+    -----------------------------------------
+
+. replace cov = 0     if year < 2013
+(1,650 real changes made)
+
+. replace cov = cov19 if year >= 2019
+(400 real changes made)
+
+. assert !missing(cov)
+
+. keep prov year cov
+
+. tempfile covyear
+
+. save `covyear'
+file <tempdir>\ST_36b4_fh6k_000005.tmp saved as .dta format
+
+. clear
+
+. set obs 50
+Number of observations (_N) was 0, now 50.
+
+. gen int prov = _n
+
+. expand `=`CLAST' - $ES0 + 1'
+(1,850 observations created)
+
+. bysort prov: gen int cohort_modal = $ES0 - 1 + _n
+
+. gen double E_lte = 0
+
+. forvalues a = 13/18 {
+  2.     gen int year = cohort_modal + `a'
+  3.     quietly merge m:1 prov year using `covyear', assert(match using) keep(match) nogenerate
+  4.     quietly replace E_lte = E_lte + cov / 100 / 6
+  5.     drop year cov
+  6. }
+
+. label variable E_lte "LTE coverage at ages 13-18, average of year-end shares (0-1)"
+
+. isid prov cohort_modal
+
+. save "$SD/lte_dose.dta", replace
+file <package>/data/derived/b2000/lte_dose.dta saved
+
+. table cohort_modal if inrange(cohort_modal, 1994, 2007), statistic(min E_lte) statistic(mean E_lte) statistic(max E_
+> lte) nformat(%4.2f)
+
+----------------------------------------------------
+             |  Minimum value   Mean   Maximum value
+-------------+--------------------------------------
+cohort_modal |                                      
+  1994       |           0.00   0.00            0.00
+  1995       |           0.00   0.03            0.10
+  1996       |           0.03   0.12            0.26
+  1997       |           0.10   0.25            0.42
+  1998       |           0.21   0.41            0.58
+  1999       |           0.34   0.57            0.75
+  2000       |           0.50   0.73            0.92
+  2001       |           0.66   0.86            0.99
+  2002       |           0.79   0.94            1.00
+  2003       |           0.87   0.97            1.00
+  2004       |           0.92   0.99            1.00
+  2005       |           0.95   0.99            1.00
+  2006       |           0.95   0.99            1.00
+  2007       |           0.95   0.99            1.00
+  Total      |           0.00   0.63            1.00
+----------------------------------------------------
+
+. 
+. *------------------------------------------------------------------ 2. TWFE event study (75%, 90%; c2: 75% with coho
+> rts up to 2003)
+. foreach spec in "75 `CLAST' twfe" "90 `CLAST' twfe" "75 2003 twfe03" {
+  2.     tokenize `spec'
+  3.     local thr `1'
+  4.     local clast `2'
+  5.     local est `3'
+  6.     capture confirm file "$SO/lte_parts/`est'_`thr'.dta"
+  7.     if !_rc & "$ES_REDO" != "1" {
+  8.         display as text "`est', threshold `thr': saved piece found, skipped"
+  9.         continue
+ 10.     }
+ 11.     lte_sample `thr' `clast'
+ 12.     local xs
+ 13.     local pre
+ 14.     forvalues k = -10/6 {
+ 15.         if `k' == -1 continue
+ 16.         es_name `k'
+ 17.         quietly gen double E_`r(nm)' = female * (Kb == `k')
+ 18.         local xs `xs' E_`r(nm)'
+ 19.         if `k' <= -2 local pre `pre' E_`r(nm)'
+ 20.     }
+ 21.     olsfe ideol `xs', fe(`FE') cluster(prov) wild(`pre') reps(999)
+ 22.     local wp = e(wild_p)
+ 23.     local N  = e(N)
+ 24.     tempname P
+ 25.     postfile `P' int thr str6 est str8 kind int k str60 name double(b se p) long n using "$SO/lte_parts/`est'_`th
+> r'.dta", replace
+ 26.     forvalues k = -10/6 {
+ 27.         if `k' == -1 {
+ 28.             post `P' (`thr') ("`est'") ("coef") (`k') ("") (0) (0) (.) (.)
+ 29.             continue
+ 30.         }
+ 31.         es_name `k'
+ 32.         local v E_`r(nm)'
+ 33.         quietly count if e(sample) & female == 1 & Kb == `k'
+ 34.         post `P' (`thr') ("`est'") ("coef") (`k') ("") (_b[`v']) (_se[`v']) (2 * ttail(e(df_r), abs(_b[`v'] / _se
+> [`v']))) (r(N))
+ 35.     }
+ 36.     quietly test `pre'
+ 37.     post `P' (`thr') ("`est'") ("test") (.) ("pre-event k <= -2 jointly zero, cluster-robust Wald") (.) (.) (r(p)
+> ) (`N')
+ 38.     post `P' (`thr') ("`est'") ("test") (.) ("pre-event k <= -2 jointly zero, wild cluster bootstrap") (.) (.) (`
+> wp') (`N')
+ 39.     quietly lincom (E_p0 + E_p1 + E_p2 + E_p3 + E_p4 + E_p5) / 6
+ 40.     post `P' (`thr') ("`est'") ("test") (.) ("mean of k = 0-5 (1-6 teen years)") (r(estimate)) (r(se)) (r(p)) (`N
+> ')
+ 41.     * mean = -0.25 is the same as the sum of the six coefficients = -1.5
+.     quietly test E_p0 + E_p1 + E_p2 + E_p3 + E_p4 + E_p5 = `=6 * `BENCH''
+ 42.     post `P' (`thr') ("`est'") ("test") (.) ("mean of k = 0-5 = -0.25") (.) (.) (r(p)) (`N')
+ 43.     quietly lincom (-2.5*E_p0 - 1.5*E_p1 - 0.5*E_p2 + 0.5*E_p3 + 1.5*E_p4 + 2.5*E_p5) / 17.5
+ 44.     post `P' (`thr') ("`est'") ("test") (.) ("slope across k = 0-5, per teen year") (r(estimate)) (r(se)) (r(p)) 
+> (`N')
+ 45.     quietly lincom E_p6
+ 46.     post `P' (`thr') ("`est'") ("test") (.) ("k >= 6 (arrived before 13)") (r(estimate)) (r(se)) (r(p)) (`N')
+ 47.     postclose `P'
+ 48.     display as result "`est', threshold `thr', cohorts up to `clast': N = `N', pre-event wild bootstrap p = " %5.
+> 3f `wp'
+ 49. }
+(842,747 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+twfe, threshold 75, cohorts up to 2007: N = 134575, pre-event wild bootstrap p = 0.339
+(842,747 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+twfe, threshold 90, cohorts up to 2007: N = 134575, pre-event wild bootstrap p = 0.233
+(846,315 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           131,017  
+    -----------------------------------------
+twfe03, threshold 75, cohorts up to 2003: N = 131008, pre-event wild bootstrap p = 0.350
+
+. 
+. *------------------------------------------------------------------ 3. Sun-Abraham interaction-weighted (75%, 90%)
+. foreach thr of local THRS {
+  2.     capture confirm file "$SO/lte_parts/iw_`thr'.dta"
+  3.     if !_rc & "$ES_REDO" != "1" {
+  4.         display as text "iw, threshold `thr': saved piece found, skipped"
+  5.         continue
+  6.     }
+  7.     lte_sample `thr' `CLAST'
+  8.     quietly levelsof A, local(Avals)
+  9.     local nA : word count `Avals'
+ 10.     local actrl : word `=`nA' - 1' of `Avals'              // control: the last two arrival years
+ 11.     local clast = `actrl' - 18 - 1                         // last cohort before the control is exposed
+ 12.     keep if cohort_modal <= `clast'
+ 13.     quietly levelsof A if A < `actrl', local(groups)
+ 14.     * one dummy per (arrival group, event time) cell that has women in it
+.     local xs
+ 15.     forvalues k = -10/5 {
+ 16.         if `k' == -1 continue
+ 17.         es_name `k'
+ 18.         local nm `r(nm)'
+ 19.         foreach g of local groups {
+ 20.             quietly count if female == 1 & A == `g' & Kb == `k'
+ 21.             if r(N) == 0 continue
+ 22.             quietly gen double I_`g'_`nm' = female * (A == `g') * (Kb == `k')
+ 23.             local xs `xs' I_`g'_`nm'
+ 24.         }
+ 25.     }
+ 26.     olsfe ideol `xs', fe(`FE') cluster(prov)
+ 27.     local N = e(N)
+ 28.     tempname P
+ 29.     postfile `P' int thr str6 est str8 kind int k str60 name double(b se p) long n using "$SO/lte_parts/iw_`thr'.
+> dta", replace
+ 30.     local tests
+ 31.     local mean
+ 32.     local nk 0
+ 33.     local kmax .
+ 34.     forvalues k = -10/5 {
+ 35.         if `k' == -1 {
+ 36.             post `P' (`thr') ("iw") ("coef") (`k') ("") (0) (0) (.) (.)
+ 37.             continue
+ 38.         }
+ 39.         es_name `k'
+ 40.         local nm `r(nm)'
+ 41.         * weights: share of each estimated group cell among treated women at event time k
+.         local tot 0
+ 42.         local cells
+ 43.         foreach g of local groups {
+ 44.             capture confirm variable I_`g'_`nm'
+ 45.             if _rc continue
+ 46.             if _se[I_`g'_`nm'] == 0 continue                // omitted as collinear
+ 47.             quietly count if e(sample) & I_`g'_`nm' == 1
+ 48.             local n_`g' = r(N)
+ 49.             local tot = `tot' + r(N)
+ 50.             local cells `cells' `g'
+ 51.         }
+ 52.         if `tot' == 0 continue
+ 53.         local expr
+ 54.         foreach g of local cells {
+ 55.             local w = string(`n_`g'' / `tot', "%12.10f")
+ 56.             if "`expr'" == "" local expr `w'*I_`g'_`nm'
+ 57.             else              local expr `expr' + `w'*I_`g'_`nm'
+ 58.         }
+ 59.         quietly lincom `expr'
+ 60.         post `P' (`thr') ("iw") ("coef") (`k') ("") (r(estimate)) (r(se)) (r(p)) (`tot')
+ 61.         if `k' <= -2 local tests `tests' (`expr' = 0)
+ 62.         if `k' >= 0 {
+ 63.             if "`mean'" == "" local mean (`expr')
+ 64.             else              local mean `mean' + (`expr')
+ 65.             local ++nk
+ 66.             local kmax `k'
+ 67.         }
+ 68.     }
+ 69.     quietly test `tests'
+ 70.     post `P' (`thr') ("iw") ("test") (.) ("pre-event k <= -2 jointly zero, cluster-robust Wald") (.) (.) (r(p)) (
+> `N')
+ 71.     assert `nk' == `kmax' + 1
+ 72.     quietly lincom (`mean') / `nk'
+ 73.     post `P' (`thr') ("iw") ("test") (.) ("mean of identified k = 0-`kmax'") (r(estimate)) (r(se)) (r(p)) (`N')
+ 74.     post `P' (`thr') ("iw") ("test") (.) ("control: arrival in `actrl' or later; cohorts up to `clast'") (.) (.) 
+> (.) (`N')
+ 75.     postclose `P'
+ 76.     display as result "iw, threshold `thr': N = `N', control arrival >= `actrl', cohorts <= `clast', k = 0-`kmax'
+> "
+ 77. }
+(842,747 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+(23,364 observations deleted)
+iw, threshold 75: N = 111211, control arrival >= 2016, cohorts <= 1997, k = 0-1
+(842,747 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+(19,060 observations deleted)
+iw, threshold 90: N = 115516, control arrival >= 2017, cohorts <= 1998, k = 0-2
+
+. 
+. *------------------------------------------------------------------ 4. c1: teen-years dose of 4G coverage
+. capture confirm file "$SO/lte_parts/dose.dta"
+
+. if _rc | "$ES_REDO" == "1" {
+.     lte_sample 75 `CLAST'
+(842,747 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+.     merge m:1 prov cohort_modal using "$SD/lte_dose.dta", keepusing(E_lte) assert(match using) keep(match) nogenerat
+> e
+(variable prov was byte, now int to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                           134,585  
+    -----------------------------------------
+.     gen double F_lte = female * E_lte
+.     olsfe ideol F_lte, fe(`FE') cluster(prov)
+.     local N = e(N)
+.     tempname P
+.     postfile `P' int thr str6 est str8 kind int k str60 name double(b se p) long n using "$SO/lte_parts/dose.dta", r
+> eplace
+.     post `P' (.) ("dose") ("test") (.) ("c1: Female x LTE coverage at 13-18 (share 0-1)") (_b[F_lte]) (_se[F_lte]) (
+> 2 * ttail(e(df_r), abs(_b[F_lte] / _se[F_lte]))) (`N')
+.     quietly summarize E_lte if e(sample)
+.     post `P' (.) ("dose") ("test") (.) ("c1: E_lte in the sample, mean (b) and sd (se)") (r(mean)) (r(sd)) (.) (r(N)
+> )
+.     quietly summarize E_lte if e(sample) & inrange(E_lte, 0.001, 0.999)
+.     post `P' (.) ("dose") ("test") (.) ("c1: respondents with E_lte strictly between 0 and 1") (.) (.) (.) (r(N))
+.     postclose `P'
+.     display as result "c1 dose: b = " %6.3f _b[F_lte] " (" %5.3f _se[F_lte] "), N = `N'"
+c1 dose: b =  0.143 (0.402), N = 134575
+. }
+
+. else display as text "dose: saved piece found, skipped"
+
+. 
+. *------------------------------------------------------------------ 5. combine the pieces
+. clear
+
+. foreach f in twfe_75 twfe_90 twfe03_75 iw_75 iw_90 dose {
+  2.     append using "$SO/lte_parts/`f'.dta"
+  3. }
+
+. preserve
+
+. keep if kind == "test"
+(76 observations deleted)
+
+. drop kind k
+
+. export delimited using "$SO/lte_es_tests.csv", replace
+file <package>/results/b2000/output/lte_es_tests.csv saved
+
+. list thr est name b se p n, noobs abbreviate(20) sep(0)
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe |    pre-event k <= -2 jointly zero, cluster-robust Wald |          . |         . | .13073008 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe | pre-event k <= -2 jointly zero, wild cluster bootstrap |          . |         . | .33933934 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe |                       mean of k = 0-5 (1-6 teen years) |  .04564275 | .18197404 |   .803002 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe |                                mean of k = 0-5 = -0.25 |          . |         . |  .1106548 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe |                    slope across k = 0-5, per teen year |  .03467962 | .04819133 | .47517531 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |   twfe |                             k >= 6 (arrived before 13) |   .2528022 | .40100928 | .53135245 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe |    pre-event k <= -2 jointly zero, cluster-robust Wald |          . |         . | .04106952 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe | pre-event k <= -2 jointly zero, wild cluster bootstrap |          . |         . | .23323323 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe |                       mean of k = 0-5 (1-6 teen years) |  .04158692 | .14631706 | .77743588 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe |                                mean of k = 0-5 = -0.25 |          . |         . | .05186341 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe |                    slope across k = 0-5, per teen year |  .04897212 |  .0442589 | .27391642 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |   twfe |                             k >= 6 (arrived before 13) |  .26936432 | .38814986 | .49097817 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 |    pre-event k <= -2 jointly zero, cluster-robust Wald |          . |         . | .13698969 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 | pre-event k <= -2 jointly zero, wild cluster bootstrap |          . |         . | .35035035 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 |                       mean of k = 0-5 (1-6 teen years) |  .02948098 | .18667067 | .87516066 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 |                                mean of k = 0-5 = -0.25 |          . |         . | .14075886 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 |                    slope across k = 0-5, per teen year |   .0292229 | .05015425 | .56279375 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 | twfe03 |                             k >= 6 (arrived before 13) |  .18351426 | .41889797 | .66324761 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   131008                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |     iw |    pre-event k <= -2 jointly zero, cluster-robust Wald |          . |         . | .52885761 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   111211                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |     iw |                             mean of identified k = 0-1 | -.26524934 | .18684036 | .16203838 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   111211                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  75 |     iw |  control: arrival in 2016 or later; cohorts up to 1997 |          . |         . |         . |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   111211                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |     iw |    pre-event k <= -2 jointly zero, cluster-robust Wald |          . |         . | .17919422 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   115516                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |     iw |                             mean of identified k = 0-2 | -.12709684 | .19192601 | .51093429 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   115516                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |  90 |     iw |  control: arrival in 2017 or later; cohorts up to 1998 |          . |         . |         . |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   115516                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |   . |   dose |         c1: Female x LTE coverage at 13-18 (share 0-1) |  .14294754 | .40199487 | .72366987 |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |   . |   dose |          c1: E_lte in the sample, mean (b) and sd (se) |  .15611598 | .31023832 |         . |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                   134575                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+  +------------------------------------------------------------------------------------------------------------+
+  | thr |    est |                                                   name |          b |        se |         p |
+  |   . |   dose |    c1: respondents with E_lte strictly between 0 and 1 |          . |         . |         . |
+  |------------------------------------------------------------------------------------------------------------|
+  |                                                        n                                                   |
+  |                                                    36305                                                   |
+  +------------------------------------------------------------------------------------------------------------+
+
+. restore
+
+. keep if kind == "coef"
+(27 observations deleted)
+
+. drop kind name
+
+. save "$SO/lte_es.dta", replace
+file <package>/results/b2000/output/lte_es.dta saved
+
+. export delimited using "$SO/lte_es.csv", replace
+file <package>/results/b2000/output/lte_es.csv saved
+
+. list if thr == 75 & inlist(est, "twfe", "iw"), noobs sep(0)
+
+  +---------------------------------------------------------------+
+  | thr    est     k            b          se           p       n |
+  |---------------------------------------------------------------|
+  |  75   twfe   -10   -.26783305   .33193446   .42363186   30079 |
+  |  75   twfe    -9   -.41144297   .29054564   .16307063    2033 |
+  |  75   twfe    -8   -.15767191   .27487271   .56885001    1974 |
+  |  75   twfe    -7   -.17769862   .23396213   .45118101    2010 |
+  |  75   twfe    -6   -.14851038   .23505896   .53045399    2046 |
+  |  75   twfe    -5   -.21631208   .22058867   .33160077    2148 |
+  |  75   twfe    -4   -.16977273   .18083076   .35241347    2210 |
+  |  75   twfe    -3   -.16169565   .16050008   .31866829    2174 |
+  |  75   twfe    -2    .01405755   .09512693   .88312541    2266 |
+  |  75   twfe    -1            0           0           .       . |
+  |  75   twfe     0   -.02200564   .10886579   .84064767    2224 |
+  |  75   twfe     1   -.07713975   .14361788   .59361688    2033 |
+  |  75   twfe     2    .06072141   .19136285   .75235631    1892 |
+  |  75   twfe     3     .0948236   .23249232   .68515538    1655 |
+  |  75   twfe     4    .12452373   .26330753   .63836928    1464 |
+  |  75   twfe     5    .09293315   .28858395   .74879867    1205 |
+  |  75   twfe     6     .2528022   .40100928   .53135245    2694 |
+  |  75     iw   -10   -.03024562   .12875519   .81525907   24635 |
+  |  75     iw    -9   -.15899462     .153536    .3054946    1646 |
+  |  75     iw    -8    .05916436   .18596633   .75172653    1596 |
+  |  75     iw    -7   -.06274242   .19822564   .75295221    1625 |
+  |  75     iw    -6   -.08573599   .19285465   .65859324    1596 |
+  |  75     iw    -5   -.13440995   .18531048   .47170382    1738 |
+  |  75     iw    -4    .00674556   .18997204   .97181877    1748 |
+  |  75     iw    -3    .03919607   .18728331   .83509142    1741 |
+  |  75     iw    -2     .1680268   .13473353   .21828728    1816 |
+  |  75     iw    -1            0           0           .       . |
+  |  75     iw     0   -.18144199   .15244504   .23969752    1864 |
+  |  75     iw     1   -.34905669   .24016029    .1524788     781 |
+  +---------------------------------------------------------------+
+
+. 
+. *------------------------------------------------------------------ 6. decision
+. local t49 = invttail(49, 0.025)
+
+. foreach thr of local THRS {
+  2.     lte_get twfe_`thr' "pre-event k <= -2 jointly zero, wild"
+  3.     local wp_`thr' = r(p)
+  4.     lte_get twfe_`thr' "mean of k = 0-5 ("
+  5.     local m_`thr'  = r(b)
+  6.     local ms_`thr' = r(se)
+  7.     local mp_`thr' = r(p)
+  8.     lte_get twfe_`thr' "mean of k = 0-5 = -0.25"
+  9.     local bp_`thr' = r(p)
+ 10.     local dec_`thr' 0
+ 11.     local txt_`thr' "inconclusive"
+ 12.     if `wp_`thr'' < 0.05 {
+ 13.         local dec_`thr' 9
+ 14.         local txt_`thr' "uninformative: the pre-event coefficients are not zero"
+ 15.     }
+ 16.     else if `m_`thr'' < 0 & `mp_`thr'' < 0.05 {
+ 17.         local dec_`thr' 1
+ 18.         local txt_`thr' "supported: teen years under 4G widen the gap"
+ 19.     }
+ 20.     else if `m_`thr'' > `BENCH' & `bp_`thr'' < 0.05 {
+ 21.         local dec_`thr' -1
+ 22.         local txt_`thr' "rejected: 1-6 teen years under 4G widen the gap by less than 0.25 points"
+ 23.     }
+ 24. }
+
+. lte_get iw_75 "mean of identified k"
+
+. local iw_m = r(b)
+
+. local iw_s = r(se)
+
+. local iw_p = r(p)
+
+. local iw_conflict = (`iw_p' < 0.05) & (sign(`iw_m') != sign(`m_75'))
+
+. lte_get dose "c1: Female x"
+
+. local d_b = r(b)
+
+. local d_s = r(se)
+
+. local d_p = r(p)
+
+. tempname D
+
+. postfile `D' str80 item double value using "$SO/lte_decision.dta", replace
+
+. foreach thr of local THRS {
+  2.     post `D' ("`thr'%: pre-event wild p") (`wp_`thr'')
+  3.     post `D' ("`thr'%: mean of k = 0-5") (`m_`thr'')
+  4.     post `D' ("`thr'%: mean, 95% low") (`m_`thr'' - `t49' * `ms_`thr'')
+  5.     post `D' ("`thr'%: mean, 95% high") (`m_`thr'' + `t49' * `ms_`thr'')
+  6.     post `D' ("`thr'%: mean p") (`mp_`thr'')
+  7.     post `D' ("`thr'%: p of mean = -0.25") (`bp_`thr'')
+  8.     post `D' ("`thr'%: decision (1 supported, -1 rejected, 0 inconclusive, 9 uninformative)") (`dec_`thr'')
+  9. }
+
+. post `D' ("IW 75%: mean of identified k >= 0") (`iw_m')
+
+. post `D' ("IW 75%: se") (`iw_s')
+
+. post `D' ("IW 75%: p") (`iw_p')
+
+. post `D' ("IW 75%: significant with the opposite sign to TWFE (1 = yes)") (`iw_conflict')
+
+. post `D' ("c1 dose: b (gap change, full coverage at 13-18 vs none)") (`d_b')
+
+. post `D' ("c1 dose: se") (`d_s')
+
+. post `D' ("c1 dose: p") (`d_p')
+
+. postclose `D'
+
+. preserve
+
+. use "$SO/lte_decision.dta", clear
+
+. export delimited using "$SO/lte_decision.csv", replace
+file <package>/results/b2000/output/lte_decision.csv saved
+
+. list, noobs abbreviate(80)
+
+  +----------------------------------------------------------------------------------------+
+  |                                                                      item        value |
+  |----------------------------------------------------------------------------------------|
+  |                                                     75%: pre-event wild p    .33933934 |
+  |                                                      75%: mean of k = 0-5    .04564275 |
+  |                                                        75%: mean, 95% low   -.32004777 |
+  |                                                       75%: mean, 95% high    .41133327 |
+  |                                                               75%: mean p      .803002 |
+  |----------------------------------------------------------------------------------------|
+  |                                                    75%: p of mean = -0.25     .1106548 |
+  | 75%: decision (1 supported, -1 rejected, 0 inconclusive, 9 uninformative)            0 |
+  |                                                     90%: pre-event wild p    .23323323 |
+  |                                                      90%: mean of k = 0-5    .04158692 |
+  |                                                        90%: mean, 95% low   -.25244822 |
+  |----------------------------------------------------------------------------------------|
+  |                                                       90%: mean, 95% high    .33562205 |
+  |                                                               90%: mean p    .77743588 |
+  |                                                    90%: p of mean = -0.25    .05186341 |
+  | 90%: decision (1 supported, -1 rejected, 0 inconclusive, 9 uninformative)            0 |
+  |                                         IW 75%: mean of identified k >= 0   -.26524934 |
+  |----------------------------------------------------------------------------------------|
+  |                                                                IW 75%: se    .18684036 |
+  |                                                                 IW 75%: p    .16203838 |
+  |              IW 75%: significant with the opposite sign to TWFE (1 = yes)            0 |
+  |                   c1 dose: b (gap change, full coverage at 13-18 vs none)    .14294754 |
+  |                                                               c1 dose: se    .40199487 |
+  |----------------------------------------------------------------------------------------|
+  |                                                                c1 dose: p    .72366987 |
+  +----------------------------------------------------------------------------------------+
+
+. restore
+
+. display as result "T4b (4G arrival), 75% (decision): `txt_75'"
+T4b (4G arrival), 75% (decision): inconclusive
+
+. display as result "T4b, same rule at 90% (reported): `txt_90'"
+T4b, same rule at 90% (reported): inconclusive
+
+. if `iw_conflict' display as result "IW mean (75%) is significant with the opposite sign: estimators disagree"
+
+. 
+. *------------------------------------------------------------------ 7. figure: 75%, both estimators
+. graph set window fontface "Arial"
+
+. set scheme stcolor
+
+. local BLUE   "42 120 214"
+
+. local INK    "11 11 11"
+
+. local INK2   "82 81 78"
+
+. local BASE   "140 139 134"
+
+. local GOLD   "212 160 23"
+
+. local GRID   "230 229 225"
+
+. local AX   lcolor("`INK2'") lwidth(0.5pt)
+
+. local GRD  grid glcolor("`GRID'") glwidth(0.4pt) glpattern(solid)
+
+. local LEG  region(lstyle(none) fcolor(none)) symxsize(8pt) rowgap(0.3pt)
+
+. local NOTE size(7.5pt) color("`INK2'") position(7)
+
+. local GOPT graphregion(color(white) margin(1 4 1 1)) plotregion(color(white) lstyle(none) margin(1 1 1 1))
+
+. use "$SO/lte_es.dta", clear
+
+. keep if thr == 75 & inlist(est, "twfe", "iw")
+(47 observations deleted)
+
+. gen double lo = b - `t49' * se
+
+. gen double hi = b + `t49' * se
+
+. gen double x = k + cond(est == "twfe", -0.15, 0.15)
+
+. quietly summarize lo
+
+. local ylo = round(min(-0.8, floor(r(min) / 0.4) * 0.4), 0.1)
+
+. quietly summarize hi
+
+. local yhi = round(max(0.8, ceil(r(max) / 0.4) * 0.4), 0.1)
+
+. local N = _N
+
+. set obs `=`N' + 2'
+Number of observations (_N) was 29, now 31.
+
+. gen double bx  = cond(_n == `N' + 1, -0.5, cond(_n == `N' + 2, 5.5, .))
+(29 missing values generated)
+
+. gen double blo = `ylo' - 0.1 if !missing(bx)
+(29 missing values generated)
+
+. gen double bhi = `yhi' + 0.1 if !missing(bx)
+(29 missing values generated)
+
+. twoway (rarea blo bhi bx, fcolor("`GOLD'%13") lwidth(none)) ///
+>        (rspike lo hi x if est == "twfe", lcolor("`BASE'") lwidth(0.9pt)) ///
+>        (scatter b x if est == "twfe", msymbol(O) msize(3.3pt) mcolor("`BASE'") mlcolor(white) mlwidth(0.3pt)) ///
+>        (rspike lo hi x if est == "iw", lcolor("`BLUE'") lwidth(0.9pt)) ///
+>        (scatter b x if est == "iw", msymbol(O) msize(3.3pt) mcolor("`BLUE'") mlcolor(white) mlwidth(0.3pt)), ///
+>        yline(0, lcolor("`INK2'") lwidth(0.6pt)) ///
+>        xscale(range(-10.5 6.5) `AX') ///
+>        xlabel(-10 "28+" -9 "27" -8 "26" -7 "25" -6 "24" -5 "23" -4 "22" -3 "21" -2 "20" -1 "19" ///
+>               0 "18" 1 "17" 2 "16" 3 "15" 4 "14" 5 "13" 6 "<13", labsize(9pt) labcolor("`INK2'") nogrid) ///
+>        yscale(range(`=`ylo' - 0.1' `=`yhi' + 0.1') `AX') ylabel(`ylo'(0.4)`yhi', labsize(9pt) labcolor("`INK2'") ang
+> le(0) format(%3.1f) `GRD') ///
+>        text(`yhi' 2.5 "teen years under 4G", size(8.5pt) color("`INK2'")) ///
+>        xtitle("Age when 4G covered 75% of the population of the province; base: 19", size(9.5pt) color("`INK'")) ///
+>        ytitle("Women - men, left-right", size(9.5pt) color("`INK'")) ///
+>        legend(order(3 "Two-way fixed effects" 5 "Sun-Abraham, interaction-weighted") rows(1) position(7) ring(0) siz
+> e(8.5pt) `LEG') ///
+>        note("Source: CIS pre-election surveys and barometers (FID$BAR); government broadband coverage reports, 2014-
+> 2019.", `NOTE') `GOPT' xsize(7.6) ysize(2.9)
+
+. graph export "$FIG/fig_lte_es.png", width(2280) replace
+file <package>/results/b2000/figures/fig_lte_es.png saved as PNG format
+
+. capture graph close _all
+
+. capture graph drop _all
+
+. 
+end of do-file

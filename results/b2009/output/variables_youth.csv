@@ -1,0 +1,18 @@
+name,label,fid_code,nonmissing,first,last
+study,Número de estudio,--,36587,200203,200911
+yyyymm,Año y Mes del estudio,--,36587,200203,200911
+year,Año del estudio,--,36587,200203,200911
+month,Mes del estudio,--,36587,200203,200911
+resp_id,Nº único de entrevistado,--,36587,200203,200911
+ccaa,Comunidad Autónoma,A.1,36587,200203,200911
+tamuni,Tamaño de hábitat,A.2,36587,200203,200911
+sex_raw,Sexo de la persona entrevistada,A.3,36587,200203,200911
+age_raw,Edad de la persona entrevistada,A.4,36587,200203,200911
+prov_raw,Provincia,A.5,36587,200203,200911
+nat_v1_raw,Nacionalidad de la persona entrevistada (I),A.8.1,11687,200601,200802
+nat_v2_raw,Nacionalidad de la persona entrevistada (II),A.8.2,4359,200809,200911
+nat_foreign_raw,Nacionalidad de la persona entrevistada (extranjeros),A.8.3,4359,200809,200911
+ideol_v1_raw,Escala de autoubicación ideológica (1-10) (I),C.1.1,32203,200203,200809
+ideol_v2_raw,Escala de autoubicación ideológica (1-10) (II),C.1.2,2918,200910,200911
+edu_v1_raw,Nivel de estudios alcanzado por la persona entrevistada (I),C.2.3.1,10302,200210,200410
+edu_v2_raw,Nivel de estudios alcanzado por la persona entrevistada (II),C.2.3.2,23303,200412,200911

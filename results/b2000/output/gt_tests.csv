@@ -1,0 +1,5 @@
+term,w,role,n,rho,p_perm,rel,slope,se_slope,p_slope,reading
+fem,1,main,0,,,,,,,
+fem,3,other,0,,,,,,,
+vdg,1,other,0,,,,,,,
+vdg,3,other,0,,,,,,,
